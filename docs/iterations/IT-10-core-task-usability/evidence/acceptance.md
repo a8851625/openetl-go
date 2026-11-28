@@ -15,7 +15,7 @@
 | A6 当前状态与可比摘要/范围 | UI r3 73/73、实际SQL probe 8行：100/100 CRUD/reset/native，同方法/编码；真实key1内容差异/key3缺行；缺表/列/读失败/JSON unsupported与count-only | pass | 支持范围明确；最终候选复验归A9 |
 | A7 同一故障修复/replay | [T10.4](./t10.4-recovery.md)、r12：20条确切orders主键/稳定fault，dry-run不写不删；19完成/1保留再补1，UI/API/metric/剩余一致 | pass | 最终保存候选复验归A9 |
 | A8 crash/restart/reset不丢数据 | r12完整app/core 108+17 checks，source坐标16863→17207→17557；两次SIGKILL、DLQ INSERT失败不越过失败行、最终123/123；native schema drift/reset/replay 83.09s补回归 | pass | 最终保存候选复验归A9 |
-| A9 当前候选与全量门禁 | CI1–CI4失败；CI4 source/三storage/frontend/race/资源及全部旧candidate cases pass，新first-sync实际108+17/exit0/cleanup通过；UI报告的provider覆盖使认证失败，修正后11项smoke/16项candidate tests和r12完整guard通过 | fail（CI1–CI4） | 新保存候选first-sync＋全部旧cases、fresh路径证据、最终Delivery/strict待补齐 |
+| A9 当前候选与全量门禁 | CI5 46191200900同一保存候选24 cases/七path/28 checks certified pass；真实Docker first-sync108+17/exit0/cleanup；完整archive/checksum/log/probe及实际image executable字节核对通过；root/path同字节更新，本地strict通过；CI5旧root及两aggregate失败 | fail（CI5源聚合） | 仅bookkeeping更新后的当前HEAD最终source/candidate/Delivery CI待执行 |
 
 ## 每次运行记录
 

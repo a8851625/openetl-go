@@ -3,7 +3,7 @@
 > 当前执行快照（2026-11-28，规划代码基线 `2fc2ae3`；已发布基线 v0.2.12-beta.21）：
 > P1 技术窗口与 IT-9 / EV-3 均已 delivered；当前唯一 active 主任务为 IT-10。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
-> 当前 IT-10 为 `active`；T10.1–T10.3已交付，T10.4本地108+17项通过、最终保存候选/CI待验收；Round: 4/5。
+> 当前 IT-10 为 `active`；T10.1–T10.3已交付，T10.4同一保存候选24 cases/108+17通过、root证据更新，当前HEAD Delivery待验收；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
 > EV-3 规范化计量、真实双引擎、显式体积灰度和全量 CI 已通过。MaxCompute P0 保持 `deferred`。
 >
@@ -100,7 +100,7 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 
 **完成边界**：A1–A9 与 T10.1–.4 全部通过，回填
 [acceptance](./iterations/IT-10-core-task-usability/evidence/acceptance.md)后才可标 delivered。
-当前A1–A8已有实际证据（T10.4本地108+17 checks）；A9保存候选/全量CI尚待验收，T10.4保持active。UI-E 的3–5人研究、≤30/≤10分钟用户耗时
+当前A1–A8已有实际证据；A9同一保存候选24 cases/七path/108+17通过，root证据及本地strict已更新，当前HEAD全量Delivery尚待验收，T10.4保持active。UI-E 的3–5人研究、≤30/≤10分钟用户耗时
 与全局产品结构改动条件保持原样，不以技术链路通过替代。
 不纳入新 connector、第二数据场景、容量治理、全局 redesign、SQL planner、distributed 或发布/merge。
 缺 native runtime/固定镜像/隔离空间时，owner 为环境维护者，解除测试为真实首批/对账 smoke；

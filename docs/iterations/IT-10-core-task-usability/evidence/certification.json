@@ -1,0 +1,550 @@
+{
+  "format": "openetl-candidate-certification/v1",
+  "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+  "candidate_sha256": "2a57c5b47fd8b10e8f6103d82320c1d3f0cbc3ba780542ba96cb06c5fde64d3d",
+  "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+  "image_binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+  "result": "passed",
+  "started_at": "2026-11-28T21:30:10Z",
+  "finished_at": "2026-11-28T21:35:25Z",
+  "cases": [
+    {
+      "name": "hack/e2e.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:21Z",
+      "finished_at": "2026-11-28T21:30:49Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "b03bca3c9800d477d70c0213d0986af9189f7364c707b2a8c00e309373cc0dae",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "hack/e2e-http-source.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:31Z",
+      "finished_at": "2026-11-28T21:30:41Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "0c4d43640e849a2afa8e0ffed4f6ef0aaf8e82692e654dc3cc169cb774b3d1ce",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {}
+    },
+    {
+      "name": "hack/e2e-mysql-postgres.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:28Z",
+      "finished_at": "2026-11-28T21:32:07Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "09ac9cb53d7747c0fd11d6fbdab2131c3d5eff0a487c6c6717550051332f7895",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/library/postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+      }
+    },
+    {
+      "name": "hack/e2e-cdc-mysql.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:19Z",
+      "finished_at": "2026-11-28T21:31:40Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "6c13e406c02e7e2538b357f640f4a218f939ab4c7c24edc9a70a0433a56863fa",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "hack/e2e-cdc-postgres.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:18Z",
+      "finished_at": "2026-11-28T21:30:53Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "bfec8579c9a3b36f0b5d9ed3c0f8119d64851b3c5b7071b4ead02babccd528cd",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/library/postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+      }
+    },
+    {
+      "name": "hack/e2e-snapshot-cdc.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:18Z",
+      "finished_at": "2026-11-28T21:30:46Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "9282e407e79b93dbb9a8659241c140040ccb5a21a423c060c2b3cb171e8f6a26",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "hack/e2e-clickhouse.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:21Z",
+      "finished_at": "2026-11-28T21:30:48Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "ca3fe35cb4ccb7c181b905abb1f8ef3643421de5d19b54c7e200533d09e477b5",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/clickhouse/clickhouse-server:24.3-alpine": "sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1"
+      }
+    },
+    {
+      "name": "hack/e2e-snapshot-cdc-clickhouse.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:21Z",
+      "finished_at": "2026-11-28T21:31:08Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "4d05b1d692979c52e1e9e413312efdb1b35bab7f0cbb79fb0e2c05d01b164743",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/clickhouse/clickhouse-server:24.3-alpine": "sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1"
+      }
+    },
+    {
+      "name": "hack/e2e-kafka.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:21Z",
+      "finished_at": "2026-11-28T21:31:02Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "86e2fecd838565dc1ff19022c47d051fe4185a03f2d4855e73e45e68802586f1",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d"
+      }
+    },
+    {
+      "name": "hack/e2e-kafka-raw-ods.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:35Z",
+      "finished_at": "2026-11-28T21:31:21Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "ca67b8a083b4fbccb3bd3d1be06dd965ae22a8c9181f2554351282a26e5568c4",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d"
+      }
+    },
+    {
+      "name": "hack/e2e-kafka-multitable-clickhouse.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:23Z",
+      "finished_at": "2026-11-28T21:31:13Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "9d92f6e9029b5baa1cafd4a6f204abc9bac3fbfb77b934991de279de02e2463a",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+        "docker.io/clickhouse/clickhouse-server:24.3-alpine": "sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1"
+      }
+    },
+    {
+      "name": "hack/e2e-debezium-mysql.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:32Z",
+      "finished_at": "2026-11-28T21:32:24Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "13d8209948b473127ffd75a21f02caa99aa06ae5e969eef496d9ce592d0c8dc9",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d"
+      }
+    },
+    {
+      "name": "hack/e2e-postgres-cdc.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:21Z",
+      "finished_at": "2026-11-28T21:32:22Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "88570b73165a030a4b163421efd0c4b50d49496d8d6bd97f094d83b06d91c3f3",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/library/postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+      }
+    },
+    {
+      "name": "hack/e2e-s3-minio.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:32:27Z",
+      "finished_at": "2026-11-28T21:33:14Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "72c7615bfab39fdc3a796b2af1bb05faf7bab476a6b9b4394564503909e0a114",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "quay.io/minio/minio:RELEASE.2024-07-16T23-46-41Z": "sha256:a577b8feec74a602d69e96376dfba55fbc600c751649fbf51585b60b27426601"
+      }
+    },
+    {
+      "name": "hack/e2e-doris.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:17Z",
+      "finished_at": "2026-11-28T21:32:53Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "c49dbeb941a97681dff264e38a20f755250b9ea81838b3c221f6033f8281ef73",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/apache/doris:fe-2.1.11": "sha256:f0d54ae0e7ca21e93cafcc0324c1b153fd15eb6a77e9bd5f3d239557940b9fb8",
+        "docker.io/apache/doris:be-2.1.11": "sha256:835a4cc7bc26c682a2ea1641328f5decdc98f8e661f7b955cdf579afb86f50f5"
+      }
+    },
+    {
+      "name": "hack/e2e-doris-source-order.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:19Z",
+      "finished_at": "2026-11-28T21:32:45Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "f26e3685570eb3ce1484c535757e1ec19950f4decd6c3bba9134fad4e814673e",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/apache/doris:fe-2.1.11": "sha256:f0d54ae0e7ca21e93cafcc0324c1b153fd15eb6a77e9bd5f3d239557940b9fb8",
+        "docker.io/apache/doris:be-2.1.11": "sha256:835a4cc7bc26c682a2ea1641328f5decdc98f8e661f7b955cdf579afb86f50f5"
+      }
+    },
+    {
+      "name": "hack/e2e-path-mysql-cdc-mysql.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:25Z",
+      "finished_at": "2026-11-28T21:31:56Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "a79489f4e57d82ba26740c7360ca0bdf0d92cf0ade3b612097f90dfb90aced55",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "hack/e2e-clickhouse-replay-ordering.sh",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:31:33Z",
+      "finished_at": "2026-11-28T21:32:38Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "5650d7d1749a75179990daf765330de328ba0858ad1a4744e0961348a33b28eb",
+      "artifact_sha256": {},
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+        "docker.io/clickhouse/clickhouse-server:24.3-alpine": "sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1"
+      }
+    },
+    {
+      "name": "tagged",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:19Z",
+      "finished_at": "2026-11-28T21:33:08Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "6b7b2a316900547c17312a96accc8d8d916d405ac32c67125d951405745e63f5",
+      "artifact_sha256": {
+        "paths/ch_dedup_crash_window.json": "7491497f8a7b0decc90e7d6f8aa01d8b76c57b871ce84ac8435c74f12edc5655",
+        "paths/ch_dedup_crash_window_multitable.json": "c822c1d3d438057b7c8ac01bb38ae3cef8e034ad3ec31e1feeccda0b667e06ca",
+        "paths/kafka_envelope_roundtrip.json": "d351ac2ea7f793af3be5a14b2eca1eb08c8d4eccf09825eea8e5e18d1bf09404",
+        "paths/mysql_cdc__mysql_upsert.json": "1ec81728cce456d15efe6369b18fa2d0ff085bd50eb9f49787725b1483d95f9e",
+        "paths/mysql_snap_cdc__ch_rmt.json": "0ab3969727866ee943230a720855e66c6030ad643fe7e1bac3e44d59c6bac14e",
+        "paths/mysql_snap_cdc__ch_rmt_composite_pk.json": "640377a85bd0c977bf42fc18d5125106d67ccd1938c2ab37ccc91ed6069c42a8",
+        "paths/schema_contract_enforcement.json": "630d9c65460a44026df11e2a7c73c7eb34007ef16069516fda4d3f3bf806f3c5"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+        "docker.io/clickhouse/clickhouse-server:24.3": "sha256:85b97f63dcfff47790d26bb5d5801637aaddb2b93e5e9aee27a686c2fb2b9916"
+      }
+    },
+    {
+      "name": "p1-health",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:25Z",
+      "finished_at": "2026-11-28T21:31:42Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "85370ea4ceb87880081e0a41fb20f2598f4444a662d0d40f142e651e62e8dfe5",
+      "artifact_sha256": {
+        "probe/degraded-detail.js": "d8942aa63ed3c0643cbbb4a76022f9bb95e1f3bb842445b1772ec53876007de5",
+        "probe/degraded-issues.js": "d186bb080f7ad6c013decd98c64bb8ff65514ccba0e7fba0ccbb013b9d288afa",
+        "probe/degraded-list.js": "c3269e4759b9cd65e7d9b2ff72a01da2ec4fef352483de29719da143841cf4c9",
+        "probe/degraded-overview.js": "6111980344d1b918449cefb08a83ab60be58f1a7c49ab4c396d9b6f7edbf8a76",
+        "probe/failed-detail.js": "84925f1034846ccf60f683acc4913c82bc87dcb56fadb0dd13710aafbe233690",
+        "probe/failed-issues.js": "84c27278c3ead7f5a52bbfc0703f4c2075f01797f06dd667d7edcc0d928c5069",
+        "probe/failed-list.js": "f2c14c1f84b3a85f0d3db907282910cf2ae2d1e3f9ebeb3cb6fc75bcf2d61d19",
+        "probe/failed-overview.js": "3c3533a7c3ed4c7b8ccaa10333e1305dc6bf63478fedecb9d5c75f5d4122156e",
+        "probe/openetl-health-2695-app.log": "7def686ba2df1e7096fdd32e9d1cd50b58b1b0cb27918f736c7280041e40659b",
+        "probe/openetl-health-2695-mysql.log": "11a67c7b7d1b296204bf78bb64359ed0205bbbf0f9e2099e112794d66f79439b",
+        "probe/openetl-health-2695-sqlite.log": "e6a885a90602332f2f575f16f98d9e9093ebf0b73b75f09f5c9eafc0304efe53",
+        "probe/restoration-failure.png": "97b4d590623f334ebb19d9cdd66c3c445a8c01a846f07a4a218231da56de6830",
+        "probe/result.json": "80f1489033d905a725d8cf7463bbf48010a02f36db2119263f2ae8bcb5884db8",
+        "probe/unknown-detail.js": "505f54bd0a7ba575c41a63724527c0dc5971be078438e405dbc8bc9e59400dfb",
+        "probe/unknown-issues.js": "e478f10be94ce1b1a48ef212cbe97924d789aca04ae299601f5a5d7dca68cc74",
+        "probe/unknown-list.js": "333f3e35a4f173996053cc0865cb742e50999823494d257541b188634af8d935",
+        "probe/unknown-overview.js": "c7d4e4fe27990fc839bbdc462ce2dd0495439b588982cdca9e99155ac6e5792b"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "p1-references",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:10Z",
+      "finished_at": "2026-11-28T21:30:55Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "3d31241f14c6e9b11421743d074f13fee2835449eceb09921a728491a3bdc6b5",
+      "artifact_sha256": {
+        "probe/blocked-reference.png": "b86fa348faf809d3971f7005fe80f6683920aee160b1c93cc4989b15844ab72b",
+        "probe/openetl-health-2691-app.log": "dd741b609b9607d0c6a0b84276bd1457934dada4beee95a86becb26d21c1bf6e",
+        "probe/openetl-health-2691-mysql.log": "a287a781acf59199297f3c6b91fa358b0e929f92cb46994232d3d731e5976788",
+        "probe/openetl-health-2691-sqlite.log": "e6a885a90602332f2f575f16f98d9e9093ebf0b73b75f09f5c9eafc0304efe53",
+        "probe/references-blocked.js": "91da83723f33ce465cdd830aa900f5bce22ef37b7151b31698e99014da6458eb",
+        "probe/references-clear.js": "81f21c61e92db0d7d09b6d231c1045f96f90c8610efd6de75c7979ca398fe1c7",
+        "probe/result.json": "a2e6d9d221dd4d24271596c8b5d3c540ec2eec4857cf1b0d9c956c567c52b71e"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "p1-recovery",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:16Z",
+      "finished_at": "2026-11-28T21:31:14Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "4ba23692e82c8643e3cf5dcf12af2e0170bd21f25fb5317cc34f0786abbad444",
+      "artifact_sha256": {
+        "probe/deleted-pipeline-keeps-recovery-facts.js": "0cdeaa41f7897c1b6ea4a5664f26fa94c98e761bf9e1ee1844f7e78e9c3c32c4",
+        "probe/detail-tabs-preserve-context.js": "e72e0c6cb2248e59177fdd4662b04686368f715cd8ce23477e0151e188b70915",
+        "probe/legacy-association-visible.js": "06f299ed6e7f8edfa42d94cd3f019e55641966f40d18db6cfe594f2a4f0db76c",
+        "probe/mismatched-node-is-explicit.js": "8bd124e9b66c6ed881a948ae641e35fc5d425be1819072fe37b0db9062f41af3",
+        "probe/missing-connection-is-explicit.js": "210020d63f9d9f897b8c04967f1e9a3862ca30adb7c4c0e586df0d55adce5913",
+        "probe/missing-pipeline-disables-DLQ-actions.js": "4464676cc8d784647edd93bb501702ccf9501fdd333b702734ce5cd700c128a9",
+        "probe/missing-recovery-does-not-select-another-record.js": "9d249fabfd82b90a05543419d070b21d96e9742789367ad3114903adc03edee0",
+        "probe/open-connections-recovery-context.js": "08df4c848347042c9b9101c84e232f37286968756a51636ec10c6f9fc1fc49cd",
+        "probe/open-dlq-recovery-context.js": "0b4ae28796a80d14d792643fc81db46a10a653bec53d34745c7f460e521d3a47",
+        "probe/open-issues-recovery-context.js": "e16ad37219ae39f34e5b8adbd678a764a6a9b5d927fdd0236c6c87b74769afda",
+        "probe/openetl-health-2457-app.log": "a8ad1ad1914c6c1bc7f32bf0ea467f40d0ae6c0503ddfec85d12d4f1585d8814",
+        "probe/openetl-health-2457-mysql.log": "c41894c23ea66b7e75b9479b6e1274b042037977d8f1670d903e3b64d045aaf7",
+        "probe/openetl-health-2457-sqlite.log": "e6a885a90602332f2f575f16f98d9e9093ebf0b73b75f09f5c9eafc0304efe53",
+        "probe/pipeline-switch-clears-previous-task-scope.js": "046807f6bd8bb3ca822afc085037aeb128d7285f84767ddfb6ec797720fc26d2",
+        "probe/purge-keeps-exact-row-scope.js": "97faa0c8955e1bb92e3ef95b45055d11d2f508659841045ddbfbaed336dfb049",
+        "probe/result.json": "3155c364a7d26d4aef0b7f8b9b0805032e605b2cb6c653dc9aa775703141a62a",
+        "probe/retained-recovery.png": "99812c65cd0374e93bbe093e9f150bd9d052d40b1a656819cd9b3b6e0430be28",
+        "probe/retained-result-after-restart-and-row-removal.js": "77bb52930a3409a54a036c81030804135636dfd59706e5b8c1c5d8387c178fb5",
+        "probe/sensitive-link-cleared.js": "6971443fa5fa31766fd91ecf2acd6fd01520d8cd70779d8913dc0535a2623c65"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+      }
+    },
+    {
+      "name": "first-sync",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:30:22Z",
+      "finished_at": "2026-11-28T21:34:00Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "01fcfec3b0c466b99901e7031574bb738cdc8649a7d719d732601f197a2bfbd3",
+      "artifact_sha256": {
+        "probe/clickhouse.log": "2b32de85856163e62724c583932f0a17b079629375eb791021963aaa59bae419",
+        "probe/commands.log": "9459ea3ab3240b877c190dfa64e02461fedd763780b445c77ea43ad563b0218f",
+        "probe/core/clickhouse.log": "2b32de85856163e62724c583932f0a17b079629375eb791021963aaa59bae419",
+        "probe/core/commands.log": "daf5e4ccdf5955bcbc6bab1ad0da39b539628c1169503a00c5e4303fa97b7a82",
+        "probe/core/etl.log": "233350f1c27c67af81daf0ccf5c79148aba15b5a75388cf234d43fcfc3a8c65f",
+        "probe/core/mysql.log": "ba1ab571aaf0ea0348802841845e2a9704f847aebafa009157e24891a08c2012",
+        "probe/core/result.json": "f879613229056d4f7dda9e2bb1cedcf0179767dc592c1969cb2ee4e4052b04fc",
+        "probe/etl.log": "729c97bcb3922f3baba301e1ad5ca96de62b6b4f62ad2ee12139f98ceeac6330",
+        "probe/mysql.log": "edb6f9eda9da4cfa14abd1677f88a4d4f129059d997923319dbe1f69a9a6f545",
+        "probe/result.json": "3970709319eef18b7cd37c92c4c4c83a8023605725ed2a120a6bccaaf217ec8e"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {
+        "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "docker.io/clickhouse/clickhouse-server:24.3": "sha256:85b97f63dcfff47790d26bb5d5801637aaddb2b93e5e9aee27a686c2fb2b9916"
+      }
+    },
+    {
+      "name": "readiness",
+      "source_commit": "de4a12b5dba56e2c61c327f3fe3b261be7c7b24e",
+      "image_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "execution_image_id": "sha256:4da86183fc354a42010944c32993945cbfcd8973865c9b5e821e763018ebd65e",
+      "execution_config_id": "sha256:0923e7a169922850fb8f43d56a03e97b2464013aa44b6e23bf882fa97ea2e0ce",
+      "binary_sha256": "b078d9cdd9f530fa0b75e2fb5468b4b7bc4cdc38c62e1bce9f634a9579665cff",
+      "started_at": "2026-11-28T21:34:52Z",
+      "finished_at": "2026-11-28T21:34:59Z",
+      "result": "passed",
+      "exit_code": 0,
+      "error": "",
+      "log_sha256": "62c6ee22990a43b0c21a5374677c8c5ec61ed1665bb9bc7a44c6f0c3dd75d4ec",
+      "artifact_sha256": {
+        "probe/openetl-health-2687-app.log": "34098a48580e293b7d624d861a01329f390639ae3f6a6359b25a9b2fe76f949e",
+        "probe/result.json": "5070edb3cbd673f8ae88be8aa5615debd2aa0b048434d77cce6ad74824d05942"
+      },
+      "container_runtime": "Docker version 29.4.2, build 055a478",
+      "dependency_images": {}
+    }
+  ],
+  "connector_evidence_sha256": "7dffd23ff81ca1ddbfde7e6e71f896ca823088fcc7354aace235746fb771fc80"
+}
