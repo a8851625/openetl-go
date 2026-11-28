@@ -1,0 +1,93 @@
+"""Credential installation and first-sync comparison regression checks."""
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import shutil
+import sqlite3
+import tempfile
+import unittest
+
+from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs
+
+
+class QuickstartCredentialsTest(unittest.TestCase):
+    def invoke(self, file, env=None):
+        return subprocess.run([str(ROOT / "hack/quickstart-env.sh"), str(file)],
+                              capture_output=True, text=True, env=env, timeout=15)
+
+    def test_credentials_are_private_and_survive_concurrent_creation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / ".env"
+            with ThreadPoolExecutor(max_workers=4) as executor:
+                results = list(executor.map(lambda _: self.invoke(file), range(4)))
+            self.assertEqual([r.returncode for r in results], [0] * 4)
+            original = file.read_bytes()
+            values = dict(line.split("=", 1) for line in original.decode().splitlines())
+            self.assertRegex(values["ETL_API_TOKEN"], re.compile(r"^[0-9a-f]{64}$"))
+            self.assertEqual(len(base64.b64decode(values["ETL_SPEC_ENCRYPTION_KEY"], validate=True)), 32)
+            self.assertEqual(stat.S_IMODE(file.stat().st_mode), 0o600)
+            for result in results:
+                for secret in values.values():
+                    self.assertNotIn(secret, result.stdout + result.stderr)
+            self.assertEqual(self.invoke(file).returncode, 0)
+            self.assertEqual(file.read_bytes(), original)
+            self.assertEqual(list(Path(directory).iterdir()), [file])
+
+    def test_random_generation_failure_leaves_no_partial_credentials(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            executable = folder / "openssl"
+            executable.write_text("#!/bin/sh\nexit 7\n")
+            executable.chmod(0o700)
+            file = folder / ".env"
+            result = self.invoke(file, dict(os.environ, PATH=directory + ":" + os.environ["PATH"]))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(file.exists())
+            self.assertEqual(list(folder.iterdir()), [executable])
+
+
+class FirstSyncComparisonTest(unittest.TestCase):
+    def test_cipher_inspection_includes_committed_wal_transactions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original = Path(directory) / "original.db"
+            snapshot = Path(directory) / "snapshot.db"
+            main_only = Path(directory) / "main-only.db"
+            with sqlite3.connect(original) as db:
+                db.execute("PRAGMA journal_mode=WAL")
+                db.execute("CREATE TABLE pipelines(spec_yaml TEXT)")
+                db.execute("INSERT INTO pipelines VALUES('enc:v1:fixture')")
+                db.commit()
+                shutil.copyfile(original, main_only)
+                self.assertEqual(encrypted_specs(main_only, []), [])
+                shutil.copyfile(original, snapshot)
+                shutil.copyfile(str(original) + "-wal", str(snapshot) + "-wal")
+                self.assertEqual(encrypted_specs(snapshot, []), ["enc:v1:fixture"])
+
+    def row(self, timestamp, note=None):
+        return json.dumps({"id": "10", "revision": 1, "amount_cents": 100,
+                           "note": note, "updated_at": timestamp})
+
+    def test_timestamp_formatting_does_not_hide_precision_or_null_differences(self):
+        source = FirstSync.normalize(self.row("2026-11-28 00:00:00"))
+        self.assertEqual(source, FirstSync.normalize(self.row("2026-11-28 00:00:00.000")))
+        self.assertNotEqual(source, FirstSync.normalize(self.row("2026-11-28 00:00:00.000001")))
+        self.assertNotEqual(source, FirstSync.normalize(self.row("2026-11-28 00:00:00", "")))
+
+    def test_isolation_preserves_bind_mount_origin_and_shell_dollar_signs(self):
+        volume = {"type": "bind", "source": "./testdata/first-sync/mysql", "target": "/init"}
+        isolated = absolute_bind(volume)
+        self.assertEqual(isolated["source"], str(ROOT / "testdata/first-sync/mysql"))
+        self.assertEqual(volume["source"], "./testdata/first-sync/mysql")
+        self.assertEqual(absolute_bind("./pipes-quickstart/first-sync:/app/pipes:ro"),
+                         str(ROOT / "pipes-quickstart/first-sync") + ":/app/pipes:ro")
+        self.assertEqual(literal_model({"healthcheck": ["mysql -p$MYSQL_ROOT_PASSWORD"]}),
+                         {"healthcheck": ["mysql -p$$MYSQL_ROOT_PASSWORD"]})
+
+
+if __name__ == "__main__":
+    unittest.main()

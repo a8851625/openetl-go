@@ -49,6 +49,8 @@ type ClickHouseSink struct {
 	ddLPolicy   DDLPolicy
 	conn        driver.Conn
 	schemas     map[string][]clickhouseColumn
+	// Immutable source metadata supplies nullability for typed auto-create.
+	sourceSchemaColumns atomic.Pointer[map[string]core.ColumnInfo]
 	// engineCache stores the table engine per table name
 	engineCache     map[string]string
 	localTableCache map[string]string
@@ -105,15 +107,15 @@ type ClickHouseSink struct {
 	// CH-C1 dedup state (clickhouse_dedup.go): writeBatches counts logical
 	// Write calls for token derivation; dedupState holds the last fully
 	// acknowledged batch until SinkCommitMetadata collects it.
-	writeBatches           atomic.Uint64
-	dedupBatchSeq          uint64
-	dedupFirst, dedupLast  string
-	dedupPositioned        bool
-	dedupBatchRows         atomic.Int64
-	dedupState             atomic.Pointer[sinkDedupState]
-	insertDedupSupported   atomic.Bool
-	insertDedupProbeDone   atomic.Bool
-	dedupPipelineKey       atomic.Value // string
+	writeBatches          atomic.Uint64
+	dedupBatchSeq         uint64
+	dedupFirst, dedupLast string
+	dedupPositioned       bool
+	dedupBatchRows        atomic.Int64
+	dedupState            atomic.Pointer[sinkDedupState]
+	insertDedupSupported  atomic.Bool
+	insertDedupProbeDone  atomic.Bool
+	dedupPipelineKey      atomic.Value // string
 	// tableMetricsImpl gives per-table write metrics (GAP-6: which target
 	// table drags a multi-table batch).
 	tableMetricsImpl *tableMetricsSet
@@ -316,6 +318,49 @@ func NewClickHouseSink(config map[string]any) (*ClickHouseSink, error) {
 }
 
 func (s *ClickHouseSink) Name() string { return s.name }
+
+// SetSourceSchema implements core.SourceSchemaConsumer. A non-NULL first row
+// must not turn a nullable source column into a non-nullable target column.
+func (s *ClickHouseSink) SetSourceSchema(schema core.SchemaInfo) {
+	columns := make(map[string]core.ColumnInfo, len(schema.Columns))
+	for _, column := range schema.Columns {
+		if name := strings.TrimSpace(column.Name); name != "" {
+			columns[strings.ToLower(name)] = column
+		}
+	}
+	s.sourceSchemaColumns.Store(&columns)
+}
+
+func (s *ClickHouseSink) resolveColumnDDL(name string, value any, declared string) string {
+	var sourceColumn core.ColumnInfo
+	if columns := s.sourceSchemaColumns.Load(); columns != nil {
+		sourceColumn = (*columns)[strings.ToLower(name)]
+	}
+	if strings.TrimSpace(declared) == "" {
+		declared = sourceColumn.DataType
+	}
+	typ := inferClickHouseType(name, value, declared)
+	if !sourceColumn.Nullable || clickHouseNullableType(typ) {
+		return typ
+	}
+	// ClickHouse does not permit Nullable(Array/Map/Tuple). Those existing
+	// complex-type paths retain their DDL and reject an explicit NULL at write.
+	if strings.HasPrefix(typ, "Array(") || strings.HasPrefix(typ, "Map(") || strings.HasPrefix(typ, "Tuple(") {
+		return typ
+	}
+	if strings.HasPrefix(typ, "LowCardinality(") {
+		return "LowCardinality(Nullable(" + strings.TrimSuffix(strings.TrimPrefix(typ, "LowCardinality("), ")") + "))"
+	}
+	return "Nullable(" + typ + ")"
+}
+
+func clickHouseNullableType(typ string) bool {
+	typ = strings.TrimSpace(typ)
+	if strings.HasPrefix(typ, "LowCardinality(") {
+		typ = strings.TrimSuffix(strings.TrimPrefix(typ, "LowCardinality("), ")")
+	}
+	return strings.HasPrefix(typ, "Nullable(")
+}
 
 // SinkMetrics implements core.SinkMetricsProvider.
 func (s *ClickHouseSink) SinkMetrics() core.SinkMetrics {
@@ -1266,6 +1311,9 @@ func (s *ClickHouseSink) clickHouseColumnValue(rec core.Record, col clickhouseCo
 			}
 		}
 	}
+	if value == nil && !clickHouseNullableType(col.Type) {
+		return nil, fmt.Errorf("clickhouse column %q (%s) cannot preserve source NULL; use a Nullable target column or explicitly transform the value", col.Name, col.Type)
+	}
 	if httpValue {
 		return convertClickHouseHTTPValue(value, col.Type), nil
 	}
@@ -1327,7 +1375,7 @@ func (s *ClickHouseSink) ensureColumns(ctx context.Context, tableName string, re
 					typeMismatches[name] = desiredType
 				}
 			} else {
-				missing[name] = inferClickHouseType(name, value, declared)
+				missing[name] = s.resolveColumnDDL(name, value, declared)
 			}
 		}
 	}
@@ -1411,7 +1459,7 @@ func (s *ClickHouseSink) createTable(ctx context.Context, tableName string, reco
 				continue
 			}
 			if _, ok := types[name]; !ok {
-				types[name] = inferClickHouseType(name, value, declared[name])
+				types[name] = s.resolveColumnDDL(name, value, declared[name])
 			}
 		}
 	}

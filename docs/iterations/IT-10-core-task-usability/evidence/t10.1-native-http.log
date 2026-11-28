@@ -1,0 +1,10 @@
+=== RUN   TestClickHouseSourceNullabilityIntegration
+=== RUN   TestClickHouseSourceNullabilityIntegration/native
+    clickhouse_source_schema_integration_test.go:71: native real ClickHouse rows=3 NULL=1 empty=1 nonempty=1
+=== RUN   TestClickHouseSourceNullabilityIntegration/http
+    clickhouse_source_schema_integration_test.go:71: http real ClickHouse rows=3 NULL=1 empty=1 nonempty=1
+--- PASS: TestClickHouseSourceNullabilityIntegration (0.08s)
+    --- PASS: TestClickHouseSourceNullabilityIntegration/native (0.05s)
+    --- PASS: TestClickHouseSourceNullabilityIntegration/http (0.04s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/sink	4.300s

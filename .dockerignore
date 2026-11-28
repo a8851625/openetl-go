@@ -5,6 +5,8 @@ node_modules
 openetl-go
 web/screenshots/
 .git
+.env
+.env.*
 data/
 data-demo/
 data-ui-e2e/

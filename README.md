@@ -62,11 +62,12 @@ Poor fits:
 
 ## Quick Start
 
-Run the bundled MySQL CDC to ClickHouse demo:
+Run the bundled one-table MySQL snapshot + CDC to ClickHouse demo:
 
 ```bash
-docker compose -f docker-compose.quickstart.yml up -d
-# podman users: podman compose -f docker-compose.quickstart.yml up -d
+./hack/quickstart-env.sh
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --build
+# podman users: replace docker with podman
 ```
 
 Then open:
@@ -74,7 +75,9 @@ Then open:
 - Web UI and proxied API: <http://localhost:8000>
 - Direct ETL API: <http://localhost:8001>
 
-Example specs are loaded from [`pipes-quickstart/`](./pipes-quickstart). The
+Enter the generated `.env` API token in the UI. Keep its encryption key when
+reusing data. A fresh demo copies 100 existing orders and follows later changes.
+Only [`pipes-quickstart/first-sync/`](./pipes-quickstart/first-sync) is loaded by default. The
 full walkthrough is in [docs/quickstart.md](./docs/quickstart.md).
 
 ## Minimal Pipeline Spec

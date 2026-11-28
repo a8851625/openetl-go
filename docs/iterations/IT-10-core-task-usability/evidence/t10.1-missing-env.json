@@ -1,0 +1,15 @@
+{
+  "scope": "quickstart rejects missing startup token/key",
+  "checks": [
+    {
+      "name": "missing_token",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "missing_key",
+      "passed": true,
+      "exit_code": 1
+    }
+  ]
+}

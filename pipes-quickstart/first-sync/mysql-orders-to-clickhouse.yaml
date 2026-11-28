@@ -1,0 +1,50 @@
+name: quickstart-orders-live
+tags: [quickstart, snapshot-cdc]
+
+# One table: copy existing rows, then continue from the saved binlog handoff.
+# Environment inputs are supplied to the app by docker-compose.quickstart.yml.
+source:
+  type: mysql_snapshot_cdc
+  config:
+    host: mysql
+    port: 3306
+    user: etl
+    password: "${QUICKSTART_MYSQL_PASSWORD:-etl123}"
+    database: dzh3136_go
+    table: orders
+    pk_column: id
+    server_id: 11011
+    consistent_snapshot_lock: true
+    limit: 100
+
+transforms: []
+
+# Separate target/name: never reinterpret a legacy CDC checkpoint or clear
+# a previous demo target. FINAL reads expose current business rows.
+sink:
+  type: clickhouse
+  config:
+    host: clickhouse
+    port: 8123
+    protocol: http
+    user: default
+    password: "${QUICKSTART_CLICKHOUSE_PASSWORD:-clickhouse}"
+    database: dzh3136_go
+    table: orders_current
+    auto_create: true
+    source_dialect: mysql
+    schema_drift: add_columns
+    version_mode: source_order
+    pk_columns: [id]
+    version_column: _version
+    delete_column: _is_deleted
+
+batch_size: 100
+flush_interval_ms: 1000
+checkpoint_interval_sec: 1
+backpressure_buffer: 100
+restart_policy:
+  mode: on-failure
+  max_restarts: 5
+  initial_delay_ms: 5000
+  max_delay_ms: 60000

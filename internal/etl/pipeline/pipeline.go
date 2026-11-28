@@ -678,7 +678,7 @@ func (r *Runner) Start(ctx context.Context) error {
 			return fmt.Errorf("describe source schema: %w", err)
 		}
 		if len(schema.Columns) > 0 {
-			if consumer, ok := r.sink.(core.SourceSchemaConsumer); ok {
+			if consumer, ok := sourceSchemaConsumerForSink(r.sink); ok {
 				consumer.SetSourceSchema(schema)
 				r.logInfo(fmt.Sprintf("Source schema applied to sink for typed auto_create: %d columns", len(schema.Columns)))
 			}
@@ -759,6 +759,17 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.logInfo(fmt.Sprintf("Pipeline started (%s → %s)", r.spec.Source.Type, r.spec.Sink.Type))
 	go r.runLoop(ctx, done)
 	return nil
+}
+
+func sourceSchemaConsumerForSink(sink core.Sink) (core.SourceSchemaConsumer, bool) {
+	if consumer, ok := sink.(core.SourceSchemaConsumer); ok {
+		return consumer, true
+	}
+	if hook, ok := sink.(*SinkWriteHook); ok {
+		consumer, ok := hook.Sink.(core.SourceSchemaConsumer)
+		return consumer, ok
+	}
+	return nil, false
 }
 
 func schemaValidatorForSink(sink core.Sink) (core.SchemaValidator, bool) {

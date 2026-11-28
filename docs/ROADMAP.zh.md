@@ -1,9 +1,9 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-11-27，规划代码基线 `ee3797c`；已发布基线 v0.2.12-beta.21）：
-> P1 技术窗口五项全部 `delivered`，原 Round 5/5 已收口；IT-9 / EV-3 的第 5 轮补验收亦已交付，当前没有 active 主任务。
-> 当前迭代 IT-9 / EV-3 可信资源度量与预算控制已 `delivered`（Round 5/5）；用户选择 1 位实现者、两周参考窗口。
-> 用户已明确授权开发直至迭代完整交付；实际 Round: 5/5；原四增量及共享 MySQL TCP health 补验收全部 delivered。
+> 当前执行快照（2026-11-28，规划代码基线 `2fc2ae3`；已发布基线 v0.2.12-beta.21）：
+> P1 技术窗口与 IT-9 / EV-3 均已 delivered；当前唯一 active 主任务为 IT-10。
+> 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
+> 当前 IT-10 为 `active`；T10.1已交付，下一可领取T10.2；用户已授权开发直到本迭代交付，Round: 1/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
 > EV-3 规范化计量、真实双引擎、显式体积灰度和全量 CI 已通过。MaxCompute P0 保持 `deferred`。
 >
@@ -12,7 +12,7 @@
 > [Production Ready 复审缺口（RA）](#production-ready-复审缺口ra2026-08-29-代码核对)。
 > 该复审只登记当时实测仍打开的缺口，不改变 P0 与既有 backlog 的优先级。
 >
-> 迭代编排：已进入当前执行 backlog 的未实现条目按依赖与伤害组织为 IT-1..IT-9 与 UI-A..UI-G 迭代，
+> 迭代编排：已进入当前执行 backlog 的未实现条目按依赖与伤害组织为 IT-1..IT-10 与 UI-A..UI-G 迭代，
 > 见 [docs/iterations/](./iterations/README.md)。该目录提供 spec/plan/tasks 三件套与
 > 技术方案、交付约束，**不改变本文的验收标准**；两者冲突时以本文为准。
 >
@@ -51,6 +51,60 @@ delivered。EV-3 与运行历史遗留行是本窗口之外的 P2。
 承诺估算 32 理想小时，预留 8 小时（20%）；每天 4 专注小时为容量假设，不代表历史 velocity。
 第五轮仅补本项验收／安全交接。CH-C5–C8 仍是候选，UI-E 保留参与者 blocker；不在本迭代纳入吞吐、
 生产资源准入、运行历史 P2、connector 扩展或用户研究，也不改变这些事项的相对优先级。
+
+## 2026-11-28 下一迭代：核心任务易用优先
+
+### IT-10：首条数据库同步成功闭环
+
+状态：`active`；Round: 1/5。T10.1 接入与首批数据已 delivered；下一可领取 T10.2。
+领取/证据见 [T10.1 work log](./iterations/IT-10-core-task-usability/evidence/t10.1-first-run.md)。
+
+**用户/优先级决定**：用户要求优先在已标定核心能力上做好简单易用、解决用户核心痛点，
+随后要求按已讨论方向整理具体迭代。本轮沿用 MySQL 全量＋增量到 ClickHouse 的单一路径，
+把“接入数据 → 确认交付 → 故障续传”做成可验证结果；CH-C5 容量/背压后移，仍保持候选。
+这没有移走其他可领取的 active 主任务；P1 和 IT-9 均已交付，UI-E 研究仍 `blocked_external`。
+
+**用户结果**：沿现有 UI 接入自己的库表，确认已有订单与后续增删改到达目标，
+并在一次目标库故障后完成修复、续传和结果核对，省掉手写同步/补数脚本。
+
+**主路径**：standalone/default、SQLite metadata、完整 app/UI；
+`mysql_snapshot_cdc -> clickhouse` HTTP/24.3、无 Transform、单表；
+source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其他协议和高级入口保留原支持，
+本轮不据单路径扩大认证范围。三件套：[spec](./iterations/IT-10-core-task-usability/spec.md)、
+[plan](./iterations/IT-10-core-task-usability/plan.md)、[tasks](./iterations/IT-10-core-task-usability/tasks.md)。
+
+| 顺序 | 增量与一个可观察结果 | 状态 | 专注小时 |
+| --- | --- | --- | --- |
+| 1/5 | T10.1：真实入门步骤、100行/CRUD/原key重启与错key/凭据拒绝通过，NULL保真 | `delivered` | 8 h |
+| 2/5 | T10.2：现有向导从实际连接/schema生成可启动、可核验且不要求JSON/YAML的spec | `queued` | 8 h |
+| 3/5 | T10.3：同一目标的当前业务数据可核验，方法/时间/样例或全量范围明确 | `queued` | 10 h |
+| 4/5 | T10.4：同一故障完成修复、dry-run/replay与实际恢复核对，同一候选门禁通过 | `queued` | 6 h |
+
+1 位实现者、10 工作日×4 专注小时＝40 h；承诺32 h、缓冲8 h（20%）。
+从配置估算移2 h到结果核验，用于已识别读侧问题；不代表历史 velocity。
+依赖按 T10.1→T10.2→T10.3→T10.4 顺序。第五 round 只补必需验收或交接，不预领新任务。
+
+**本轮必需验收（spec 不得放宽）**：
+
+| ID | 必需验收 | 判定与证据 |
+| --- | --- | --- |
+| A1 | 干净环境按文档启动实际服务；启用 token/key 的步骤真实生效，未授权请求拒绝、授权请求成功 | Compose 配置解析＋真实 app/API；连接信息与 secret 不进入公开产物；T10.1 |
+| A2 | 首例覆盖启动前已存在的 100 行订单，并持续同步后续 INSERT/UPDATE/DELETE；示例不混淆仅增量与全量＋增量 | source/target 按业务键逐字段对账；新示例不用旧 CDC checkpoint 冒充 snapshot checkpoint；T10.1 |
+| A3 | 用现有向导选择真实连接/库表，默认无需编辑 JSON/YAML；无 Transform 的首路径生成空 Transform 列表；已有高级字段往返保持 | descriptor/introspection、preflight、spec/API/UI 往返与真实浏览器；T10.2 |
+| A4 | 启动前说明目标表、主键、建表、源序与删除语义；权限/schema/不可达问题按既有 blocking/warning 契约解释，创建与启动分别报告真实结果 | 真实连接/权限/旧目标表负向；不得改用 wall-clock version 或绕过安全门；T10.2 |
+| A5 | 创建后能定位同一 pipeline 的结果核验；直达、刷新、返回保持对象；启动、等待数据和已核验结果分开，URL 不含 secret/spec | 原有 hash router＋详情/Integrity 的真实容器回归；T10.3 |
+| A6 | MySQL→ClickHouse 核验使用目标当前可见状态；仅比较同一方法/编码的内容摘要，不能把 CRC32 与 sipHash64 数值直接比较；样例/全量/不支持的范围明确 | 100 行静置 fixture、更新/删除/重复 replay、相同数据与真实差异负向；记录方法、查询口径、时间及范围；T10.3 |
+| A7 | 同一故障对象完成修复、连接/配置验证、dry-run、明确确认 replay 与恢复核对；成功/失败/剩余 backlog 与实际一致 | 受控 20 条 DLQ；dry-run 不写目标/不删记录；恢复 identity 与刷新/返回；T10.4 |
+| A8 | 停止/重启、sink ack 后 checkpoint 前 crash、checkpoint reset 与 DLQ replay 不丢应交付数据；重复由源序/业务键吸收；DLQ 保存失败仍阻断 | 真实 app 与既有 CH 恢复脚本/必要 fixture；native 原契约回归；T10.4 |
+| A9 | 当前版本相关 unit/race、frontend、真实 UI/data e2e 与最终 source/storage/candidate/Delivery gate 通过；新 first-sync 证据来自同一保存候选；文档/版本/secret/maturity 一致 | 当前 HEAD CI、完整 app digest/executable、验收矩阵；不删旧 case、不增 allowlist；T10.4 |
+
+**完成边界**：A1–A9 与 T10.1–.4 全部通过，回填
+[acceptance](./iterations/IT-10-core-task-usability/evidence/acceptance.md)后才可标 delivered。
+当前A1/A2已有T10.1实际证据；A3–A9尚未交付。UI-E 的3–5人研究、≤30/≤10分钟用户耗时
+与全局产品结构改动条件保持原样，不以技术链路通过替代。
+不纳入新 connector、第二数据场景、容量治理、全局 redesign、SQL planner、distributed 或发布/merge。
+缺 native runtime/固定镜像/隔离空间时，owner 为环境维护者，解除测试为真实首批/对账 smoke；
+内部读侧/类型问题属于本项实现，不假报外部阻塞。
 
 ## 产品定位与边界
 

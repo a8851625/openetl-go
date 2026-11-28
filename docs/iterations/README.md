@@ -1,6 +1,6 @@
 # 迭代规划总览（SDD）
 
-> 规划基线：`ee3797c`（P1 修复分支，2026-11-27，非新增发布版本）；历史基线 `e28a740`（v0.2.12-beta.21）与 `c2ac396`（v0.2.12-beta.17）
+> 规划基线：`2fc2ae3`（IT-9 交付后的规划，2026-11-28，非新增发布版本）；历史基线 `e28a740`（v0.2.12-beta.21）与 `c2ac396`（v0.2.12-beta.17）
 >
 > 唯一执行 backlog 仍是 [docs/ROADMAP.zh.md](../ROADMAP.zh.md)。本目录不复制 roadmap 条目，
 > 只把**已经进入当前执行 backlog、尚未实现**的条目组织成可领取、可验证的迭代，并补充
@@ -26,6 +26,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
+| [IT-10](./IT-10-core-task-usability/spec.md) | 首条数据库同步成功闭环：接入、配置、确认结果、故障续传 | 唯一主任务 IT-10；T10.1–T10.4 | P4/IT-5/IT-8/P1既有契约；native MySQL/CH/完整app；研究单独保留 | `active`（Round 1/5；T10.1已交付，下一T10.2；1位实现者） |
 | [P1 技术修复](./P1-technical-closure-20261126/) | 用户授权的五项 P1 技术闭环 | EV-2、P5-H1、PR-0-C1、UI-E-R1、GA-C1 | 按依赖顺序；外部用户研究另行保留 | delivered（Round 5/5：五项技术验收闭合；23-case 候选、同字节晋升和完整 CI 聚合通过；见 [验收记录](./P1-technical-closure-20261126/tasks.md)） |
 | [IT-9](./IT-9-resource-metrics/) | 可信资源度量与预算控制 | EV-3.1–EV-3.4；唯一主任务 EV-3 | 固定归档／Python 首项可准备；真实引擎／原始镜像缺口按增量记录 | `delivered`（Round 5/5：v3/双引擎/体积灰度和 MySQL fixture 补验收关闭；run46032636182 全部36 jobs passed） |
 | [IT-1](./IT-1-verification-substrate/) | 验证基座与存量收口 | RA-4、RA-7、BUG-1/2/6、GAP-1/3/4、P4 follow-up | 无 | `complete` |
@@ -83,6 +84,7 @@ IT-3 集中在 `storage`/`backup`/CI 基准），在满足「同一时间只推�
 
 | Roadmap 条目 | 当前状态 | 归属 |
 | --- | --- | --- |
+| IT-10：首条数据库同步成功闭环 | `active`（用户授权开发至迭代交付；T10.1已交付，不替代UI-E研究） | [IT-10 spec/plan/tasks](./IT-10-core-task-usability/spec.md) |
 | P0：MaxCompute 真实环境认证 | `deferred`（2026-09-17 用户决策移除执行面；实现保留、maturity 维持 experimental） | —（PT-A 目录已删除） |
 | BUG-1：`mysql_batch` 字符串主键游标不推进 | `delivered`（2026-09-01 复核：容器 e2e 补全） | IT-1 |
 | BUG-2：MySQL CDC binlog 断裂（ERROR 1236）无自动恢复 | `delivered`（三策略容器级闭合） | IT-1 |
@@ -173,6 +175,7 @@ AGENTS.md 默认一次执行请求上限 **5 rounds**。每个迭代的 `tasks.m
 
 | 迭代 | Round 1 | Round 2 | Round 3 | Round 4 | Round 5+ | 迭代状态 |
 | --- | --- | --- | --- | --- | --- | --- |
+| IT-10 | T10.1 接入/首批（active） | T10.2 自己库表配置（queued） | T10.3 当前数据核验（queued） | T10.4 故障续传/候选门禁（queued） | 仅预留必需补验收或交接，未领取 | `active` |
 | IT-1 | T1.1/T1.2 完成 | T1.3/T1.4 完成 | T1.5/T1.6/T1.7/T1.8 完成 | T1.9/T1.10/T1.11 完成（Doris 外部镜像问题保留为 bounded follow-up） | T1.12 完成 | `complete` |
 | IT-2 | T2.1 完成：restore failure 持久化/API/health/strict gate | T2.2 完成：desired/observed + reset fencing | T2.3 完成：identity/order 共享契约 | T2.4/T2.5/T2.6 完成 | T2.7 完成：metadata-PK 跨路径认证；T2.8 完成：16 项验收核对 + 证据重绑；迭代 `complete` | `complete` |
 | IT-3 | T3.1–T3.4 复核交付；T3.6 通用基线修复中 | T3.3 完成 | T3.4/T3.5 完成 | T3.6-A 基线 + T3.7 CI 接入完成 | T3.6-B 路径吞吐 + 三 backend 并发曲线闭合（2026-09-16，18/18 case）；迭代 `complete` | `complete` |

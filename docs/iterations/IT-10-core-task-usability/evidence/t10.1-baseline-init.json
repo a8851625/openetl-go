@@ -1,0 +1,12 @@
+{
+  "source_commit": "2fc2ae3d8f876d1ee3532ceac40e56499b65451c",
+  "scope": "baseline quickstart MySQL initialization",
+  "container": "openetl-it10-baseline-init-1c868add77",
+  "init_sha256": "28d8c8b6c8f2489903464115bc1a7a0614e4f7c3306bd349ce7510e89462014d",
+  "status": "exited",
+  "exit_code": 1,
+  "mysql_error_1410": true,
+  "missing_grant_user": false,
+  "expected_initialization_failure": true,
+  "cleanup_passed": true
+}

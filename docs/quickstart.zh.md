@@ -1,117 +1,99 @@
 # ETL/CDC 快速入门
 
-> 轻量、自托管、开源的 CDC/ETL 数据同步、清洗、汇聚运行时。用 YAML、API 或 Web UI 定义 `Source -> Transform -> Sink` 管道，支持 MySQL CDC、Kafka、ClickHouse、PostgreSQL、Doris、Elasticsearch、S3 等连接器。
+先运行一条 **MySQL 已有数据＋持续变更 → ClickHouse** 的示例，再接入自己的库表。
+默认路径是 `Source -> Transform -> Sink`，使用同一份 YAML/API/UI spec。
+这是本机隔离演示；生产部署与幂等/恢复边界见[生产检查清单](#6-生产部署检查清单)和[产品定位](./positioning.zh.md)。
 
-OpenETL-Go 适合常见同步、清洗、补维、去重和 tumbling window 汇聚；不定位为 Flink/Spark 级复杂流计算、Airflow 级通用调度器或 Airbyte 级 SaaS ELT 连接器目录。完整边界见[产品定位](./positioning.zh.md)。
+## 1. 准备凭据并启动
 
----
-
-## 1. 环境准备（5 分钟）
-
-### 容器 Compose 一键启动
+在项目根目录执行。需要 Docker Compose 或 Podman Compose；仅启动 MySQL、ClickHouse 与 OpenETL app。
 
 ```bash
-# 克隆项目
-git clone <repo-url> openetl-go
-cd openetl-go
+# 只创建一次，不覆盖已有 .env 或加密密钥。
+./hack/quickstart-env.sh
 
-# 启动全部依赖（MySQL、ClickHouse、MinIO、Redpanda）+ ETL 服务
-docker compose -f docker-compose.quickstart.yml up -d
-# podman 用户: 把 docker 换成 podman
-
-# 验证服务
-curl http://localhost:8000/api/v2/health
-# → {"status":"ok","storage":"ok",...}
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --build
+# Podman: 把 docker 换成 podman；同时安装其 Compose provider。
 ```
 
-### 配置 API Token（生产必选）
+新建 `.env` 包含本机凭据，权限为仅当前用户可读；已有文件保持原内容。凭据和临时文件已排除出 Git 和镜像构建上下文。
+Compose 缺少 token/key 会在启动前解释所缺变量。**不要在复用数据时重新生成加密密钥**。
+Shell 环境变量优先于 env-file；若已有配置，请使用与旧数据匹配的 key。
+
+打开 `http://localhost:8000`，在 API Token 设置中填入 `.env` 的 `ETL_API_TOKEN`。
+健康检查可访问；管道/连接等 API 必须带 token。
+
+| 服务 | 本机地址 | app 容器访问地址 | 演示账号 |
+| --- | --- | --- | --- |
+| Web UI/API | `http://localhost:8000` | — | `.env` 中的 API token |
+| MySQL 来源 | `127.0.0.1:13306` | `mysql:3306` | `etl` / `etl123`，仅本机演示 |
+| ClickHouse 目标 | `http://127.0.0.1:8124` | `clickhouse:8123` | `default` / `clickhouse`，仅本机演示 |
+
+连接由 app 服务端访问，容器内不要把 `localhost` 当成另一个数据库容器。
+可在 env-file 设置 `QUICKSTART_MYSQL_PASSWORD`、`QUICKSTART_MYSQL_ROOT_PASSWORD`、
+`QUICKSTART_CLICKHOUSE_PASSWORD` 改变 fresh demo 的密码；复用旧卷不会修改已有数据库账号。
+
+## 2. 确认首批数据，再接入自己的库表
+
+### 先确认默认示例
+
+fresh MySQL 初始化后已有 100 行合成 `orders`。app 默认仅加载
+[`quickstart-orders-live`](../pipes-quickstart/first-sync/mysql-orders-to-clickhouse.yaml)：
+
+- 来源为 `mysql_snapshot_cdc`：先复制已有数据，再从保存的 binlog handoff 持续接收增删改。
+- 无 Transform，目标为独立的 `orders_current`，不会覆盖早期示例的 `orders` 目标或冒用旧 CDC checkpoint。
+- 目标使用源序版本与 `ReplacingMergeTree(_version, _is_deleted)`。UPDATE/DELETE 会产生版本/删除标记，
+  用 `FINAL` 查询当前业务数据，物理行数不等于当前订单数。
+- 自动建表保留 Describe 提供的源列可空属性，示例的 `note` 包含 NULL。
+  已有目标列不能接收 NULL 时会报告写入错误；请明确修复列类型或配置转换。
+
+在 Pipelines 中查看 `quickstart-orders-live`。可用实际目标查询核对首批：
 
 ```bash
-# 生成随机 token
-export ETL_API_TOKEN=$(openssl rand -hex 16)
-
-# （可选）生成 spec 加密密钥
-export ETL_SPEC_ENCRYPTION_KEY=$(openssl rand -base64 32)
-
-# 重启服务使配置生效
-docker compose -f docker-compose.quickstart.yml restart etl
+docker compose --env-file .env -f docker-compose.quickstart.yml exec clickhouse \
+  sh -c 'clickhouse-client --user "$CLICKHOUSE_USER" --password "$CLICKHOUSE_PASSWORD" --query "SELECT count() FROM dzh3136_go.orders_current FINAL"'
+# fresh demo 在首批交付后返回 100。
 ```
 
----
+### 接入自己的数据
 
-## 2. 创建第一个管道（3 分钟）
+在现有 **Create from wizard** 中选择数据库同步，选择真实来源/目标连接与库表。
+需要同步已有数据时选择 `mysql_snapshot_cdc`，仅增量 `mysql_cdc` 不会自动复制历史行。
+来源需要 SELECT、复制和一致快照所需权限；预检失败按具体字段/权限提示修复。
 
-### 方式一：Web UI 向导
+选择独立目标表，确认实际主键、auto-create/DDL、`source_order` 与删除语义。
+先不配置 Transform；用户主动添加清洗步骤时保留它，并核对该形状支持的验证范围。
+执行 **Validate + preflight**，分别查看创建和启动的实际结果。
+默认不要求使用 Designer、AI、worker 或编写脚本；已有高级 YAML/API 入口仍可使用。
 
-访问 `http://localhost:8000`，进入 **Pipelines**，点击 **Create from wizard**。
+YAML 用户可从首例复制一份，改成自己的连接、数据库、表、唯一 pipeline name 和独立目标。
+在当前 Compose 下，替换 specs 挂载需要重新创建 app 容器；仅在已挂载的目录里增加文件才会被热加载。
+示例与更早的仅增量/批量管道区别见 [pipes-quickstart 说明](../pipes-quickstart/README.md)。
 
-向导会生成普通 pipeline spec，覆盖数据库同步、Kafka 明细/聚合、Debezium CDC、Kafka 报文解析、文件/HTTP 落地等常见任务。选择模板后，先查看由 descriptor/schema 驱动的 source/sink 字段摘要，执行 **Transform dry-run**，再执行 **Validate + preflight**。如果 preflight 指出字段或连接器问题，修正表单或 YAML 面板后重新校验。只有 preflight 通过后再点击 **Create and start**。
-
-生成的 YAML 会一直显示且可编辑；使用 **Sync YAML to form** 可把 YAML 修改同步回表单，再创建管道。
-
-### 方式一补充：Web UI 设计器
-
-访问 `http://localhost:8000/#/designer`，可视化拖拽构建高级 DAG。
-在 Settings 配置 OpenAI 兼容 LLM 后，设计器的 AI 面板可以根据提示词生成普通
-YAML 草稿。应用到画布前需要先审阅 diff、缺失字段、风险标记和确认项；最终仍
-必须通过 **Validate + preflight** 后才能创建。
-
-### 方式二：YAML 声明式
-
-创建文件 `pipes/my-first-pipeline.yaml`：
-
-```yaml
-name: mysql-to-clickhouse
-
-source:
-  type: mysql_cdc
-  config:
-    host: quickstart-mysql
-    port: 3306
-    user: root
-    password: root123
-    database: dzh3136_go
-    tables: ["orders"]
-
-transforms:
-  - type: add_field
-    config:
-      field: _synced_at
-      value: "now()"
-
-sink:
-  type: clickhouse
-  config:
-    host: quickstart-clickhouse
-    port: 8123
-    protocol: http
-    user: default
-    password: clickhouse
-    database: dzh3136_go
-    auto_create: true
-    schema_drift: add_columns
-
-batch_size: 1000
-flush_interval_ms: 1000
-checkpoint_interval_sec: 30
-```
-
-管道文件会被**热加载**（无需重启），几秒后自动出现在 `http://localhost:8000/#/pipelines`。
-
-### 方式三：API 创建
+### 重启、更新配置与旧数据
 
 ```bash
-curl -X POST http://localhost:8000/api/v2/pipelines \
-  -H "Content-Type: application/json" \
-  -H "X-API-Token: $ETL_API_TOKEN" \
-  -d '{"spec": {"name": "my-pipeline", "source": {"type": "file", "config": {"path": "/tmp/in.jsonl"}}, "sink": {"type": "file_sink", "config": {"output_dir": "/tmp"}}}}'
+# 保留相同 .env：重新创建 app 才会应用新的环境变量。
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --force-recreate etl
+
+# 停止而不删除数据，之后用相同项目名/.env 再 up。
+docker compose --env-file .env -f docker-compose.quickstart.yml down
 ```
 
----
+旧 MySQL 数据卷不会重新运行新初始化 SQL，也不会变成 100 行样例或自动补复制权限。
+旧 app 卷里的 pipeline/checkpoint 仍会恢复；改变 YAML 挂载不会自动删除它们。
+如需纯净演示，选择独立 Compose 项目名与卷；只有明确决定丢弃演示数据后才使用 `down -v`。
+不要把旧 `mysql_cdc` 的名字/checkpoint 改装成 `mysql_snapshot_cdc`，也不要混用不同源 lineage 的版本域。
+
+生产请使用 [production 配置与部署](../manifest/examples/config.production.yaml)、
+`docker-compose.yml` 与下方检查清单，不把演示账号/HTTP 配置作为生产默认。
 
 ## 3. 管道管理
 
 ```bash
+# 从本例生成的 .env 读取 token，不执行文件内容。
+TOKEN="$(sed -n 's/^ETL_API_TOKEN=//p' .env)"
+
 # 列出所有管道
 curl -H "X-API-Token: $TOKEN" http://localhost:8000/api/v2/pipelines
 
