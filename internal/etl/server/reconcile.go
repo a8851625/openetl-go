@@ -118,6 +118,15 @@ type reconcileTableReport struct {
 	Verdict              string                    `json:"verdict"`
 	SourceRows           int64                     `json:"source_rows"`
 	TargetRows           int64                     `json:"target_rows"`
+	SourceRowsKnown      bool                      `json:"source_rows_known"`
+	TargetRowsKnown      bool                      `json:"target_rows_known"`
+	SourceReadMode       string                    `json:"source_read_mode,omitempty"`
+	TargetReadMode       string                    `json:"target_read_mode,omitempty"`
+	DigestMethod         string                    `json:"digest_method,omitempty"`
+	DigestEncoding       string                    `json:"digest_encoding,omitempty"`
+	RowDigestMethod      string                    `json:"row_digest_method,omitempty"`
+	ContentCompared      bool                      `json:"content_compared"`
+	ComparisonScope      string                    `json:"comparison_scope"`
 	RowDelta             int64                     `json:"row_delta"`
 	SourceDigest         string                    `json:"source_digest,omitempty"`
 	TargetDigest         string                    `json:"target_digest,omitempty"`
@@ -182,6 +191,8 @@ type reconcileSide struct {
 	// engine can be tested without live databases; production paths always
 	// leave it nil.
 	queryFn func(ctx context.Context, sqlText string, keys []string) ([][]string, error)
+	// Per-table, immutable projection selected only after both schemas agree.
+	digestPlan *reconcileDigestPlan
 }
 
 func (s *reconcileSide) close() {
@@ -230,7 +241,11 @@ func (s *reconcileSide) query(ctx context.Context, sqlText string, keys []string
 		for _, row := range data {
 			line := make([]string, len(keys))
 			for i, key := range keys {
-				line[i] = reconcileValueString(row[key])
+				value, ok := row[key]
+				if !ok || value == nil {
+					return nil, fmt.Errorf("ClickHouse result is missing non-NULL field %q", key)
+				}
+				line[i] = reconcileValueString(value)
 			}
 			out = append(out, line)
 		}
@@ -431,7 +446,11 @@ func reconcileTextExpr(dialect, column string) string {
 }
 
 func reconcileCountSQL(dialect, tableRef string) string {
-	return fmt.Sprintf("SELECT COUNT(*) FROM %s", tableRef)
+	count := "COUNT(*)"
+	if dialect == reconcileDialectClickHouse {
+		count = "toString(COUNT(*))"
+	}
+	return fmt.Sprintf("SELECT %s AS %s FROM %s", count, reconcileQuoteIdent(dialect, "rows"), tableRef)
 }
 
 // reconcileDigestSQL builds the whole-table digest: row count plus the sum of
@@ -451,7 +470,7 @@ func reconcileDigestSQL(dialect, tableRef string, columns []string) string {
 	default:
 		sum = fmt.Sprintf("COALESCE(SUM(CRC32(CONCAT_WS(%s, %s))), 0)", sep, strings.Join(parts, ", "))
 	}
-	return fmt.Sprintf("SELECT COUNT(*), %s FROM %s", sum, tableRef)
+	return fmt.Sprintf("SELECT COUNT(*) AS %s, %s AS %s FROM %s", reconcileQuoteIdent(dialect, "rows"), sum, reconcileQuoteIdent(dialect, "digest"), tableRef)
 }
 
 // reconcileBucketExpr buckets rows by the modulo of a numeric key so both sides
@@ -478,7 +497,7 @@ func reconcileBucketSQL(dialect, tableRef string, columns []string, keyColumn st
 	rest := strings.TrimPrefix(digest, "SELECT ")
 	// MySQL requires the projected expression to be repeated in GROUP BY.
 	groupBy := bucket
-	return fmt.Sprintf("SELECT %s, %s GROUP BY %s ORDER BY 1", bucket, rest, groupBy)
+	return fmt.Sprintf("SELECT %s AS %s, %s GROUP BY %s ORDER BY 1", bucket, reconcileQuoteIdent(dialect, "bucket"), rest, groupBy)
 }
 
 // ── side opening ─────────────────────────────────────────────────────────────
@@ -624,13 +643,19 @@ func reconcileColumns(ctx context.Context, side *reconcileSide, table string) ([
 
 // ── per-table reconciliation ─────────────────────────────────────────────────
 
-func (s *Server) reconcileOneTable(ctx context.Context, src, tgt *reconcileSide, spec *pipeline.Spec, sourceTable string, req reconcileRequest, buckets int) reconcileTableReport {
+func (s *Server) reconcileOneTable(ctx context.Context, src, tgt *reconcileSide, spec *pipeline.Spec, sourceTable string, req reconcileRequest, buckets int) (report reconcileTableReport) {
 	started := time.Now()
-	report := reconcileTableReport{
-		SourceTable: sourceTable,
-		TargetTable: reconcileTargetTable(spec, sourceTable),
+	report = reconcileTableReport{
+		SourceTable:     sourceTable,
+		TargetTable:     reconcileTargetTable(spec, sourceTable),
+		SourceReadMode:  "table_rows",
+		TargetReadMode:  "table_rows",
+		ComparisonScope: "none",
 	}
 	defer func() { report.DurationMS = time.Since(started).Milliseconds() }()
+	// Keep a table's digest projection out of other tables and callers.
+	sourceSide, targetSide := *src, *tgt
+	src, tgt = &sourceSide, &targetSide
 
 	lookupColumns := reconcileColumns
 	if s.reconcileColumnsFn != nil {
@@ -692,38 +717,73 @@ func (s *Server) reconcileOneTable(ctx context.Context, src, tgt *reconcileSide,
 		report.Detail = "源表与目标表没有共同列，无法比较内容"
 		return report
 	}
+	if len(report.MissingTargetColumns) > 0 {
+		report.Verdict = reconcileVerdictSchemaDiff
+		report.Detail = fmt.Sprintf("目标表缺少源列: %s", strings.Join(report.MissingTargetColumns, ", "))
+		return report
+	}
+	if tgt.info.Dialect == reconcileDialectClickHouse && clickHouseUsesSourceOrder(spec) {
+		report.TargetReadMode = "unknown"
+		current, unsupported, err := reconcileClickHouseCurrentRef(ctx, tgt, spec, report.TargetTable, tgtRef, tgtCols)
+		if err != nil {
+			report.Verdict = reconcileVerdictError
+			report.Detail = fmt.Sprintf("读取目标当前状态契约失败: %v", err)
+			return report
+		}
+		if unsupported != "" {
+			report.Verdict = reconcileVerdictUnsupported
+			report.Detail = unsupported
+			return report
+		}
+		tgtRef = current
+		report.TargetReadMode = "final_live_rows"
+	}
 
-	if rows, err := src.query(ctx, reconcileCountSQL(src.info.Dialect, srcRef), []string{"rows"}); err == nil && len(rows) == 1 {
-		report.SourceRows = reconcileInt64(rows[0][0])
-	} else if err != nil {
+	var countErr error
+	report.SourceRows, countErr = reconcileReadCount(ctx, src, srcRef)
+	if countErr != nil {
 		report.Verdict = reconcileVerdictError
-		report.Detail = fmt.Sprintf("统计源表行数失败: %v", err)
+		report.Detail = fmt.Sprintf("统计源表行数失败: %v", countErr)
 		return report
 	}
-	if rows, err := tgt.query(ctx, reconcileCountSQL(tgt.info.Dialect, tgtRef), []string{"rows"}); err == nil && len(rows) == 1 {
-		report.TargetRows = reconcileInt64(rows[0][0])
-	} else if err != nil {
+	report.SourceRowsKnown = true
+	report.TargetRows, countErr = reconcileReadCount(ctx, tgt, tgtRef)
+	if countErr != nil {
 		report.Verdict = reconcileVerdictError
-		report.Detail = fmt.Sprintf("统计目标表行数失败: %v", err)
+		report.Detail = fmt.Sprintf("统计目标表行数失败: %v", countErr)
 		return report
 	}
+	report.TargetRowsKnown = true
 	report.RowDelta = report.SourceRows - report.TargetRows
+	report.ComparisonScope = "count_only"
 
 	if req.DeepOrDefault() {
-		if rows, err := src.query(ctx, reconcileDigestSQL(src.info.Dialect, srcRef, report.ComparedColumns), []string{"rows", "digest"}); err == nil && len(rows) == 1 {
-			report.SourceDigest = rows[0][1]
-		} else if err != nil {
+		method, encoding, rowMethod, unsupported, err := reconcileSelectDigest(ctx, src, tgt, srcCols, tgtCols, report.ComparedColumns, report.TargetColumnsUsed)
+		if err != nil {
+			report.Verdict = reconcileVerdictError
+			report.Detail = fmt.Sprintf("确定核验方法失败: %v", err)
+			return report
+		}
+		if unsupported != "" {
+			report.Verdict = reconcileVerdictUnsupported
+			report.Detail = unsupported
+			return report
+		}
+		report.DigestMethod, report.DigestEncoding, report.RowDigestMethod = method, encoding, rowMethod
+		report.SourceDigest, err = reconcileReadDigest(ctx, src, srcRef, report.ComparedColumns, report.SourceRows)
+		if err != nil {
 			report.Verdict = reconcileVerdictError
 			report.Detail = fmt.Sprintf("计算源表摘要失败: %v", err)
 			return report
 		}
-		if rows, err := tgt.query(ctx, reconcileDigestSQL(tgt.info.Dialect, tgtRef, report.TargetColumnsUsed), []string{"rows", "digest"}); err == nil && len(rows) == 1 {
-			report.TargetDigest = rows[0][1]
-		} else if err != nil {
+		report.TargetDigest, err = reconcileReadDigest(ctx, tgt, tgtRef, report.TargetColumnsUsed, report.TargetRows)
+		if err != nil {
 			report.Verdict = reconcileVerdictError
 			report.Detail = fmt.Sprintf("计算目标表摘要失败: %v", err)
 			return report
 		}
+		report.ContentCompared = true
+		report.ComparisonScope = "full_table_digest"
 	}
 
 	if rowHashTarget && report.SourceRows != report.TargetRows {
@@ -750,9 +810,13 @@ func (s *Server) reconcileOneTable(ctx context.Context, src, tgt *reconcileSide,
 		report.Verdict = reconcileVerdictMatch
 	}
 
-	if report.Verdict != reconcileVerdictMatch && report.Verdict != reconcileVerdictSchemaDiff {
+	if report.ContentCompared && report.Verdict != reconcileVerdictMatch && report.Verdict != reconcileVerdictSchemaDiff {
 		key := s.reconcileBucketKey(spec, sourceTable, srcPK, req)
 		if key == "" {
+			return report
+		}
+		if src.digestPlan != nil && !src.digestPlan.numericColumns[key] {
+			report.Detail += "（行级定位需要已支持的整数主键）"
 			return report
 		}
 		report.BucketKey = key
@@ -849,11 +913,12 @@ func (s *Server) reconcileBucketKey(spec *pipeline.Spec, table string, srcPK []s
 }
 
 func reconcileCompareBuckets(ctx context.Context, src, tgt *reconcileSide, srcRef, tgtRef string, srcColumns, tgtColumns []string, key string, buckets int) ([]reconcileBucketMismatch, bool, error) {
-	srcRows, err := src.query(ctx, reconcileBucketSQL(src.info.Dialect, srcRef, srcColumns, key, buckets), []string{"bucket", "rows", "digest"})
+	srcRows, err := src.query(ctx, src.bucketSQL(srcRef, srcColumns, key, buckets), []string{"bucket", "rows", "digest"})
 	if err != nil {
 		return nil, false, fmt.Errorf("源表分桶失败: %w", err)
 	}
-	tgtRows, err := tgt.query(ctx, reconcileBucketSQL(tgt.info.Dialect, tgtRef, tgtColumns, key, buckets), []string{"bucket", "rows", "digest"})
+	targetKey := reconcileMappedKey(key, srcColumns, tgtColumns)
+	tgtRows, err := tgt.query(ctx, tgt.bucketSQL(tgtRef, tgtColumns, targetKey, buckets), []string{"bucket", "rows", "digest"})
 	if err != nil {
 		return nil, false, fmt.Errorf("目标表分桶失败: %w", err)
 	}
@@ -872,13 +937,21 @@ func reconcileCompareBuckets(ctx context.Context, src, tgt *reconcileSide, srcRe
 		return st
 	}
 	for _, row := range srcRows {
-		st := get(int(reconcileInt64(row[0])))
-		st.sourceRows = reconcileInt64(row[1])
+		bucket, count, err := reconcileBucketValues(row, buckets)
+		if err != nil {
+			return nil, false, fmt.Errorf("源表分桶结果无效: %w", err)
+		}
+		st := get(bucket)
+		st.sourceRows = count
 		st.sourceDigest = row[2]
 	}
 	for _, row := range tgtRows {
-		st := get(int(reconcileInt64(row[0])))
-		st.targetRows = reconcileInt64(row[1])
+		bucket, count, err := reconcileBucketValues(row, buckets)
+		if err != nil {
+			return nil, false, fmt.Errorf("目标表分桶结果无效: %w", err)
+		}
+		st := get(bucket)
+		st.targetRows = count
 		st.targetDigest = row[2]
 	}
 	keys := make([]int, 0, len(merged))
@@ -933,7 +1006,9 @@ func (r reconcileRequest) DeepOrDefault() bool {
 
 func reconcileLimits() []string {
 	return []string{
-		"摘要基于全列规范化文本的求和哈希，NULL 与字面量 " + reconcileNullMarker + " 不可区分；BLOB/JSON 按文本形式比较。",
+		"只比较方法和编码一致的摘要。MySQL→ClickHouse 的已支持标量使用 NULL 标记、UTF-8 字节长度/HEX、SHA256；不支持的类型/精度/时区返回 unsupported。整表摘要是哈希校验，不是逐字段无碰撞证明。",
+		"deep:false 只比较行数，不证明内容一致。同方言的旧文本摘要保留原边界：NULL 与字面量 " + reconcileNullMarker + " 不可区分。",
+		"ClickHouse source_order 读取 FINAL 合并后的当前行，再排除 tombstone；计数、摘要、桶与行级样例使用同一视图，不统计物理版本行。",
 		"仅比较两端共有的列；目标缺列直接判定 schema_mismatch。",
 		"桶定位需要单一数值主键（可用 key_columns 覆盖），否则只给全表结论。",
 		"对账是采样时刻的静态比较：pipeline 运行中执行可能看到在途写入差异，建议在 checkpoint 静默后复核。",
@@ -1074,6 +1149,8 @@ func (s *Server) RunPipelineReconcile(ctx context.Context, id string, spec *pipe
 		report.Verdict = reconcileVerdictContentDiff
 	case report.Summary.SchemaMismatch > 0:
 		report.Verdict = reconcileVerdictSchemaDiff
+	case report.Summary.Unsupported > 0:
+		report.Verdict = reconcileVerdictUnsupported
 	default:
 		report.Verdict = reconcileVerdictError
 	}
@@ -1092,6 +1169,12 @@ func reconcileCapabilities() map[string]any {
 		"request":    "POST the same path with an optional body {tables:[], deep:bool, buckets:int, sample_rows:int, key_columns:{table:col}, timeout_sec:int}",
 		"limits":     reconcileLimits(),
 		"transforms": "Pipelines that declare transforms are refused: reconciliation compares raw source/target columns, and transformed fields cannot be aligned column by column",
+		"content_methods": map[string]any{
+			"mysql_to_clickhouse": map[string]any{"method": reconcileScalarMethod, "encoding": reconcileScalarEncoding, "row_method": reconcileScalarRowHash, "types": "integer, varchar/text, compatible decimal (precision <=38, scale <=18), date, UTC datetime (precision <=6); actual schemas determine support"},
+			"mysql_family":        "MySQL/MySQL-wire pairs retain crc32-sum/v1 and legacy-text-null-marker/v1",
+			"postgres_pair":       "PostgreSQL pairs retain postgres-hashtextextended0-sum/v1 and legacy-text-null-marker/v1",
+			"other_pairs":         "deep content comparison is unsupported without a common method; deep:false only compares row counts",
+		},
 	}
 }
 
@@ -1174,7 +1257,7 @@ func reconcileRowDigestExpr(dialect string, columns []string) string {
 func reconcileRowSQL(dialect, tableRef string, columns []string, key string, buckets, bucket, limit int) string {
 	keyExpr := reconcileTextExpr(dialect, key)
 	digest := reconcileRowDigestExpr(dialect, columns)
-	query := fmt.Sprintf("SELECT %s, %s FROM %s", keyExpr, digest, tableRef)
+	query := fmt.Sprintf("SELECT %s AS %s, %s AS %s FROM %s", keyExpr, reconcileQuoteIdent(dialect, "key"), digest, reconcileQuoteIdent(dialect, "digest"), tableRef)
 	if bucket >= 0 && buckets > 1 {
 		query += fmt.Sprintf(" WHERE %s = %d", reconcileBucketExpr(dialect, key, buckets), bucket)
 	}
@@ -1185,11 +1268,11 @@ func reconcileRowSQL(dialect, tableRef string, columns []string, key string, buc
 // differences by key. Rows are compared on their canonical text projection so
 // the same value compares equal across dialects.
 func reconcileCompareRows(ctx context.Context, src, tgt *reconcileSide, srcRef, tgtRef string, srcColumns, tgtColumns []string, key string, buckets, bucket, limit int) ([]reconcileRowDiff, bool, error) {
-	srcRows, err := src.query(ctx, reconcileRowSQL(src.info.Dialect, srcRef, srcColumns, key, buckets, bucket, limit), []string{"key", "digest"})
+	srcRows, err := src.query(ctx, src.rowSQL(srcRef, srcColumns, key, buckets, bucket, limit), []string{"key", "digest"})
 	if err != nil {
 		return nil, false, fmt.Errorf("源表行采样失败: %w", err)
 	}
-	tgtRows, err := tgt.query(ctx, reconcileRowSQL(tgt.info.Dialect, tgtRef, tgtColumns, key, buckets, bucket, limit), []string{"key", "digest"})
+	tgtRows, err := tgt.query(ctx, tgt.rowSQL(tgtRef, tgtColumns, reconcileMappedKey(key, srcColumns, tgtColumns), buckets, bucket, limit), []string{"key", "digest"})
 	if err != nil {
 		return nil, false, fmt.Errorf("目标表行采样失败: %w", err)
 	}
@@ -1201,6 +1284,9 @@ func reconcileCompareRows(ctx context.Context, src, tgt *reconcileSide, srcRef, 
 	merged := map[string]*rowState{}
 	order := make([]string, 0, len(srcRows)+len(tgtRows))
 	for _, row := range srcRows {
+		if len(row) != 2 || row[0] == "" || row[1] == "" {
+			return nil, false, fmt.Errorf("源表行采样结果无效")
+		}
 		state, ok := merged[row[0]]
 		if !ok {
 			state = &rowState{}
@@ -1211,6 +1297,9 @@ func reconcileCompareRows(ctx context.Context, src, tgt *reconcileSide, srcRef, 
 		state.hasSource = true
 	}
 	for _, row := range tgtRows {
+		if len(row) != 2 || row[0] == "" || row[1] == "" {
+			return nil, false, fmt.Errorf("目标表行采样结果无效")
+		}
 		state, ok := merged[row[0]]
 		if !ok {
 			state = &rowState{}

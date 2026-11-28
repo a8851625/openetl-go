@@ -279,6 +279,15 @@ export type ReconcileTableReport = {
   source_rows: number;
   target_rows: number;
   row_delta: number;
+  source_rows_known?: boolean;
+  target_rows_known?: boolean;
+  source_read_mode?: string;
+  target_read_mode?: string;
+  digest_method?: string;
+  digest_encoding?: string;
+  row_digest_method?: string;
+  content_compared?: boolean;
+  comparison_scope?: string;
   source_digest?: string;
   target_digest?: string;
   compared_columns?: string[];

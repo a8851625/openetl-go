@@ -1,6 +1,6 @@
 # IT-10 技术方案
 
-> 状态：T10.1/T10.2 `delivered`，Round: 2/5；下一T10.3。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
+> 状态：T10.1–T10.3 `delivered`，下一T10.4，Round: 3/5。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
 > 只扩展已有 spec、descriptor/preflight、详情/对账和 recovery；一位实现者顺序推进。
 
 默认投递保持 checkpointed at-least-once；读侧核验、模板和 UI 不能改变源位置、sink ack 或 durable DLQ 边界。
@@ -94,6 +94,14 @@ auto-create 从 `varchar`/首个非空样例生成 `String`，HTTP 写入将 NUL
 不能可靠规范化的类型/方法明确 unsupported 或限定为有声明范围的按键样例核验；
 不会因此生成全量 match，也不扩展 JSON/BLOB/任意转换的通用对账。
 原有同库对账行为保留回归；其他跨库算法不匹配不能继续返回假的 content_mismatch。
+
+实际 probe（2026-11-29，MySQL 8.0.46 / ClickHouse 24.3.18.7）已冻结首路径的方法：
+逐字段 NULL 标记＋UTF-8 字节长度/HEX 编码，SHA256 行摘要，64 位大端前缀的精确十进制求和。
+NULL、空串、字面标记、控制字符、中文/emoji、Decimal(12,2)、Date 与微秒 DateTime64(6) 均一致。
+MySQL 文本 CAST 显式指定 utf8mb4，避免会话字符集把中文转换为问号；ClickHouse 用 Decimal256 求和。
+只读实现允许必要的 `reconcile_digest.go` / `reconcile_current_state_test.go`，复用现有 SQL 查询面；
+验证目标 engine/version/delete 列后，计数、摘要、桶、样例共用 FINAL 后排除 tombstone 的视图。
+没有结果、缺 JSON 字段、非法行数、未知类型/时区不转成零或全量 match；API 追加方法/范围/已知状态字段。
 
 ### API/UI 衔接
 

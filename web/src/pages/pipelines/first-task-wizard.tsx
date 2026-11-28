@@ -296,7 +296,7 @@ export function FirstTaskWizard({
 
   schema: any;
   onClose: () => void;
-  onCreated: (name: string) => void;
+  onCreated: (ref: string, name?: string) => void;
   initialStep?: string;
   onShowToast?: ToastFn;
 }) {
@@ -1114,12 +1114,12 @@ export function FirstTaskWizard({
           // UI-A.2 (P1-12): creation succeeded — report start failure separately.
           onShowToast?.('error', `${t('wizard.createdStartFailed')}: ${apiErrorSummary(e)}`);
           clearDraft();
-          onCreated(created.name || spec.name);
+          onCreated(created.id || created.name || spec.name, created.name || spec.name);
           return;
         }
       }
       clearDraft();
-      onCreated(created.name || spec.name);
+      onCreated(created.id || created.name || spec.name, created.name || spec.name);
     } catch (e) {
       reportError(e, 'Pipeline creation failed');
     } finally {

@@ -1,6 +1,6 @@
 # IT-10 验收记录
 
-状态：`active`；Round: 2/5；T10.1/T10.2已交付，下一T10.3。
+状态：`active`；Round: 3/5；T10.1–T10.3已交付，下一T10.4。
 本文件是实际执行时填写的证据矩阵。当前“未执行”不代表 pass，也不代表已经尝试后 skipped。
 每次运行后填写确切命令、源码/完整 app 身份、结果与残余，实际结果使用 pass/fail/skip/block。
 验收以 [spec](../spec.md) 与 [ROADMAP](../../../ROADMAP.zh.md) 为准。
@@ -11,8 +11,8 @@
 | A2 已有100行＋后续增删改 | smoke-r8全字段100/100，CRUD后100/100，重启新增后101/101；native/HTTP NULL实测与整包race | pass | 不扩大认证至其他路径；失败历史记录保留 |
 | A3 默认表单/spec往返 | [T10.2](./t10.2-config.md)、ui-r7 37/37：真实连接/PK/空Transform，UI/API/draft往返，普通/高级各100行 | pass | 最终候选同一app复验归A9 |
 | A4 安全预检/实际创建启动 | ui-r7：无PK/NULL/旧engine/缺列/权限400、不可达200 warning；创建与start failed分开；HTTP/secret/race | pass | 不改变at-least-once或升级maturity |
-| A5 同一对象的核验入口 | 未执行 | 未执行 | T10.3；当前/未核验/unknown、URL与刷新 |
-| A6 当前状态与可比摘要/范围 | 未执行 | 未执行 | T10.3；共同方法probe、FINAL/delete、真实差异 |
+| A5 同一对象的核验入口 | [T10.3](./t10.3-verification.md)、UI r3：同一ID创建/直达/刷新/返回；未核验/unknown、失败清除旧结果 | pass | 最终同一候选复验归A9 |
+| A6 当前状态与可比摘要/范围 | UI r3 73/73、实际SQL probe 8行：100/100 CRUD/reset/native，同方法/编码；真实key1内容差异/key3缺行；缺表/列/读失败/JSON unsupported与count-only | pass | 支持范围明确；最终候选复验归A9 |
 | A7 同一故障修复/replay | 未执行 | 未执行 | T10.4；20条DLQ、dry-run不写/不删、真实结果 |
 | A8 crash/restart/reset不丢数据 | 未执行 | 未执行 | T10.4；源序/业务键、ack边界、DLQ失败阻断 |
 | A9 当前候选与全量门禁 | 未执行 | 未执行 | T10.4；新增first-sync＋全部旧cases、Delivery/strict |

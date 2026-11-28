@@ -3,7 +3,7 @@
 > 当前执行快照（2026-11-28，规划代码基线 `2fc2ae3`；已发布基线 v0.2.12-beta.21）：
 > P1 技术窗口与 IT-9 / EV-3 均已 delivered；当前唯一 active 主任务为 IT-10。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
-> 当前 IT-10 为 `active`；T10.1/T10.2已交付，下一T10.3；用户已授权开发直到本迭代交付，Round: 2/5。
+> 当前 IT-10 为 `active`；T10.1–T10.3已交付，下一T10.4；用户已授权开发直到本迭代交付，Round: 3/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
 > EV-3 规范化计量、真实双引擎、显式体积灰度和全量 CI 已通过。MaxCompute P0 保持 `deferred`。
 >
@@ -56,7 +56,7 @@ delivered。EV-3 与运行历史遗留行是本窗口之外的 P2。
 
 ### IT-10：首条数据库同步成功闭环
 
-状态：`active`；Round: 2/5。T10.1/T10.2 已 delivered；下一可领取 T10.3。
+状态：`active`；Round: 3/5。T10.1–T10.3 已 delivered；下一 T10.4。
 领取/证据见 [T10.1 work log](./iterations/IT-10-core-task-usability/evidence/t10.1-first-run.md)。
 
 **用户/优先级决定**：用户要求优先在已标定核心能力上做好简单易用、解决用户核心痛点，
@@ -77,7 +77,7 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 | --- | --- | --- | --- |
 | 1/5 | T10.1：真实入门步骤、100行/CRUD/原key重启与错key/凭据拒绝通过，NULL保真 | `delivered` | 8 h |
 | 2/5 | T10.2：默认/高级配置实际100行，UI/API/draft往返与权限/旧目标/失败负向37项通过 | `delivered` | 8 h |
-| 3/5 | T10.3：同一目标的当前业务数据可核验，方法/时间/样例或全量范围明确 | `queued` | 10 h |
+| 3/5 | T10.3：同一目标当前状态与共同方法核验，真实100行/差异/重放/unknown，完整app UI 73项通过 | `delivered` | 10 h |
 | 4/5 | T10.4：同一故障完成修复、dry-run/replay与实际恢复核对，同一候选门禁通过 | `queued` | 6 h |
 
 1 位实现者、10 工作日×4 专注小时＝40 h；承诺32 h、缓冲8 h（20%）。
@@ -100,7 +100,7 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 
 **完成边界**：A1–A9 与 T10.1–.4 全部通过，回填
 [acceptance](./iterations/IT-10-core-task-usability/evidence/acceptance.md)后才可标 delivered。
-当前A1–A4已有T10.1/T10.2实际证据；A5–A9尚未交付。UI-E 的3–5人研究、≤30/≤10分钟用户耗时
+当前A1–A6已有T10.1–T10.3实际证据；A7–A9尚未交付。UI-E 的3–5人研究、≤30/≤10分钟用户耗时
 与全局产品结构改动条件保持原样，不以技术链路通过替代。
 不纳入新 connector、第二数据场景、容量治理、全局 redesign、SQL planner、distributed 或发布/merge。
 缺 native runtime/固定镜像/隔离空间时，owner 为环境维护者，解除测试为真实首批/对账 smoke；

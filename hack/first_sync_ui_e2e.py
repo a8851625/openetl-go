@@ -215,6 +215,9 @@ class FirstSyncUI(FirstSync):
         pipeline = self.wait("created running pipeline", lambda: row if (row := self.pipeline_named(NAME)) and row.get("status") == "running" else None)
         self.pipeline_id = pipeline["id"]
         self.receipt["pipeline_id"] = self.pipeline_id
+        self.ui("created_task_route_uses_server_id", "await page.getByTestId('pipeline-detail-page').waitFor();\n"
+                "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key') !== " + json.dumps(self.pipeline_id) + ") throw new Error('wrong created task');\n"
+                "if (!page.url().includes('/pipelines/' + " + json.dumps(self.pipeline_id) + " + '/overview')) throw new Error('creation route did not retain server ID');")
         self.match_table(TARGET, "wizard_started_pipeline_delivers_all_100_rows")
         self.verify_roundtrip()
         self.verify_negative_preflight()
@@ -327,9 +330,158 @@ class FirstSyncUI(FirstSync):
                 "await page.getByTestId('source-intro-table').selectOption('orders_without_key');\n"
                 "if (!(await page.getByTestId('wizard-source-no-primary-key').innerText()).includes('该表未声明主键')) throw new Error('missing Chinese schema remediation');")
 
+    def reconcile(self, label, verdict="match", pipeline_id=None, ui=False, **options):
+        pipeline_id = pipeline_id or self.pipeline_id
+        if ui:
+            report = self.ui(label + "-browser", "const response = page.waitForResponse(r => r.url().endsWith('/pipelines/" + pipeline_id + "/reconcile') && r.request().method() === 'POST');\n"
+                             "await page.getByTestId('integrity-run').click();\n"
+                             "const result = await response;\n"
+                             "if (result.status() !== 200) throw new Error('reconcile failed: ' + result.status());\n"
+                             "await page.getByTestId('integrity-report').waitFor();\n"
+                             "return JSON.stringify(await result.json());", data=True)
+        else:
+            report = self.http("POST", "pipelines/" + pipeline_id + "/reconcile", {"sample_rows": 20, **options})[1]
+        row = report["tables"][0]
+        facts = {key: row.get(key) for key in ("source_rows", "target_rows", "source_rows_known", "target_rows_known", "source_read_mode", "target_read_mode", "digest_method", "digest_encoding", "row_digest_method", "content_compared", "comparison_scope", "bucket_key", "bucket_mismatches", "row_diffs", "detail")}
+        facts.update(pipeline_id=report["pipeline_id"], verdict=report["verdict"], table_verdict=row["verdict"], started_at=report["started_at"], finished_at=report["finished_at"])
+        self.receipt.setdefault("verification_reports", {})[label] = facts
+        self.check(label, report["pipeline_id"] == pipeline_id and row["verdict"] == verdict and (verdict != "match" or report["verdict"] == "match"), **facts)
+        return report
+
+    def verification_fixture(self, name, table, source_table="orders", sink_connection=None):
+        spec = copy.deepcopy(self.default_spec)
+        spec["name"] = name
+        spec["source"]["config"].update(table=source_table, tables=[source_table])
+        spec["source"]["config"]["pk_columns"] = {source_table: "id"}
+        spec["sink"]["config"].update(table=table, pk_columns=["id"])
+        if sink_connection:
+            spec["sink"].pop("connection_ref", None)
+            spec["sink"]["connection"] = sink_connection
+        return self.http("POST", "pipelines", {"spec": spec})[1]["id"]
+
+    def verify_verification(self):
+        url = self.url + "/#/pipelines/" + self.pipeline_id
+        self.browser("localstorage-set", "etl_lang", "en")
+        self.browser("reload")
+        self.browser("goto", url + "/overview")
+        self.ui("overview_explains_progress_and_opens_verification", "await page.getByTestId('detail-verification-entry').waitFor();\n"
+                "await page.getByTestId('detail-verify-data').click();\n"
+                "await page.getByTestId('integrity-not-verified').waitFor();\n"
+                "if (!page.url().includes('/pipelines/" + self.pipeline_id + "/integrity')) throw new Error('verification lost task ID');")
+        report = self.reconcile("actual_ui_100_current_rows_and_content_match", ui=True)
+        row = report["tables"][0]
+        self.check("shared_method_current_read_and_full_scope", row["source_rows"] == 100 and row["target_rows"] == 100 and
+                   row["source_rows_known"] and row["target_rows_known"] and row["content_compared"] and
+                   row["digest_method"] == "sha256-prefix64-sum/v1" and row["digest_encoding"] == "scalar-null-length-utf8-hex/v1" and
+                   row["row_digest_method"] == "sha256/v1" and row["comparison_scope"] == "full_table_digest" and row["target_read_mode"] == "final_live_rows")
+        self.ui("verification_explains_current_scope_and_method", "if (!(await page.getByTestId('integrity-verdict').innerText()).includes('Current content digests match')) throw new Error('match not explained');\n"
+                "if (!(await page.getByTestId('integrity-comparison-scope').innerText()).includes('Full current table')) throw new Error('scope missing');\n"
+                "if (!(await page.getByTestId('integrity-read-scope').innerText()).includes('version merge and deletion')) throw new Error('current read missing');\n"
+                "await page.getByTestId('integrity-method').locator('summary').click();\n"
+                "if (!(await page.getByTestId('integrity-method').innerText()).includes('sha256-prefix64-sum/v1')) throw new Error('method missing');")
+        self.browser("reload")
+        self.ui("refresh_keeps_id_and_requires_current_verification", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+                "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key') !== '" + self.pipeline_id + "') throw new Error('refresh changed task');\n"
+                "if (await page.getByTestId('integrity-report').count()) throw new Error('old result survived refresh');\n"
+                "await page.getByTestId('detail-tab-overview').click();\n"
+                "await page.getByTestId('detail-verify-data').click();")
+        self.browser("go-back")
+        self.ui("browser_back_keeps_same_task", "await page.getByTestId('detail-verification-entry').waitFor();\n"
+                "if (!page.url().includes('/pipelines/" + self.pipeline_id + "/overview')) throw new Error('back lost task');")
+        self.browser("go-forward")
+        self.ui("browser_forward_keeps_same_task", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+                "if (!page.url().includes('/pipelines/" + self.pipeline_id + "/integrity')) throw new Error('forward lost task');")
+        self.browser("goto", self.url + "/#/pipelines/it10-unknown-pipeline/integrity")
+        self.ui("unknown_route_does_not_select_another_task", "await page.getByTestId('pipeline-detail-not-found').waitFor();\n"
+                "if (await page.getByTestId('integrity-run').count()) throw new Error('unknown route exposes another task');")
+        self.browser("goto", url + "/integrity")
+        self.ui("direct_integrity_link_resolves_same_id", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+                "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key') !== '" + self.pipeline_id + "') throw new Error('direct link changed task');")
+        self.source("INSERT INTO dzh3136_go.orders VALUES(101,1,9900,'new order','2026-11-28 00:10:00'); "
+                    "UPDATE dzh3136_go.orders SET revision=2, amount_cents=12345, note='updated', updated_at='2026-11-28 00:11:00' WHERE id=1; "
+                    "DELETE FROM dzh3136_go.orders WHERE id=2;")
+        self.match_table(TARGET, "actual_crud_matches_every_business_field")
+        self.reconcile("crud_uses_current_rows_without_false_count_difference")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/stop")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/checkpoint/reset")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/start")
+        self.match_table(TARGET, "actual_checkpoint_reset_replay_absorbed")
+        self.reconcile("replay_does_not_count_old_versions_or_revive_deleted_rows")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/stop")
+        # Explicit corruption is confined to this owned fixture. Product
+        # reconciliation remains read-only and never issues these mutations.
+        self.target("ALTER TABLE dzh3136_go." + TARGET + " UPDATE note='controlled mismatch' WHERE id=1 SETTINGS mutations_sync=2")
+        difference = self.reconcile("real_content_difference_localises_business_key", verdict="content_mismatch", ui=True)
+        self.check("true_value_difference_is_key_one", any(diff["key"] == "1" and diff["kind"] == "value_mismatch" for diff in difference["tables"][0].get("row_diffs", [])))
+        self.target("ALTER TABLE dzh3136_go." + TARGET + " UPDATE note='updated' WHERE id=1 SETTINGS mutations_sync=2")
+        self.target("ALTER TABLE dzh3136_go." + TARGET + " DELETE WHERE id=3 SETTINGS mutations_sync=2")
+        missing = self.reconcile("real_missing_row_localises_business_key", verdict="count_mismatch")
+        self.check("missing_key_three_and_exact_row_delta", missing["tables"][0]["row_delta"] == 1 and any(diff["key"] == "3" and diff["kind"] == "missing_in_target" for diff in missing["tables"][0].get("row_diffs", [])))
+        self.http("POST", "pipelines/" + self.pipeline_id + "/checkpoint/reset")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/start")
+        self.match_table(TARGET, "explicit_reset_repairs_owned_corruption")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/stop")
+        self.reconcile("repaired_data_matches_same_task_again", ui=True)
+        native_sink = SINK + "-native"
+        self.http("POST", "connections", {"name": native_sink, "kind": "sink", "type": "clickhouse",
+                  "config": {"host": "clickhouse", "port": 9000, "protocol": "native", "user": "default",
+                             "password": self.ch_password, "database": "dzh3136_go"}})
+        native_id = self.verification_fixture("it10-native-read-regression", TARGET, sink_connection=native_sink)
+        self.reconcile("native_protocol_current_state_and_digest_regression", pipeline_id=native_id)
+        self.source("CREATE TABLE dzh3136_go.orders_legacy_target LIKE dzh3136_go.orders; "
+                    "INSERT INTO dzh3136_go.orders_legacy_target SELECT * FROM dzh3136_go.orders; "
+                    "CREATE USER 'first_sync_legacy'@'%' IDENTIFIED BY '" + self.source_password + "'; "
+                    "GRANT SELECT,INSERT,UPDATE,DELETE ON dzh3136_go.orders_legacy_target TO 'first_sync_legacy'@'%';")
+        legacy_sink = SINK + "-mysql-regression"
+        self.http("POST", "connections", {"name": legacy_sink, "kind": "sink", "type": "mysql",
+                  "config": {"host": "mysql", "port": 3306, "user": "first_sync_legacy",
+                             "password": self.source_password, "database": "dzh3136_go"}})
+        legacy_spec = copy.deepcopy(self.default_spec)
+        legacy_spec["name"] = "it10-mysql-read-regression"
+        legacy_spec["sink"] = {"type": "mysql", "connection": legacy_sink,
+                               "config": {"table": "orders_legacy_target", "batch_mode": "upsert", "pk_columns": ["id"]}}
+        legacy_id = self.http("POST", "pipelines", {"spec": legacy_spec})[1]["id"]
+        legacy = self.reconcile("same_mysql_family_content_regression", pipeline_id=legacy_id)
+        self.check("same_family_keeps_documented_legacy_method", legacy["tables"][0]["digest_method"] == "crc32-sum/v1" and legacy["tables"][0]["content_compared"])
+        count_only = self.reconcile("count_only_is_not_content_verification", deep=False)
+        self.check("count_only_scope_explicit", count_only["tables"][0]["comparison_scope"] == "count_only" and not count_only["tables"][0]["content_compared"] and not count_only["tables"][0].get("source_digest"))
+        self.ui("ui_count_only_result_is_not_green_content_success", "await page.getByTestId('integrity-deep').uncheck();")
+        self.reconcile("actual_ui_count_only_label", ui=True)
+        self.ui("ui_labels_counts_as_unverified_content", "if (!(await page.getByTestId('integrity-verdict').innerText()).includes('content unverified')) throw new Error('count-only overclaims');\n"
+                "await page.getByTestId('integrity-deep').check();")
+        self.source("CREATE TABLE dzh3136_go.unsupported_scalar(id BIGINT PRIMARY KEY, payload JSON)")
+        self.target("CREATE TABLE dzh3136_go.unsupported_scalar(id Int64,payload Nullable(String),_version UInt64,_is_deleted UInt8) ENGINE=ReplacingMergeTree(_version,_is_deleted) ORDER BY id")
+        unsupported_id = self.verification_fixture("it10-unsupported-content", "unsupported_scalar", "unsupported_scalar")
+        unsupported = self.reconcile("json_content_is_explicitly_unsupported", verdict="unsupported", pipeline_id=unsupported_id)
+        self.check("unsupported_empty_tables_cannot_match", unsupported["verdict"] == "unsupported" and not unsupported["tables"][0]["content_compared"])
+        self.target("CREATE TABLE dzh3136_go.missing_column(id Int64,revision Int64,amount_cents Int64,note Nullable(String),updated_at DateTime64(3),_version UInt64,_is_deleted UInt8) ENGINE=ReplacingMergeTree(_version,_is_deleted) ORDER BY id")
+        missing_column_id = self.verification_fixture("it10-missing-column", "missing_column")
+        self.target("ALTER TABLE dzh3136_go.missing_column DROP COLUMN note")
+        self.reconcile("missing_source_column_is_schema_difference", verdict="schema_mismatch", pipeline_id=missing_column_id)
+        missing_table_id = self.verification_fixture("it10-missing-target", "does_not_exist")
+        self.target("DROP TABLE IF EXISTS dzh3136_go.does_not_exist")
+        self.reconcile("missing_target_table_is_unavailable", verdict="missing_target_table", pipeline_id=missing_table_id)
+        self.reconcile("before_read_outage_current_result", ui=True)
+        self.compose("stop", "clickhouse")
+        try:
+            self.ui("read_outage_clears_previous_success_and_shows_error", "await page.getByTestId('integrity-run').click();\n"
+                    "await page.getByTestId('integrity-error').waitFor();\n"
+                    "if (await page.getByTestId('integrity-report').count()) throw new Error('old success shown during failed read');")
+        finally:
+            self.compose("start", "clickhouse")
+        self.wait("ClickHouse returns after read outage", lambda: self.target("SELECT 1", check=False).returncode == 0)
+        self.reconcile("after_read_outage_same_current_task_match", ui=True)
+        self.browser("localstorage-set", "etl_lang", "zh")
+        self.browser("reload")
+        self.ui("chinese_unverified_scope_and_action_are_readable", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+                "if (!(await page.getByTestId('integrity-not-verified').innerText()).includes('尚未核验')) throw new Error('Chinese state missing');\n"
+                "if (!(await page.getByTestId('integrity-run').innerText()).includes('开始对账')) throw new Error('Chinese action missing');")
+        self.browser("localstorage-set", "etl_lang", "en")
+        self.browser("reload")
+
     def run(self):
-        if self.phase != "config":
-            raise RuntimeError("verification/recovery phase has not been delivered yet")
+        if self.phase not in ("config", "verification"):
+            raise RuntimeError("recovery phase has not been delivered yet")
         self.prepare()
         self.receipt["image_id"] = self.receipt["image_config_digest"]
         self.started = True
@@ -346,6 +498,8 @@ class FirstSyncUI(FirstSync):
         self.command([self.cli, "cp", self.project + "-etl:/app/main", str(executable)])
         self.receipt["executable_sha256"] = hashlib.sha256(executable.read_bytes()).hexdigest()
         self.verify_config()
+        if self.phase == "verification":
+            self.verify_verification()
         self.receipt["result"] = "passed"
 
     def close(self):

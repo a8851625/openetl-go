@@ -363,6 +363,15 @@ export function PipelineDetailPage({
             </TabsList>
 
             <TabsContent value="overview" className="mt-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3" data-testid="detail-verification-entry">
+                <div>
+                  <p className="text-sm font-medium">{t('integrity.verifyResult')}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{t('integrity.lifecycleHint')}</p>
+                </div>
+                <Button size="sm" variant="outline" data-testid="detail-verify-data" onClick={() => onTabChange('integrity')}>
+                  {t('integrity.verifyResult')}
+                </Button>
+              </div>
               <div className="text-[11px] font-medium text-muted-foreground">{t('pipe.sliWindow')}</div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 <MiniStat
@@ -752,6 +761,7 @@ export function PipelineDetailPage({
 
             <TabsContent value="integrity" className="mt-4" data-testid="detail-integrity-panel">
               <PipelineIntegrityPanel
+                key={pipeline.id || pipeline.name}
                 t={t}
                 pipelineId={pipeline.id || pipeline.name}
                 status={pipeline.status}

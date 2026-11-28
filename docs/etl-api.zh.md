@@ -238,13 +238,27 @@ curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \
 该表有单一数值主键，则再做分桶摘要比较，定位是哪一段 key 漂移。
 
 判定值：`match`、`count_mismatch`、`content_mismatch`、`schema_mismatch`、
-`missing_target_table`、`error`。每次响应都带 `limits`，明确它不是 exactly-once 证明。
+`missing_target_table`、`unsupported`、`error`。每次响应都带 `limits`，明确它不是 exactly-once 证明。
+
+MySQL → ClickHouse 的内容核验使用同一套 `sha256-prefix64-sum/v1` 方法与
+`scalar-null-length-utf8-hex/v1` 编码，行级样例使用 `sha256/v1`；不直接比较 CRC32 与 sipHash64。
+当前支持整数、VARCHAR/TEXT、精度不超过 38 且 scale 不超过 18 的兼容 DECIMAL、DATE，
+以及 UTC 口径下不超过 6 位小数的 DATETIME。目标时间精度不能低于源端；JSON/BLOB、浮点、
+TIMESTAMP、FixedString 和未经证明的类型/时区返回 `unsupported`，不会因两边行数相同而报告内容一致。
+
+ClickHouse `source_order` 核验先检查真实 engine/version/delete 列契约，然后所有读取使用同一
+`FINAL` 合并后排除 tombstone 的当前业务视图。计数、内容摘要、桶和样例均不统计物理历史版本。
+每表追加 `source_read_mode` / `target_read_mode`、`digest_method` / `digest_encoding` /
+`row_digest_method`、`content_compared` 和 `comparison_scope`：`full_table_digest` 表示整表摘要，
+`count_only` 仅表示行数，`none` 表示尚无可用比较。行级差异仍为有界样例，不能替代全量逐字段对账。
+`source_rows_known` / `target_rows_known` 为 false 时行数未知；客户端应显示未知，不把缺结果或查询失败显示为 0。
+`deep:false` 下的 `match` 只说明行数一致；旧响应缺少这些字段时显示范围未知。
 
 支持的组合（两端都需要 SQL 查询面）：
 
 | Source | Sink |
 | --- | --- |
-| `mysql_batch`、`mysql_cdc`、`mysql_snapshot_cdc` | `mysql`、`doris`、`clickhouse`、`postgres` |
+| `mysql_batch`、`mysql_cdc`、`mysql_snapshot_cdc` | `mysql`、`doris`；`clickhouse` 按上方标量范围；`postgres` 当前仅行数 |
 | `postgres_cdc` | `postgres` |
 
 Kafka / 文件 / HTTP / 对象存储 / Elasticsearch 端没有 SQL 查询面，会带明确原因拒绝。

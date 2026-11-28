@@ -286,8 +286,27 @@ table has a single numeric key — a bucketed digest comparison that localises
 which key range drifted.
 
 Verdicts: `match`, `count_mismatch`, `content_mismatch`, `schema_mismatch`,
-`missing_target_table`, `error`. Every response carries `limits`, so the report
+`missing_target_table`, `unsupported`, `error`. Every response carries `limits`, so the report
 cannot be mistaken for an exactly-once proof.
+
+MySQL → ClickHouse content checks use the same `sha256-prefix64-sum/v1` method and
+`scalar-null-length-utf8-hex/v1` encoding; row samples use `sha256/v1`. CRC32 and
+sipHash64 values are never compared directly. Supported scalar pairs are integers,
+VARCHAR/TEXT, compatible DECIMAL (precision ≤38, scale ≤18), DATE, and UTC DATETIME
+with at most 6 fractional digits and no target precision loss. JSON/BLOB, floating
+point, TIMESTAMP, FixedString and unverified types/timezones return `unsupported`.
+
+For ClickHouse `source_order`, the actual engine/version/tombstone contract is
+checked first. Counts, digests, buckets and samples all read the same current
+business view: `FINAL` version merge followed by tombstone exclusion. Physical
+history rows are not current business rows.
+
+Each table includes `source_read_mode` / `target_read_mode`, `digest_method` /
+`digest_encoding` / `row_digest_method`, `content_compared`, and `comparison_scope`:
+`full_table_digest`, `count_only`, or `none`. Row differences remain bounded samples.
+`source_rows_known` / `target_rows_known` being false means unknown, not zero.
+A `match` with `deep:false` proves only matching row counts. Older responses missing
+these fields have unknown comparison scope and must not be shown as verified content.
 
 `sample_rows` (0 = off, max 100) adds a **row-level diff**: inside the first mismatching buckets
 (up to 3, or the head of the table when no bucket key is available) the reconciler reads up to
@@ -301,7 +320,7 @@ Supported pairs (both ends need a SQL query surface):
 
 | Source | Sinks |
 | --- | --- |
-| `mysql_batch`, `mysql_cdc`, `mysql_snapshot_cdc` | `mysql`, `doris`, `clickhouse`, `postgres` |
+| `mysql_batch`, `mysql_cdc`, `mysql_snapshot_cdc` | `mysql`, `doris`; `clickhouse` within the scalar range above; `postgres` currently count-only |
 | `postgres_cdc` | `postgres` |
 
 Kafka / file / http / object-store / Elasticsearch ends are rejected with an

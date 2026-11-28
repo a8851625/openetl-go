@@ -249,7 +249,7 @@ function App() {
     }
     setSelectedPipeline(key);
     const safeTab = (
-      ['overview', 'runs', 'issues', 'checkpoints', 'logs', 'topology', 'spec'].includes(tab)
+      ['overview', 'runs', 'issues', 'checkpoints', 'logs', 'integrity', 'topology', 'spec'].includes(tab)
         ? tab
         : 'overview'
     ) as DetailTab;
@@ -444,10 +444,10 @@ function App() {
             schema={pluginSchema}
             initialStep={route.step}
             onClose={() => navigate({ page: 'pipelines' })}
-            onCreated={(name) => {
-              toast('success', `Pipeline created: ${name}`);
+            onCreated={(ref, name) => {
+              toast('success', `Pipeline created: ${name || ref}`);
               setRefreshKey((n) => n + 1);
-              openPipelineDetail(name, 'overview');
+              openPipelineDetail(ref, 'overview');
             }}
             onShowToast={toast}
           />

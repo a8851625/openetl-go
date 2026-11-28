@@ -195,6 +195,15 @@ components:
         source_rows: { type: integer, format: int64 }
         target_rows: { type: integer, format: int64 }
         row_delta: { type: integer, format: int64 }
+        source_rows_known: { type: boolean, description: 'False means unknown, not zero. Missing on older servers.' }
+        target_rows_known: { type: boolean, description: 'False means unknown, not zero. Missing on older servers.' }
+        source_read_mode: { type: string, enum: [table_rows, final_live_rows, unknown] }
+        target_read_mode: { type: string, enum: [table_rows, final_live_rows, unknown] }
+        digest_method: { type: string }
+        digest_encoding: { type: string }
+        row_digest_method: { type: string }
+        content_compared: { type: boolean }
+        comparison_scope: { type: string, enum: [none, count_only, full_table_digest] }
         source_digest: { type: string }
         target_digest: { type: string }
         compared_columns: { type: array, items: { type: string } }

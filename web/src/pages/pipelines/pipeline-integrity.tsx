@@ -9,6 +9,7 @@ import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { apiErrorSummary } from '@/lib/api';
 import { fetchReconcileCapabilities, resyncPipelineTables, runReconcile } from '@/lib/api';
 import { fmtTime } from '@/lib/format';
+import { integrityContentKnown, integrityCountsKnown, integrityScopeKey, integrityVerdictKey, integrityReportContentKnown, integrityReportCountsKnown, integrityReadKey } from '@/lib/integrity-report';
 import type {
   ReconcileCapabilities,
   ReconcileReport,
@@ -26,10 +27,10 @@ type Props = {
   status?: string;
 };
 
-function verdictTone(verdict: string): 'emerald' | 'amber' | 'rose' | 'slate' {
+function verdictTone(verdict: string, contentKnown = false): 'emerald' | 'amber' | 'rose' | 'slate' {
   switch (verdict) {
     case 'match':
-      return 'emerald';
+      return contentKnown ? 'emerald' : 'slate';
     case 'count_mismatch':
     case 'content_mismatch':
       return 'amber';
@@ -90,12 +91,14 @@ export function PipelineIntegrityPanel({ t, pipelineId, status }: Props) {
   async function onReconcile() {
     setBusy(true);
     setError('');
+    setReport(null);
     try {
       const next = await runReconcile(pipelineId, {
         tables: parsedTables,
         deep,
         sample_rows: Number(sampleRows) || 0,
       });
+      if (next.pipeline_id !== pipelineId) throw new Error(t('integrity.wrongPipeline'));
       setReport(next);
       if (!capabilities) await loadCapabilities();
     } catch (err) {
@@ -127,6 +130,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status }: Props) {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground">{t('integrity.hint')}</p>
+          {!report && !busy && !error ? <p className="text-xs text-muted-foreground" data-testid="integrity-not-verified">{t('integrity.notVerified')}</p> : null}
           <div className="flex flex-wrap items-end gap-2">
             <label className="flex flex-col gap-1 text-xs text-muted-foreground">
               {t('integrity.tables')}
@@ -187,8 +191,8 @@ export function PipelineIntegrityPanel({ t, pipelineId, status }: Props) {
         <Card data-testid="integrity-report">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="text-sm">{t('integrity.report')}</CardTitle>
-            <ToneBadge tone={verdictTone(report.verdict)} data-testid="integrity-verdict">
-              {report.verdict}
+            <ToneBadge tone={verdictTone(report.verdict, integrityReportContentKnown(report))} data-testid="integrity-verdict" data-verdict={report.verdict}>
+              {t(integrityVerdictKey(report.verdict, integrityReportContentKnown(report), integrityReportCountsKnown(report)))}
             </ToneBadge>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -301,12 +305,12 @@ function TableReport({ t, table }: { t: TFunc; table: ReconcileTableReport }) {
             <span className="text-muted-foreground"> → {table.target_table}</span>
           ) : null}
         </div>
-        <ToneBadge tone={verdictTone(table.verdict)}>{table.verdict}</ToneBadge>
+        <ToneBadge tone={verdictTone(table.verdict, integrityContentKnown(table))}>{t(integrityVerdictKey(table.verdict, integrityContentKnown(table), integrityCountsKnown(table)))}</ToneBadge>
       </div>
       <div className="mt-2 grid gap-2 text-xs sm:grid-cols-3">
         <div>
-          {t('integrity.rows')}: {table.source_rows} / {table.target_rows}
-          {table.row_delta !== 0 ? (
+          {t('integrity.rows')}: {table.source_rows_known === true ? table.source_rows : '—'} / {table.target_rows_known === true ? table.target_rows : '—'}
+          {table.source_rows_known === true && table.target_rows_known === true && table.row_delta !== 0 ? (
             <span className="ml-1 text-amber-600 dark:text-amber-400">
               ({table.row_delta > 0 ? '+' : ''}
               {table.row_delta})
@@ -320,6 +324,14 @@ function TableReport({ t, table }: { t: TFunc; table: ReconcileTableReport }) {
           {t('integrity.duration')}: {table.duration_ms ?? 0} ms
         </div>
       </div>
+      <p className="mt-2 text-xs text-muted-foreground" data-testid="integrity-comparison-scope">{t('integrity.scope')}: {t(integrityScopeKey(table))}</p>
+      <p className="mt-1 text-xs text-muted-foreground" data-testid="integrity-read-scope">{t('integrity.source')}: {t(integrityReadKey(table.source_read_mode))} · {t('integrity.target')}: {t(integrityReadKey(table.target_read_mode))}</p>
+      {table.digest_method ? (
+        <details className="mt-2 text-xs text-muted-foreground" data-testid="integrity-method">
+          <summary className="cursor-pointer">{t('integrity.method')}</summary>
+          <p className="mt-1 break-all">{table.digest_method} · {table.digest_encoding || t('integrity.readUnknown')}</p>
+        </details>
+      ) : null}
       {table.detail ? <p className="mt-2 text-xs text-muted-foreground">{table.detail}</p> : null}
       {table.missing_target_columns?.length ? (
         <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">
