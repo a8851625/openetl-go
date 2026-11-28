@@ -1,7 +1,7 @@
 {
   "format": "openetl-first-sync-ui/v1",
   "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
-  "project": "openetl-first-sync-3c94768d928b",
+  "project": "openetl-first-sync-cb57780479d1",
   "checks": [
     {
       "name": "same_candidate_complete_first_run_smoke",
@@ -570,11 +570,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:43.594973961Z",
-      "finished_at": "2026-11-28T19:30:43.629582321Z",
+      "started_at": "2026-11-28T20:13:19.895390162Z",
+      "finished_at": "2026-11-28T20:13:19.936911483Z",
       "result": "passed"
     },
     {
@@ -638,11 +638,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:51.932099093Z",
-      "finished_at": "2026-11-28T19:30:51.952601543Z",
+      "started_at": "2026-11-28T20:13:28.289283659Z",
+      "finished_at": "2026-11-28T20:13:28.312249796Z",
       "result": "passed"
     },
     {
@@ -671,11 +671,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:52.187315025Z",
-      "finished_at": "2026-11-28T19:30:52.201711019Z",
+      "started_at": "2026-11-28T20:13:28.543971869Z",
+      "finished_at": "2026-11-28T20:13:28.558596434Z",
       "result": "passed"
     },
     {
@@ -709,11 +709,11 @@
         }
       ],
       "detail": "\u884c\u6570\u4e00\u81f4\u4f46\u5185\u5bb9\u6458\u8981\u4e0d\u4e00\u81f4",
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "content_mismatch",
       "table_verdict": "content_mismatch",
-      "started_at": "2026-11-28T19:30:52.526871588Z",
-      "finished_at": "2026-11-28T19:30:52.566191279Z",
+      "started_at": "2026-11-28T20:13:28.895638078Z",
+      "finished_at": "2026-11-28T20:13:28.939383313Z",
       "result": "passed"
     },
     {
@@ -752,11 +752,11 @@
         }
       ],
       "detail": "\u884c\u6570\u4e0d\u4e00\u81f4\uff1a\u6e90 100 / \u76ee\u6807 99",
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "count_mismatch",
       "table_verdict": "count_mismatch",
-      "started_at": "2026-11-28T19:30:53.865442972Z",
-      "finished_at": "2026-11-28T19:30:53.894077918Z",
+      "started_at": "2026-11-28T20:13:30.29982771Z",
+      "finished_at": "2026-11-28T20:13:30.327767882Z",
       "result": "passed"
     },
     {
@@ -790,11 +790,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:55.759145827Z",
-      "finished_at": "2026-11-28T19:30:55.776170569Z",
+      "started_at": "2026-11-28T20:13:32.176434519Z",
+      "finished_at": "2026-11-28T20:13:32.194876661Z",
       "result": "passed"
     },
     {
@@ -815,11 +815,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "284569e3-2d2a-40c3-94ef-658e7ce0cecd",
+      "pipeline_id": "d51023ce-7a59-4d1d-b6bd-33cf5af2933b",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:56.945907151Z",
-      "finished_at": "2026-11-28T19:30:56.957182479Z",
+      "started_at": "2026-11-28T20:13:33.354491528Z",
+      "finished_at": "2026-11-28T20:13:33.366041429Z",
       "result": "passed"
     },
     {
@@ -840,11 +840,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "d6f1dfa0-23cd-4627-a3d0-c163cc48ca3c",
+      "pipeline_id": "566b0218-c1d3-4cf6-98ef-0380bee4b575",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:57.157324935Z",
-      "finished_at": "2026-11-28T19:30:57.160485809Z",
+      "started_at": "2026-11-28T20:13:33.565143712Z",
+      "finished_at": "2026-11-28T20:13:33.568730374Z",
       "result": "passed"
     },
     {
@@ -870,11 +870,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:57.163404974Z",
-      "finished_at": "2026-11-28T19:30:57.170542013Z",
+      "started_at": "2026-11-28T20:13:33.571339162Z",
+      "finished_at": "2026-11-28T20:13:33.578535653Z",
       "result": "passed"
     },
     {
@@ -905,11 +905,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:58.126892353Z",
-      "finished_at": "2026-11-28T19:30:58.154446341Z",
+      "started_at": "2026-11-28T20:13:34.528623959Z",
+      "finished_at": "2026-11-28T20:13:34.555298799Z",
       "result": "passed"
     },
     {
@@ -935,11 +935,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "column payload: scalar content comparison does not support MySQL json -> ClickHouse Nullable(String); use deep:false for counts only",
-      "pipeline_id": "adf58aec-1daf-4d0a-a8f0-aa18c9cbd030",
+      "pipeline_id": "106ddea6-aa7f-488b-908e-e599a00ede41",
       "verdict": "unsupported",
       "table_verdict": "unsupported",
-      "started_at": "2026-11-28T19:31:00.264860519Z",
-      "finished_at": "2026-11-28T19:31:00.271558433Z",
+      "started_at": "2026-11-28T20:13:36.661092809Z",
+      "finished_at": "2026-11-28T20:13:36.669089466Z",
       "result": "passed"
     },
     {
@@ -965,11 +965,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "\u76ee\u6807\u8868\u7f3a\u5c11\u6e90\u5217: note",
-      "pipeline_id": "2884a846-51d1-49f1-8f24-c54c9173e1b2",
+      "pipeline_id": "1b5ca503-8f31-4c5e-be1f-028564fb4f54",
       "verdict": "schema_mismatch",
       "table_verdict": "schema_mismatch",
-      "started_at": "2026-11-28T19:31:00.557368435Z",
-      "finished_at": "2026-11-28T19:31:00.561547975Z",
+      "started_at": "2026-11-28T20:13:36.960921086Z",
+      "finished_at": "2026-11-28T20:13:36.965716121Z",
       "result": "passed"
     },
     {
@@ -990,11 +990,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "\u76ee\u6807\u8868 does_not_exist \u4e0d\u5b58\u5728\u6216\u6ca1\u6709\u53ef\u89c1\u5217",
-      "pipeline_id": "6249d530-dc65-4208-bdc8-8df91e595951",
+      "pipeline_id": "6baf7328-f5a0-4b4d-bd66-816d98a8ff3a",
       "verdict": "error",
       "table_verdict": "missing_target_table",
-      "started_at": "2026-11-28T19:31:00.746035146Z",
-      "finished_at": "2026-11-28T19:31:00.753227476Z",
+      "started_at": "2026-11-28T20:13:37.139119563Z",
+      "finished_at": "2026-11-28T20:13:37.143660307Z",
       "result": "passed"
     },
     {
@@ -1015,11 +1015,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:31:00.960338596Z",
-      "finished_at": "2026-11-28T19:31:00.98190067Z",
+      "started_at": "2026-11-28T20:13:37.361885356Z",
+      "finished_at": "2026-11-28T20:13:37.388918071Z",
       "result": "passed"
     },
     {
@@ -1045,11 +1045,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:31:11.908157275Z",
-      "finished_at": "2026-11-28T19:31:11.9278751Z",
+      "started_at": "2026-11-28T20:13:45.729516179Z",
+      "finished_at": "2026-11-28T20:13:47.835084023Z",
       "result": "passed"
     },
     {
@@ -1322,11 +1322,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:32:40.307167149Z",
-      "finished_at": "2026-11-28T19:32:40.341119218Z",
+      "started_at": "2026-11-28T20:15:09.074477502Z",
+      "finished_at": "2026-11-28T20:15:09.109721581Z",
       "result": "passed"
     },
     {
@@ -1343,12 +1343,12 @@
       "expected": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 16864
+        "pos": 16862
       },
       "actual": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 16864
+        "pos": 16862
       },
       "result": "passed"
     },
@@ -1366,17 +1366,17 @@
       "before": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 16864
+        "pos": 16862
       },
       "after": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 16864
+        "pos": 16862
       },
       "uncommitted_row": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "result": "passed"
     },
@@ -1394,12 +1394,12 @@
       "expected": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "actual": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "result": "passed"
     },
@@ -1414,12 +1414,12 @@
       "expected": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "actual": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "result": "passed"
     },
@@ -1429,17 +1429,17 @@
       "before": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "after": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17208
+        "pos": 17206
       },
       "failed_row": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17558
+        "pos": 17556
       },
       "remaining": 0,
       "result": "passed"
@@ -1458,12 +1458,12 @@
       "expected": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17558
+        "pos": 17556
       },
       "actual": {
         "phase": "cdc",
         "file": "mysql-bin.000003",
-        "pos": 17558
+        "pos": 17556
       },
       "result": "passed"
     },
@@ -1485,30 +1485,30 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:32:56.469710231Z",
-      "finished_at": "2026-11-28T19:32:56.503574235Z",
+      "started_at": "2026-11-28T20:15:18.344399776Z",
+      "finished_at": "2026-11-28T20:15:18.381593102Z",
       "result": "passed"
     }
   ],
   "phase": "all",
-  "image": "localhost/openetl-go:it10-t4-recovery-r2-20261129",
-  "started_at": "2026-11-28T19:29:16Z",
-  "core_smoke_sha256": "27afe5f2668424138f0e83bdfb10c8eb604d522f867eb09f70ae79ee0c753469",
-  "image_config_digest": "d9f3868dc2d21b807fcc226ec85d107adb7b0cc963bb09603ef9e6c5e4e9247d",
-  "compose_sha256": "de92f4d805fd3d12e6b62a8fc1535f2a1cb6dbc7e2c2c9288c46b7f0db57d626",
+  "image": "localhost/openetl-go:it10-t4-recovery-r3-20261129",
+  "started_at": "2026-11-28T20:11:53Z",
+  "core_smoke_sha256": "d00151fa0438f8f8e8f314a17cbb256d6667057e7e13555e44b9471387a71743",
+  "image_config_digest": "9e0b36df704f19c874ecdd3cdf36ce4d0a619c8eaf2f5dce793e5e825ab76279",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
   "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
-  "image_id": "d9f3868dc2d21b807fcc226ec85d107adb7b0cc963bb09603ef9e6c5e4e9247d",
+  "image_id": "9e0b36df704f19c874ecdd3cdf36ce4d0a619c8eaf2f5dce793e5e825ab76279",
   "dependencies": {
     "mysql_version": "8.0.46",
     "clickhouse_version": "24.3.18.7"
   },
   "source_fixture_sha256": "5c6721038a93d3f019d528ca7f8463a1d741ad0c8403ba122df02f1bc4904310",
   "executable_path": "/app/main",
-  "executable_sha256": "fbe45359f10f5ddec645c22e9a6cc0f5093753e3f3a886cf7f017b0025ca4abc",
-  "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+  "executable_sha256": "72bc8b8128c7e102e59ffc6eed20ae7ac5678688073a2587d0ca8b4195377f01",
+  "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
   "verification_reports": {
     "actual_ui_100_current_rows_and_content_match": {
       "source_rows": 100,
@@ -1526,11 +1526,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:43.594973961Z",
-      "finished_at": "2026-11-28T19:30:43.629582321Z"
+      "started_at": "2026-11-28T20:13:19.895390162Z",
+      "finished_at": "2026-11-28T20:13:19.936911483Z"
     },
     "crud_uses_current_rows_without_false_count_difference": {
       "source_rows": 100,
@@ -1548,11 +1548,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:51.932099093Z",
-      "finished_at": "2026-11-28T19:30:51.952601543Z"
+      "started_at": "2026-11-28T20:13:28.289283659Z",
+      "finished_at": "2026-11-28T20:13:28.312249796Z"
     },
     "replay_does_not_count_old_versions_or_revive_deleted_rows": {
       "source_rows": 100,
@@ -1570,11 +1570,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:52.187315025Z",
-      "finished_at": "2026-11-28T19:30:52.201711019Z"
+      "started_at": "2026-11-28T20:13:28.543971869Z",
+      "finished_at": "2026-11-28T20:13:28.558596434Z"
     },
     "real_content_difference_localises_business_key": {
       "source_rows": 100,
@@ -1605,11 +1605,11 @@
         }
       ],
       "detail": "\u884c\u6570\u4e00\u81f4\u4f46\u5185\u5bb9\u6458\u8981\u4e0d\u4e00\u81f4",
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "content_mismatch",
       "table_verdict": "content_mismatch",
-      "started_at": "2026-11-28T19:30:52.526871588Z",
-      "finished_at": "2026-11-28T19:30:52.566191279Z"
+      "started_at": "2026-11-28T20:13:28.895638078Z",
+      "finished_at": "2026-11-28T20:13:28.939383313Z"
     },
     "real_missing_row_localises_business_key": {
       "source_rows": 100,
@@ -1640,11 +1640,11 @@
         }
       ],
       "detail": "\u884c\u6570\u4e0d\u4e00\u81f4\uff1a\u6e90 100 / \u76ee\u6807 99",
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "count_mismatch",
       "table_verdict": "count_mismatch",
-      "started_at": "2026-11-28T19:30:53.865442972Z",
-      "finished_at": "2026-11-28T19:30:53.894077918Z"
+      "started_at": "2026-11-28T20:13:30.29982771Z",
+      "finished_at": "2026-11-28T20:13:30.327767882Z"
     },
     "repaired_data_matches_same_task_again": {
       "source_rows": 100,
@@ -1662,11 +1662,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:55.759145827Z",
-      "finished_at": "2026-11-28T19:30:55.776170569Z"
+      "started_at": "2026-11-28T20:13:32.176434519Z",
+      "finished_at": "2026-11-28T20:13:32.194876661Z"
     },
     "native_protocol_current_state_and_digest_regression": {
       "source_rows": 100,
@@ -1684,11 +1684,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "284569e3-2d2a-40c3-94ef-658e7ce0cecd",
+      "pipeline_id": "d51023ce-7a59-4d1d-b6bd-33cf5af2933b",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:56.945907151Z",
-      "finished_at": "2026-11-28T19:30:56.957182479Z"
+      "started_at": "2026-11-28T20:13:33.354491528Z",
+      "finished_at": "2026-11-28T20:13:33.366041429Z"
     },
     "same_mysql_family_content_regression": {
       "source_rows": 100,
@@ -1706,11 +1706,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "d6f1dfa0-23cd-4627-a3d0-c163cc48ca3c",
+      "pipeline_id": "566b0218-c1d3-4cf6-98ef-0380bee4b575",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:57.157324935Z",
-      "finished_at": "2026-11-28T19:30:57.160485809Z"
+      "started_at": "2026-11-28T20:13:33.565143712Z",
+      "finished_at": "2026-11-28T20:13:33.568730374Z"
     },
     "count_only_is_not_content_verification": {
       "source_rows": 100,
@@ -1728,11 +1728,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:57.163404974Z",
-      "finished_at": "2026-11-28T19:30:57.170542013Z"
+      "started_at": "2026-11-28T20:13:33.571339162Z",
+      "finished_at": "2026-11-28T20:13:33.578535653Z"
     },
     "actual_ui_count_only_label": {
       "source_rows": 100,
@@ -1750,11 +1750,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:30:58.126892353Z",
-      "finished_at": "2026-11-28T19:30:58.154446341Z"
+      "started_at": "2026-11-28T20:13:34.528623959Z",
+      "finished_at": "2026-11-28T20:13:34.555298799Z"
     },
     "json_content_is_explicitly_unsupported": {
       "source_rows": 0,
@@ -1772,11 +1772,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "column payload: scalar content comparison does not support MySQL json -> ClickHouse Nullable(String); use deep:false for counts only",
-      "pipeline_id": "adf58aec-1daf-4d0a-a8f0-aa18c9cbd030",
+      "pipeline_id": "106ddea6-aa7f-488b-908e-e599a00ede41",
       "verdict": "unsupported",
       "table_verdict": "unsupported",
-      "started_at": "2026-11-28T19:31:00.264860519Z",
-      "finished_at": "2026-11-28T19:31:00.271558433Z"
+      "started_at": "2026-11-28T20:13:36.661092809Z",
+      "finished_at": "2026-11-28T20:13:36.669089466Z"
     },
     "missing_source_column_is_schema_difference": {
       "source_rows": 0,
@@ -1794,11 +1794,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "\u76ee\u6807\u8868\u7f3a\u5c11\u6e90\u5217: note",
-      "pipeline_id": "2884a846-51d1-49f1-8f24-c54c9173e1b2",
+      "pipeline_id": "1b5ca503-8f31-4c5e-be1f-028564fb4f54",
       "verdict": "schema_mismatch",
       "table_verdict": "schema_mismatch",
-      "started_at": "2026-11-28T19:31:00.557368435Z",
-      "finished_at": "2026-11-28T19:31:00.561547975Z"
+      "started_at": "2026-11-28T20:13:36.960921086Z",
+      "finished_at": "2026-11-28T20:13:36.965716121Z"
     },
     "missing_target_table_is_unavailable": {
       "source_rows": 0,
@@ -1816,11 +1816,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": "\u76ee\u6807\u8868 does_not_exist \u4e0d\u5b58\u5728\u6216\u6ca1\u6709\u53ef\u89c1\u5217",
-      "pipeline_id": "6249d530-dc65-4208-bdc8-8df91e595951",
+      "pipeline_id": "6baf7328-f5a0-4b4d-bd66-816d98a8ff3a",
       "verdict": "error",
       "table_verdict": "missing_target_table",
-      "started_at": "2026-11-28T19:31:00.746035146Z",
-      "finished_at": "2026-11-28T19:31:00.753227476Z"
+      "started_at": "2026-11-28T20:13:37.139119563Z",
+      "finished_at": "2026-11-28T20:13:37.143660307Z"
     },
     "before_read_outage_current_result": {
       "source_rows": 100,
@@ -1838,11 +1838,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:31:00.960338596Z",
-      "finished_at": "2026-11-28T19:31:00.98190067Z"
+      "started_at": "2026-11-28T20:13:37.361885356Z",
+      "finished_at": "2026-11-28T20:13:37.388918071Z"
     },
     "after_read_outage_same_current_task_match": {
       "source_rows": 100,
@@ -1860,11 +1860,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:31:11.908157275Z",
-      "finished_at": "2026-11-28T19:31:11.9278751Z"
+      "started_at": "2026-11-28T20:13:45.729516179Z",
+      "finished_at": "2026-11-28T20:13:47.835084023Z"
     },
     "recovery_rechecks_same_pipeline_current_data": {
       "source_rows": 120,
@@ -1882,11 +1882,11 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:32:40.307167149Z",
-      "finished_at": "2026-11-28T19:32:40.341119218Z"
+      "started_at": "2026-11-28T20:15:09.074477502Z",
+      "finished_at": "2026-11-28T20:15:09.109721581Z"
     },
     "final_current_business_data_matches_after_all_recovery_scenarios": {
       "source_rows": 123,
@@ -1904,19 +1904,19 @@
       "bucket_mismatches": null,
       "row_diffs": null,
       "detail": null,
-      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "pipeline_id": "6566fcfe-3d92-42bb-928f-50e197a76f81",
       "verdict": "match",
       "table_verdict": "match",
-      "started_at": "2026-11-28T19:32:56.469710231Z",
-      "finished_at": "2026-11-28T19:32:56.503574235Z"
+      "started_at": "2026-11-28T20:15:18.344399776Z",
+      "finished_at": "2026-11-28T20:15:18.381593102Z"
     }
   },
-  "recovery_event_id": "cfb0f322-c8c2-4e49-9ba0-38060923d005",
+  "recovery_event_id": "a7310f04-0b5f-4184-a2b9-45422d85135b",
   "replay_results": {
     "partial_replay": {
       "status": 400,
       "body": {
-        "error": "ack unknown: clickhouse http insert 500: Code: 469. DB::Exception: Constraint `first_sync_replay_check` for table dzh3136_go.orders_synced (bb415014-94e2-42ff-b543-d73162ae5847) is violated at row 1. Expression: (id != 1020). Column values: id = 1020. (VIOLATED_CONSTRAINT) (version 24.3.18.7 (official build))\n",
+        "error": "ack unknown: clickhouse http insert 500: Code: 469. DB::Exception: Constraint `first_sync_replay_check` for table dzh3136_go.orders_synced (4798794d-78fc-4fc8-9fb6-0f2d68b9f5e3) is violated at row 1. Expression: (id != 1020). Column values: id = 1020. (VIOLATED_CONSTRAINT) (version 24.3.18.7 (official build))\n",
         "replayed": 19
       }
     },
@@ -1928,6 +1928,6 @@
     }
   },
   "result": "passed",
-  "finished_at": "2026-11-28T19:33:06Z",
+  "finished_at": "2026-11-28T20:15:28Z",
   "cleanup_passed": true
 }

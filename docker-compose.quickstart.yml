@@ -50,7 +50,7 @@ services:
 
   # ── ClickHouse Sink ──────────────────────────────────────────────
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:24.3-alpine
+    image: docker.io/clickhouse/clickhouse-server:24.3
     restart: unless-stopped
     environment:
       CLICKHOUSE_USER: default
@@ -66,7 +66,9 @@ services:
       default:
         aliases: [quickstart-clickhouse]
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      # The init scripts use a temporary server. Require PID 1 to be the
+      # final server and verify the configured user over TCP before app start.
+      test: ["CMD-SHELL", "case \"$$(cat /proc/1/comm)\" in clickhouse*) clickhouse-client --host 127.0.0.1 --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1' >/dev/null 2>&1 ;; *) exit 1 ;; esac"]
       interval: 5s
       timeout: 5s
       retries: 20

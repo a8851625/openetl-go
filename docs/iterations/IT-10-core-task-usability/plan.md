@@ -143,6 +143,18 @@ A8 的“checkpoint 未推进”比较 source 的真实 `phase/file/pos`，不�
 DLQ 保存失败后坐标须仍是前一条已确认记录，解除故障并重启后失败行和其 checkpoint 都须到达。
 不修改运行时 checkpoint 或 DLQ gate，不用日志文本代替真实坐标与最终业务数据对账。
 
+### A9 有界补验收：当前 CI 的启动与 schema drift 回归
+
+首轮当前CI `46182264802` 的source/三storage/frontend/race/资源检查通过；旧path证据因相关源码改变被正确拒绝。
+原snapshot→ClickHouse tagged/shell和replay-ordering回归在新增loyalty后reset/update未达到目标值；
+新first-sync在ClickHouse容器初始health未通过时失败，均保持failed，不移除原case或放宽门禁。
+允许仅在现有`internal/etl/sink/ddl/translator.go`/最近tests、ClickHouse source schema integration及
+`internal/etl/e2e/path_mysql_snapcdc_clickhouse_test.go`的诊断/同一验收内核对并修复新增列NULL语义；
+沿用当前NULL写入失败保护、源序和checkpoint，不能用NULL→默认值让回归变绿。
+允许在`docker-compose.quickstart.yml`/必要入门说明和first-sync夹具/tests中修正固定24.3变体的真实就绪检查，
+必要故障使用同一自有网络的不可达/恢复，避免额外任务或不稳定的依赖进程重启；实际目标/源位置/20条DLQ验收保持。
+两个补验收均归T10.4/A9，仍为Round4/5；不是新roadmap项，不升级maturity，不改变发布/merge边界。
+
 新增 first-sync 场景采用既有候选 UI runner 的 `--cli/--image/--out` 约定，
 在 `_candidate.yml` 的浏览器矩阵与 `release_candidate.py` 的必需 case 集合中同步登记；
 缺该 case、错误镜像/可执行文件、skip 或失败均阻止 certified/Delivery。

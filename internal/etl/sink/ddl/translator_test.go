@@ -14,33 +14,37 @@ func TestTranslateAddColumn_MySQLToClickHouse(t *testing.T) {
 		{
 			"int_to_int32",
 			"ALTER TABLE users ADD COLUMN age INT",
-			"ALTER TABLE users ADD COLUMN age Int32",
+			"ALTER TABLE users ADD COLUMN age Nullable(Int32)",
 		},
 		{
 			"varchar_to_string",
 			"ALTER TABLE users ADD COLUMN email VARCHAR(255)",
-			"ALTER TABLE users ADD COLUMN email String",
+			"ALTER TABLE users ADD COLUMN email Nullable(String)",
 		},
 		{
 			"bigint_to_int64",
 			"ALTER TABLE orders ADD COLUMN amount BIGINT",
-			"ALTER TABLE orders ADD COLUMN amount Int64",
+			"ALTER TABLE orders ADD COLUMN amount Nullable(Int64)",
 		},
 		{
 			"datetime_to_datetime64",
 			"ALTER TABLE events ADD COLUMN created_at DATETIME",
-			"ALTER TABLE events ADD COLUMN created_at DateTime64(3)",
+			"ALTER TABLE events ADD COLUMN created_at Nullable(DateTime64(3))",
 		},
 		{
 			"decimal_preserves_params",
 			"ALTER TABLE products ADD COLUMN price DECIMAL(10,2)",
-			"ALTER TABLE products ADD COLUMN price Decimal(10,2)",
+			"ALTER TABLE products ADD COLUMN price Nullable(Decimal(10,2))",
 		},
 		{
 			"text_to_string",
 			"ALTER TABLE posts ADD COLUMN body TEXT",
-			"ALTER TABLE posts ADD COLUMN body String",
+			"ALTER TABLE posts ADD COLUMN body Nullable(String)",
 		},
+		{"explicit_not_null", "ALTER TABLE t ADD COLUMN value INT NOT NULL DEFAULT 0", "ALTER TABLE t ADD COLUMN value Int32"},
+		{"explicit_null_decimal", "ALTER TABLE t ADD COLUMN price DECIMAL(12,2) NULL", "ALTER TABLE t ADD COLUMN price Nullable(Decimal(12,2))"},
+		{"quoted_not_null_is_data", "ALTER TABLE t ADD COLUMN note VARCHAR(32) DEFAULT 'NOT NULL' COMMENT 'NOT NULL'", "ALTER TABLE t ADD COLUMN note Nullable(String)"},
+		{"primary_key_is_not_nullable", "ALTER TABLE t ADD COLUMN id INT PRIMARY KEY", "ALTER TABLE t ADD COLUMN id Int32"},
 	}
 
 	for _, tt := range tests {
@@ -53,6 +57,17 @@ func TestTranslateAddColumn_MySQLToClickHouse(t *testing.T) {
 				t.Errorf("got  %q\nwant %q", result.Statement, tt.wantSQL)
 			}
 		})
+	}
+}
+
+func TestClickHouseAddColumnRefusesPartiallyTranslatedStatement(t *testing.T) {
+	for _, stmt := range []string{
+		"ALTER TABLE t ADD COLUMN a INT, ADD COLUMN b VARCHAR(32)",
+		"ALTER TABLE t ADD COLUMN a INT, DROP COLUMN b",
+	} {
+		if _, err := TranslateDDL(stmt, DialectMySQL, DialectClickHouse); err == nil {
+			t.Fatalf("mixed/multiple alterations must not silently become one column: %s", stmt)
+		}
 	}
 }
 
@@ -201,10 +216,10 @@ func TestTranslateMySQLTypeToClickHouse(t *testing.T) {
 
 func TestParseAddColumn(t *testing.T) {
 	tests := []struct {
-		stmt        string
-		wantTable   string
-		wantCol     string
-		wantType    string
+		stmt      string
+		wantTable string
+		wantCol   string
+		wantType  string
 	}{
 		{"ALTER TABLE users ADD COLUMN age INT", "users", "age", "INT"},
 		{"ALTER TABLE users ADD COLUMN `email` VARCHAR(255) NOT NULL", "users", "email", "VARCHAR(255)"},

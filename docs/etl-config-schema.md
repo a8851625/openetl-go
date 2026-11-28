@@ -631,6 +631,13 @@ sink:
 | `async_insert_wait` | no | `true` | Wait for async insert completion. |
 | `ttl` | no | | TTL expression for auto-created tables. |
 
+For MySQL `ADD COLUMN` with `ddl_policy: apply` and `source_dialect: mysql`, a
+column that permits NULL becomes a ClickHouse `Nullable(...)` column. Explicit
+`NOT NULL` and primary-key constraints keep the type non-nullable. Multiple or
+mixed alterations must be split into single-column statements. Existing target
+columns are not silently changed; a real NULL write to a non-nullable column
+still fails and follows the normal DLQ/checkpoint contract.
+
 `source_order` supports MySQL binlog file/position, `mysql_snapshot_cdc` handoff, PostgreSQL CDC LSN,
 Kafka partition/offset, and numeric MySQL batch cursors. It fails closed for missing/overflowed positions,
 text-only batch cursors, file/HTTP/Redis sources, PostgreSQL initial snapshots, and derived `window`

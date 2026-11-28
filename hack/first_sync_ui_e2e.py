@@ -36,6 +36,7 @@ class FirstSyncUI(FirstSync):
         self.browser_started = False
         self.sqlite_client = None
         self.sqlite_lock = None
+        self.clickhouse_network = None
         self.receipt.update(format="openetl-first-sync-ui/v1", phase=phase,
                             image=image, started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
@@ -467,13 +468,13 @@ class FirstSyncUI(FirstSync):
         self.target("DROP TABLE IF EXISTS dzh3136_go.does_not_exist")
         self.reconcile("missing_target_table_is_unavailable", verdict="missing_target_table", pipeline_id=missing_table_id)
         self.reconcile("before_read_outage_current_result", ui=True)
-        self.compose("stop", "clickhouse")
+        self.set_clickhouse_reachable(False)
         try:
             self.ui("read_outage_clears_previous_success_and_shows_error", "await page.getByTestId('integrity-run').click();\n"
                     "await page.getByTestId('integrity-error').waitFor();\n"
                     "if (await page.getByTestId('integrity-report').count()) throw new Error('old success shown during failed read');")
         finally:
-            self.compose("start", "clickhouse")
+            self.set_clickhouse_reachable(True)
         self.wait("ClickHouse returns after read outage", lambda: self.target("SELECT 1", check=False).returncode == 0)
         self.reconcile("after_read_outage_same_current_task_match", ui=True)
         self.browser("localstorage-set", "etl_lang", "zh")
@@ -487,6 +488,35 @@ class FirstSyncUI(FirstSync):
     def sqlite(self, statement):
         return self.command([self.cli, "exec", "--user", "1001", self.sqlite_client,
                              "sqlite3", "/app/data/etl.db", statement]).stdout.strip()
+
+    def set_clickhouse_reachable(self, reachable):
+        # Remove only this fixture's endpoint, keeping the database process and
+        # data alive. This models an actual connection outage without a broken
+        # 24.3 dependency restart or queued writes in a paused server.
+        container = self.project + "-clickhouse"
+        if not reachable:
+            if self.clickhouse_network is not None:
+                raise RuntimeError("ClickHouse fixture is already unreachable")
+            info = json.loads(self.command([self.cli, "inspect", container]).stdout)[0]
+            networks = info["NetworkSettings"]["Networks"]
+            if len(networks) != 1:
+                raise RuntimeError("refusing to disconnect an unowned or unexpected network")
+            expected = next(iter(networks))
+            if expected not in {self.project + "-default", self.project + "_default"}:
+                raise RuntimeError("refusing to disconnect an unowned or unexpected network")
+            endpoint = networks[expected]
+            aliases = list(dict.fromkeys((endpoint.get("Aliases") or []) + ["clickhouse", "quickstart-clickhouse", container]))
+            self.clickhouse_network = {"name": expected, "ip": endpoint["IPAddress"], "aliases": aliases}
+            self.command([self.cli, "network", "disconnect", expected, container])
+        else:
+            if self.clickhouse_network is None:
+                raise RuntimeError("ClickHouse fixture has no disconnected endpoint")
+            endpoint = self.clickhouse_network
+            args = [self.cli, "network", "connect", "--ip", endpoint["ip"]]
+            for alias in endpoint["aliases"]:
+                args += ["--alias", alias]
+            self.command(args + [endpoint["name"], container])
+            self.clickhouse_network = None
 
     def start_sqlite_client(self):
         self.sqlite_client = self.project + "-sqlite"
@@ -576,7 +606,7 @@ class FirstSyncUI(FirstSync):
         self.match_table(TARGET, "unselected_source_rows_never_reach_primary_target")
         baseline = self.http("GET", "dlq/" + self.pipeline_id + "?limit=1")[1]
         self.check("unselected_source_tables_create_no_primary_dlq", baseline.get("total_known") is True and baseline.get("total") == 0 and not baseline["items"])
-        self.compose("stop", "clickhouse")
+        self.set_clickhouse_reachable(False)
         values = ",".join("(" + str(key) + ",1," + str(key * 100) + ",'recovery-" + str(key) + "','2026-11-29 00:00:00')" for key in range(1001, 1021))
         self.source("INSERT INTO dzh3136_go.orders VALUES" + values)
         before = self.wait("20 durable DLQ rows", lambda: rows if len(rows := self.dlq_rows()) == 20 else None)
@@ -596,7 +626,7 @@ class FirstSyncUI(FirstSync):
         selector = "[data-recovery-id='" + event_id + "']"
         self.browser("goto", self.url + "/#/dlq?" + query)
         self.ui("fault_context_survives_reload", "await page.locator(" + json.dumps(selector) + ").waitFor();\nawait page.reload();\nawait page.locator(" + json.dumps(selector) + ").waitFor();")
-        self.compose("start", "clickhouse")
+        self.set_clickhouse_reachable(True)
         self.wait("repaired ClickHouse service", lambda: self.target("SELECT 1", check=False).returncode == 0)
         self.browser("goto", self.url + "/#/connections?" + query)
         self.ui("same_fault_connection_is_validated", "await page.locator('[data-context-connection=\"" + SINK + "\"]').waitFor();\n"
@@ -660,7 +690,7 @@ class FirstSyncUI(FirstSync):
         self.wait_checkpoint_position(crash_position, "stop_start_preserves_last_durable_source_position")
         checkpoint_before = self.checkpoint_position()
         self.sqlite("CREATE TRIGGER first_sync_dlq_failure BEFORE INSERT ON dead_letters BEGIN SELECT RAISE(FAIL,'controlled durable DLQ failure'); END;")
-        self.compose("stop", "clickhouse")
+        self.set_clickhouse_reachable(False)
         failed_position = self.insert_order(1301, "durable-dlq-failure")
         self.wait("failed record visible", lambda: self.pipeline_named(NAME)["stats"].get("records_failed", 0) > 0)
         self.wait("durable DLQ failure observed", lambda: any(self.pipeline_id in line and "DLQ write FAILED" in line
@@ -670,7 +700,7 @@ class FirstSyncUI(FirstSync):
                    before=checkpoint_before, after=checkpoint_after, failed_row=failed_position, remaining=len(remaining))
         self.command([self.cli, "kill", "--signal", "KILL", self.project + "-etl"])
         self.sqlite("DROP TRIGGER first_sync_dlq_failure")
-        self.compose("start", "clickhouse")
+        self.set_clickhouse_reachable(True)
         self.wait("ClickHouse restored for source replay", lambda: self.target("SELECT 1", check=False).returncode == 0)
         self.compose("start", "etl")
         self.wait_ready(NAME)
