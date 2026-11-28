@@ -26,7 +26,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| [IT-10](./IT-10-core-task-usability/spec.md) | 首条数据库同步成功闭环：接入、配置、确认结果、故障续传 | 唯一主任务 IT-10；T10.1–T10.4 | P4/IT-5/IT-8/P1既有契约；native MySQL/CH/完整app；研究单独保留 | `active`（Round 1/5；T10.1已交付，下一T10.2；1位实现者） |
+| [IT-10](./IT-10-core-task-usability/spec.md) | 首条数据库同步成功闭环：接入、配置、确认结果、故障续传 | 唯一主任务 IT-10；T10.1–T10.4 | P4/IT-5/IT-8/P1既有契约；native MySQL/CH/完整app；研究单独保留 | `active`（Round 2/5；T10.1/T10.2已交付，下一T10.3；1位实现者） |
 | [P1 技术修复](./P1-technical-closure-20261126/) | 用户授权的五项 P1 技术闭环 | EV-2、P5-H1、PR-0-C1、UI-E-R1、GA-C1 | 按依赖顺序；外部用户研究另行保留 | delivered（Round 5/5：五项技术验收闭合；23-case 候选、同字节晋升和完整 CI 聚合通过；见 [验收记录](./P1-technical-closure-20261126/tasks.md)） |
 | [IT-9](./IT-9-resource-metrics/) | 可信资源度量与预算控制 | EV-3.1–EV-3.4；唯一主任务 EV-3 | 固定归档／Python 首项可准备；真实引擎／原始镜像缺口按增量记录 | `delivered`（Round 5/5：v3/双引擎/体积灰度和 MySQL fixture 补验收关闭；run46032636182 全部36 jobs passed） |
 | [IT-1](./IT-1-verification-substrate/) | 验证基座与存量收口 | RA-4、RA-7、BUG-1/2/6、GAP-1/3/4、P4 follow-up | 无 | `complete` |

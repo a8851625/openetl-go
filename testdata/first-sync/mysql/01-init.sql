@@ -25,4 +25,5 @@ FROM numbers;
 -- for schema reads, the consistent snapshot and the binlog stream.
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'etl'@'%';
 GRANT SELECT, LOCK TABLES ON dzh3136_go.* TO 'etl'@'%';
-GRANT RELOAD, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'etl'@'%';
+-- The existing CDC preflight also checks schema discovery privileges.
+GRANT RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'etl'@'%';

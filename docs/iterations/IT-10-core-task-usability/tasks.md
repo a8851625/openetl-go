@@ -1,6 +1,6 @@
 # IT-10 领取任务与两周安排
 
-> 唯一主任务：IT-10；状态：`active`；Round: 1/5；T10.1 `delivered`，下一可领取T10.2。
+> 唯一主任务：IT-10；状态：`active`；Round: 2/5；T10.1/T10.2 `delivered`，下一T10.3。
 > 状态仅使用 `queued / active / blocked_external / delivered / deferred`，一次一个 active 增量。
 > 用户结果与必需验收见 [spec](./spec.md)，允许文件/设计/语义见 [plan](./plan.md)。
 
@@ -9,7 +9,7 @@
 | Round | 增量 | 一个用户可确认的结果 | 依赖/领取条件 | 状态 | 专注小时 | 证据落点 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1/5 | T10.1 接入并取得首批数据 | 按真实说明启动，已有订单进入目标，认证配置确实生效 | 实际100行/CRUD/key/凭据/restart与NULL回归均通过 | `delivered` | 8 h | `evidence/t10.1-first-run.md`、真实 API/data/镜像记录 |
-| 2/5 | T10.2 配置自己的库表 | 现有向导从实际连接/schema 生成可启动、可核验的 spec | T10.1 delivered；已记录具体向导阻碍 | `queued` | 8 h | `evidence/t10.2-config.md`、spec round-trip/UI/负向 |
+| 2/5 | T10.2 配置自己的库表 | 现有向导从实际连接/schema 生成可启动、可核验的 spec | 37项真实UI/API/data及Go/Frontend回归通过 | `delivered` | 8 h | `evidence/t10.2-config.md`、spec round-trip/UI/负向 |
 | 3/5 | T10.3 核验真实数据 | 当前可见目标行与源数据可比较，核验口径/范围清楚 | T10.2 delivered；无 Transform、可识别 PK；共同编码 probe | `queued` | 10 h | `evidence/t10.3-verification.md`、读侧 probe/100行/差异 |
 | 4/5 | T10.4 故障续传与交付 | 同一任务完成修复、dry-run/replay 与实际恢复核对 | T10.3 delivered；P1 recovery 与现有源序/DLQ 契约可复用 | `queued` | 6 h | `evidence/t10.4-recovery.md`、候选 first-sync/current CI |
 

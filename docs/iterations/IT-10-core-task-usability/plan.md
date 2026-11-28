@@ -1,6 +1,6 @@
 # IT-10 技术方案
 
-> 状态：T10.1 `delivered`，Round: 1/5；下一可领取T10.2。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
+> 状态：T10.1/T10.2 `delivered`，Round: 2/5；下一T10.3。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
 > 只扩展已有 spec、descriptor/preflight、详情/对账和 recovery；一位实现者顺序推进。
 
 默认投递保持 checkpointed at-least-once；读侧核验、模板和 UI 不能改变源位置、sink ack 或 durable DLQ 边界。
@@ -10,7 +10,7 @@
 | 增量 | 允许修改的现有路径/必要新增文件 | 用户结果 |
 | --- | --- | --- |
 | T10.1 | 中英文 quickstart/README 入门段、`docker-compose.quickstart.yml`、`pipes-quickstart/` 的首例及说明；自有合成 fixture/入门 smoke；`quickstart-env.sh` 与 Git/Docker 的凭据文件排除 | 干净环境实际跑出已有数据＋增量，认证说明有效 |
-| T10.2 | `web/src/pages/pipelines/first-task-wizard.tsx`、最近调用组件、`web/src/lib/api.ts`/`types.ts`、`web/src/i18n.ts`；必要的 `server/schema.go`、`connection_context.go`、`preflight.go` 及最近 tests | 真实连接/schema 到可启动 spec，无 JSON/YAML 必填障碍 |
+| T10.2 | `web/src/pages/pipelines/first-task-wizard.tsx`、必要spec/default helper、最近调用组件/tests、`web/src/lib/api.ts`/`types.ts`、`web/src/i18n.ts`；必要的 `server/schema.go`、`connection_context.go`、`preflight.go` 及最近 tests；`first_sync_ui_e2e.py`配置阶段 | 真实连接/schema 到可启动 spec，无 JSON/YAML 必填障碍 |
 | T10.3 | `server/reconcile.go`/`reconcile_test.go`；`PipelineDetailPage.tsx`、`pipeline-integrity.tsx`、API/types/routing 的最近 tests；只在实际缺字段时更新 API 文档 | 目标当前数据可核验，方法/范围可解释 |
 | T10.4 | 既有 recovery UI/helper 与最近契约 tests；新增 `hack/first_sync_ui_e2e.py`；`hack/release_candidate.py`/最近 tests、`.github/workflows/_candidate.yml`；本轮 docs/evidence | 同一保存 app 证明修复、续传和当前候选完整门禁 |
 
@@ -62,6 +62,15 @@ auto-create 从 `varchar`/首个非空样例生成 `String`，HTTP 写入将 NUL
 - 保持 source/sink 连接引用、完整 spec/default/高级字段与 YAML 往返；
   来源权限、目标旧表 engine/版本列、不可达的 remediation 留在对应字段/操作上下文。
 - Create 与 Start 分别按真实结果展示；参考路径仍走常规 validate/preflight/create/start，不能旁路。
+- A4实际预检要求demo的schema discovery grant：允许对`testdata/first-sync/mysql/01-init.sql`
+  加SHOW DATABASES以对齐既有preflight，仅用于自有fresh demo，不给真实源库自动授权。
+- A3实际HTTP回归确认validation会在返回spec中回显inline/解析后的catalog凭据。
+  允许仅修改`server.go`的`handleSpecValidate`线性/DAG响应与最近tests，复用现有maskSpecSecrets；
+  不改内部执行spec、存储或认证。成功/失败都脱敏，catalog凭据保存值保持。
+- A4 actual old-target probe确认nullable MySQL source到CH `String`仍preflight200。
+  允许在ClickHouse sink增加只读`ValidateSourceNullability`方法及近tests，并由preflight在
+  真实MySQL schema/无Transform路径调用。已有列不接受NULL即blocking field issue；有Transform时
+  由实际转换/写入契约验证，避免把合法coalesce/filter路径误判。没有自动ALTER或写侧语义变化。
 
 回滚：恢复模板/表单呈现；既有持久化 spec 和高级字段不变，不能为旧 UI 清理用户配置。
 测试覆盖正向、权限/主键/schema 负向、旧 spec round-trip、添加 Transform、已有 draft 和 start 失败。

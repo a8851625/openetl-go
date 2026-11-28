@@ -147,3 +147,26 @@ func TestClickHouseSourceSchemaConcurrentPublication(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestClickHouseDirectNullabilityPreflightUsesExistingTargetTypes(t *testing.T) {
+	for _, typ := range []string{"String", "Nullable(String)", "LowCardinality(Nullable(String))"} {
+		t.Run(typ, func(t *testing.T) {
+			s := &ClickHouseSink{database: "analytics", table: "orders", schemas: map[string][]clickhouseColumn{
+				"orders": {{Name: "id", Type: "Int64"}, {Name: "note", Type: typ}},
+			}}
+			schema := core.SchemaInfo{Columns: []core.ColumnInfo{{Name: "id", DataType: "bigint"}, {Name: "note", DataType: "varchar(100)", Nullable: true}}}
+			err := s.ValidateSourceNullability(t.Context(), schema)
+			if typ == "String" {
+				if err == nil || !strings.Contains(err.Error(), "cannot preserve source NULL") || !strings.Contains(err.Error(), "note") {
+					t.Fatalf("error = %v", err)
+				}
+			} else if err != nil {
+				t.Fatal(err)
+			}
+			schema.Columns[1].Nullable = false
+			if err := s.ValidateSourceNullability(t.Context(), schema); err != nil {
+				t.Fatalf("non-nullable source rejected: %v", err)
+			}
+		})
+	}
+}

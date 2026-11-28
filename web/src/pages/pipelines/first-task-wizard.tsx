@@ -35,6 +35,7 @@ import type {
   TFunc,
 } from '@/lib/types';
 import { ArrowLeft, ArrowRight, Check, GitBranch, Save } from 'lucide-react';
+import { connectionBehaviorConfig, isWizardSecretReference, mergeWizardSpec, scrubWizardSpec, snapshotTableConfig } from './wizard-spec';
 
 const WIZARD_DRAFT_KEY = 'etl_wizard_draft_v1';
 const WIZARD_SECRET_SENTINEL = '__secret_omitted__';
@@ -124,6 +125,7 @@ type ValidateResult = {
 };
 
 const WIZARD_TEMPLATES: WizardTemplate[] = [
+  { id: 'database-sync', title: 'database-sync', descKey: 'wizard.databaseSync', recommended: true, sourceTypes: ['mysql_snapshot_cdc', 'mysql_cdc', 'mysql_batch'], sinkTypes: ['clickhouse', 'mysql', 'postgresql', 'doris'], transforms: [], sample: { operation: 'INSERT', data: { id: 1, revision: 1, amount_cents: 100, note: 'order-1', updated_at: '2026-11-28T00:00:00Z' }, metadata: { source: 'wizard', table: 'orders' } } },
   {
     id: 'multi-table-sync',
     title: 'multi-table-sync',
@@ -153,7 +155,6 @@ const WIZARD_TEMPLATES: WizardTemplate[] = [
     sample: { operation: 'INSERT', data: { id: 1001, customer_id: 42, amount: 19.5 }, metadata: { source: 'wizard', table: 'orders' } },
     tableMapping: { rules: { orders: 'order_detail_wide' } },
   },
-  { id: 'database-sync', title: 'database-sync', descKey: 'wizard.databaseSync', sourceTypes: ['mysql_batch', 'mysql_cdc', 'mysql_snapshot_cdc'], sinkTypes: ['mysql', 'postgresql', 'clickhouse', 'doris'], transforms: [{ type: 'identity', config: {} }], sample: { operation: 'INSERT', data: { id: 1, name: 'Alice', updated_at: '2026-06-27T10:00:00Z' }, metadata: { source: 'wizard', table: 'customers' } } },
   { id: 'kafka-detail', title: 'kafka-detail', descKey: 'wizard.kafkaDetail', sourceTypes: ['kafka'], sinkTypes: ['clickhouse', 'mysql', 'postgresql'], transforms: [{ type: 'project', config: { fields: ['id', 'user_id', 'amount', 'dt'] } }, { type: 'deduplicate', config: { keys: ['id'] } }], sample: { operation: 'INSERT', data: { id: 1001, user_id: 42, amount: 19.5, dt: '20260627' }, metadata: { source: 'kafka', table: 'orders' } } },
   { id: 'debezium-cdc', title: 'debezium-cdc', descKey: 'wizard.debeziumCdc', sourceTypes: ['kafka'], sinkTypes: ['mysql', 'postgresql', 'clickhouse', 'doris'], transforms: [{ type: 'debezium_cdc', config: { skip_snapshot: true } }, { type: 'cdc_policy', config: { skip_delete: false, dangerous_ddl: 'reject' } }], sample: { operation: 'INSERT', data: { payload: { op: 'c', source: { db: 'app', table: 'orders' }, after: { id: 1, amount: 29.9 } } }, metadata: { source: 'debezium', table: 'orders' } } },
   { id: 'kafka-parser', title: 'kafka-parser', descKey: 'wizard.kafkaParser', sourceTypes: ['kafka'], sinkTypes: ['kafka', 'clickhouse', 'file_sink'], transforms: [{ type: 'flat_map', config: { script: 'return { { data = { id = record.data.id, value = record.data.value } } }' } }, { type: 'project', config: { fields: ['id', 'value'] } }], sample: { operation: 'INSERT', data: { id: 'raw-1', value: 7, payload: '010203' }, metadata: { source: 'kafka', table: 'raw' } } },
@@ -164,8 +165,9 @@ function defaultSourceConfig(type: string): Record<string, unknown> {
   switch (type) {
     case 'mysql_batch':
     case 'mysql_cdc':
-    case 'mysql_snapshot_cdc':
       return { host: 'host.docker.internal', port: 13306, user: '', password: '', database: '', table: 'customers', tables: ['customers'], pk_column: 'id', server_id: 12001 };
+    case 'mysql_snapshot_cdc':
+      return { host: '', port: 3306, user: '', password: '', database: '', table: '', tables: [], pk_columns: {}, server_id: 12001, consistent_snapshot_lock: true };
     case 'kafka':
       return { brokers: ['host.docker.internal:19092'], topic: 'orders', group_id: 'openetl-ui-wizard', format: 'json' };
     case 'http':
@@ -182,7 +184,7 @@ function defaultSinkConfig(type: string): Record<string, unknown> {
     case 'postgresql':
       return { host: 'host.docker.internal', port: type === 'mysql' ? 13306 : 15432, user: '', password: '', database: '', table: 'wizard_output', batch_mode: 'upsert', pk_columns: ['id'], auto_create: true };
     case 'clickhouse':
-      return { host: 'host.docker.internal', port: 9000, database: 'default', table: 'wizard_output', username: 'default', password: '', batch_mode: 'upsert', pk_columns: ['id'], auto_create: true };
+      return { host: '', port: 8123, protocol: 'http', database: '', table: 'orders_synced', user: 'default', password: '', pk_columns: [], auto_create: true, version_mode: 'source_order', version_column: '_version', delete_column: '_is_deleted' };
     case 'doris':
       return { host: 'host.docker.internal', port: 9030, http_port: 8030, user: 'root', database: '', table: 'wizard_output', batch_mode: 'upsert', pk_columns: ['id'], auto_create: true };
     case 'kafka':
@@ -319,6 +321,7 @@ export function FirstTaskWizard({
         parsed.sinkConfigText = strip(parsed.sinkConfigText);
         parsed.transformsText = strip(parsed.transformsText);
         parsed.yamlText = strip(parsed.yamlText);
+        if (parsed.specBase) parsed.specBase = JSON.parse(JSON.stringify(parsed.specBase).split(WIZARD_SECRET_SENTINEL).join(''));
       }
       return parsed;
     } catch {
@@ -346,9 +349,11 @@ export function FirstTaskWizard({
     const centeredLeft = rail.scrollLeft + (targetRect.left - railRect.left) - (rail.clientWidth - targetRect.width) / 2;
     rail.scrollTo({ left: Math.max(0, Math.min(maxScroll, centeredLeft)), behavior: 'auto' });
   }, []);
-  const [templateId, setTemplateId] = useState(restored?.templateId || 'multi-table-sync');
+  const [templateId, setTemplateId] = useState(restored?.templateId || 'database-sync');
   const template = WIZARD_TEMPLATES.find((tpl) => tpl.id === templateId) || WIZARD_TEMPLATES[0];
-  const [name, setName] = useState(restored?.name || 'ui-wizard-multi-table');
+  const [name, setName] = useState(restored?.name || 'mysql-orders-live');
+  const [specBase, setSpecBase] = useState<Record<string, unknown> | null>(restored?.specBase || null);
+  const [sinkKeysEdited, setSinkKeysEdited] = useState(restored?.sinkKeysEdited ?? Boolean(restored));
   const [sourceType, setSourceType] = useState(restored?.sourceType || template.sourceTypes[0]);
   const [sinkType, setSinkType] = useState(restored?.sinkType || template.sinkTypes[0]);
   const [sourceConfigText, setSourceConfigText] = useState(
@@ -396,6 +401,7 @@ export function FirstTaskWizard({
   const [sourceContext, setSourceContext] = useState<ConnectionContext | null>(null);
   // UI-B.4 (P1-8): selected database for introspection-driven table pickers.
   const [currentDatabase, setCurrentDatabase] = useState('');
+  const [sinkDatabase, setSinkDatabase] = useState('');
   const [sinkContext, setSinkContext] = useState<ConnectionContext | null>(null);
   const [batchSize, setBatchSize] = useState(restored?.batchSize ?? 100);
   const [checkpointIntervalSec, setCheckpointIntervalSec] = useState(
@@ -407,6 +413,7 @@ export function FirstTaskWizard({
   const [retryInitialMs, setRetryInitialMs] = useState(restored?.retryInitialMs ?? 100);
   const [retryMaxMs, setRetryMaxMs] = useState(restored?.retryMaxMs ?? 1000);
   const [backpressureBuffer, setBackpressureBuffer] = useState(restored?.backpressureBuffer ?? 100);
+  const [runtimeTouched, setRuntimeTouched] = useState(restored?.runtimeTouched ?? Boolean(restored));
   // UI-G.2: restart_policy roundtrip. Kept as JSON text exactly like other
   // config fields; empty = not configured (spec omits the key entirely, which
   // is equivalent to `never` on the server and changes no existing behavior).
@@ -457,6 +464,14 @@ export function FirstTaskWizard({
   const clearError = () => {
     setError('');
     setErrorDetails(null);
+  };
+
+  const editSinkConfigText = (text: string) => {
+    if (JSON.stringify(parseJSONObject(text).pk_columns) !== JSON.stringify(parseJSONObject(sinkConfigText).pk_columns)) {
+      setSinkKeysEdited(true);
+    }
+    setWizardTouched(true);
+    setSinkConfigText(text);
   };
 
   const visibleIssues = useMemo(() => {
@@ -522,13 +537,14 @@ export function FirstTaskWizard({
     return typeof cfg.table === 'string' && cfg.table.trim() !== '';
   }, [template.hideSinkTable, sinkConfigText]);  const tableMappingParse = tableMappingText.trim() === '' ? { ok: true } : jsonParseState(tableMappingText);
   const sampleParse = jsonParseState(sampleText);
+  const sampleRequired = sourceSupportsSampleSchemaHint(sourceType) || parseTransformList(transformsText).length > 0;
   const yamlParse = useMemo(() => {
     if (!yamlDirty) return { ok: true };
     const err = yamlParseError(yamlText);
     return err ? { ok: false, error: err } : { ok: true };
   }, [yamlDirty, yamlText]);
   const configBlocked =
-    !sourceConfigParse.ok || !sinkConfigParse.ok || !transformsParse.ok || !tableMappingParse.ok || !sampleParse.ok;
+    !sourceConfigParse.ok || !sinkConfigParse.ok || !transformsParse.ok || !tableMappingParse.ok || (sampleRequired && !sampleParse.ok);
   const wizardBlocked = configBlocked || (yamlDirty && !yamlParse.ok);
 
   const allSourceFields = (schema?.data?.sources?.[sourceType] || []) as PluginSchemaField[];
@@ -540,7 +556,9 @@ export function FirstTaskWizard({
   const transformConfigs = parseTransformList(transformsText);
   // Compact form: only essentials up front; full schema stays under "More options".
   const sourceEssentialFields = essentialFields(sourceFields, sourceConfig);
-  const sinkEssentialFields = essentialFields(sinkFields, sinkConfig);
+  const sinkEssentialFields = template.id === 'database-sync' && sinkType === 'clickhouse'
+    ? sinkFields.filter((field) => field.required || ['table', 'pk_columns', 'auto_create'].includes(field.name))
+    : essentialFields(sinkFields, sinkConfig);
   const sourceHiddenCount = Math.max(0, sourceFields.length - sourceEssentialFields.length);
   const sinkHiddenCount = Math.max(0, sinkFields.length - sinkEssentialFields.length);
   const sourceMissing = sourceConnection
@@ -668,8 +686,8 @@ export function FirstTaskWizard({
     if (rp && typeof rp === 'object' && !Array.isArray(rp) && Object.keys(rp).length > 0) {
       spec.restart_policy = rp;
     }
-    return spec;
-  }, [name, sourceType, sourceConfigText, sampleText, transformsText, sinkType, sinkConfigText, sourceConnection, sinkConnection, batchSize, checkpointIntervalSec, backpressureBuffer, retryMaxAttempts, retryInitialMs, retryMaxMs, dlqEnabled, template.id, template.sample, template.hideSinkTable, tableMappingText, restartPolicyText]);
+    return mergeWizardSpec(specBase, spec);
+  }, [name, sourceType, sourceConfigText, sampleText, transformsText, sinkType, sinkConfigText, sourceConnection, sinkConnection, batchSize, checkpointIntervalSec, backpressureBuffer, retryMaxAttempts, retryInitialMs, retryMaxMs, dlqEnabled, template.id, template.sample, template.hideSinkTable, tableMappingText, restartPolicyText, specBase]);
 
   useEffect(() => {
     refreshConnections();
@@ -720,7 +738,7 @@ export function FirstTaskWizard({
           .split('\n')
           .map((line) => {
             const m = line.match(/^\s*([A-Za-z0-9_]+):\s*(.+)$/);
-            if (m && secretFieldNames.has(m[1]) && !m[2].includes(WIZARD_SECRET_SENTINEL)) {
+            if (m && secretFieldNames.has(m[1]) && !m[2].includes(WIZARD_SECRET_SENTINEL) && !isWizardSecretReference(m[2].replace(/^['"]|['"]$/g, ''))) {
               scrubbed.push(m[1]);
               return line.replace(/^(\s*[A-Za-z0-9_]+:)\s*.+$/, `$1 ${WIZARD_SECRET_SENTINEL}`);
             }
@@ -736,7 +754,7 @@ export function FirstTaskWizard({
           if (node && typeof node === 'object') {
             const out: Record<string, unknown> = {};
             for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
-              if (secretFieldNames.has(k) && typeof v === 'string' && v !== '' && v !== WIZARD_SECRET_SENTINEL) {
+              if (secretFieldNames.has(k) && typeof v === 'string' && v !== '' && v !== WIZARD_SECRET_SENTINEL && !isWizardSecretReference(v)) {
                 scrubbed.push(k);
                 out[k] = WIZARD_SECRET_SENTINEL;
               } else {
@@ -762,6 +780,9 @@ export function FirstTaskWizard({
     const transformScrub = scrubSecrets(transformsText);
     const draft = {
       templateId,
+      specBase: scrubWizardSpec(specBase, secretFieldNames),
+      sinkKeysEdited,
+      runtimeTouched,
       name,
       sourceType,
       sinkType,
@@ -794,6 +815,9 @@ export function FirstTaskWizard({
     }
   }, [
     templateId,
+    specBase,
+    sinkKeysEdited,
+    runtimeTouched,
     name,
     sourceType,
     sinkType,
@@ -815,6 +839,7 @@ export function FirstTaskWizard({
     dlqEnabled,
     step,
     scrubSecrets,
+    secretFieldNames,
   ]);
 
   // UI-A.2: draft restore swaps sentinel values back to blanks so the user
@@ -857,6 +882,8 @@ export function FirstTaskWizard({
     const nextSource = nextTemplate.sourceTypes[0];
     const nextSink = nextTemplate.sinkTypes[0];
     setTemplateId(nextId);
+    setSpecBase(null);
+    setSinkKeysEdited(false);
     setSourceType(nextSource);
     setSinkType(nextSink);
     setSourceConfigText(prettyJSON(seedSourceConfig(nextSource)));
@@ -909,7 +936,6 @@ export function FirstTaskWizard({
 
   // UI-A.2 (P1-9): recommendations display only — they never overwrite values
   // the user has explicitly edited. Apply happens via the Apply button.
-  const [runtimeTouched, setRuntimeTouched] = useState(false);
   const [startDespiteWarnings, setStartDespiteWarnings] = useState(false);
 
   useEffect(() => {
@@ -928,9 +954,13 @@ export function FirstTaskWizard({
       if (data.connection?.type) setSourceType(data.connection.type);
       const introDb = data.introspection?.databases?.[0] || String((data.connection?.config as Record<string, unknown>)?.database || '');
       setCurrentDatabase(introDb || String(((data.introspection?.tables || [])[0]?.database) || ''));
-      setSourceConfigText(prettyJSON(seedBehaviorConfig('source', data.connection?.type || sourceType)));
+      setSourceConfigText((previous: string) => prettyJSON(connectionBehaviorConfig(
+        seedBehaviorConfig('source', data.connection?.type || sourceType),
+        data.connection?.type === sourceType ? parseJSONObject(previous) : {},
+        filterFieldsByScope((schema?.data?.sources?.[data.connection?.type || sourceType] || []) as PluginSchemaField[], 'connection').map((field) => field.name),
+      )));
       const firstSample = data.introspection?.sample?.[0];
-      if (firstSample) setSampleText(prettyJSON(firstSample));
+      if (firstSample && !restored && !wizardTouched) setSampleText(prettyJSON(firstSample));
       if (!runtimeTouched) {
         setBatchSize(recommendationNumber(data.recommendations, 'batch_size', batchSize));
         setCheckpointIntervalSec(recommendationNumber(data.recommendations, 'checkpoint_interval_sec', checkpointIntervalSec));
@@ -938,10 +968,15 @@ export function FirstTaskWizard({
       setSourceContext(data);
     } else {
       if (data.connection?.type) setSinkType(data.connection.type);
-      setSinkConfigText(prettyJSON(seedBehaviorConfig('sink', data.connection?.type || sinkType)));
+      setSinkDatabase(String((data.connection?.config as Record<string, unknown>)?.database || data.introspection?.databases?.[0] || ''));
+      setSinkConfigText((previous: string) => prettyJSON(connectionBehaviorConfig(
+        seedBehaviorConfig('sink', data.connection?.type || sinkType),
+        data.connection?.type === sinkType ? parseJSONObject(previous) : {},
+        filterFieldsByScope((schema?.data?.sinks?.[data.connection?.type || sinkType] || []) as PluginSchemaField[], 'connection').map((field) => field.name),
+      )));
       setSinkContext(data);
     }
-  }, [batchSize, checkpointIntervalSec, seedBehaviorConfig, sourceType, sinkType, runtimeTouched]);
+  }, [batchSize, checkpointIntervalSec, seedBehaviorConfig, sourceType, sinkType, runtimeTouched, schema?.data, restored, wizardTouched]);
 
   const selectSourceConnection = async (connName: string) => {
     setSourceConnection(connName);
@@ -965,6 +1000,34 @@ export function FirstTaskWizard({
     }
   };
 
+  // Reload metadata for an existing draft without re-seeding its edited spec.
+  useEffect(() => {
+    if (!restored) return;
+    let cancelled = false;
+    const load = async (target: 'source' | 'sink', connection: string) => {
+      if (!connection) return;
+      try {
+        const data = await api<ConnectionContext>(`/api/v2/connections/${encodeURIComponent(connection)}/context`);
+        if (cancelled) return;
+        if (target === 'source') {
+          setSourceContext(data);
+          setCurrentDatabase(String(parseJSONObject(restored.sourceConfigText || '{}').database || data.connection?.config?.database || data.introspection?.databases?.[0] || ''));
+        } else {
+          setSinkContext(data);
+          setSinkDatabase(String(parseJSONObject(restored.sinkConfigText || '{}').database || data.connection?.config?.database || data.introspection?.databases?.[0] || ''));
+        }
+      } catch (error) {
+        if (cancelled) return;
+        const context = { introspection: { ok: false, error: apiErrorSummary(error) } };
+        if (target === 'source') setSourceContext(context);
+        else setSinkContext(context);
+      }
+    };
+    void load('source', restored.sourceConnection || '');
+    void load('sink', restored.sinkConnection || '');
+    return () => { cancelled = true; };
+  }, [restored]);
+
   const validate = async (throwOnInvalid = false) => {
     setBusy('validate'); clearError(); setResult(null);
     let reported = false;
@@ -983,6 +1046,7 @@ export function FirstTaskWizard({
     }
     try {
       const spec = YAML.parse(yamlText);
+      if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('Pipeline YAML must be an object');
       const data = await api<ValidateResult>('/api/v2/specs/validate', {
         method: 'POST',
         body: JSON.stringify({ spec }),
@@ -1048,7 +1112,7 @@ export function FirstTaskWizard({
           await api(`/api/v2/pipelines/${encodeURIComponent(created.id || created.name || spec.name)}/start`, { method: 'POST' });
         } catch (e) {
           // UI-A.2 (P1-12): creation succeeded — report start failure separately.
-          onShowToast?.('error', `Pipeline created, but start failed: ${apiErrorSummary(e)}`);
+          onShowToast?.('error', `${t('wizard.createdStartFailed')}: ${apiErrorSummary(e)}`);
           clearDraft();
           onCreated(created.name || spec.name);
           return;
@@ -1068,21 +1132,30 @@ export function FirstTaskWizard({
   const syncFromYaml = () => {
     try {
       const spec = YAML.parse(yamlText);
+      if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('Pipeline YAML must be an object');
+      setSpecBase(spec);
+      setSinkKeysEdited(true);
+      setRuntimeTouched(true);
       setName(spec.name || name);
       if (spec.source?.type) {
         setSourceType(spec.source.type);
-        setSourceConnection(spec.source.connection || '');
-        if (!spec.source.connection) setSourceContext(null);
+        setSourceConnection(spec.source.connection_ref || spec.source.connection || '');
+        if (!spec.source.connection_ref && !spec.source.connection) setSourceContext(null);
         setSourceConfigText(prettyJSON(spec.source.config || {}));
       }
       if (spec.sink?.type) {
         setSinkType(spec.sink.type);
-        setSinkConnection(spec.sink.connection || '');
-        if (!spec.sink.connection) setSinkContext(null);
+        setSinkConnection(spec.sink.connection_ref || spec.sink.connection || '');
+        if (!spec.sink.connection_ref && !spec.sink.connection) setSinkContext(null);
         setSinkConfigText(prettyJSON(spec.sink.config || {}));
       }
       if (typeof spec.batch_size === 'number') setBatchSize(spec.batch_size);
       if (typeof spec.checkpoint_interval_sec === 'number') setCheckpointIntervalSec(spec.checkpoint_interval_sec);
+      if (typeof spec.backpressure_buffer === 'number') setBackpressureBuffer(spec.backpressure_buffer);
+      if (typeof spec.retry?.max_attempts === 'number') setRetryMaxAttempts(spec.retry.max_attempts);
+      if (typeof spec.retry?.initial_interval_ms === 'number') setRetryInitialMs(spec.retry.initial_interval_ms);
+      if (typeof spec.retry?.max_interval_ms === 'number') setRetryMaxMs(spec.retry.max_interval_ms);
+      setTableMappingText(spec.table_mapping ? prettyJSON(spec.table_mapping) : '');
       // UI-G.2: preserve restart_policy across the YAML→form→submit path.
       // An absent or null field clears the local draft (matching the YAML),
       // while any object is kept verbatim so values survive byte-for-byte.
@@ -1301,7 +1374,8 @@ export function FirstTaskWizard({
     const recCount = ctx.recommendations?.length || 0;
     const isSource = title === 'Source';
     const introDatabases = intro?.databases || [];
-    const introTables = tablesForDatabase(intro?.tables, currentDatabase);
+    const selectedDatabase = title === 'Source' ? currentDatabase : sinkDatabase;
+    const introTables = tablesForDatabase(intro?.tables, selectedDatabase);
     const introTopics = intro?.topics || [];
     const currentCfg = parseJSONText(isSource ? sourceConfigText : sinkConfigText, {}) as Record<string, unknown>;
     const supportsDbTable = isSource
@@ -1341,10 +1415,11 @@ export function FirstTaskWizard({
                 <select
                   data-testid={`${title.toLowerCase()}-intro-database`}
                   className={wizardSelectClass}
-                  value={currentDatabase}
+                  value={selectedDatabase}
                   onChange={(e) => {
                     const db = e.target.value;
-                    setCurrentDatabase(db);
+                    if (isSource) setCurrentDatabase(db);
+                    else setSinkDatabase(db);
                     applyPick(db ? { database: db } : {});
                   }}
                 >
@@ -1366,9 +1441,16 @@ export function FirstTaskWizard({
                 onChange={(e) => {
                   const tb = e.target.value;
                   const meta = introTables.find((x) => x.name === tb);
-                  const patch: Record<string, unknown> = { table: tb };
-                  if (isSource && meta?.primary_key?.length) patch.pk_columns = meta.primary_key;
-                  applyPick(patch);
+                  if (isSource && sourceType === 'mysql_snapshot_cdc' && !template.hideSinkTable) {
+                    applyPick(snapshotTableConfig(currentCfg, tb, meta?.primary_key || []));
+                    if (template.id === 'database-sync' && !sinkKeysEdited) {
+                      setSinkConfigText(mergeConfigText(sinkConfigText, { pk_columns: meta?.primary_key || [] }));
+                    }
+                  } else {
+                    const patch: Record<string, unknown> = { table: tb };
+                    if (isSource && sourceType === 'mysql_batch' && meta?.primary_key?.length === 1) patch.pk_column = meta.primary_key[0];
+                    applyPick(patch);
+                  }
                 }}
               >
                 <option value="">— {t('wizard.introPickTable')} —</option>
@@ -1430,6 +1512,9 @@ export function FirstTaskWizard({
             )}
           </div>
         ) : null}
+        {ok && isSource && selectedTableMeta && !(selectedTableMeta.primary_key?.length) && template.id === 'database-sync' && (
+          <div className="mt-2 text-amber-700" data-testid="wizard-source-no-primary-key">{t('wizard.noPrimaryKeyHint')}</div>
+        )}
         {ok && isSource && intro?.schema?.length && !selectedTableMeta ? (
           <div className="mt-2 flex flex-wrap gap-1" data-testid={`${title.toLowerCase()}-intro-schema`}>
             {intro.schema.slice(0, 12).map((col) => (
@@ -1758,6 +1843,9 @@ export function FirstTaskWizard({
                   </div>
                 ))}
               </div>
+              {template.id === 'database-sync' && (
+                <p className="mb-4 text-sm text-muted-foreground" data-testid="wizard-first-sync-hint">{t('wizard.firstSyncHint')}</p>
+              )}
               <div className="grid gap-3 sm:grid-cols-2">
                 {WIZARD_TEMPLATES.map((tpl) => (
                   <button
@@ -1772,7 +1860,7 @@ export function FirstTaskWizard({
                     onClick={() => requestTemplate(tpl.id)}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className="font-semibold">{tpl.title}</span>
+                      <span className="font-semibold">{tpl.id === 'database-sync' ? t('wizard.firstDatabaseSync') : tpl.title}</span>
                       {tpl.needsInputKeys && tpl.needsInputKeys.length > 0 && (
                         <span
                           data-testid={`wizard-template-needs-${tpl.id}`}
@@ -1911,6 +1999,7 @@ export function FirstTaskWizard({
                       setSinkContext(null);
                       setSinkMoreOpen(false);
                       setSinkConfigText(prettyJSON(seedSinkConfig(e.target.value)));
+                      setSinkKeysEdited(false);
                     }}
                   >
                     {template.sinkTypes.map((tp) => (
@@ -1995,13 +2084,21 @@ export function FirstTaskWizard({
                 </div>
               )}
               {renderConnectionContext('Sink', sinkContext)}
+              {template.id === 'database-sync' && sinkType === 'clickhouse' && (
+                <p className="mt-3 text-sm text-muted-foreground" data-testid="wizard-first-write-contract">
+                  {t('wizard.firstWriteContract')
+                    .replace('{mode}', String(sinkConfig.version_mode || '—'))
+                    .replace('{version}', String(sinkConfig.version_column || '—'))
+                    .replace('{deleted}', String(sinkConfig.delete_column || '—'))}
+                </p>
+              )}
               <div className="mt-3">
                 {renderConfigEditor(
                   'Sink essentials',
                   sinkFields,
                   sinkConfig,
                   sinkConfigText,
-                  setSinkConfigText,
+                  editSinkConfigText,
                   sinkJsonOpen,
                   setSinkJsonOpen,
                   'wizard-sink-config-form',
@@ -2025,6 +2122,11 @@ export function FirstTaskWizard({
             <div id="wizard-section-transform" className="ring-1 ring-primary/20 rounded-lg p-1">
               <h3 className="mb-1 text-lg font-semibold">{t('wizard.stepTransform')}</h3>
               <p className="mb-3 text-sm text-muted-foreground">{t('wizard.transformHint')}</p>
+              {template.id === 'database-sync' && (
+                <p className="mb-3 text-sm text-muted-foreground" data-testid="wizard-first-transform-scope">
+                  {t(transformConfigs.length ? 'wizard.transformVerificationScope' : 'wizard.directSyncTransformHint')}
+                </p>
+              )}
               {transformConfigs.length > 1 && selectedTransforms.size > 0 && (
                 <div data-testid="wizard-transform-batch-bar" className="mb-3 flex items-center gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs dark:border-amber-800 dark:bg-amber-950/30">
                   <span data-testid="wizard-transform-selected-count">

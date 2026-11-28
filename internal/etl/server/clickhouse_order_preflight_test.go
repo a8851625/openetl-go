@@ -159,6 +159,20 @@ func TestClickHouseDDLPreviewMatchesVersionMode(t *testing.T) {
 	}
 }
 
+func TestClickHouseDDLPreviewPreservesSourceNullability(t *testing.T) {
+	columns := []core.ColumnInfo{
+		{Name: "id", DataType: "bigint"},
+		{Name: "note", DataType: "varchar(100)", Nullable: true},
+	}
+	ddl := createClickHouseDDLPreview("warehouse.orders", columns, map[string]any{"pk_columns": []any{"id"}})
+	if !strings.Contains(ddl, "`note` Nullable(String)") || !strings.Contains(ddl, "`id` Int64") {
+		t.Fatalf("source nullability missing from target preview: %s", ddl)
+	}
+	if strings.Contains(ddl, "`id` Nullable(") || !strings.Contains(ddl, "`_version` UInt64") || !strings.Contains(ddl, "`_is_deleted` UInt8") {
+		t.Fatalf("key/version/tombstone preview changed: %s", ddl)
+	}
+}
+
 func TestClickHousePreflightRejectsInvalidVersionColumns(t *testing.T) {
 	tests := []struct {
 		name   string

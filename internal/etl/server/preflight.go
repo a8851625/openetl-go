@@ -3515,6 +3515,24 @@ func validatePreflightSchema(ctx context.Context, spec *pipeline.Spec, validator
 		})
 		result.FieldIssues = append(result.FieldIssues, parseSchemaFieldIssues(err.Error(), schema)...)
 		result.Passed = false
+		return
+	}
+	if len(spec.Transforms) == 0 && (spec.Source.Type == "mysql_snapshot_cdc" || spec.Source.Type == "mysql_cdc" || spec.Source.Type == "mysql_batch") {
+		if nullable, ok := validator.(interface {
+			ValidateSourceNullability(context.Context, core.SchemaInfo) error
+		}); ok {
+			if err := nullable.ValidateSourceNullability(ctx, schema); err != nil {
+				result.Issues = append(result.Issues, PreflightIssue{
+					Level: "error", Check: "source-nullability", Message: err.Error(),
+					Remediation: "make the target columns Nullable, or explicitly transform/filter source NULL values before starting; preflight does not alter existing tables",
+				})
+				result.FieldIssues = append(result.FieldIssues, PreflightFieldIssue{
+					Level: "error", Field: "sink.config.table", Check: "source-nullability", Message: err.Error(),
+					Remediation: "review the existing target schema and preserve nullable source values before starting",
+				})
+				result.Passed = false
+			}
+		}
 	}
 }
 
@@ -4378,7 +4396,11 @@ func createClickHouseDDLPreview(table string, columns []core.ColumnInfo, cfg map
 	fieldSet := map[string]bool{}
 	for _, col := range columns {
 		fieldSet[strings.ToLower(col.Name)] = true
-		defs = append(defs, fmt.Sprintf("%s %s", quoteQualifiedIdentifier(col.Name, "`", "`"), preflightDDLType("clickhouse", col.DataType)))
+		colType := preflightDDLType("clickhouse", col.DataType)
+		if col.Nullable && !strings.HasPrefix(colType, "Nullable(") && !strings.HasPrefix(colType, "Array(") && !strings.HasPrefix(colType, "Map(") && !strings.HasPrefix(colType, "Tuple(") {
+			colType = "Nullable(" + colType + ")"
+		}
+		defs = append(defs, fmt.Sprintf("%s %s", quoteQualifiedIdentifier(col.Name, "`", "`"), colType))
 	}
 	if versionMode != "append" {
 		if !fieldSet[strings.ToLower(versionCol)] {

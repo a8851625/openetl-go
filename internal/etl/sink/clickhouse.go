@@ -415,6 +415,37 @@ func (s *ClickHouseSink) ValidateSchema(ctx context.Context, schema core.SchemaI
 	})
 }
 
+// ValidateSourceNullability is a read-only direct-sync preflight check. The
+// caller only uses it for database-described output with no transforms; a
+// transform may intentionally replace/filter NULL before the sink sees it.
+func (s *ClickHouseSink) ValidateSourceNullability(ctx context.Context, schema core.SchemaInfo) error {
+	if s.table == "" || len(schema.Columns) == 0 {
+		return nil
+	}
+	columns, err := s.columns(ctx, s.table)
+	if err != nil {
+		return err
+	}
+	target := make(map[string]clickhouseColumn, len(columns))
+	for _, column := range columns {
+		if !column.IsMaterialized {
+			target[strings.ToLower(column.Name)] = column
+		}
+	}
+	var incompatible []string
+	for _, sourceColumn := range schema.Columns {
+		column, exists := target[strings.ToLower(sourceColumn.Name)]
+		if exists && sourceColumn.Nullable && !clickHouseNullableType(column.Type) {
+			incompatible = append(incompatible, sourceColumn.Name+" ("+column.Type+")")
+		}
+	}
+	if len(incompatible) == 0 {
+		return nil
+	}
+	sort.Strings(incompatible)
+	return fmt.Errorf("clickhouse %s.%s cannot preserve source NULL in columns [%s]; use Nullable target types or explicitly transform/filter those NULL values", s.database, s.table, strings.Join(incompatible, ", "))
+}
+
 // ValidateTargetContract checks a configured static target before a source is
 // opened. Dynamic table/template targets are checked on their first write.
 func (s *ClickHouseSink) ValidateTargetContract(ctx context.Context) error {

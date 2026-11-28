@@ -1311,7 +1311,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 		}
 		issues := dagPipelineIssues(&dagSpec)
 		if hasBlockingPipelineIssues(issues) {
-			writePipelineIssues(w, http.StatusBadRequest, "validation", dagValidationSummary(issues), issues, map[string]any{"spec": dagSpec})
+			writePipelineIssues(w, http.StatusBadRequest, "validation", dagValidationSummary(issues), issues, map[string]any{"spec": maskDAGSpecSecrets(&dagSpec)})
 			return
 		}
 		s.mu.RLock()
@@ -1323,7 +1323,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 		}
 		warnings = append(warnings, tapUnimplementedConfigWarningsForDAG(&dagSpec)...)
 
-		json.NewEncoder(w).Encode(map[string]any{"valid": true, "warnings": warnings, "issues": issues, "spec": dagSpec})
+		json.NewEncoder(w).Encode(map[string]any{"valid": true, "warnings": warnings, "issues": issues, "spec": maskDAGSpecSecrets(&dagSpec)})
 		return
 	}
 
@@ -1346,7 +1346,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 	}
 	issues := linearPipelineIssues(&spec)
 	if hasBlockingPipelineIssues(issues) {
-		writePipelineIssues(w, http.StatusBadRequest, "validation", "pipeline validation failed", issues, map[string]any{"spec": spec})
+		writePipelineIssues(w, http.StatusBadRequest, "validation", "pipeline validation failed", issues, map[string]any{"spec": maskSpecSecrets(&spec)})
 		return
 	}
 	s.mu.RLock()
@@ -1393,7 +1393,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 			"preflight_valid":    false,
 			"warnings":           warnings,
 			"preflight_warnings": warnings,
-			"spec":               spec,
+			"spec":               maskSpecSecrets(&spec),
 			"preflight":          preflightResult,
 		})
 		return
@@ -1402,7 +1402,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 	// opted-in pipelines (schema_contract: enforce). Capture failures degrade
 	// to guidance, never to a failed validation.
 	s.captureSchemaContract(r.Context(), &spec, preflightResult, &warnings)
-	json.NewEncoder(w).Encode(map[string]any{"valid": true, "warnings": warnings, "issues": preflightIssues, "spec": spec, "preflight": preflightResult})
+	json.NewEncoder(w).Encode(map[string]any{"valid": true, "warnings": warnings, "issues": preflightIssues, "spec": maskSpecSecrets(&spec), "preflight": preflightResult})
 }
 
 func validateDAGRuntimeStateRequirements(spec *orchestrator.PipelineSpec) []string {
