@@ -27,6 +27,8 @@ import uuid
 
 import yaml
 
+from release_candidate import image_archive_config
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = "quickstart-orders-live"
@@ -185,6 +187,22 @@ class FirstSync:
         self.stack_file.write_text(yaml.safe_dump(literal_model(self.model), sort_keys=False))
         self.stack_file.chmod(0o600)
 
+    def capture_image_identity(self):
+        # Docker 29 may inspect an OCI index ID. The saved configuration binds
+        # all application filesystem layers independently of that provider ID.
+        engine_id = self.command(
+            [self.cli, "image", "inspect", "--format", "{{.Id}}", self.image]).stdout.strip()
+        archive = self.private / "complete-app-image.tar"
+        args = [self.cli, "save", "-o", str(archive)]
+        if Path(self.cli).name == "podman":
+            args += ["--format", "docker-archive"]
+        try:
+            self.command([*args, self.image])
+            config = image_archive_config(archive)
+        finally:
+            archive.unlink(missing_ok=True)
+        self.receipt.update(image_id=engine_id, image_config_digest=config["id"])
+
     def prepare(self):
         resolved = self.command([
             self.cli, "compose", "--env-file", str(self.env_file), "-p", self.project,
@@ -236,8 +254,7 @@ class FirstSync:
             network["name"] = self.project + "-" + name
             assert not network.get("external")
         self.save_model()
-        self.receipt["image_config_digest"] = self.command(
-            [self.cli, "image", "inspect", "--format", "{{.Id}}", self.image]).stdout.strip()
+        self.capture_image_identity()
         self.receipt["compose_sha256"] = hashlib.sha256(
             (ROOT / "docker-compose.quickstart.yml").read_bytes()).hexdigest()
         self.receipt["spec_sha256"] = hashlib.sha256(
@@ -256,7 +273,7 @@ class FirstSync:
         checksum = hashlib.sha256(actual.read_bytes()).hexdigest()
         running = self.command([self.cli, "exec", self.project + "-etl", "sha256sum", "/proc/1/exe"]).stdout.split()[0]
         expected = self.env.get("E2E_EXPECTED_BINARY_SHA256", checksum)
-        self.receipt.update(executable_path=binary_path, executable_sha256=checksum, image_id=self.receipt["image_config_digest"])
+        self.receipt.update(executable_path=binary_path, executable_sha256=checksum)
         self.check("running_process_matches_preserved_complete_app", checksum == running == expected)
 
     def api(self, path, token="valid"):

@@ -425,11 +425,12 @@ def verify_first_sync_probe(folder, data):
     core_path = folder / "core/result.json"
     core = json.loads(core_path.read_text())
     for value, required, key in ((probe, FIRST_SYNC_CHECKS, "result"), (core, FIRST_SYNC_CORE_CHECKS, "passed")):
+        digest(value.get("image_id", ""))  # Retain the actual execution provider ID.
         checks = value.get("checks", [])
         names = {check.get("name") for check in checks}
         if value.get("result") != "passed" or value.get("cleanup_passed") is not True \
                 or not set(required).issubset(names) or any(check.get(key) != ("passed" if key == "result" else True) for check in checks) \
-                or digest(value.get("image_id", "")) != digest(data["image"]["id"]) \
+                or digest(value.get("image_config_digest", "")) != digest(data["image"]["id"]) \
                 or value.get("executable_sha256") != data["image"]["binary_sha256"]:
             raise ValueError("first-sync evidence does not cover the complete preserved app")
     if probe.get("phase") != "all" or probe.get("core_smoke_sha256") != sha(core_path):

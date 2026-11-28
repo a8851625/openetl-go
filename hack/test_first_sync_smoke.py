@@ -1,6 +1,8 @@
 """Credential installation and first-sync comparison regression checks."""
 import base64
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ import subprocess
 import shutil
 import sqlite3
 import tempfile
+import tarfile
 import unittest
 
 from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position, normalize_compose_commands
@@ -52,6 +55,35 @@ class QuickstartCredentialsTest(unittest.TestCase):
 
 
 class FirstSyncComparisonTest(unittest.TestCase):
+    def test_image_configuration_is_read_from_saved_bytes_using_the_requested_provider(self):
+        config = json.dumps({"architecture": "amd64", "config": {}, "rootfs": {"diff_ids": ["sha256:" + "a" * 64]}}).encode()
+        expected = "sha256:" + hashlib.sha256(config).hexdigest()
+        engine_id = "sha256:" + "b" * 64
+        for provider in ("docker", "podman"):
+            with self.subTest(provider=provider), tempfile.TemporaryDirectory() as directory:
+                test = FirstSync.__new__(FirstSync)
+                test.cli, test.image, test.private, test.receipt = provider, "owned-app", Path(directory), {}
+                calls = []
+                def command(args):
+                    calls.append(args)
+                    if args[1] == "save":
+                        destination = args[args.index("-o") + 1]
+                        with tarfile.open(destination, "w") as archive:
+                            for name, body in (("config.json", config), ("manifest.json", b'[{"Config":"config.json","Layers":[]}]')):
+                                info = tarfile.TarInfo(name)
+                                info.size = len(body)
+                                archive.addfile(info, io.BytesIO(body))
+                        return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+                    return subprocess.CompletedProcess(args, 0, stdout=engine_id + "\n", stderr="")
+                test.command = command
+                test.capture_image_identity()
+                self.assertEqual(test.receipt["image_id"], engine_id)
+                self.assertEqual(test.receipt["image_config_digest"], expected)
+                self.assertNotEqual(engine_id, expected)
+                self.assertTrue(all(call[0] == provider for call in calls))
+                self.assertEqual("--format" in calls[-1], provider == "podman")
+                self.assertFalse((Path(directory) / "complete-app-image.tar").exists())
+
     def test_compose_config_escapes_execute_same_container_commands(self):
         docker = {"services": {"db": {"healthcheck": {"test": ["CMD-SHELL", 'test "$$(cat /proc/1/comm)" = server && echo "$$DB_PASSWORD"']}, "command": 'echo "$$$$"', "environment": {"PASSWORD": "literal$$value"}}}}
         podman = {"services": {"db": {"healthcheck": {"test": ["CMD-SHELL", 'test "$(cat /proc/1/comm)" = server && echo "$DB_PASSWORD"']}, "command": 'echo "$$"', "environment": {"PASSWORD": "literal$$value"}}}}

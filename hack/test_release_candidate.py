@@ -83,10 +83,12 @@ class CandidateGateTest(unittest.TestCase):
                 (folder / "probe/result.json").write_text("{}")
                 if name == "first-sync":
                     (folder / "probe/core").mkdir()
-                    core = {"result": "passed", "cleanup_passed": True, "image_id": self.data["image"]["id"],
+                    core = {"result": "passed", "cleanup_passed": True, "image_id": self.data["image"]["engine_id"],
+                            "image_config_digest": self.data["image"]["id"],
                             "executable_sha256": selected["sha256"], "checks": [{"name": n, "passed": True} for n in rc.FIRST_SYNC_CORE_CHECKS]}
                     rc.save(folder / "probe/core/result.json", core)
-                    probe = {"result": "passed", "phase": "all", "cleanup_passed": True, "image_id": self.data["image"]["id"],
+                    probe = {"result": "passed", "phase": "all", "cleanup_passed": True, "image_id": self.data["image"]["engine_id"],
+                             "image_config_digest": self.data["image"]["id"],
                              "executable_sha256": selected["sha256"], "core_smoke_sha256": rc.sha(folder / "probe/core/result.json"),
                              "checks": [{"name": n, "result": "passed"} for n in rc.FIRST_SYNC_CHECKS]}
                     rc.save(folder / "probe/result.json", probe)
@@ -231,6 +233,27 @@ class CandidateGateTest(unittest.TestCase):
         rc.save(path, probe)
         with self.assertRaisesRegex(ValueError, "preserved app"):
             rc.verify_first_sync_probe(folder, self.data)
+
+    def test_first_sync_requires_saved_configuration_with_a_distinct_provider_index(self):
+        folder = rc.case_dir(self.base, "first-sync")
+        parent_path, core_path = folder / "probe/result.json", folder / "probe/core/result.json"
+        parent, core = json.loads(parent_path.read_text()), json.loads(core_path.read_text())
+        self.assertNotEqual(parent["image_id"], parent["image_config_digest"])
+        rc.verify_first_sync_probe(folder, self.data)
+        for target in ("parent", "core"):
+            for configuration in (None, self.data["image"]["engine_id"], "sha256:" + "0" * 64):
+                with self.subTest(target=target, configuration=configuration):
+                    next_parent, next_core = copy.deepcopy(parent), copy.deepcopy(core)
+                    changed = next_parent if target == "parent" else next_core
+                    if configuration is None:
+                        changed.pop("image_config_digest")
+                    else:
+                        changed["image_config_digest"] = configuration
+                    rc.save(core_path, next_core)
+                    next_parent["core_smoke_sha256"] = rc.sha(core_path)
+                    rc.save(parent_path, next_parent)
+                    with self.assertRaises(ValueError):
+                        rc.verify_first_sync_probe(folder, self.data)
 
 if __name__ == "__main__":
     unittest.main()

@@ -164,6 +164,14 @@ first-sync仍在CH初始health失败。实际Docker Compose5.8.1与Podman Compos
 本地r11用实际Docker Compose5.8.1驱动native Podman，通过完整108+17 checks、两侧cleanup与原guard；
 这不是Docker engine认证。夹具变更须新保存候选及全部mandatory cases复验，不能复用失败CI2称certified。
 
+第三轮CI `46188151993` 的source/三storage/frontend/race/资源及全部旧candidate cases通过；
+新first-sync的完整app实际108+17 checks/exit0/cleanup通过，但最终guard把Docker29的OCI index ID
+与保存configuration SHA256直接比较而失败。仅允许在现有`first_sync_smoke.py`中按任务指定CLI
+保存镜像、复用`release_candidate.image_archive_config`取得实际configuration摘要；实际provider ID单独保留。
+`verify_first_sync_probe`比较该保存配置摘要和实际executable；缺/错摘要、partial/缺checks仍拒绝。
+最近tests必须覆盖provider index与config不同，以及parent/core缺失或错误配置摘要；不把失败CI3改写成认证。
+此为同一T10.4/A9候选身份前置，Round4/5；修正后重新构建并执行全部mandatory cases。
+
 新增 first-sync 场景采用既有候选 UI runner 的 `--cli/--image/--out` 约定，
 在 `_candidate.yml` 的浏览器矩阵与 `release_candidate.py` 的必需 case 集合中同步登记；
 缺该 case、错误镜像/可执行文件、skip 或失败均阻止 certified/Delivery。
