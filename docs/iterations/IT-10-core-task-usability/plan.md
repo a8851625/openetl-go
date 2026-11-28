@@ -155,6 +155,15 @@ DLQ 保存失败后坐标须仍是前一条已确认记录，解除故障并重�
 必要故障使用同一自有网络的不可达/恢复，避免额外任务或不稳定的依赖进程重启；实际目标/源位置/20条DLQ验收保持。
 两个补验收均归T10.4/A9，仍为Round4/5；不是新roadmap项，不升级maturity，不改变发布/merge边界。
 
+第二轮CI `46185648532` 的source/三storage/frontend/race及全部旧candidate cases通过，
+first-sync仍在CH初始health失败。实际Docker Compose5.8.1与Podman Compose1.6.0复现确认：
+前者的`config`保留command/entrypoint/healthcheck中的`$$`，后者已解码成`$`；
+隔离夹具随后统一转义，导致Docker侧执行了重复转义的健康检查。
+仅允许在现有`first_sync_smoke.py`/最近tests中按实际provider解码上述命令字段后再渲染；
+已解析environment值不改，未知provider明确失败。失败时采集脱敏health/CH error log，仍执行原cleanup。
+本地r11用实际Docker Compose5.8.1驱动native Podman，通过完整108+17 checks、两侧cleanup与原guard；
+这不是Docker engine认证。夹具变更须新保存候选及全部mandatory cases复验，不能复用失败CI2称certified。
+
 新增 first-sync 场景采用既有候选 UI runner 的 `--cli/--image/--out` 约定，
 在 `_candidate.yml` 的浏览器矩阵与 `release_candidate.py` 的必需 case 集合中同步登记；
 缺该 case、错误镜像/可执行文件、skip 或失败均阻止 certified/Delivery。

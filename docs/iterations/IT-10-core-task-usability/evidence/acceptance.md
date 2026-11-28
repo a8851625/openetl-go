@@ -13,9 +13,9 @@
 | A4 安全预检/实际创建启动 | ui-r7：无PK/NULL/旧engine/缺列/权限400、不可达200 warning；创建与start failed分开；HTTP/secret/race | pass | 不改变at-least-once或升级maturity |
 | A5 同一对象的核验入口 | [T10.3](./t10.3-verification.md)、UI r3：同一ID创建/直达/刷新/返回；未核验/unknown、失败清除旧结果 | pass | 最终同一候选复验归A9 |
 | A6 当前状态与可比摘要/范围 | UI r3 73/73、实际SQL probe 8行：100/100 CRUD/reset/native，同方法/编码；真实key1内容差异/key3缺行；缺表/列/读失败/JSON unsupported与count-only | pass | 支持范围明确；最终候选复验归A9 |
-| A7 同一故障修复/replay | [T10.4](./t10.4-recovery.md)、r10：20条确切orders主键/稳定fault，dry-run不写不删；19完成/1保留再补1，UI/API/metric/剩余一致 | pass | 最终保存候选复验归A9 |
-| A8 crash/restart/reset不丢数据 | r10完整app/core 108+17 checks，source坐标16862→17206→17556；两次SIGKILL、DLQ INSERT失败不越过失败行、最终123/123；native schema drift/reset/replay 83.09s补回归 | pass | 最终保存候选复验归A9 |
-| A9 当前候选与全量门禁 | 本地guard/14项拒绝通过；首轮CI46182264802失败，source/三storage/frontend/race/资源pass；启动/NULL补修复本地通过 | fail（首轮CI） | 新first-sync＋全部旧cases、fresh路径证据、最终Delivery/strict待补齐 |
+| A7 同一故障修复/replay | [T10.4](./t10.4-recovery.md)、r10/r11：20条确切orders主键/稳定fault，dry-run不写不删；19完成/1保留再补1，UI/API/metric/剩余一致 | pass | 最终保存候选复验归A9 |
+| A8 crash/restart/reset不丢数据 | r11完整app/core 108+17 checks，source坐标16861→17205→17555；两次SIGKILL、DLQ INSERT失败不越过失败行、最终123/123；native schema drift/reset/replay 83.09s补回归 | pass | 最终保存候选复验归A9 |
+| A9 当前候选与全量门禁 | 本地完整guard/14项拒绝通过；CI46182264802和46185648532失败；CI2 source/三storage/frontend/race/资源及全部旧candidate cases pass；Compose命令转义补修复r11通过 | fail（CI1/CI2） | 新保存候选first-sync＋全部旧cases、fresh路径证据、最终Delivery/strict待补齐 |
 
 ## 每次运行记录
 

@@ -88,6 +88,28 @@ def literal_model(value):
     return value
 
 
+def normalize_compose_commands(model, provider):
+    """Decode retained Compose escapes before the isolated model is rendered."""
+    docker_compose = "docker compose version" in provider.lower()
+    if not docker_compose and "podman-compose version" not in provider.lower():
+        raise RuntimeError("unknown Compose config dollar-escaping contract")
+    if not docker_compose:
+        return model
+    def decode(value):
+        if isinstance(value, str):
+            return value.replace("$$", "$")
+        if isinstance(value, list):
+            return [decode(item) for item in value]
+        return value
+    for service in model["services"].values():
+        for key in ("command", "entrypoint"):
+            if key in service:
+                service[key] = decode(service[key])
+        if "healthcheck" in service and "test" in service["healthcheck"]:
+            service["healthcheck"]["test"] = decode(service["healthcheck"]["test"])
+    return model
+
+
 def absolute_bind(volume):
     """Preserve the original Compose directory when isolating its resolved model."""
     if isinstance(volume, dict):
@@ -168,6 +190,9 @@ class FirstSync:
             self.cli, "compose", "--env-file", str(self.env_file), "-p", self.project,
             "-f", str(ROOT / "docker-compose.quickstart.yml"), "config"])
         self.model = yaml.safe_load(resolved.stdout)
+        provider = self.command([self.cli, "compose", "version"]).stdout
+        self.model = normalize_compose_commands(self.model, provider)
+        self.receipt["compose_provider"] = self.safe(provider.strip())
         assert set(self.model["services"]) == {"mysql", "clickhouse", "etl"}
         app = self.model["services"]["etl"]
         assert app["environment"]["ETL_API_TOKEN"] == self.token
@@ -453,6 +478,18 @@ class FirstSync:
                 except Exception as error:
                     self.receipt["log_collection_error"] = self.safe(error)
                     self.receipt["result"] = "failed"
+            if self.receipt.get("result") != "passed":
+                for name in ("mysql", "clickhouse"):
+                    try:
+                        health = self.command([self.cli, "inspect", "--format", "{{json .State.Health}}", self.project + "-" + name], check=False)
+                        (self.out / (name + "-health.json")).write_text(self.safe(health.stdout + health.stderr))
+                    except Exception as error:
+                        self.receipt[name + "_health_collection_error"] = self.safe(error)
+                try:
+                    errors = self.command([self.cli, "exec", self.project + "-clickhouse", "tail", "-n", "80", "/var/log/clickhouse-server/clickhouse-server.err.log"], check=False)
+                    (self.out / "clickhouse-errors.log").write_text(self.safe(errors.stdout + errors.stderr))
+                except Exception as error:
+                    self.receipt["clickhouse_error_collection_failed"] = self.safe(error)
             try:
                 cleanup = self.compose("down", "-v", "--remove-orphans", check=False)
                 self.receipt["cleanup_passed"] = cleanup.returncode == 0

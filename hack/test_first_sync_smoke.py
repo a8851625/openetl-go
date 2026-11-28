@@ -12,7 +12,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position
+from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position, normalize_compose_commands
 
 
 class QuickstartCredentialsTest(unittest.TestCase):
@@ -52,6 +52,19 @@ class QuickstartCredentialsTest(unittest.TestCase):
 
 
 class FirstSyncComparisonTest(unittest.TestCase):
+    def test_compose_config_escapes_execute_same_container_commands(self):
+        docker = {"services": {"db": {"healthcheck": {"test": ["CMD-SHELL", 'test "$$(cat /proc/1/comm)" = server && echo "$$DB_PASSWORD"']}, "command": 'echo "$$$$"', "environment": {"PASSWORD": "literal$$value"}}}}
+        podman = {"services": {"db": {"healthcheck": {"test": ["CMD-SHELL", 'test "$(cat /proc/1/comm)" = server && echo "$DB_PASSWORD"']}, "command": 'echo "$$"', "environment": {"PASSWORD": "literal$$value"}}}}
+        self.assertEqual(normalize_compose_commands(docker, "Docker Compose version v5.8.1"), normalize_compose_commands(podman, "podman-compose version 1.6.0"))
+        rendered = literal_model(docker)
+        self.assertIn('"$$(cat', rendered['services']['db']['healthcheck']['test'][1])
+        self.assertNotIn('"$$$$(cat', rendered['services']['db']['healthcheck']['test'][1])
+        self.assertEqual(rendered['services']['db']['environment']['PASSWORD'], "literal$$$$value")
+
+    def test_unknown_compose_escaping_contract_cannot_guess_config(self):
+        with self.assertRaises(RuntimeError):
+            normalize_compose_commands({"services": {}}, "unidentified provider")
+
     def test_checkpoint_metadata_refresh_cannot_look_like_source_progress(self):
         position = {"phase": "cdc", "file": "mysql-bin.000003", "pos": 120}
         before = {"timestamp": "old", "generation": 2, "position": {"version": 1, "source": position, "sink_commit": {"at": "old"}}}
