@@ -69,6 +69,12 @@ type DLQFilter struct {
 	Ascending bool
 }
 
+// FilteredDLQCounter reports the complete matching scope independent of a
+// listing page. Older/custom stores may omit it; callers must report unknown.
+type FilteredDLQCounter interface {
+	CountDeadLettersFiltered(ctx context.Context, filter DLQFilter) (int64, error)
+}
+
 // AuditEntry is the storage-layer representation of an audit log entry.
 type AuditEntry struct {
 	ID        int64     `json:"id"`

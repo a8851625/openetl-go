@@ -5,7 +5,8 @@ import { Input } from '@/components/ui/input';
 import { EmptyState, ErrorBox } from '@/components/shared/empty-state';
 import { StatusDot, ToneBadge } from '@/components/shared/status-badge';
 import { ConfirmDialog } from '@/components/shared/confirm-dialog';
-import { api, normalizePipelines, pipelineKey, pipelineRef, useApi } from '@/lib/api';
+import { api, apiErrorPayload, apiErrorSummary, normalizePipelines, pipelineKey, pipelineRef, useApi } from '@/lib/api';
+import { dlqReplayOutcome, type DLQReplayOutcome } from '@/lib/dlq-replay-result';
 import { pipelineDLQBacklog, replayBlockedReason } from '@/lib/dlq';
 import { fmtTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -165,15 +166,11 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   const [pipeFilter, setPipeFilter] = useState('');
   const [showBacklogOnly, setShowBacklogOnly] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [lastReplayResult, setLastReplayResult] = useState<{
+  const [lastReplayRecord, setLastReplayResult] = useState<(DLQReplayOutcome & {
     label: string;
-    replayed: number;
-    remaining: number;
-    failed?: number;
-    dryRun?: boolean;
-    blocked?: number;
+    scope: string;
     blockedReasons?: string[];
-  } | null>(null);
+  }) | null>(null);
   const [expandedAgg, setExpandedAgg] = useState<Record<string, boolean>>({});
   const [showConfirm, setShowConfirm] = useState(false);
   const [dryRunOnly, setDryRunOnly] = useState(false);
@@ -189,6 +186,8 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   if (context?.connectionName) queryParams.set('connection_name', context.connectionName);
   const query = queryParams.toString();
   const selectedRef = pipelineRef(selected);
+  const resultScope = JSON.stringify([selectedRef, appliedFilter, errorClass, context?.recoveryId, context?.rowId, context?.nodeId, context?.connectionName]);
+  const lastReplayResult = lastReplayRecord?.scope === resultScope ? lastReplayRecord : null;
   const dlq = useApi<{ items: DLQItem[] }>(
     selected ? `/api/v2/dlq/${selectedRef}?${query}` : '/api/v2/dlq/_missing',
     refreshKey + parentRefreshKey, Boolean(selected),
@@ -252,11 +251,29 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
     (selected as any)?.spec?.sink?.config?.batch_mode ||
     'unknown';
 
-  const replayResultToast = (label: string, result: { replayed?: number }) => {
-    const replayed = Number(result.replayed) || 0;
-    const remaining = Math.max(0, dlqItems.length - replayed);
-    setLastReplayResult({ label, replayed, remaining });
-    return { toastMessage: `${label} · ${t('dlq.replayed')}: ${replayed}` };
+  const replayResultToast = async (label: string, result: Record<string, unknown> | null, error?: string, dryRun = false, blockedReasons?: string[]) => {
+    const params = new URLSearchParams(query);
+    params.delete('offset');
+    params.set('limit', '1');
+    let current: { total?: number; total_known?: boolean } | null = null;
+    try { current = await api(`/api/v2/dlq/${selectedRef}?${params}`); } catch { /* Unknown stays unknown. */ }
+    const outcome = dlqReplayOutcome(result, current, dryRun, error);
+    setLastReplayResult({ label, scope: resultScope, ...outcome, blockedReasons });
+    return { toastMessage: `${label} · ${t(dryRun ? 'dlq.previewReplayable' : 'dlq.replayed')}: ${outcome.replayed ?? '—'}` };
+  };
+
+  const replayAndReport = async (url: string, label: string) => {
+    setLastReplayResult(null);
+    try {
+      const result = await api<Record<string, unknown>>(url, { method: 'POST' });
+      return await replayResultToast(label, result);
+    } catch (error) {
+      await replayResultToast(label, apiErrorPayload(error), apiErrorSummary(error));
+      throw error;
+    } finally {
+      setRefreshKey((n) => n + 1);
+      setShowConfirm(false);
+    }
   };
 
   const deleteOne = (item: DLQItem) => onAction(t('dlq.deleteRecord'), async () => {
@@ -286,6 +303,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   // writes nothing to the sink and mutates no DLQ state.
   const runDryRun = async () => {
     if (!selected) return;
+    setLastReplayResult(null);
     await onAction(`${t('dlq.dryRun')}: ${selected.name}`, async () => {
       const result = await api<{
         dry_run?: boolean;
@@ -299,31 +317,15 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
         .filter((i) => i.replayable === false && i.reason)
         .map((i) => String(i.reason))
         .slice(0, 5);
-      setLastReplayResult({
-        label: `${t('dlq.dryRunResult')}: ${selected.name}`,
-        replayed: Number(result.replayable) || 0,
-        failed: Number(result.blocked) || 0,
-        remaining: dlqItems.length,
-        dryRun: true,
-        blockedReasons,
-      });
       setDryRunOnly(false);
-      return {
-        toastMessage: `${t('dlq.dryRunResult')} · ${t('dlq.resultSuccess')}: ${Number(result.replayable) || 0} · ${t('dlq.resultFailed')}: ${Number(result.blocked) || 0}`,
-      };
+      return replayResultToast(`${t('dlq.dryRunResult')}: ${selected.name}`, result, undefined, true, blockedReasons);
     });
   };
 
   const runBulkReplay = async () => {
     if (!selected) return;
     await onAction(`${t('toast.replayDlq')}: ${selected.name}`, async () => {
-      const result = await api<{ replayed?: number }>(
-        `/api/v2/dlq/${selectedRef}/replay${replayQuery}`,
-        { method: 'POST' },
-      );
-      setRefreshKey((n) => n + 1);
-      setShowConfirm(false);
-      return replayResultToast(`${t('toast.replayDlq')}: ${selected.name}`, result);
+      return replayAndReport(`/api/v2/dlq/${selectedRef}/replay${replayQuery}`, `${t('toast.replayDlq')}: ${selected.name}`);
     });
   };
 
@@ -495,27 +497,30 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
           {lastReplayResult && (
             <div
               data-testid="dlq-replay-result"
-              className="mb-3 rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+              data-dry-run={String(lastReplayResult.dryRun)}
+              className={cn('mb-3 rounded border px-3 py-2 text-xs', lastReplayResult.error ? 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200' : 'border-border bg-muted/40')}
             >
               <div className="font-semibold">
                 {lastReplayResult.dryRun ? t('dlq.dryRunResult') : lastReplayResult.label}
               </div>
               <div className="mt-1 grid gap-1 sm:grid-cols-3">
                 <div>
-                  {t('dlq.resultSuccess')}:{' '}
-                  <span className="tabular font-semibold">{lastReplayResult.replayed}</span>
+                  {t(lastReplayResult.dryRun ? 'dlq.previewReplayable' : 'dlq.resultSuccess')}:{' '}
+                  <span className="tabular font-semibold" data-testid="dlq-result-completed">{lastReplayResult.replayed ?? '—'}</span>
                 </div>
                 <div>
-                  {t('dlq.resultFailed')}:{' '}
-                  <span className="tabular font-semibold">{lastReplayResult.failed || 0}</span>
+                  {t(lastReplayResult.dryRun ? 'dlq.previewBlocked' : 'dlq.resultFailed')}:{' '}
+                  <span className="tabular font-semibold" data-testid="dlq-result-failed">{lastReplayResult.failed ?? '—'}</span>
                 </div>
                 <div>
                   {t('dlq.remainingHint')}:{' '}
-                  <span className="tabular font-semibold">
-                    {lastReplayResult.remaining.toLocaleString()}
+                  <span className="tabular font-semibold" data-testid="dlq-result-remaining">
+                    {lastReplayResult.remaining?.toLocaleString() ?? '—'}
                   </span>
                 </div>
               </div>
+              {lastReplayResult.dryRun && <p className="mt-2">{t('dlq.previewNoWrites')}</p>}
+              {lastReplayResult.error && <p className="mt-2" data-testid="dlq-result-error">{lastReplayResult.error}</p>}
               {lastReplayResult.blockedReasons?.length ? (
                 <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px]">
                   {lastReplayResult.blockedReasons.map((reason, i) => (
@@ -587,13 +592,8 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
                                     const rowId = dlqRowId(item);
                                     if (!rowId) throw new Error(t('recovery.rowIdentityUnavailable'));
                                     const url = `/api/v2/dlq/${selectedRef}/${rowId}/replay`;
-                                    const result = await api<{ replayed?: number }>(url, {
-                                      method: 'POST',
-                                    });
-                                    setRefreshKey((n) => n + 1);
-                                    return replayResultToast(
+                                    return replayAndReport(url,
                                       `${t('toast.replayDlq')}: ${selected!.name}${dlqRowId(item) ? ` #${dlqRowId(item)}` : ''}`,
-                                      result,
                                     );
                                   },
                                 )

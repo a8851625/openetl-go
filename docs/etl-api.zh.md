@@ -33,6 +33,12 @@ checkpoint。strict/non-strict 启动配置与处置流程见
 
 ## DLQ API
 
+DLQ 列表追加 `total` / `total_known`，表示完整筛选范围的剩余行数，与当前页 `limit` / `offset` 无关。
+计数失败或旧/自定义 backend 不提供时返回 `total_known:false`；不能用当前页数量或 0 代替未知。
+补传部分失败仍可能返回已完成数量，例如 `{"replayed":19,"error":"..."}`；这 19 条同样计入
+`dlq_replay_count`。操作后重新读取相同筛选范围的总数；服务端未报告的失败数量保持未知。
+dry-run 的 `replayable` 表示“可补传”，不表示已经写入目标或已经完成补传。
+
 死信记录包含 `error_class` 字段，表示运行时对失败原因的分类。当前分类包括 `transient`（瞬时错误）、`data`（数据错误）、`schema`（模式错误）、`auth`（认证错误）、`config`（配置错误）、`programming`（编程错误）和 `unknown`（未知错误）。重试策略使用相同的分类：transient 和 unknown 错误会重试，而 data/schema/auth/config/programming 错误会快速失败进入 DLQ 或直接使操作失败。
 
 ### 列出 DLQ 记录

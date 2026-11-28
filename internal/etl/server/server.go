@@ -4696,7 +4696,13 @@ func (s *Server) handleDLQAction(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"items": items})
+		response := map[string]any{"items": items, "total_known": false}
+		if counter, ok := s.store.(storage.FilteredDLQCounter); ok {
+			if total, countErr := counter.CountDeadLettersFiltered(r.Context(), s.toStorageFilter(name, filter)); countErr == nil && total >= 0 {
+				response["total"], response["total_known"] = total, true
+			}
+		}
+		json.NewEncoder(w).Encode(response)
 	case r.Method == http.MethodDelete && action == "":
 		count, err := s.deleteFilteredDLQ(r.Context(), name, filter)
 		if err != nil {
@@ -4753,17 +4759,12 @@ func (s *Server) handleDLQAction(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		count, err := s.replayDLQ(r.Context(), name, filter)
+		s.recordDLQReplayCount(name, count)
 		if err != nil {
 			writeDLQReplayError(w, err, count)
 			return
 		}
 		s.audit(r, "dlq.replay", name)
-		s.mu.RLock()
-		runner, ok := s.pipelines[name]
-		s.mu.RUnlock()
-		if ok {
-			runner.IncrementDLQReplay(int64(count))
-		}
 		json.NewEncoder(w).Encode(map[string]any{"replayed": count})
 	case r.Method == http.MethodPost && strings.HasSuffix(action, "/replay"):
 		id, ok := parseDLQReplayIDAction(action)
@@ -4773,17 +4774,12 @@ func (s *Server) handleDLQAction(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		count, err := s.replayDLQByID(r.Context(), name, id)
+		s.recordDLQReplayCount(name, count)
 		if err != nil {
 			writeDLQReplayError(w, err, count)
 			return
 		}
 		s.audit(r, "dlq.replay", fmt.Sprintf("%s:%d", name, id))
-		s.mu.RLock()
-		runner, ok := s.pipelines[name]
-		s.mu.RUnlock()
-		if ok {
-			runner.IncrementDLQReplay(int64(count))
-		}
 		json.NewEncoder(w).Encode(map[string]any{"replayed": count})
 	case r.Method == http.MethodPut && strings.HasSuffix(action, "/identity"):
 		id, ok := parseDLQIdentityIDAction(action)
@@ -4815,6 +4811,20 @@ func (s *Server) handleDLQAction(w http.ResponseWriter, r *http.Request) {
 	default:
 		w.WriteHeader(http.StatusNotFound)
 		json.NewEncoder(w).Encode(map[string]any{"error": "dlq action not found"})
+	}
+}
+
+// A replay that stops after a successful prefix still completed those rows.
+// Count only durable completions returned by the existing replay algorithm.
+func (s *Server) recordDLQReplayCount(name string, count int) {
+	if count <= 0 {
+		return
+	}
+	s.mu.RLock()
+	runner := s.pipelines[name]
+	s.mu.RUnlock()
+	if runner != nil {
+		runner.IncrementDLQReplay(int64(count))
 	}
 }
 

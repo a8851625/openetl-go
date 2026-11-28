@@ -9,14 +9,17 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import select
 import subprocess
 import time
+import traceback
 import urllib.error
 import urllib.request
+from urllib.parse import urlencode
 
 import yaml
 
-from first_sync_smoke import FirstSync, FIELDS, PIPELINE, ROOT, digest_rows
+from first_sync_smoke import FirstSync, FIELDS, PIPELINE, ROOT, digest_rows, snapshot_cdc_position
 
 
 SOURCE = "it10-orders-source"
@@ -31,6 +34,8 @@ class FirstSyncUI(FirstSync):
         self.phase = phase
         self.session = self.project + "-browser"
         self.browser_started = False
+        self.sqlite_client = None
+        self.sqlite_lock = None
         self.receipt.update(format="openetl-first-sync-ui/v1", phase=phase,
                             image=image, started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
@@ -479,9 +484,211 @@ class FirstSyncUI(FirstSync):
         self.browser("localstorage-set", "etl_lang", "en")
         self.browser("reload")
 
+    def sqlite(self, statement):
+        return self.command([self.cli, "exec", "--user", "1001", self.sqlite_client,
+                             "sqlite3", "/app/data/etl.db", statement]).stdout.strip()
+
+    def start_sqlite_client(self):
+        self.sqlite_client = self.project + "-sqlite"
+        self.command([self.cli, "run", "-d", "--name", self.sqlite_client, "--volumes-from", self.project + "-etl",
+                      "docker.io/library/alpine:3.19", "sh", "-c", "apk add --no-cache sqlite && tail -f /dev/null"])
+        self.wait("same-kernel SQLite client", lambda: self.command([self.cli, "exec", "--user", "1001", self.sqlite_client,
+                  "sqlite3", "/app/data/etl.db", "SELECT 1"], check=False).returncode == 0)
+
+    def checkpoint(self):
+        value = self.http("GET", "pipelines/" + self.pipeline_id + "/checkpoint")[1].get("checkpoint")
+        if not value:
+            raise RuntimeError("no durable checkpoint to verify")
+        return value
+
+    def checkpoint_position(self):
+        return snapshot_cdc_position(self.checkpoint())
+
+    def wait_checkpoint_position(self, expected, label):
+        actual = self.wait(label, lambda: value if (value := self.checkpoint_position()) == expected else None)
+        self.check(label, actual == expected, expected=expected, actual=actual)
+
+    def dlq_rows(self):
+        return self.http("GET", "dlq/" + self.pipeline_id + "?limit=1000")[1]["items"]
+
+    def recovery_event(self, event_id):
+        return self.http("GET", "recovery-events/" + event_id)[1]
+
+    def hold_checkpoint_writes(self):
+        self.sqlite_lock = subprocess.Popen([self.cli, "exec", "--user", "1001", "-i", self.sqlite_client,
+                          "sqlite3", "/app/data/etl.db"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, text=True, bufsize=1)
+        self.sqlite_lock.stdin.write(".bail on\n.timeout 5000\nBEGIN IMMEDIATE;\nSELECT 'first-sync-lock-held';\n")
+        self.sqlite_lock.stdin.flush()
+        ready, _, _ = select.select([self.sqlite_lock.stdout], [], [], 10)
+        if not ready or self.sqlite_lock.stdout.readline().strip() != "first-sync-lock-held":
+            raise RuntimeError("could not acquire SQLite checkpoint barrier")
+
+    def release_checkpoint_writes(self):
+        if self.sqlite_lock:
+            process, self.sqlite_lock = self.sqlite_lock, None
+            try:
+                process.communicate("ROLLBACK;\n.quit\n", timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.communicate(timeout=10)
+                raise RuntimeError("checkpoint barrier did not release")
+            if process.returncode:
+                raise RuntimeError("checkpoint barrier failed")
+
+    def insert_order(self, key, note):
+        # This isolated source has no other writers. The snapshot CDC handler
+        # tags a row with the preceding transaction boundary (OnXID/OnDDL),
+        # which is the master coordinate immediately before this INSERT.
+        status = self.source("SHOW MASTER STATUS").stdout.strip().split("\t")
+        position = snapshot_cdc_position({"position": {"phase": "cdc", "file": status[0], "pos": int(status[1])}})
+        self.source("INSERT INTO dzh3136_go.orders VALUES(" + str(key) + ",1," + str(key * 100) + ",'" + note + "','2026-11-29 00:00:00')")
+        return position
+
+    def ui_replay(self, label):
+        self.ui(label + "-confirm", "if (!(await page.getByTestId('dlq-confirm-replay').isVisible())) await page.getByRole('button',{name:'Open replay confirm',exact:true}).click();")
+        result = self.ui(label + "-request", "const response = page.waitForResponse(r => r.url().includes('/dlq/" + self.pipeline_id + "/replay') && !r.url().includes('dry_run') && r.request().method() === 'POST');\n"
+                         "await page.getByTestId('dlq-confirm-replay').click();\n"
+                         "const result = await response;\nreturn JSON.stringify({status:result.status(),body:await result.json()});", data=True)
+        self.receipt.setdefault("replay_results", {})[label] = result
+        return result
+
+    def verify_recovery(self):
+        # Negative/configuration and read-regression specs were observed in
+        # prior phases; they must not become accidental startup workloads.
+        for row in self.http("GET", "pipelines")[1]["pipelines"]:
+            if row["name"].startswith("it10-") and row["id"] != self.pipeline_id:
+                if row.get("status") == "running": self.http("POST", "pipelines/" + row["id"] + "/stop")
+                self.http("DELETE", "pipelines/" + row["id"])
+        self.start_sqlite_client()
+        spec = copy.deepcopy(self.default_spec)
+        spec.update(batch_size=1, checkpoint_interval_sec=1, flush_interval_ms=100,
+                    retry={"max_attempts": 1, "initial_interval_ms": 100, "max_interval_ms": 100},
+                    circuit_breaker={"max_failures": 1, "window_sec": 60, "cooldown_sec": 2})
+        self.http("PUT", "pipelines", {"id": self.pipeline_id, "spec": spec, "reset_checkpoint": False})
+        self.default_spec = spec
+        self.http("POST", "pipelines/" + self.pipeline_id + "/start")
+        self.match_table(TARGET, "recovery_retains_existing_data_and_source_identity")
+        self.source("INSERT INTO dzh3136_go.orders_legacy_target VALUES(9001,1,900100,'unselected-source-row','2026-11-29 00:00:00')")
+        # A selected-table update is a binlog fence: observing it proves the
+        # reader passed the earlier unselected row, without changing row count.
+        self.source("UPDATE dzh3136_go.orders SET revision=revision+1 WHERE id=1")
+        self.match_table(TARGET, "unselected_source_rows_never_reach_primary_target")
+        baseline = self.http("GET", "dlq/" + self.pipeline_id + "?limit=1")[1]
+        self.check("unselected_source_tables_create_no_primary_dlq", baseline.get("total_known") is True and baseline.get("total") == 0 and not baseline["items"])
+        self.compose("stop", "clickhouse")
+        values = ",".join("(" + str(key) + ",1," + str(key * 100) + ",'recovery-" + str(key) + "','2026-11-29 00:00:00')" for key in range(1001, 1021))
+        self.source("INSERT INTO dzh3136_go.orders VALUES" + values)
+        before = self.wait("20 durable DLQ rows", lambda: rows if len(rows := self.dlq_rows()) == 20 else None)
+        self.http("POST", "pipelines/" + self.pipeline_id + "/stop")
+        captured = [{"id": row["id"], "key": (row["record"].get("data") or {}).get("id"),
+                     "operation": row["record"]["operation"], "database": row["record"]["metadata"]["database"],
+                     "table": row["record"]["metadata"]["table"]} for row in before]
+        self.check("twenty_dlq_rows_are_exact_selected_orders", {row["key"] for row in captured} == set(range(1001, 1021)) and
+                   all(row["operation"] == "INSERT" and row["database"] == "dzh3136_go" and row["table"] == "orders" for row in captured), captured=captured)
+        event_ids = {row.get("recovery_event_id") for row in before}
+        self.check("twenty_failures_have_one_durable_fault_identity", len(event_ids) == 1 and None not in event_ids and "" not in event_ids, rows=len(before))
+        event_id = next(iter(event_ids))
+        self.receipt["recovery_event_id"] = event_id
+        event = self.recovery_event(event_id)["event"]
+        self.check("fault_retains_same_pipeline_and_connection", event["pipeline_id"] == self.pipeline_id and event["connection_name"] == SINK and event["dlq_open_rows"] == 20)
+        query = urlencode({"pipeline_id": self.pipeline_id, "recovery_id": event_id, "connection_name": SINK})
+        selector = "[data-recovery-id='" + event_id + "']"
+        self.browser("goto", self.url + "/#/dlq?" + query)
+        self.ui("fault_context_survives_reload", "await page.locator(" + json.dumps(selector) + ").waitFor();\nawait page.reload();\nawait page.locator(" + json.dumps(selector) + ").waitFor();")
+        self.compose("start", "clickhouse")
+        self.wait("repaired ClickHouse service", lambda: self.target("SELECT 1", check=False).returncode == 0)
+        self.browser("goto", self.url + "/#/connections?" + query)
+        self.ui("same_fault_connection_is_validated", "await page.locator('[data-context-connection=\"" + SINK + "\"]').waitFor();\n"
+                "const row=page.locator('tr').filter({hasText:'" + SINK + "'}).first();\n"
+                "const response=page.waitForResponse(r=>r.url().endsWith('/connections/" + SINK + "/test'));\n"
+                "await row.getByRole('button',{name:'Test',exact:true}).click();\n"
+                "if ((await response).status()!==200) throw new Error('connection validation failed');")
+        self.browser("goto", self.url + "/#/dlq?" + query)
+        self.ui("open_same_fault_replay_confirmation", "await page.locator(" + json.dumps(selector) + ").waitFor();\n"
+                "await page.getByRole('button',{name:'Open replay confirm',exact:true}).click();\nawait page.getByTestId('dlq-dry-run').click();\n"
+                "await page.getByTestId('dlq-replay-result').waitFor();\n"
+                "if ((await page.getByTestId('dlq-result-completed').innerText())!=='20') throw new Error('preview eligibility wrong');\n"
+                "if (!(await page.getByTestId('dlq-replay-result').innerText()).includes('no data was written')) throw new Error('preview overclaims writes');")
+        self.check("dry_run_keeps_all_rows_and_writes_no_target_data", self.dlq_rows() == before and len(self.visible_rows(TARGET)) == 100)
+        # Replay is oldest-first, so block the newest captured key to observe
+        # a real completed prefix and one retained failure.
+        blocked_key = before[0]["record"]["data"]["id"]  # API lists newest first; replay drains oldest first.
+        self.target("ALTER TABLE dzh3136_go." + TARGET + " ADD CONSTRAINT first_sync_replay_check CHECK id!=" + str(blocked_key))
+        result = self.ui_replay("partial_replay")
+        self.check("partial_replay_reports_nineteen_completed_and_one_retained", result["status"] >= 400 and result["body"]["replayed"] == 19 and len(self.dlq_rows()) == 1)
+        self.ui("partial_outcome_uses_real_completion_and_remaining", "await page.getByTestId('dlq-result-error').waitFor();\n"
+                "if (await page.getByTestId('dlq-result-completed').innerText()!=='19') throw new Error('completed prefix lost');\n"
+                "if (await page.getByTestId('dlq-result-remaining').innerText()!=='1') throw new Error('remaining was guessed from page');\n"
+                "if (await page.getByTestId('dlq-result-failed').innerText()!=='—') throw new Error('unreported failures became zero');")
+        self.target("ALTER TABLE dzh3136_go." + TARGET + " DROP CONSTRAINT first_sync_replay_check")
+        result = self.ui_replay("remaining_replay")
+        self.check("confirmed_replay_drains_remaining_record", result["status"] == 200 and result["body"]["replayed"] == 1 and not self.dlq_rows())
+        self.match_table(TARGET, "twenty_failed_rows_recovered_without_resnapshot")
+        final = self.recovery_event(event_id)
+        self.check("same_fault_is_resolved_with_twenty_replayed", final["event"]["state"] == "resolved" and final["event"]["replayed_rows"] == 20 and final["event"]["dlq_open_rows"] == 0)
+        self.check("replay_metric_includes_partial_completed_prefix", self.pipeline_named(NAME)["stats"]["dlq_replay_count"] == 20)
+        self.browser("reload")
+        self.ui("resolved_fact_survives_refresh", "await page.locator(" + json.dumps(selector + "[data-recovery-state='resolved']") + ").waitFor();")
+        self.browser("goto", self.url + "/#/pipelines/" + self.pipeline_id + "/integrity?" + query)
+        self.reconcile("recovery_rechecks_same_pipeline_current_data", ui=True)
+        self.http("POST", "pipelines/" + self.pipeline_id + "/start")
+        valid_position = self.insert_order(1101, "after-recovery-restart")
+        self.match_table(TARGET, "normal_cdc_continues_after_recovery")
+        self.wait_checkpoint_position(valid_position, "normal_cdc_checkpoint_matches_acknowledged_row")
+        written_before = self.pipeline_named(NAME)["stats"]["records_written"]
+        self.hold_checkpoint_writes()
+        try:
+            checkpoint_before = self.checkpoint_position()
+            crash_position = self.insert_order(1201, "sink-acked-before-checkpoint")
+            self.match_table(TARGET, "target_ack_before_checkpoint_barrier")
+            self.wait("runner sink acknowledgement", lambda: self.pipeline_named(NAME)["stats"]["records_written"] > written_before)
+            checkpoint_after = self.checkpoint_position()
+            self.check("sink_acked_while_checkpoint_is_still_old", checkpoint_after == checkpoint_before and crash_position != checkpoint_before,
+                       before=checkpoint_before, after=checkpoint_after, uncommitted_row=crash_position)
+            self.command([self.cli, "kill", "--signal", "KILL", self.project + "-etl"])
+        finally:
+            self.release_checkpoint_writes()
+        self.compose("start", "etl")
+        self.wait_ready(NAME)
+        self.match_table(TARGET, "ack_checkpoint_crash_replays_without_loss")
+        self.wait_checkpoint_position(crash_position, "crash_replayed_row_has_durable_checkpoint")
+        self.check("fault_identity_retained_across_process_crash", self.recovery_event(event_id)["event"]["state"] == "resolved")
+        self.wait("running recovered task", lambda: self.pipeline_named(NAME)["status"] == "running")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/stop")
+        self.http("POST", "pipelines/" + self.pipeline_id + "/start")
+        self.wait_checkpoint_position(crash_position, "stop_start_preserves_last_durable_source_position")
+        checkpoint_before = self.checkpoint_position()
+        self.sqlite("CREATE TRIGGER first_sync_dlq_failure BEFORE INSERT ON dead_letters BEGIN SELECT RAISE(FAIL,'controlled durable DLQ failure'); END;")
+        self.compose("stop", "clickhouse")
+        failed_position = self.insert_order(1301, "durable-dlq-failure")
+        self.wait("failed record visible", lambda: self.pipeline_named(NAME)["stats"].get("records_failed", 0) > 0)
+        self.wait("durable DLQ failure observed", lambda: any(self.pipeline_id in line and "DLQ write FAILED" in line
+                  for line in self.command([self.cli, "logs", self.project + "-etl"], check=False).stdout.splitlines()))
+        checkpoint_after, remaining = self.checkpoint_position(), self.dlq_rows()
+        self.check("dlq_persistence_failure_does_not_advance_checkpoint", checkpoint_after == checkpoint_before and failed_position != checkpoint_before and not remaining,
+                   before=checkpoint_before, after=checkpoint_after, failed_row=failed_position, remaining=len(remaining))
+        self.command([self.cli, "kill", "--signal", "KILL", self.project + "-etl"])
+        self.sqlite("DROP TRIGGER first_sync_dlq_failure")
+        self.compose("start", "clickhouse")
+        self.wait("ClickHouse restored for source replay", lambda: self.target("SELECT 1", check=False).returncode == 0)
+        self.compose("start", "etl")
+        self.wait_ready(NAME)
+        self.match_table(TARGET, "source_restart_recovers_undurable_failure_without_loss")
+        self.wait_checkpoint_position(failed_position, "recovered_undurable_row_has_durable_checkpoint")
+        self.reconcile("final_current_business_data_matches_after_all_recovery_scenarios")
+
     def run(self):
-        if self.phase not in ("config", "verification"):
-            raise RuntimeError("recovery phase has not been delivered yet")
+        if self.phase == "all":
+            core_out = self.out / "core"
+            core_out.mkdir()
+            core = FirstSync(self.cli, self.image, core_out)
+            try:
+                core.run()
+            finally:
+                core.close()
+            self.check("same_candidate_complete_first_run_smoke", core.receipt.get("result") == "passed" and core.receipt.get("cleanup_passed") is True)
+            self.receipt["core_smoke_sha256"] = hashlib.sha256((core_out / "result.json").read_bytes()).hexdigest()
         self.prepare()
         self.receipt["image_id"] = self.receipt["image_config_digest"]
         self.started = True
@@ -494,15 +701,26 @@ class FirstSyncUI(FirstSync):
         self.receipt["source_fixture_sha256"] = hashlib.sha256(
             (ROOT / "testdata/first-sync/mysql/01-init.sql").read_bytes()).hexdigest()
         self.wait_rows(self.source_rows(), "actual_initial_snapshot")
-        executable = self.private / "complete-app-main"
-        self.command([self.cli, "cp", self.project + "-etl:/app/main", str(executable)])
-        self.receipt["executable_sha256"] = hashlib.sha256(executable.read_bytes()).hexdigest()
+        self.capture_executable()
+        demo = self.pipeline_named(PIPELINE)
+        self.http("POST", "pipelines/" + demo["id"] + "/stop")
+        self.check("initial_demo_stops_before_user_task", self.pipeline_named(PIPELINE)["status"] == "stopped")
         self.verify_config()
-        if self.phase == "verification":
+        if self.phase in ("verification", "recovery", "all"):
             self.verify_verification()
+        if self.phase in ("recovery", "all"):
+            self.verify_recovery()
         self.receipt["result"] = "passed"
 
     def close(self):
+        try:
+            self.release_checkpoint_writes()
+            if self.sqlite_client:
+                result = self.command([self.cli, "rm", "-f", self.sqlite_client], check=False)
+                if result.returncode: raise RuntimeError("SQLite helper cleanup failed")
+        except Exception as error:
+            self.receipt["result"] = "failed"
+            self.receipt["sqlite_cleanup_error"] = self.safe(error)
         if self.browser_started:
             try:
                 _, code = self.browser("close", check=False)
@@ -521,7 +739,7 @@ def main():
     parser.add_argument("--cli", required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--phase", choices=("config", "verification", "recovery", "all"), default="config")
+    parser.add_argument("--phase", choices=("config", "verification", "recovery", "all"), default="all")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     probe = FirstSyncUI(args.cli, args.image, args.out, args.phase)
@@ -530,6 +748,7 @@ def main():
     except Exception as error:
         probe.receipt["result"] = "failed"
         probe.receipt["error"] = probe.safe(error)
+        probe.receipt["error_trace"] = probe.safe(traceback.format_exc())
         print("ERROR " + probe.safe(error), flush=True)
         if probe.browser_started:
             try:

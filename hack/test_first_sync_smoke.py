@@ -12,7 +12,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs
+from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position
 
 
 class QuickstartCredentialsTest(unittest.TestCase):
@@ -52,6 +52,22 @@ class QuickstartCredentialsTest(unittest.TestCase):
 
 
 class FirstSyncComparisonTest(unittest.TestCase):
+    def test_checkpoint_metadata_refresh_cannot_look_like_source_progress(self):
+        position = {"phase": "cdc", "file": "mysql-bin.000003", "pos": 120}
+        before = {"timestamp": "old", "generation": 2, "position": {"version": 1, "source": position, "sink_commit": {"at": "old"}}}
+        after = {"timestamp": "new", "generation": 3, "position": {"version": 1, "source": position, "sink_commit": {"at": "new"}}}
+        self.assertEqual(snapshot_cdc_position(before), snapshot_cdc_position(after))
+        advanced = {"position": {**position, "pos": 121}}
+        self.assertNotEqual(snapshot_cdc_position(before), snapshot_cdc_position(advanced))
+
+    def test_unknown_or_invalid_checkpoint_cannot_certify_a_cdc_boundary(self):
+        good = {"phase": "cdc", "file": "mysql-bin.000003", "pos": 120}
+        for position in (None, {}, {**good, "phase": "snapshot"}, {**good, "pos": 0}, {**good, "pos": True},
+                         {**good, "pos": 2**32}, {"version": 2, "source": good}, {"version": 1, "source": None},
+                         {"version": 1, "source": good, "state": {"window": "snapshot"}}):
+            with self.assertRaises(RuntimeError):
+                snapshot_cdc_position({"position": position})
+
     def test_cipher_inspection_includes_committed_wal_transactions(self):
         with tempfile.TemporaryDirectory() as directory:
             original = Path(directory) / "original.db"

@@ -1,6 +1,6 @@
 # IT-10 领取任务与两周安排
 
-> 唯一主任务：IT-10；状态：`active`；Round: 3/5；T10.1–T10.3 `delivered`，下一T10.4。
+> 唯一主任务：IT-10；状态：`active`；Round: 4/5；T10.1–T10.3 `delivered`，当前T10.4。
 > 状态仅使用 `queued / active / blocked_external / delivered / deferred`，一次一个 active 增量。
 > 用户结果与必需验收见 [spec](./spec.md)，允许文件/设计/语义见 [plan](./plan.md)。
 
@@ -11,7 +11,7 @@
 | 1/5 | T10.1 接入并取得首批数据 | 按真实说明启动，已有订单进入目标，认证配置确实生效 | 实际100行/CRUD/key/凭据/restart与NULL回归均通过 | `delivered` | 8 h | `evidence/t10.1-first-run.md`、真实 API/data/镜像记录 |
 | 2/5 | T10.2 配置自己的库表 | 现有向导从实际连接/schema 生成可启动、可核验的 spec | 37项真实UI/API/data及Go/Frontend回归通过 | `delivered` | 8 h | `evidence/t10.2-config.md`、spec round-trip/UI/负向 |
 | 3/5 | T10.3 核验真实数据 | 当前可见目标行与源数据可比较，核验口径/范围清楚 | 实际8行SQL probe与完整app/UI 73项均通过，Go race/frontend回归通过 | `delivered` | 10 h | `evidence/t10.3-verification.md`、读侧 probe/100行/差异 |
-| 4/5 | T10.4 故障续传与交付 | 同一任务完成修复、dry-run/replay 与实际恢复核对 | T10.3 delivered；P1 recovery 与现有源序/DLQ 契约可复用 | `queued` | 6 h | `evidence/t10.4-recovery.md`、候选 first-sync/current CI |
+| 4/5 | T10.4 故障续传与交付 | 同一任务完成修复、dry-run/replay 与实际恢复核对 | T10.3 delivered；P1 recovery 与现有源序/DLQ 契约可复用 | `active` | 6 h | `evidence/t10.4-recovery.md`、候选 first-sync/current CI |
 
 总容量 40 h；承诺 32 h；缓冲 8 h（20%）。不是历史 velocity，也不是 CI 墙钟上限。
 建议第 1–2 天 T10.1，第 3–4 天 T10.2，第 5–6 天及第 7 天部分 T10.3，

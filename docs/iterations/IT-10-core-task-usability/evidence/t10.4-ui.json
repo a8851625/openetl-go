@@ -1,0 +1,1933 @@
+{
+  "format": "openetl-first-sync-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-3c94768d928b",
+  "checks": [
+    {
+      "name": "same_candidate_complete_first_run_smoke",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_initial_snapshot",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_demo_stops_before_user_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_ui_token_login",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_single_table_full_cdc_path",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_named_primary_key_map_and_target_key",
+      "passed": true,
+      "source_tables": [
+        "orders_named_key"
+      ],
+      "source_key_map": {
+        "orders_named_key": "order_no"
+      },
+      "target_keys": [
+        "order_no"
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "keyless_table_has_clear_remediation",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "keyless_default_cannot_claim_replay_safe_sync",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "select_real_orders_and_clickhouse_connections",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_empty_transforms_and_real_reference_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_default_spec_preflight",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "preview_exposes_keys_versions_deletes_and_nullable_note",
+      "passed": true,
+      "ddl_preview": "CREATE TABLE IF NOT EXISTS `dzh3136_go`.`orders_synced` (\n  `amount_cents` Int64,\n  `id` Int64,\n  `note` Nullable(String),\n  `revision` Int64,\n  `updated_at` DateTime64(3),\n  `_version` UInt64,\n  `_is_deleted` UInt8\n) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`id`);",
+      "result": "passed"
+    },
+    {
+      "name": "default_create_and_start_without_json_yaml_input",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "created_task_route_uses_server_id",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "wizard_started_pipeline_delivers_all_100_rows",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "apply_existing_advanced_yaml",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_yaml_keeps_schedule_retry_restart_transforms_and_refs",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "draft_refresh_restores_same_connection_metadata",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_draft_values_survive_refresh",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "reselect_connection_keeps_user_runtime_values",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "runtime_recommendations_do_not_replace_restored_edits",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "edited_target_key_not_overwritten_by_table_selection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "explicit_target_keys_retained",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restore_roundtrip_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "transforms_are_kept_with_scope_explanation",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_roundtrip_spec_is_actually_valid",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "advanced_spec_api_roundtrip_preserves_edited_fields",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_pipeline_delivers_all_100_rows",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "inline_credential_yaml_applied_privately",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "retained_draft_never_contains_inline_credential",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "existing_target_cannot_silently_drop_source_nullability",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "legacy_target_engine_rejected_before_start",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "target_missing_columns_are_actionable",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "schema-compatibility",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "schema-compatibility",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "missing_snapshot_cdc_permissions_reported",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "sink_outage_is_an_explicit_warning",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "configure_unavailable_sink",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "ui_reports_creation_and_start_failure_separately",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_failure_does_not_lose_created_pipeline",
+      "passed": true,
+      "status": "failed",
+      "result": "passed"
+    },
+    {
+      "name": "chinese_primary_key_remediation_uses_real_schema",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "overview_explains_progress_and_opens_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_ui_100_current_rows_and_content_match",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:43.594973961Z",
+      "finished_at": "2026-11-28T19:30:43.629582321Z",
+      "result": "passed"
+    },
+    {
+      "name": "shared_method_current_read_and_full_scope",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "verification_explains_current_scope_and_method",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "refresh_keeps_id_and_requires_current_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "browser_back_keeps_same_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "browser_forward_keeps_same_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unknown_route_does_not_select_another_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "direct_integrity_link_resolves_same_id",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_crud_matches_every_business_field",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "target_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "result": "passed"
+    },
+    {
+      "name": "crud_uses_current_rows_without_false_count_difference",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:51.932099093Z",
+      "finished_at": "2026-11-28T19:30:51.952601543Z",
+      "result": "passed"
+    },
+    {
+      "name": "actual_checkpoint_reset_replay_absorbed",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "target_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "result": "passed"
+    },
+    {
+      "name": "replay_does_not_count_old_versions_or_revive_deleted_rows",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:52.187315025Z",
+      "finished_at": "2026-11-28T19:30:52.201711019Z",
+      "result": "passed"
+    },
+    {
+      "name": "real_content_difference_localises_business_key",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": "id",
+      "bucket_mismatches": [
+        {
+          "bucket": 1,
+          "source_rows": 7,
+          "target_rows": 7,
+          "source_digest": "66343043405287580219",
+          "target_digest": "66789838683415493664"
+        }
+      ],
+      "row_diffs": [
+        {
+          "key": "1",
+          "kind": "value_mismatch"
+        }
+      ],
+      "detail": "\u884c\u6570\u4e00\u81f4\u4f46\u5185\u5bb9\u6458\u8981\u4e0d\u4e00\u81f4",
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "content_mismatch",
+      "table_verdict": "content_mismatch",
+      "started_at": "2026-11-28T19:30:52.526871588Z",
+      "finished_at": "2026-11-28T19:30:52.566191279Z",
+      "result": "passed"
+    },
+    {
+      "name": "true_value_difference_is_key_one",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "real_missing_row_localises_business_key",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 99,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": "id",
+      "bucket_mismatches": [
+        {
+          "bucket": 3,
+          "source_rows": 7,
+          "target_rows": 6,
+          "source_digest": "77412699322214074551",
+          "target_digest": "62677902232014652902"
+        }
+      ],
+      "row_diffs": [
+        {
+          "key": "3",
+          "kind": "missing_in_target"
+        }
+      ],
+      "detail": "\u884c\u6570\u4e0d\u4e00\u81f4\uff1a\u6e90 100 / \u76ee\u6807 99",
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "count_mismatch",
+      "table_verdict": "count_mismatch",
+      "started_at": "2026-11-28T19:30:53.865442972Z",
+      "finished_at": "2026-11-28T19:30:53.894077918Z",
+      "result": "passed"
+    },
+    {
+      "name": "missing_key_three_and_exact_row_delta",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "explicit_reset_repairs_owned_corruption",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "target_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "result": "passed"
+    },
+    {
+      "name": "repaired_data_matches_same_task_again",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:55.759145827Z",
+      "finished_at": "2026-11-28T19:30:55.776170569Z",
+      "result": "passed"
+    },
+    {
+      "name": "native_protocol_current_state_and_digest_regression",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "284569e3-2d2a-40c3-94ef-658e7ce0cecd",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:56.945907151Z",
+      "finished_at": "2026-11-28T19:30:56.957182479Z",
+      "result": "passed"
+    },
+    {
+      "name": "same_mysql_family_content_regression",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": "crc32-sum/v1",
+      "digest_encoding": "legacy-text-null-marker/v1",
+      "row_digest_method": "crc32/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "d6f1dfa0-23cd-4627-a3d0-c163cc48ca3c",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:57.157324935Z",
+      "finished_at": "2026-11-28T19:30:57.160485809Z",
+      "result": "passed"
+    },
+    {
+      "name": "same_family_keeps_documented_legacy_method",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "count_only_is_not_content_verification",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:57.163404974Z",
+      "finished_at": "2026-11-28T19:30:57.170542013Z",
+      "result": "passed"
+    },
+    {
+      "name": "count_only_scope_explicit",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "ui_count_only_result_is_not_green_content_success",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_ui_count_only_label",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:58.126892353Z",
+      "finished_at": "2026-11-28T19:30:58.154446341Z",
+      "result": "passed"
+    },
+    {
+      "name": "ui_labels_counts_as_unverified_content",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "json_content_is_explicitly_unsupported",
+      "passed": true,
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "column payload: scalar content comparison does not support MySQL json -> ClickHouse Nullable(String); use deep:false for counts only",
+      "pipeline_id": "adf58aec-1daf-4d0a-a8f0-aa18c9cbd030",
+      "verdict": "unsupported",
+      "table_verdict": "unsupported",
+      "started_at": "2026-11-28T19:31:00.264860519Z",
+      "finished_at": "2026-11-28T19:31:00.271558433Z",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported_empty_tables_cannot_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "missing_source_column_is_schema_difference",
+      "passed": true,
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": false,
+      "target_rows_known": false,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "none",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "\u76ee\u6807\u8868\u7f3a\u5c11\u6e90\u5217: note",
+      "pipeline_id": "2884a846-51d1-49f1-8f24-c54c9173e1b2",
+      "verdict": "schema_mismatch",
+      "table_verdict": "schema_mismatch",
+      "started_at": "2026-11-28T19:31:00.557368435Z",
+      "finished_at": "2026-11-28T19:31:00.561547975Z",
+      "result": "passed"
+    },
+    {
+      "name": "missing_target_table_is_unavailable",
+      "passed": true,
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": false,
+      "target_rows_known": false,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "none",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "\u76ee\u6807\u8868 does_not_exist \u4e0d\u5b58\u5728\u6216\u6ca1\u6709\u53ef\u89c1\u5217",
+      "pipeline_id": "6249d530-dc65-4208-bdc8-8df91e595951",
+      "verdict": "error",
+      "table_verdict": "missing_target_table",
+      "started_at": "2026-11-28T19:31:00.746035146Z",
+      "finished_at": "2026-11-28T19:31:00.753227476Z",
+      "result": "passed"
+    },
+    {
+      "name": "before_read_outage_current_result",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:31:00.960338596Z",
+      "finished_at": "2026-11-28T19:31:00.98190067Z",
+      "result": "passed"
+    },
+    {
+      "name": "read_outage_clears_previous_success_and_shows_error",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "after_read_outage_same_current_task_match",
+      "passed": true,
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:31:11.908157275Z",
+      "finished_at": "2026-11-28T19:31:11.9278751Z",
+      "result": "passed"
+    },
+    {
+      "name": "chinese_unverified_scope_and_action_are_readable",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "recovery_retains_existing_data_and_source_identity",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "target_sha256": "8c72212dda22cc4582cd97946e214d33a83944bd15481aab75a7624c079ddfc4",
+      "result": "passed"
+    },
+    {
+      "name": "unselected_source_rows_never_reach_primary_target",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "f81637abbb4ae35df298751b7a18bdcd19a01cbb3dfe00599ce68c1df4d3da67",
+      "target_sha256": "f81637abbb4ae35df298751b7a18bdcd19a01cbb3dfe00599ce68c1df4d3da67",
+      "result": "passed"
+    },
+    {
+      "name": "unselected_source_tables_create_no_primary_dlq",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "twenty_dlq_rows_are_exact_selected_orders",
+      "passed": true,
+      "captured": [
+        {
+          "id": 20,
+          "key": 1020,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 19,
+          "key": 1019,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 18,
+          "key": 1018,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 17,
+          "key": 1017,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 16,
+          "key": 1016,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 15,
+          "key": 1015,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 14,
+          "key": 1014,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 13,
+          "key": 1013,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 12,
+          "key": 1012,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 11,
+          "key": 1011,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 10,
+          "key": 1010,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 9,
+          "key": 1009,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 8,
+          "key": 1008,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 7,
+          "key": 1007,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 6,
+          "key": 1006,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 5,
+          "key": 1005,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 4,
+          "key": 1004,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 3,
+          "key": 1003,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 2,
+          "key": 1002,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        },
+        {
+          "id": 1,
+          "key": 1001,
+          "operation": "INSERT",
+          "database": "dzh3136_go",
+          "table": "orders"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "twenty_failures_have_one_durable_fault_identity",
+      "passed": true,
+      "rows": 20,
+      "result": "passed"
+    },
+    {
+      "name": "fault_retains_same_pipeline_and_connection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fault_context_survives_reload",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_fault_connection_is_validated",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "open_same_fault_replay_confirmation",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "dry_run_keeps_all_rows_and_writes_no_target_data",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "partial_replay-confirm",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "partial_replay_reports_nineteen_completed_and_one_retained",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "partial_outcome_uses_real_completion_and_remaining",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remaining_replay-confirm",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "confirmed_replay_drains_remaining_record",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "twenty_failed_rows_recovered_without_resnapshot",
+      "passed": true,
+      "rows": 120,
+      "source_sha256": "33a9aec7b22b6d8003a1ab0886102a445f88f753de91981dbcb4bac3a4f1582e",
+      "target_sha256": "33a9aec7b22b6d8003a1ab0886102a445f88f753de91981dbcb4bac3a4f1582e",
+      "result": "passed"
+    },
+    {
+      "name": "same_fault_is_resolved_with_twenty_replayed",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "replay_metric_includes_partial_completed_prefix",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "resolved_fact_survives_refresh",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "recovery_rechecks_same_pipeline_current_data",
+      "passed": true,
+      "source_rows": 120,
+      "target_rows": 120,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:32:40.307167149Z",
+      "finished_at": "2026-11-28T19:32:40.341119218Z",
+      "result": "passed"
+    },
+    {
+      "name": "normal_cdc_continues_after_recovery",
+      "passed": true,
+      "rows": 121,
+      "source_sha256": "6ac416da9e329333b7f8a6391d7a6843fac5d8bc37e8c28e51aa2750939c5214",
+      "target_sha256": "6ac416da9e329333b7f8a6391d7a6843fac5d8bc37e8c28e51aa2750939c5214",
+      "result": "passed"
+    },
+    {
+      "name": "normal_cdc_checkpoint_matches_acknowledged_row",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16864
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16864
+      },
+      "result": "passed"
+    },
+    {
+      "name": "target_ack_before_checkpoint_barrier",
+      "passed": true,
+      "rows": 122,
+      "source_sha256": "a9dfb01ac0cec8fe574860233ac905e9890a72509288c65ef22a1a25982154be",
+      "target_sha256": "a9dfb01ac0cec8fe574860233ac905e9890a72509288c65ef22a1a25982154be",
+      "result": "passed"
+    },
+    {
+      "name": "sink_acked_while_checkpoint_is_still_old",
+      "passed": true,
+      "before": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16864
+      },
+      "after": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16864
+      },
+      "uncommitted_row": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "result": "passed"
+    },
+    {
+      "name": "ack_checkpoint_crash_replays_without_loss",
+      "passed": true,
+      "rows": 122,
+      "source_sha256": "a9dfb01ac0cec8fe574860233ac905e9890a72509288c65ef22a1a25982154be",
+      "target_sha256": "a9dfb01ac0cec8fe574860233ac905e9890a72509288c65ef22a1a25982154be",
+      "result": "passed"
+    },
+    {
+      "name": "crash_replayed_row_has_durable_checkpoint",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "result": "passed"
+    },
+    {
+      "name": "fault_identity_retained_across_process_crash",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "stop_start_preserves_last_durable_source_position",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "result": "passed"
+    },
+    {
+      "name": "dlq_persistence_failure_does_not_advance_checkpoint",
+      "passed": true,
+      "before": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "after": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17208
+      },
+      "failed_row": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17558
+      },
+      "remaining": 0,
+      "result": "passed"
+    },
+    {
+      "name": "source_restart_recovers_undurable_failure_without_loss",
+      "passed": true,
+      "rows": 123,
+      "source_sha256": "189a4f18cf5e3eb11ab5e69d540464bdf8abe6d79a05b21f420efbbdc2784dff",
+      "target_sha256": "189a4f18cf5e3eb11ab5e69d540464bdf8abe6d79a05b21f420efbbdc2784dff",
+      "result": "passed"
+    },
+    {
+      "name": "recovered_undurable_row_has_durable_checkpoint",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17558
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 17558
+      },
+      "result": "passed"
+    },
+    {
+      "name": "final_current_business_data_matches_after_all_recovery_scenarios",
+      "passed": true,
+      "source_rows": 123,
+      "target_rows": 123,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:32:56.469710231Z",
+      "finished_at": "2026-11-28T19:32:56.503574235Z",
+      "result": "passed"
+    }
+  ],
+  "phase": "all",
+  "image": "localhost/openetl-go:it10-t4-recovery-r2-20261129",
+  "started_at": "2026-11-28T19:29:16Z",
+  "core_smoke_sha256": "27afe5f2668424138f0e83bdfb10c8eb604d522f867eb09f70ae79ee0c753469",
+  "image_config_digest": "d9f3868dc2d21b807fcc226ec85d107adb7b0cc963bb09603ef9e6c5e4e9247d",
+  "compose_sha256": "de92f4d805fd3d12e6b62a8fc1535f2a1cb6dbc7e2c2c9288c46b7f0db57d626",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "image_id": "d9f3868dc2d21b807fcc226ec85d107adb7b0cc963bb09603ef9e6c5e4e9247d",
+  "dependencies": {
+    "mysql_version": "8.0.46",
+    "clickhouse_version": "24.3.18.7"
+  },
+  "source_fixture_sha256": "5c6721038a93d3f019d528ca7f8463a1d741ad0c8403ba122df02f1bc4904310",
+  "executable_path": "/app/main",
+  "executable_sha256": "fbe45359f10f5ddec645c22e9a6cc0f5093753e3f3a886cf7f017b0025ca4abc",
+  "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+  "verification_reports": {
+    "actual_ui_100_current_rows_and_content_match": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:43.594973961Z",
+      "finished_at": "2026-11-28T19:30:43.629582321Z"
+    },
+    "crud_uses_current_rows_without_false_count_difference": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:51.932099093Z",
+      "finished_at": "2026-11-28T19:30:51.952601543Z"
+    },
+    "replay_does_not_count_old_versions_or_revive_deleted_rows": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:52.187315025Z",
+      "finished_at": "2026-11-28T19:30:52.201711019Z"
+    },
+    "real_content_difference_localises_business_key": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": "id",
+      "bucket_mismatches": [
+        {
+          "bucket": 1,
+          "source_rows": 7,
+          "target_rows": 7,
+          "source_digest": "66343043405287580219",
+          "target_digest": "66789838683415493664"
+        }
+      ],
+      "row_diffs": [
+        {
+          "key": "1",
+          "kind": "value_mismatch"
+        }
+      ],
+      "detail": "\u884c\u6570\u4e00\u81f4\u4f46\u5185\u5bb9\u6458\u8981\u4e0d\u4e00\u81f4",
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "content_mismatch",
+      "table_verdict": "content_mismatch",
+      "started_at": "2026-11-28T19:30:52.526871588Z",
+      "finished_at": "2026-11-28T19:30:52.566191279Z"
+    },
+    "real_missing_row_localises_business_key": {
+      "source_rows": 100,
+      "target_rows": 99,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": "id",
+      "bucket_mismatches": [
+        {
+          "bucket": 3,
+          "source_rows": 7,
+          "target_rows": 6,
+          "source_digest": "77412699322214074551",
+          "target_digest": "62677902232014652902"
+        }
+      ],
+      "row_diffs": [
+        {
+          "key": "3",
+          "kind": "missing_in_target"
+        }
+      ],
+      "detail": "\u884c\u6570\u4e0d\u4e00\u81f4\uff1a\u6e90 100 / \u76ee\u6807 99",
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "count_mismatch",
+      "table_verdict": "count_mismatch",
+      "started_at": "2026-11-28T19:30:53.865442972Z",
+      "finished_at": "2026-11-28T19:30:53.894077918Z"
+    },
+    "repaired_data_matches_same_task_again": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:55.759145827Z",
+      "finished_at": "2026-11-28T19:30:55.776170569Z"
+    },
+    "native_protocol_current_state_and_digest_regression": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "284569e3-2d2a-40c3-94ef-658e7ce0cecd",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:56.945907151Z",
+      "finished_at": "2026-11-28T19:30:56.957182479Z"
+    },
+    "same_mysql_family_content_regression": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": "crc32-sum/v1",
+      "digest_encoding": "legacy-text-null-marker/v1",
+      "row_digest_method": "crc32/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "d6f1dfa0-23cd-4627-a3d0-c163cc48ca3c",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:57.157324935Z",
+      "finished_at": "2026-11-28T19:30:57.160485809Z"
+    },
+    "count_only_is_not_content_verification": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:57.163404974Z",
+      "finished_at": "2026-11-28T19:30:57.170542013Z"
+    },
+    "actual_ui_count_only_label": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:30:58.126892353Z",
+      "finished_at": "2026-11-28T19:30:58.154446341Z"
+    },
+    "json_content_is_explicitly_unsupported": {
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "count_only",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "column payload: scalar content comparison does not support MySQL json -> ClickHouse Nullable(String); use deep:false for counts only",
+      "pipeline_id": "adf58aec-1daf-4d0a-a8f0-aa18c9cbd030",
+      "verdict": "unsupported",
+      "table_verdict": "unsupported",
+      "started_at": "2026-11-28T19:31:00.264860519Z",
+      "finished_at": "2026-11-28T19:31:00.271558433Z"
+    },
+    "missing_source_column_is_schema_difference": {
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": false,
+      "target_rows_known": false,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "none",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "\u76ee\u6807\u8868\u7f3a\u5c11\u6e90\u5217: note",
+      "pipeline_id": "2884a846-51d1-49f1-8f24-c54c9173e1b2",
+      "verdict": "schema_mismatch",
+      "table_verdict": "schema_mismatch",
+      "started_at": "2026-11-28T19:31:00.557368435Z",
+      "finished_at": "2026-11-28T19:31:00.561547975Z"
+    },
+    "missing_target_table_is_unavailable": {
+      "source_rows": 0,
+      "target_rows": 0,
+      "source_rows_known": false,
+      "target_rows_known": false,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "table_rows",
+      "digest_method": null,
+      "digest_encoding": null,
+      "row_digest_method": null,
+      "content_compared": false,
+      "comparison_scope": "none",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": "\u76ee\u6807\u8868 does_not_exist \u4e0d\u5b58\u5728\u6216\u6ca1\u6709\u53ef\u89c1\u5217",
+      "pipeline_id": "6249d530-dc65-4208-bdc8-8df91e595951",
+      "verdict": "error",
+      "table_verdict": "missing_target_table",
+      "started_at": "2026-11-28T19:31:00.746035146Z",
+      "finished_at": "2026-11-28T19:31:00.753227476Z"
+    },
+    "before_read_outage_current_result": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:31:00.960338596Z",
+      "finished_at": "2026-11-28T19:31:00.98190067Z"
+    },
+    "after_read_outage_same_current_task_match": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:31:11.908157275Z",
+      "finished_at": "2026-11-28T19:31:11.9278751Z"
+    },
+    "recovery_rechecks_same_pipeline_current_data": {
+      "source_rows": 120,
+      "target_rows": 120,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:32:40.307167149Z",
+      "finished_at": "2026-11-28T19:32:40.341119218Z"
+    },
+    "final_current_business_data_matches_after_all_recovery_scenarios": {
+      "source_rows": 123,
+      "target_rows": 123,
+      "source_rows_known": true,
+      "target_rows_known": true,
+      "source_read_mode": "table_rows",
+      "target_read_mode": "final_live_rows",
+      "digest_method": "sha256-prefix64-sum/v1",
+      "digest_encoding": "scalar-null-length-utf8-hex/v1",
+      "row_digest_method": "sha256/v1",
+      "content_compared": true,
+      "comparison_scope": "full_table_digest",
+      "bucket_key": null,
+      "bucket_mismatches": null,
+      "row_diffs": null,
+      "detail": null,
+      "pipeline_id": "ecdc9389-991f-4d3d-a7c1-facbfce048d9",
+      "verdict": "match",
+      "table_verdict": "match",
+      "started_at": "2026-11-28T19:32:56.469710231Z",
+      "finished_at": "2026-11-28T19:32:56.503574235Z"
+    }
+  },
+  "recovery_event_id": "cfb0f322-c8c2-4e49-9ba0-38060923d005",
+  "replay_results": {
+    "partial_replay": {
+      "status": 400,
+      "body": {
+        "error": "ack unknown: clickhouse http insert 500: Code: 469. DB::Exception: Constraint `first_sync_replay_check` for table dzh3136_go.orders_synced (bb415014-94e2-42ff-b543-d73162ae5847) is violated at row 1. Expression: (id != 1020). Column values: id = 1020. (VIOLATED_CONSTRAINT) (version 24.3.18.7 (official build))\n",
+        "replayed": 19
+      }
+    },
+    "remaining_replay": {
+      "status": 200,
+      "body": {
+        "replayed": 1
+      }
+    }
+  },
+  "result": "passed",
+  "finished_at": "2026-11-28T19:33:06Z",
+  "cleanup_passed": true
+}

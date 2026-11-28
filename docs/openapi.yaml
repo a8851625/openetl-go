@@ -921,7 +921,16 @@ paths:
         - { name: from, in: query, schema: { type: string, format: date-time } }
         - { name: until, in: query, schema: { type: string, format: date-time } }
       responses:
-        '200': { description: DLQ items, including exact decimal string row_id, legacy numeric id, frozen identity_context, recovery_event_id/recovery_operation_id/recovery_context/recovery_tracking_error/recovery_association_known, and dag_node when available }
+        '200':
+          description: DLQ items and complete filtered total independent of pagination. total_known=false means unknown; it must not be replaced with a page length or zero.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { type: object, additionalProperties: true } }
+                  total: { type: integer, format: int64 }
+                  total_known: { type: boolean }
         '400': { description: Empty, invalid or duplicate identity constraint }
         '503': { description: DLQ storage unavailable }
     delete:

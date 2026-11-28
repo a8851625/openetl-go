@@ -1,6 +1,6 @@
 # IT-10 技术方案
 
-> 状态：T10.1–T10.3 `delivered`，下一T10.4，Round: 3/5。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
+> 状态：T10.1–T10.3 `delivered`，T10.4 `active`，Round: 4/5。验收以 [spec](./spec.md) 与 [ROADMAP](../../ROADMAP.zh.md) IT-10 为准。
 > 只扩展已有 spec、descriptor/preflight、详情/对账和 recovery；一位实现者顺序推进。
 
 默认投递保持 checkpointed at-least-once；读侧核验、模板和 UI 不能改变源位置、sink ack 或 durable DLQ 边界。
@@ -120,6 +120,28 @@ MySQL 文本 CAST 显式指定 utf8mb4，避免会话字符集把中文转换为
 
 复用 P1 的 recoveryId、连接引用、dry-run、replay 结果与生命周期状态。
 UI 只串接同一任务的现有操作；未知关联不按时间/错误文本合并，重复 replay 的安全确认保留。
+
+### A7 必要前置：所选源库表的事件边界
+
+恢复实测 r4 发现 `orders` 的任务收到了 `orders_legacy_target` 的 CREATE TABLE DDL，
+20 条 backlog 中混入了测试辅助表事件，回放在第一条 DDL 失败，不能作为 20 条订单恢复证据。
+现有 canal 行事件正则未锚定完整库表名，且上游 canal 的 DDL 回调不使用该过滤器。
+本项仅允许在 `source/mysql_cdc.go`、`mysql_snapshot_cdc.go`、必要的表选择 helper/最近 tests
+及配置文档内修复源库表选择：转义数据库/表名字面值并锚定完整标识；复用 canal 已解析的
+`OnTableChanged` 标识过滤 DDL，不另建 SQL parser。不含所选表的 DDL 不交付；同时触及选中与
+未选表的 DDL 明确阻断，不静默丢弃选中表的变更。选中表 DDL 保留原文和位置/既有 sink policy。
+不改 checkpoint 提交、源序、CDC 生命周期或 DDL 翻译算法，也不清理已有用户 DLQ。
+first-sync 须验证未选表不产生目标数据/DLQ，故障前 backlog 为零，20 条 DLQ 全部对应
+`orders` 的 INSERT 主键 1001–1020。更新完整 app 后再执行恢复/候选与原 CDC 回归。
+
+恢复夹具在首批数据后停止自己的示例任务，使故障/全局健康检查只覆盖向导创建的主任务；
+主任务重启仍须通过原 health 和授权 API，不能忽略旧任务 backlog 或放宽健康判定。
+A8 的“checkpoint 未推进”比较 source 的真实 `phase/file/pos`，不把保存 timestamp、generation
+或 envelope 的 sink commit 时间当作源进度；未知/非法坐标和有 state 的 envelope 拒绝用于本夹具。
+每条受控 INSERT 前记录 MySQL master 坐标，与现有 snapshot CDC 的前一事务边界契约精确对照。
+等待已确认记录的坐标实际落盘后再注入故障，记录 before/after/未提交或失败行坐标；
+DLQ 保存失败后坐标须仍是前一条已确认记录，解除故障并重启后失败行和其 checkpoint 都须到达。
+不修改运行时 checkpoint 或 DLQ gate，不用日志文本代替真实坐标与最终业务数据对账。
 
 新增 first-sync 场景采用既有候选 UI runner 的 `--cli/--image/--out` 约定，
 在 `_candidate.yml` 的浏览器矩阵与 `release_candidate.py` 的必需 case 集合中同步登记；

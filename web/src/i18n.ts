@@ -351,6 +351,9 @@ const dict: Dict = {
   'integrity.readCurrent': { en: 'Current business rows after version merge and deletion', zh: '版本合并并排除删除后的当前业务行' },
   'integrity.readUnknown': { en: 'Unknown read scope', zh: '读取口径未知' },
   'integrity.method': { en: 'Digest method and encoding', zh: '摘要方法与编码' },
+  'dlq.previewReplayable': { en: 'Eligible to replay', zh: '可补传' },
+  'dlq.previewBlocked': { en: 'Blocked from replay', zh: '暂不可补传' },
+  'dlq.previewNoWrites': { en: 'Preview only: no data was written and no failure records were removed.', zh: '仅预检：尚未写入目标，也未删除失败记录。' },
   'integrity.hint': {
     en: 'Compares row counts and content digests between the source and the sink right now. Run it while the pipeline is quiet: in-flight writes show up as differences.',
     zh: '即时比较源端与目标端的行数与内容摘要。建议在 pipeline 静默时执行：在途写入会表现为差异。',

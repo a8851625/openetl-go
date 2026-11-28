@@ -33,7 +33,31 @@ P1 = {
     "p1-health": "hack/health_ui_e2e.py",
     "p1-references": "hack/connection_reference_ui_e2e.py",
     "p1-recovery": "hack/recovery_ui_e2e.py",
+    "first-sync": "hack/first_sync_ui_e2e.py",
 }
+FIRST_SYNC_CHECKS = (
+    "same_candidate_complete_first_run_smoke", "initial_demo_stops_before_user_task", "created_task_route_uses_server_id",
+    "shared_method_current_read_and_full_scope", "actual_checkpoint_reset_replay_absorbed",
+    "unselected_source_rows_never_reach_primary_target", "unselected_source_tables_create_no_primary_dlq", "twenty_dlq_rows_are_exact_selected_orders",
+    "twenty_failures_have_one_durable_fault_identity", "dry_run_keeps_all_rows_and_writes_no_target_data",
+    "fault_context_survives_reload", "same_fault_connection_is_validated", "open_same_fault_replay_confirmation",
+    "partial_replay_reports_nineteen_completed_and_one_retained", "same_fault_is_resolved_with_twenty_replayed",
+    "partial_outcome_uses_real_completion_and_remaining", "confirmed_replay_drains_remaining_record",
+    "twenty_failed_rows_recovered_without_resnapshot", "replay_metric_includes_partial_completed_prefix",
+    "resolved_fact_survives_refresh", "recovery_rechecks_same_pipeline_current_data",
+    "sink_acked_while_checkpoint_is_still_old", "ack_checkpoint_crash_replays_without_loss",
+    "normal_cdc_checkpoint_matches_acknowledged_row", "crash_replayed_row_has_durable_checkpoint",
+    "stop_start_preserves_last_durable_source_position", "recovered_undurable_row_has_durable_checkpoint",
+    "dlq_persistence_failure_does_not_advance_checkpoint", "source_restart_recovers_undurable_failure_without_loss",
+    "final_current_business_data_matches_after_all_recovery_scenarios",
+)
+FIRST_SYNC_CORE_CHECKS = (
+    "token_authentication", "100_rows_preexist", "initial_full_snapshot_matches_all_fields",
+    "insert_update_delete_matches_all_fields", "same_key_restart_preserves_data",
+    "wrong_key_not_reported_ready", "wrong_key_preserves_encrypted_spec",
+    "original_key_recovers_existing_state", "correct_credentials_recover_preserved_state",
+    "running_process_matches_preserved_complete_app",
+)
 PATHS = (
     "mysql_cdc__mysql_upsert", "mysql_snap_cdc__ch_rmt",
     "mysql_snap_cdc__ch_rmt_composite_pk", "ch_dedup_crash_window",
@@ -389,7 +413,27 @@ def case_artifact_hashes(folder, name):
         paths = [folder / "probe/result.json"]
         paths += [p for p in (folder / "probe").iterdir()
                   if p.is_file() and p.suffix in (".json", ".log", ".js", ".png") and p not in paths]
+        if name == "first-sync":
+            paths += [p for p in (folder / "probe/core").iterdir()
+                      if p.is_file() and p.suffix in (".json", ".log")]
     return {str(p.relative_to(folder)): sha(p) for p in sorted(paths)}
+
+
+def verify_first_sync_probe(folder, data):
+    folder = Path(folder) / "probe"
+    probe = json.loads((folder / "result.json").read_text())
+    core_path = folder / "core/result.json"
+    core = json.loads(core_path.read_text())
+    for value, required, key in ((probe, FIRST_SYNC_CHECKS, "result"), (core, FIRST_SYNC_CORE_CHECKS, "passed")):
+        checks = value.get("checks", [])
+        names = {check.get("name") for check in checks}
+        if value.get("result") != "passed" or value.get("cleanup_passed") is not True \
+                or not set(required).issubset(names) or any(check.get(key) != ("passed" if key == "result" else True) for check in checks) \
+                or digest(value.get("image_id", "")) != digest(data["image"]["id"]) \
+                or value.get("executable_sha256") != data["image"]["binary_sha256"]:
+            raise ValueError("first-sync evidence does not cover the complete preserved app")
+    if probe.get("phase") != "all" or probe.get("core_smoke_sha256") != sha(core_path):
+        raise ValueError("partial or mismatched first-sync evidence cannot certify delivery")
 
 
 def test_env(base, data, execution_image=None):
@@ -440,6 +484,7 @@ def run_case(base, name):
         elif name in P1:
             args = [sys.executable, str(source / P1[name]), "--cli", cli(),
                     "--image", loaded["id"], "--out", str(folder / "probe")]
+            if name == "first-sync": args += ["--phase", "all"]
         else:
             args = [sys.executable, str(source / "hack/candidate_readiness_e2e.py"),
                     "--cli", cli(), "--image", loaded["id"], "--out", str(folder / "probe"),
@@ -466,6 +511,7 @@ def run_case(base, name):
                     or any(c["result"] != "passed" for c in probe["checks"]) \
                     or digest(probe["image_id"]) != loaded["id"]:
                 raise ValueError("browser/readiness evidence did not certify this image")
+        if name == "first-sync": verify_first_sync_probe(folder, data)
         if config_of_image(loaded["id"])["id"] != data["image"]["id"]:
             raise ValueError("candidate image changed during certification")
         candidate(base)
@@ -513,6 +559,7 @@ def reports(base, names):
             raise ValueError("invalid candidate evidence execution window")
         if dt.datetime.now(dt.timezone.utc) - end > dt.timedelta(days=30):
             raise ValueError("mandatory candidate evidence expired; rerun the case on the same bytes")
+        if name == "first-sync": verify_first_sync_probe(folder, data)
         out.append(value)
     return out
 

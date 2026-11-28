@@ -430,6 +430,21 @@ func allowedEvidenceDescendantPath(path string) bool {
 		"docs/iterations/IT-9-resource-metrics/evidence/r4-secret-check.json",
 		"docs/iterations/IT-9-resource-metrics/evidence/r4-user-changes.json",
 		"docs/iterations/IT-9-resource-metrics/evidence/r4-final-diff.log",
+		// IT-10 may attach these exact bookkeeping files after certification.
+		// Its runtime, fixtures, scripts and workflows are still code inputs.
+		"docs/iterations/IT-10-core-task-usability/spec.md",
+		"docs/iterations/IT-10-core-task-usability/plan.md",
+		"docs/iterations/IT-10-core-task-usability/tasks.md",
+		"docs/iterations/IT-10-core-task-usability/evidence/acceptance.md",
+		"docs/iterations/IT-10-core-task-usability/evidence/t10.4-recovery.md",
+		"docs/iterations/IT-10-core-task-usability/evidence/t10.4-ui.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/candidate.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/certification.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/candidate-connector-evidence.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/candidate-first-sync.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/candidate-first-sync-core.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/ci.json",
+		"docs/iterations/IT-10-core-task-usability/evidence/candidate-strict.log",
 		"docs/ga-assessment-2026-09-16.md":
 		return true
 	default:

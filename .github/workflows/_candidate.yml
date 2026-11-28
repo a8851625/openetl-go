@@ -135,7 +135,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [p1-health, p1-references, p1-recovery]
+        name: [p1-health, p1-references, p1-recovery, first-sync]
     env:
       P1_CANDIDATE_DIR: /tmp/openetl-candidate
       CONTAINER_CLI: docker
@@ -153,6 +153,11 @@ jobs:
           path: ${{ env.P1_CANDIDATE_DIR }}
       - name: Install browser test CLI
         run: npm install --global @playwright/cli@0.1.22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install first-sync configuration reader
+        run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
       - name: Run P1 browser regression on the candidate image
         env:
           CASE_NAME: ${{ matrix.name }}

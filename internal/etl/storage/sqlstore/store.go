@@ -1497,6 +1497,7 @@ func (s *Store) PurgeOldestDeadLetters(ctx context.Context, limit int) (int64, e
 
 type dlqQueryBuilder struct {
 	query string
+	where string
 	args  []any
 }
 
@@ -1553,7 +1554,16 @@ func newDLQQueryBuilder(f storage.DLQFilter) *dlqQueryBuilder {
 		 FROM dead_letters WHERE %s ORDER BY created_at %s, id %s LIMIT %d OFFSET %d`,
 		strings.Join(where, " AND "), order, order, limit, f.Offset,
 	)
-	return &dlqQueryBuilder{query: q, args: args}
+	return &dlqQueryBuilder{query: q, where: strings.Join(where, " AND "), args: args}
+}
+
+// CountDeadLettersFiltered uses exactly the listing predicates, without
+// pagination or payload loading. A failed count remains an error.
+func (s *Store) CountDeadLettersFiltered(ctx context.Context, filter storage.DLQFilter) (int64, error) {
+	qb := newDLQQueryBuilder(filter)
+	var count int64
+	err := s.queryRow(ctx, "SELECT COUNT(*) FROM dead_letters WHERE "+qb.where, qb.args...).Scan(&count)
+	return count, err
 }
 
 // escapeLikePattern neutralises LIKE wildcards in operator-supplied search

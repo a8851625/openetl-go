@@ -38,6 +38,19 @@ def digest_rows(rows):
                                     separators=(",", ":")).encode()).hexdigest()
 
 
+def snapshot_cdc_position(checkpoint):
+    """Return the actual CDC coordinate, excluding checkpoint save metadata."""
+    position = checkpoint.get("position")
+    if isinstance(position, dict) and ("version" in position or "source" in position):
+        if type(position.get("version")) is not int or position["version"] != 1 or position.get("state"):
+            raise RuntimeError("not the stateless v1 checkpoint envelope used by first-sync")
+        position = position.get("source")
+    if not isinstance(position, dict) or position.get("phase") != "cdc" or not isinstance(position.get("file"), str) or not position["file"] \
+            or type(position.get("pos")) is not int or not 0 < position["pos"] < 2**32:
+        raise RuntimeError("first-sync requires a valid durable MySQL CDC file/position")
+    return {key: position[key] for key in ("phase", "file", "pos")}
+
+
 def encrypted_specs(database, secret_values):
     ciphers = []
     with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as db:
@@ -211,6 +224,16 @@ class FirstSync:
         if not passed:
             raise RuntimeError(name)
 
+    def capture_executable(self):
+        binary_path = self.env.get("OPENETL_IMAGE_BINARY", "/app/main")
+        actual = self.private / "complete-app-executable"
+        self.command([self.cli, "cp", self.project + "-etl:" + binary_path, str(actual)])
+        checksum = hashlib.sha256(actual.read_bytes()).hexdigest()
+        running = self.command([self.cli, "exec", self.project + "-etl", "sha256sum", "/proc/1/exe"]).stdout.split()[0]
+        expected = self.env.get("E2E_EXPECTED_BINARY_SHA256", checksum)
+        self.receipt.update(executable_path=binary_path, executable_sha256=checksum, image_id=self.receipt["image_config_digest"])
+        self.check("running_process_matches_preserved_complete_app", checksum == running == expected)
+
     def api(self, path, token="valid"):
         headers = {}
         if token is not None:
@@ -229,16 +252,19 @@ class FirstSync:
         except (OSError, urllib.error.URLError):
             return 0, None
 
-    def wait_ready(self):
+    def wait_ready(self, pipeline_name=PIPELINE):
         deadline = time.monotonic() + 120
+        last = {"pipeline_name": pipeline_name}
         while time.monotonic() < deadline:
             code, body = self.api("health", None)
+            last.update(health_http_status=code, health_status=body.get("status") if isinstance(body, dict) else None)
             if code == 200 and isinstance(body, dict) and body.get("status") == "ok":
                 code, listed = self.api("pipelines")
                 rows = listed.get("pipelines", []) if isinstance(listed, dict) else []
                 for pipeline in rows:
-                    if pipeline.get("name") != PIPELINE:
+                    if pipeline.get("name") != pipeline_name:
                         continue
+                    last["pipeline_status"] = pipeline.get("status")
                     if pipeline.get("status") == "running":
                         return
                     if pipeline.get("status") in ("failed", "restore_failed"):
@@ -248,7 +274,8 @@ class FirstSync:
             if status.returncode == 0 and status.stdout.strip() == "exited":
                 raise RuntimeError("app exited before health/authorized API readiness")
             time.sleep(.5)
-        raise RuntimeError("app did not become ready")
+        self.receipt.setdefault("readiness_failures", []).append(last)
+        raise RuntimeError("app did not become ready: " + self.safe(last))
 
     def source(self, query, check=True):
         return self.command([self.cli, "exec", "-e", "MYSQL_PWD=" + self.mysql_password,
@@ -354,9 +381,7 @@ class FirstSync:
                     DELETE FROM dzh3136_go.orders WHERE id=2;""")
         changed = self.source_rows()
         self.wait_rows(changed, "insert_update_delete_matches_all_fields")
-        actual = self.private / "main"
-        self.command([self.cli, "cp", self.project + "-etl:/app/main", str(actual)])
-        self.receipt["executable_sha256"] = hashlib.sha256(actual.read_bytes()).hexdigest()
+        self.capture_executable()
         self.cipher_snapshot("before_restart")
         self.recreate()
         self.wait_ready()

@@ -344,6 +344,13 @@ source:
 
 Requires MySQL binlog `ROW` format and `FULL` row image.
 
+For `mysql_cdc` and `mysql_snapshot_cdc`, configured database/table names are literal,
+complete identifiers: `orders` does not select `orders_archive`; `*` selects tables
+within the configured database. DDL uses the same source table scope and retains
+the existing sink `ddl_policy`. A single DDL statement touching both selected and
+unselected tables blocks with a source error; split it into separate statements.
+This filter does not delete previously captured DLQ rows or reset checkpoints.
+
 ### `mysql_snapshot_cdc`
 
 ```yaml

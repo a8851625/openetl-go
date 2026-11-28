@@ -579,6 +579,16 @@ type SecretFieldStore struct {
 	resolveSecret SecretFieldResolver
 }
 
+// CountDeadLettersFiltered forwards the optional read-only query capability;
+// wrapping secrets must not turn a supported backend's total into unknown.
+func (s *SecretFieldStore) CountDeadLettersFiltered(ctx context.Context, filter DLQFilter) (int64, error) {
+	counter, ok := s.Storage.(FilteredDLQCounter)
+	if !ok {
+		return 0, fmt.Errorf("storage backend does not provide filtered DLQ counts")
+	}
+	return counter.CountDeadLettersFiltered(ctx, filter)
+}
+
 // NewSecretFieldStore returns a storage view that applies field-level secret
 // encryption. A nil or disabled cipher keeps development/legacy plaintext
 // writes, but encrypted rows still fail closed on read without a matching key.

@@ -53,6 +53,10 @@ Dead-letter records include `error_class` when the runtime can classify the fail
 
 ### List DLQ Records
 
+The response includes `total` and `total_known` for the complete matching filter scope,
+independent of `limit`/`offset`. When the count fails or a custom backend does not
+provide it, `total_known:false` means unknown; clients must not replace it with a page length or zero.
+
 Recovery association and retained outcomes are described in
 [Durable recovery records](./recovery-tracking.md).
 `GET /api/v2/dlq/{pipeline}`
@@ -83,6 +87,12 @@ curl -H "X-API-Token: $ETL_API_TOKEN" \
 ```
 
 ### Replay DLQ Records
+
+A failed replay can still return a confirmed completed prefix, for example
+`{"replayed":19,"error":"..."}`. Those completed rows count toward `dlq_replay_count`
+even when the request fails. Refresh the same filtered list for the remaining total;
+unreported failure counts remain unknown. Dry-run `replayable` means eligible for
+replay and does not count as a sink write or a completed replay.
 
 Recovery metadata errors return HTTP `503` with
 `code: recovery_metadata_unavailable`; retained `sink_acked` rows can be retried

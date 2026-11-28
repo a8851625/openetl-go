@@ -72,6 +72,19 @@ func TestCheckCommitBindingAllowsOnlyNamedIT9CloseoutFiles(t *testing.T) {
 	}
 }
 
+func TestIT10DescendantsAllowEvidenceButRejectImplementation(t *testing.T) {
+	for _, path := range []string{"docs/iterations/IT-10-core-task-usability/tasks.md", "docs/iterations/IT-10-core-task-usability/evidence/acceptance.md", "docs/iterations/IT-10-core-task-usability/evidence/candidate-first-sync-core.json"} {
+		if !allowedEvidenceDescendantPath(path) {
+			t.Errorf("named bookkeeping rejected: %s", path)
+		}
+	}
+	for _, path := range []string{"hack/first_sync_ui_e2e.py", "hack/first_sync_smoke.py", "hack/release_candidate.py", ".github/workflows/_candidate.yml", "internal/etl/server/server.go", "internal/etl/storage/sqlstore/store.go", "internal/etl/source/mysql_table_scope.go", "internal/etl/source/mysql_snapshot_cdc.go", "web/src/pages/DLQPage.tsx", "testdata/first-sync/mysql/01-init.sql", "docs/iterations/IT-10-core-task-usability/evidence/unreviewed.json"} {
+		if allowedEvidenceDescendantPath(path) {
+			t.Errorf("implementation/unlisted evidence allowed: %s", path)
+		}
+	}
+}
+
 func TestCheckCommitBindingRejectsIT9BudgetPolicyChange(t *testing.T) {
 	root := initEvidenceGitRepo(t)
 	writeEvidenceTestFile(t, root, "hack/bench-budgets.json", "calibrated policy")

@@ -120,13 +120,18 @@ func TestDLQListSupportsOffsetAndErrorClassFilter(t *testing.T) {
 	}
 	defer resp.Body.Close()
 	var filtered struct {
-		Items []storage.DeadLetter `json:"items"`
+		Items      []storage.DeadLetter `json:"items"`
+		Total      int64                `json:"total"`
+		TotalKnown bool                 `json:"total_known"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&filtered); err != nil {
 		t.Fatalf("decode filtered: %v", err)
 	}
 	if len(filtered.Items) != 3 {
 		t.Fatalf("error_class filter returned %d items, want 3", len(filtered.Items))
+	}
+	if !filtered.TotalKnown || filtered.Total != 3 {
+		t.Fatalf("filtered total was not measured: %+v", filtered)
 	}
 	for _, item := range filtered.Items {
 		if item.ErrorClass != "schema" {
@@ -146,6 +151,36 @@ func TestDLQListSupportsOffsetAndErrorClassFilter(t *testing.T) {
 				t.Fatalf("offset did not page: %v and %v overlap", page1, page2)
 			}
 		}
+	}
+}
+
+type unavailableDLQCountStore struct{ storage.Storage }
+
+func (s unavailableDLQCountStore) CountDeadLettersFiltered(context.Context, storage.DLQFilter) (int64, error) {
+	return 0, fmt.Errorf("controlled count failure")
+}
+
+func TestDLQListCountFailureRemainsUnknown(t *testing.T) {
+	s, ts := newTestHTTPServer(t)
+	defer ts.Close()
+	job := "count-unknown"
+	writeTestDLQ(t, s, job, "sink", map[string]any{"id": 1})
+	s.store = unavailableDLQCountStore{Storage: s.store}
+	resp, err := http.Get(ts.URL + "/api/v2/dlq/" + job + "?limit=1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var body struct {
+		Items      []storage.DeadLetter `json:"items"`
+		Total      *int64               `json:"total"`
+		TotalKnown bool                 `json:"total_known"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != 200 || len(body.Items) != 1 || body.TotalKnown || body.Total != nil {
+		t.Fatalf("failed count became zero or hid readable rows: %+v", body)
 	}
 }
 

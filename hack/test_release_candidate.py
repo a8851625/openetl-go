@@ -81,6 +81,15 @@ class CandidateGateTest(unittest.TestCase):
             elif name in rc.P1 or name == "readiness":
                 (folder / "probe").mkdir()
                 (folder / "probe/result.json").write_text("{}")
+                if name == "first-sync":
+                    (folder / "probe/core").mkdir()
+                    core = {"result": "passed", "cleanup_passed": True, "image_id": self.data["image"]["id"],
+                            "executable_sha256": selected["sha256"], "checks": [{"name": n, "passed": True} for n in rc.FIRST_SYNC_CORE_CHECKS]}
+                    rc.save(folder / "probe/core/result.json", core)
+                    probe = {"result": "passed", "phase": "all", "cleanup_passed": True, "image_id": self.data["image"]["id"],
+                             "executable_sha256": selected["sha256"], "core_smoke_sha256": rc.sha(folder / "probe/core/result.json"),
+                             "checks": [{"name": n, "result": "passed"} for n in rc.FIRST_SYNC_CHECKS]}
+                    rc.save(folder / "probe/result.json", probe)
             value = {"name": name, "source_commit": "a" * 40, "image_id": self.data["image"]["id"],
                      "execution_image_id": self.data["image"]["engine_id"], "execution_config_id": self.data["image"]["id"],
                      "binary_sha256": selected["sha256"], "started_at": rc.utc(), "finished_at": rc.utc(),
@@ -198,6 +207,30 @@ class CandidateGateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expired"):
             rc.verify(self.base)
 
+
+    def test_partial_first_sync_cannot_certify(self):
+        folder = rc.case_dir(self.base, "first-sync")
+        path = folder / "probe/result.json"
+        probe = json.loads(path.read_text())
+        for phase in ("config", "verification", "recovery"):
+            probe["phase"] = phase
+            rc.save(path, probe)
+            with self.assertRaisesRegex(ValueError, "partial"):
+                rc.verify_first_sync_probe(folder, self.data)
+
+    def test_first_sync_requires_core_and_actual_executable(self):
+        folder = rc.case_dir(self.base, "first-sync")
+        path = folder / "probe/result.json"
+        probe = json.loads(path.read_text())
+        probe["executable_sha256"] = "0" * 64
+        rc.save(path, probe)
+        with self.assertRaisesRegex(ValueError, "preserved app"):
+            rc.verify_first_sync_probe(folder, self.data)
+        probe["executable_sha256"] = self.data["image"]["binary_sha256"]
+        probe["checks"].pop()
+        rc.save(path, probe)
+        with self.assertRaisesRegex(ValueError, "preserved app"):
+            rc.verify_first_sync_probe(folder, self.data)
 
 if __name__ == "__main__":
     unittest.main()

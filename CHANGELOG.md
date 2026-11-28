@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- The first MySQL-to-ClickHouse task uses full snapshot plus CDC, real connection/schema defaults and stable task IDs. Verification reads current business rows with comparable scalar digests, reports unsupported/unknown scope, and distinguishes row counts from content checks. DLQ preview reports eligibility; replay retains confirmed partial completions and reads the complete filtered remaining count. Source selection excludes unrelated table row and DDL events.
+
 - Release candidates preserve the tested image, executable and ten default/extism archives through build, certification and promotion. Source/config/binary hashes, raw case results and execution windows gate publication; missing, failed, skipped, stale or mutated evidence blocks it. The publisher loads the saved assets and verifies the digest returned by the registry push. DLQ maintenance backups also preserve legacy SQL NULL and JSON shape.
 
 - MySQL integration smoke now reconciles 1000 committed business keys and fields; elapsed time remains an observation rather than an absolute shared-runner pass threshold.
