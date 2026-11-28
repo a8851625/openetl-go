@@ -172,6 +172,12 @@ first-sync仍在CH初始health失败。实际Docker Compose5.8.1与Podman Compos
 最近tests必须覆盖provider index与config不同，以及parent/core缺失或错误配置摘要；不把失败CI3改写成认证。
 此为同一T10.4/A9候选身份前置，Round4/5；修正后重新构建并执行全部mandatory cases。
 
+CI4 `46189707830` 的完整运行108+17/exit0/cleanup仍通过，但UI runner旧赋值又把config摘要覆盖到
+provider ID，通用镜像校验拒绝；32/37 jobs success，case/认证/aggregate保持failed。
+仅删除`first_sync_ui_e2e.py`该覆盖，保留prepare/capture所得provider ID；候选run/collect将实际加载的
+execution ID传给first-sync guard，同时绑定core/UI。UI启动前回归先复现失败、修正后通过；
+最近tests拒绝parent/core/两侧把config当provider，缺/错config和partial约束保留。仍归T10.4/A9，须新候选全量复验。
+
 新增 first-sync 场景采用既有候选 UI runner 的 `--cli/--image/--out` 约定，
 在 `_candidate.yml` 的浏览器矩阵与 `release_candidate.py` 的必需 case 集合中同步登记；
 缺该 case、错误镜像/可执行文件、skip 或失败均阻止 certified/Delivery。

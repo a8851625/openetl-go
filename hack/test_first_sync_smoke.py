@@ -16,6 +16,7 @@ import tarfile
 import unittest
 
 from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position, normalize_compose_commands
+from first_sync_ui_e2e import FirstSyncUI
 
 
 class QuickstartCredentialsTest(unittest.TestCase):
@@ -55,6 +56,21 @@ class QuickstartCredentialsTest(unittest.TestCase):
 
 
 class FirstSyncComparisonTest(unittest.TestCase):
+    def test_ui_start_preserves_the_execution_provider_identity(self):
+        probe = FirstSyncUI.__new__(FirstSyncUI)
+        probe.phase, probe.receipt = "config", {}
+        engine_id, config_id = "sha256:" + "b" * 64, "sha256:" + "c" * 64
+        probe.prepare = lambda: probe.receipt.update(image_id=engine_id, image_config_digest=config_id)
+        class BeforeContainerStart(Exception):
+            pass
+        def compose(*args):
+            raise BeforeContainerStart()
+        probe.compose = compose
+        with self.assertRaises(BeforeContainerStart):
+            probe.run()
+        self.assertEqual(probe.receipt["image_id"], engine_id)
+        self.assertEqual(probe.receipt["image_config_digest"], config_id)
+
     def test_image_configuration_is_read_from_saved_bytes_using_the_requested_provider(self):
         config = json.dumps({"architecture": "amd64", "config": {}, "rootfs": {"diff_ids": ["sha256:" + "a" * 64]}}).encode()
         expected = "sha256:" + hashlib.sha256(config).hexdigest()

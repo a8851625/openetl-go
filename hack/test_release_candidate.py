@@ -255,5 +255,22 @@ class CandidateGateTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         rc.verify_first_sync_probe(folder, self.data)
 
+    def test_first_sync_binds_core_and_ui_to_the_actual_execution_provider(self):
+        folder = rc.case_dir(self.base, "first-sync")
+        parent_path, core_path = folder / "probe/result.json", folder / "probe/core/result.json"
+        parent, core = json.loads(parent_path.read_text()), json.loads(core_path.read_text())
+        for target in ("parent", "core", "both"):
+            with self.subTest(target=target):
+                next_parent, next_core = copy.deepcopy(parent), copy.deepcopy(core)
+                if target in ("parent", "both"):
+                    next_parent["image_id"] = self.data["image"]["id"]
+                if target in ("core", "both"):
+                    next_core["image_id"] = self.data["image"]["id"]
+                rc.save(core_path, next_core)
+                next_parent["core_smoke_sha256"] = rc.sha(core_path)
+                rc.save(parent_path, next_parent)
+                with self.assertRaisesRegex(ValueError, "preserved app"):
+                    rc.verify_first_sync_probe(folder, self.data, execution_image_id=self.data["image"]["engine_id"])
+
 if __name__ == "__main__":
     unittest.main()

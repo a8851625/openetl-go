@@ -720,7 +720,6 @@ class FirstSyncUI(FirstSync):
             self.check("same_candidate_complete_first_run_smoke", core.receipt.get("result") == "passed" and core.receipt.get("cleanup_passed") is True)
             self.receipt["core_smoke_sha256"] = hashlib.sha256((core_out / "result.json").read_bytes()).hexdigest()
         self.prepare()
-        self.receipt["image_id"] = self.receipt["image_config_digest"]
         self.started = True
         self.compose("up", "-d")
         self.wait_ready()

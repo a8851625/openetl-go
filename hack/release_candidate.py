@@ -419,17 +419,18 @@ def case_artifact_hashes(folder, name):
     return {str(p.relative_to(folder)): sha(p) for p in sorted(paths)}
 
 
-def verify_first_sync_probe(folder, data):
+def verify_first_sync_probe(folder, data, *, execution_image_id=None):
     folder = Path(folder) / "probe"
     probe = json.loads((folder / "result.json").read_text())
     core_path = folder / "core/result.json"
     core = json.loads(core_path.read_text())
+    provider_id = digest(execution_image_id or core.get("image_id", ""))
     for value, required, key in ((probe, FIRST_SYNC_CHECKS, "result"), (core, FIRST_SYNC_CORE_CHECKS, "passed")):
-        digest(value.get("image_id", ""))  # Retain the actual execution provider ID.
         checks = value.get("checks", [])
         names = {check.get("name") for check in checks}
         if value.get("result") != "passed" or value.get("cleanup_passed") is not True \
                 or not set(required).issubset(names) or any(check.get(key) != ("passed" if key == "result" else True) for check in checks) \
+                or digest(value.get("image_id", "")) != provider_id \
                 or digest(value.get("image_config_digest", "")) != digest(data["image"]["id"]) \
                 or value.get("executable_sha256") != data["image"]["binary_sha256"]:
             raise ValueError("first-sync evidence does not cover the complete preserved app")
@@ -512,7 +513,7 @@ def run_case(base, name):
                     or any(c["result"] != "passed" for c in probe["checks"]) \
                     or digest(probe["image_id"]) != loaded["id"]:
                 raise ValueError("browser/readiness evidence did not certify this image")
-        if name == "first-sync": verify_first_sync_probe(folder, data)
+        if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=loaded["id"])
         if config_of_image(loaded["id"])["id"] != data["image"]["id"]:
             raise ValueError("candidate image changed during certification")
         candidate(base)
@@ -560,7 +561,7 @@ def reports(base, names):
             raise ValueError("invalid candidate evidence execution window")
         if dt.datetime.now(dt.timezone.utc) - end > dt.timedelta(days=30):
             raise ValueError("mandatory candidate evidence expired; rerun the case on the same bytes")
-        if name == "first-sync": verify_first_sync_probe(folder, data)
+        if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=value["execution_image_id"])
         out.append(value)
     return out
 
