@@ -346,6 +346,13 @@ func reconcileSourceTables(spec *pipeline.Spec) ([]string, string) {
 // reconcileTargetTable maps a source table to the sink table name, honouring a
 // static table, a table_template, or the sink's own table_mapping rules.
 func reconcileTargetTable(spec *pipeline.Spec, sourceTable string) string {
+	if strings.EqualFold(spec.Sink.Type, "clickhouse") && strings.EqualFold(spec.Source.Type, "mysql_snapshot_cdc") {
+		database, table := mysqlPreflightTableTarget(str(spec.Source.Config, "database"), sourceTable)
+		if target, known := multiTableClickHouseTarget(spec, mysqlPreflightTableSchema{Database: database, Table: table}); known {
+			return target
+		}
+		return ""
+	}
 	cfg := spec.Sink.Config
 	sourceDB := str(spec.Source.Config, "database")
 	if spec.TableMapping != nil {
@@ -653,6 +660,11 @@ func (s *Server) reconcileOneTable(ctx context.Context, src, tgt *reconcileSide,
 		ComparisonScope: "none",
 	}
 	defer func() { report.DurationMS = time.Since(started).Milliseconds() }()
+	if report.TargetTable == "" {
+		report.Verdict = reconcileVerdictUnsupported
+		report.Detail = "target routing cannot be resolved unambiguously from the pipeline spec"
+		return report
+	}
 	// Keep a table's digest projection out of other tables and callers.
 	sourceSide, targetSide := *src, *tgt
 	src, tgt = &sourceSide, &targetSide
@@ -1188,7 +1200,41 @@ func (s *Server) handlePipelineReconcile(w http.ResponseWriter, r *http.Request,
 	}
 	switch r.Method {
 	case http.MethodGet:
-		json.NewEncoder(w).Encode(reconcileCapabilities())
+		capabilities := reconcileCapabilities()
+		capabilities["pipeline_id"] = id
+		capabilities["table_scope"] = "unknown"
+		tables, unsupported := reconcileSourceTables(spec)
+		configured := stringSlice(spec.Source.Config["tables"])
+		if unsupported == "" && len(configured) <= maxReconcileTables {
+			contexts := []map[string]string{}
+			explicit := true
+			seen := map[string]bool{}
+			for _, table := range tables {
+				if table == "*" {
+					explicit = false
+					break
+				}
+				if seen[table] {
+					continue
+				}
+				seen[table] = true
+				context := map[string]string{"source_table": table}
+				if strings.EqualFold(spec.Sink.Type, "clickhouse") && strings.EqualFold(spec.Source.Type, "mysql_snapshot_cdc") {
+					db, name := mysqlPreflightTableTarget(str(spec.Source.Config, "database"), table)
+					if target, known := multiTableClickHouseTarget(spec, mysqlPreflightTableSchema{Database: db, Table: name}); known {
+						context["target_table"] = target
+					}
+				} else {
+					context["target_table"] = reconcileTargetTable(spec, table)
+				}
+				contexts = append(contexts, context)
+			}
+			if explicit && len(contexts) > 0 {
+				capabilities["table_scope"] = "explicit_tables"
+				capabilities["tables"] = contexts
+			}
+		}
+		json.NewEncoder(w).Encode(capabilities)
 		return
 	case http.MethodPost:
 	default:

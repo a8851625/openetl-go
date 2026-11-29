@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadSource } = require('./load-typescript.cjs');
-const { integrityContentKnown, integrityScopeKey, integrityVerdictKey, integrityReportContentKnown, integrityReadKey } = loadSource('src/lib/integrity-report.ts');
+const { integrityContentKnown, integrityScopeKey, integrityVerdictKey, integrityReportContentKnown, integrityReadKey, integritySelectedTables, integrityReportMatchesTables } = loadSource('src/lib/integrity-report.ts');
 
 const full = {
   verdict: 'match', comparison_scope: 'full_table_digest', content_compared: true,
@@ -34,4 +34,21 @@ test('unknown read scope stays explicit for older or unsupported backends', () =
   assert.equal(integrityReadKey('final_live_rows'), 'integrity.readCurrent');
   assert.equal(integrityReadKey('table_rows'), 'integrity.readTable');
   assert.equal(integrityReadKey(undefined), 'integrity.readUnknown');
+});
+
+test('deselecting all tables cannot silently request all pipeline tables', () => {
+  const tables = ['orders', 'order_items', 'users'];
+  assert.deepEqual(integritySelectedTables(tables, null, '', false), tables);
+  assert.deepEqual(integritySelectedTables(tables, [], '', false), []);
+  assert.deepEqual(integritySelectedTables(tables, ['users'], '', false), ['users']);
+  assert.deepEqual(integritySelectedTables(tables, null, ' orders, orders ', true), ['orders']);
+  assert.deepEqual(integritySelectedTables([], null, 'users', false), ['users']);
+});
+
+test('a partial, duplicate or different-table report cannot certify the selection', () => {
+  const report = (names) => ({ tables: names.map((source_table) => ({ ...full, source_table })) });
+  assert.equal(integrityReportMatchesTables(report(['orders', 'users']), ['users', 'orders']), true);
+  assert.equal(integrityReportMatchesTables(report(['orders']), ['orders', 'users']), false);
+  assert.equal(integrityReportMatchesTables(report(['orders', 'orders']), ['orders', 'users']), false);
+  assert.equal(integrityReportMatchesTables(report(['ignored']), ['orders']), false);
 });

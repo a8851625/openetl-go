@@ -1,0 +1,110 @@
+[1/3] STEP 1/6: FROM node:20-alpine AS frontend
+[1/3] STEP 2/6: WORKDIR /src/web
+--> Using cache 0e06f74817fb6c31363c242ae7271d221127023259a50d52d74f7b259c17766b
+--> 0e06f74817fb
+[1/3] STEP 3/6: COPY web/package.json web/package-lock.json ./
+--> Using cache d47be92e12d22214457ebe14deef321a31ec81053525b55385a7db54c96b335c
+--> d47be92e12d2
+[1/3] STEP 4/6: RUN npm ci --no-audit --no-fund
+--> Using cache 6c33b914903fb9ad41d10c32bcdbc270a4f715e115a4277c07ab0f911cf12dc4
+--> 6c33b914903f
+[1/3] STEP 5/6: COPY web/ ./
+--> d4c13a36c7a0
+[1/3] STEP 6/6: RUN npm run build
+
+> sync-canal-etl-ui@0.2.12-beta.21 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2182 modules transformed.
+rendering chunks...
+computing gzip size...
+../resource/public/index.html                     0.90 kB │ gzip:   0.48 kB
+../resource/public/assets/index-BNxM4qzJ.css     79.02 kB │ gzip:  13.83 kB
+../resource/public/assets/index-BFW7PfTM.js   1,123.45 kB │ gzip: 338.95 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.31s
+--> 09e4fe471a72
+[2/3] STEP 1/12: FROM golang:1.24-alpine AS builder
+[2/3] STEP 2/12: WORKDIR /app
+--> Using cache c5d0a56c2a338fa55b2d3b3e5622c72a865b9598e0b039bed7a62b552cd1bacb
+--> c5d0a56c2a33
+[2/3] STEP 3/12: RUN apk add --no-cache bash curl git ca-certificates tzdata
+--> Using cache 7d7163244a0c16251de6b9c66188db04d687ac1c0be7b7f517977a1413d2ac6f
+--> 7d7163244a0c
+[2/3] STEP 4/12: COPY go.mod go.sum ./
+--> Using cache 47386a16d0def8c7a43855e39704ce9976e028db6299a91f212f35b71075d023
+--> 47386a16d0de
+[2/3] STEP 5/12: ARG GOPROXY=https://proxy.golang.org,direct
+--> Using cache f74996cad758510df4fdf6ef513ffbe8bfa211e725dd1c53ab57ea07d6c6b8a2
+--> f74996cad758
+[2/3] STEP 6/12: ENV GOPROXY=${GOPROXY}
+--> Using cache f272f4edf28c8b299b037c221ea889c041afa38a87b57891a904eafe3ba467fa
+--> f272f4edf28c
+[2/3] STEP 7/12: RUN go mod download
+--> Using cache 444a5e04b9a61aa31798280013bea17f5b079dfc591367adc1eef2b164770ce0
+--> 444a5e04b9a6
+[2/3] STEP 8/12: COPY . .
+--> db814fb0ad5f
+[2/3] STEP 9/12: COPY --from=frontend /src/resource/public ./resource/public
+--> f501051ed7a7
+[2/3] STEP 10/12: RUN SKIP_UI=1 ./hack/pack.sh
+Downloading gf CLI: https://github.com/gogf/gf/releases/download/v2.10.0/gf_linux_arm64
+v2.10.0
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.24.13 linux/arm64
+  GF Version(go.mod): 
+    github.com/gogf/gf/v2@v2.10.0
+CLI Detail:
+  Installed At: /tmp/gf-1
+  Built Go Version: go1.25.6
+  Built GF Version: v2.10.0
+  Git Commit: 2026-01-26 20:37:48 8c8c7c8c71ce428b8d81cd3967c1912fb4ce727b
+  Built Time: 2026-01-26 20:39:57
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2026-11-29T16:54:56Z
+a3272581fedb244e31bef376f5eefe4c7c5fb9905dfa26cf7add06753091ddc5  /tmp/gf-1
+Packing resource -> internal/packed/packed.go via /tmp/gf-1
+path 'internal/packed/packed.go' is not empty, files might be overwrote, continue? [y/n]: done!
+OK: internal/packed/packed.go (477054 bytes, gres.Add present)
+--> e2c0b3584f89
+[2/3] STEP 11/12: ARG GO_BUILD_TAGS=""
+--> 7d24be95cc00
+[2/3] STEP 12/12: RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -tags="${GO_BUILD_TAGS}" -ldflags="-s -w" -o /app/main .
+--> 69625b50447e
+[3/3] STEP 1/12: FROM alpine:3.19
+[3/3] STEP 2/12: WORKDIR /app
+--> Using cache 0c42ef7a3a41d0a3134980ebd846ade636097d7a6a716d133f28e32e24b7896b
+--> 0c42ef7a3a41
+[3/3] STEP 3/12: RUN apk add --no-cache ca-certificates tzdata
+--> Using cache ecebf10998fa280b632688425898694b96b4b7df53665bbff2756d42e5b9a0ef
+--> ecebf10998fa
+[3/3] STEP 4/12: RUN addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl
+--> Using cache 2db834ae4afc67b64d3ecd355fdcaab7d47c7f272c754f709108f7edbdfa1e9b
+--> 2db834ae4afc
+[3/3] STEP 5/12: COPY --from=builder /app/main .
+--> 09aebf7841f7
+[3/3] STEP 6/12: COPY --from=builder /app/resource ./resource
+--> bed3bd32e86b
+[3/3] STEP 7/12: COPY --from=builder /app/manifest ./manifest
+--> b91a1eb7613b
+[3/3] STEP 8/12: RUN mkdir -p pipes data/checkpoint data/dlq data/output && chown -R etl:etl /app
+--> e4d05772a24d
+[3/3] STEP 9/12: USER etl
+--> 0d4d0a7aa905
+[3/3] STEP 10/12: EXPOSE 8000 8001
+--> 18bcbca1407a
+[3/3] STEP 11/12: HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:8000/api/v2/health >/dev/null 2>&1 ||       wget --no-check-certificate -qO- https://localhost:8000/api/v2/health >/dev/null 2>&1 || exit 1
+--> 8cfb8db2a66f
+[3/3] STEP 12/12: CMD ["./main"]
+[3/3] COMMIT localhost/openetl-go:it11-t3-verification-r2-20261130
+--> 845e716351ba
+Successfully tagged localhost/openetl-go:it11-t3-verification-r2-20261130
+845e716351ba10d9d570deeae4394ce38ddd5a5c5fc9dbe9c36881ed58445c6c

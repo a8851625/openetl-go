@@ -52,6 +52,14 @@ checkbox 过滤及每表结果，刷新/返回始终使用同一 pipeline UUID�
 web/src/lib/types.ts、integrity-report.ts、api.ts、i18n.ts、最近 web/tests；
 internal/etl/server/reconcile.go 及必要 tests；fixture/e2e/docs。
 
+T11.3 使用既有 GET /pipelines/{id}/reconcile 返回配置中的显式表清单（pipeline_id/table_scope/tables），
+不在详情页复制另一份执行语义，也不为读取清单重复做连接预检。
+ClickHouse目标解析复用T11.2与runtime一致的映射顺序；模糊路由返回unsupported，不读一个猜测目标。
+全部取消选择时禁用Run，不把空checkbox列表转成API的“全部表”默认；报告必须精确覆盖所选表。
+核验只读两端；故障夹具的FLOAT/目标内容修改均为owned数据并恢复，不增加产品写入控制。
+等待状态用已有reset/start/restart操作准备一个已提交CDC边界、无新写入的owned运行；
+只验证真实当前运行计数与“不等于内容已核验”的UI状态，不据此关闭T11.4的ack/crash/DLQ故障门禁。
+
 ## T11.4：恢复与认证
 
 在现有表清单上选择 resync 对象，明确同管道停止/影响；复用现有 DLQ identity/replay/recovery。

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"regexp"
 	"strconv"
 	"strings"
@@ -13,6 +14,49 @@ import (
 
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 )
+
+func TestReconcileCapabilitiesBindExplicitTablesToPipelineAndRuntimeTargets(t *testing.T) {
+	spec := &pipeline.Spec{Source: pipeline.SourceSpec{Type: "mysql_snapshot_cdc", Config: map[string]any{"database": "app", "tables": []string{"orders", "users"}}}, Sink: pipeline.SinkSpec{Type: "clickhouse", Config: map[string]any{"table_template": "{table}_synced", "table": "unused"}}}
+	response := httptest.NewRecorder()
+	(&Server{}).handlePipelineReconcile(response, httptest.NewRequest(http.MethodGet, "/", nil), "stable-id", spec, nil)
+	var result struct {
+		PipelineID string `json:"pipeline_id"`
+		TableScope string `json:"table_scope"`
+		Tables     []struct{ Source, Target string }
+	}
+	var raw map[string]any
+	if err := json.Unmarshal(response.Body.Bytes(), &raw); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(response.Body.Bytes(), &result); err != nil {
+		t.Fatal(err)
+	}
+	if result.PipelineID != "stable-id" || result.TableScope != "explicit_tables" {
+		t.Fatalf("%s", response.Body.String())
+	}
+	tables := raw["tables"].([]any)
+	if len(tables) != 2 || tables[0].(map[string]any)["target_table"] != "orders_synced" || tables[1].(map[string]any)["source_table"] != "users" {
+		t.Fatalf("%#v", tables)
+	}
+	spec.Source.Config["tables"] = []string{"*"}
+	response = httptest.NewRecorder()
+	(&Server{}).handlePipelineReconcile(response, httptest.NewRequest(http.MethodGet, "/", nil), "stable-id", spec, nil)
+	if strings.Contains(response.Body.String(), "explicit_tables") {
+		t.Fatal("wildcard misrepresented as explicit table selection")
+	}
+}
+
+func TestReconcileClickHouseRoutingMatchesProcessorThenTemplate(t *testing.T) {
+	spec := &pipeline.Spec{Source: pipeline.SourceSpec{Type: "mysql_snapshot_cdc", Config: map[string]any{"database": "app"}}, Sink: pipeline.SinkSpec{Type: "clickhouse", Config: map[string]any{"table_template": "{db}_{table}_synced", "table": "unused"}}, TableMapping: &pipeline.TableMapping{Rules: map[string]string{"app.orders": "mapped_{source_table}"}}}
+	if got := reconcileTargetTable(spec, "orders"); got != "app_mapped_orders_synced" {
+		t.Fatalf("target=%q", got)
+	}
+	spec.TableMapping.Rules["*"] = "ambiguous"
+	report := (&Server{}).reconcileOneTable(context.Background(), nil, nil, spec, "orders", reconcileRequest{}, 0)
+	if report.Verdict != reconcileVerdictUnsupported || report.ContentCompared {
+		t.Fatalf("ambiguous target certified: %#v", report)
+	}
+}
 
 // ── SQL generation ───────────────────────────────────────────────────────────
 

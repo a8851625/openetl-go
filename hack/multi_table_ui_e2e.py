@@ -233,6 +233,140 @@ class MultiTableUI(FirstSyncUI):
         absent = self.target("SELECT count() FROM system.tables WHERE database='dzh3136_go' AND (name='one_target' OR name LIKE 'denied_%' OR name='incompatible_orders' OR name='wrong_orders')").stdout.strip()
         self.check('preflight_does_not_execute_ddl', absent == '0')
 
+    def reconcile_multi(self, label, tables, ui=True):
+        if ui:
+            report = self.ui(label + '_request',
+                "const [response] = await Promise.all([page.waitForResponse(res => res.request().method()==='POST' && res.url().includes('/pipelines/" + self.pipeline_id + "/reconcile')),page.getByTestId('integrity-run').click()]);\n"
+                "if (response.status()!==200) throw new Error(await response.text()); return JSON.stringify(await response.json());", data=True)
+        else:
+            _, report = self.http('POST', 'pipelines/' + self.pipeline_id + '/reconcile', {'tables': tables, 'deep': True})
+        if any(secret in json.dumps(report) for secret in self.secrets):
+            raise RuntimeError('reconcile exposed a fixture credential')
+        self.check(label + '_same_id_and_exact_tables', report['pipeline_id'] == self.pipeline_id and
+                   {row['source_table'] for row in report['tables']} == set(tables) and len(report['tables']) == len(tables))
+        (self.out / (label + '.json')).write_text(json.dumps(report, indent=2))
+        return report
+
+    def verification(self):
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        route = self.url + '/#/pipelines/' + self.pipeline_id
+        self.browser('goto', route + '/integrity')
+        self.ui('real_selected_table_context_before_verification',
+            "await page.getByTestId('integrity-table-selection').waitFor();\n"
+            "await page.getByTestId('integrity-not-verified').waitFor();\n"
+            "for (const table of ['orders','order_items','users']) if (!(await page.getByTestId('integrity-select-'+table).isChecked())) throw new Error('missing real selection: '+table);\n"
+            "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('wrong ID');")
+        report = self.reconcile_multi('three_tables_current_content', list(TABLES))
+        self.check('each_table_has_common_digest_and_current_final_read', all(
+            row['verdict'] == 'match' and row['source_rows'] == row['target_rows'] == len(self.rows(row['source_table']))
+            and row['content_compared'] is True and row['source_rows_known'] and row['target_rows_known']
+            and row['digest_method'] == 'sha256-prefix64-sum/v1' and row['digest_encoding'] == 'scalar-null-length-utf8-hex/v1'
+            and row['comparison_scope'] == 'full_table_digest' and row['target_read_mode'] == 'final_live_rows'
+            for row in report['tables']))
+        self.ui('three_table_results_are_visible',
+            "await page.getByTestId('integrity-report').waitFor();\n"
+            "if (await page.getByTestId('integrity-table').count()!==3) throw new Error('not three table results');\n"
+            "for (const table of ['orders','order_items','users']) { const row=page.locator('[data-source-table=\"'+table+'\"]'); if (await row.getAttribute('data-content-known')!=='true') throw new Error('unverified table '+table); }\n"
+            "await page.getByTestId('integrity-report').scrollIntoViewIfNeeded();")
+        self.browser('screenshot', '--filename', str(self.out / 'verification.png'))
+        self.ui('empty_selection_disables_run_and_clears_previous_report',
+            "for (const table of ['orders','order_items','users']) await page.getByTestId('integrity-select-'+table).uncheck();\n"
+            "if (!(await page.getByTestId('integrity-run').isDisabled())) throw new Error('empty selection runs all');\n"
+            "if (await page.getByTestId('integrity-report').count()) throw new Error('old report survived selection');\n"
+            "await page.getByTestId('integrity-select-users').check();")
+        self.target("ALTER TABLE dzh3136_go.users_synced UPDATE name='tampered-user' WHERE user_id=1 SETTINGS mutations_sync=2")
+        expected, actual = self.rows('users'), self.rows('users', True)
+        self.check('real_same_count_different_content_fixture', len(expected) == len(actual) and expected != actual,
+                   source_rows=len(expected), target_rows=len(actual), source_sha256=digest_rows(expected), target_sha256=digest_rows(actual))
+        mismatch = self.reconcile_multi('only_users_content_mismatch', ['users'])
+        self.check('single_table_content_difference_is_not_count_mismatch', mismatch['tables'][0]['verdict'] == 'content_mismatch' and mismatch['tables'][0]['row_delta'] == 0)
+        self.ui('single_selected_table_mismatch_visible',
+            "if (await page.getByTestId('integrity-table').count()!==1) throw new Error('filter not applied');\n"
+            "if (await page.locator('[data-source-table=\"users\"]').getAttribute('data-verdict')!=='content_mismatch') throw new Error('mismatch hidden');")
+        self.ui('choose_count_only_check', "await page.getByTestId('integrity-deep').uncheck();")
+        count_only = self.reconcile_multi('count_only_does_not_verify_content', ['users'])
+        self.check('count_only_scope_remains_unverified', count_only['tables'][0]['comparison_scope'] == 'count_only' and not count_only['tables'][0].get('content_compared'))
+        self.ui('count_only_ui_has_no_verified_content',
+            "if ((await page.getByTestId('integrity-verdict').innerText()).includes('Current content digests match')) throw new Error('count-only green');\n"
+            "if (await page.locator('[data-source-table=\"users\"]').getAttribute('data-content-known')!=='false') throw new Error('content falsely verified');\n"
+            "await page.getByTestId('integrity-deep').check();")
+        self.target("ALTER TABLE dzh3136_go.users_synced UPDATE name='changed-user' WHERE user_id=1 SETTINGS mutations_sync=2")
+        self.match('users', 'controlled_content_difference_restored')
+        self.source('ALTER TABLE it11_source.orders ADD COLUMN unsupported_value FLOAT NOT NULL DEFAULT 0.5')
+        self.target('ALTER TABLE dzh3136_go.orders_synced ADD COLUMN unsupported_value Float32 DEFAULT 0.5')
+        self.ui('choose_unsupported_orders_and_supported_users', "await page.getByTestId('integrity-select-orders').check();")
+        unsupported = self.reconcile_multi('mixed_supported_and_unsupported', ['orders', 'users'])
+        by_table = {row['source_table']: row for row in unsupported['tables']}
+        self.check('unsupported_type_does_not_certify_other_table_or_whole_task', by_table['orders']['verdict'] == 'unsupported'
+                   and not by_table['orders'].get('content_compared') and by_table['users']['verdict'] == 'match' and by_table['users']['content_compared'])
+        self.ui('mixed_report_ui_remains_unverified',
+            "if ((await page.getByTestId('integrity-verdict').innerText()).includes('Current content digests match')) throw new Error('mixed report certified');\n"
+            "if (await page.locator('[data-source-table=\"orders\"]').getAttribute('data-content-known')!=='false') throw new Error('unsupported table verified');")
+        self.source('ALTER TABLE it11_source.orders DROP COLUMN unsupported_value')
+        self.target('ALTER TABLE dzh3136_go.orders_synced DROP COLUMN unsupported_value')
+        self.compose('stop', 'clickhouse')
+        self.ui('unreachable_target_clears_old_match_in_ui',
+            "await page.getByTestId('integrity-run').click();\n"
+            "await page.getByTestId('integrity-error').waitFor({timeout:45000});\n"
+            "if (await page.getByTestId('integrity-report').count()) throw new Error('old report survived failed check');")
+        self.compose('start', 'clickhouse')
+        self.wait('verification target restart', lambda: self.target('SELECT 1', check=False).returncode == 0)
+        self.ui('restore_all_table_selection', "await page.getByTestId('integrity-select-order_items').check();")
+        restored = self.reconcile_multi('restored_three_table_content', list(TABLES))
+        self.check('all_current_content_restored', all(row['verdict'] == 'match' and row['content_compared'] for row in restored['tables']))
+        for table in TABLES:
+            self.match(table, 'verification_final_independent_rows_' + table)
+        self.browser('reload')
+        self.ui('refresh_preserves_id_and_requires_current_verification',
+            "await page.getByTestId('integrity-table-selection').waitFor();\n"
+            "await page.getByTestId('integrity-not-verified').waitFor();\n"
+            "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('refresh changed ID');\n"
+            "if (await page.getByTestId('integrity-report').count()) throw new Error('stale result after refresh');\n"
+            "await page.getByTestId('detail-tab-overview').click(); await page.getByTestId('detail-verify-data').click();")
+        self.browser('go-back')
+        self.ui('back_preserves_same_pipeline_object', "await page.getByTestId('detail-verification-entry').waitFor(); if (!page.url().includes('/pipelines/" + self.pipeline_id + "/overview')) throw new Error('back changed ID');")
+        self.browser('go-forward')
+        self.ui('forward_preserves_same_pipeline_object', "await page.getByTestId('integrity-table-selection').waitFor(); if (!page.url().includes('/pipelines/" + self.pipeline_id + "/integrity')) throw new Error('forward changed ID');")
+        self.browser('goto', self.url + '/#/pipelines/it11-unknown-task/integrity')
+        self.ui('unknown_id_does_not_pick_another_pipeline', "await page.getByTestId('pipeline-detail-not-found').waitFor(); if (await page.getByTestId('integrity-run').count()) throw new Error('wrong task exposed');")
+        self.browser('goto', route + '/integrity')
+        self.ui('direct_link_resolves_same_id_and_tables', "await page.getByTestId('integrity-table-selection').waitFor(); if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('direct link changed ID');")
+        # Prepare a quiet resumed run to observe the real zero-write counter.
+        # Fixture resets/starts use existing operations; the reconcile API is read-only.
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/checkpoint/reset')
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        for table in TABLES:
+            self.match(table, 'waiting_fixture_resnapshot_' + table)
+        before = self.source('SHOW MASTER STATUS').stdout.strip().split('\t')
+        self.source("UPDATE it11_source.users SET name='waiting-state-probe' WHERE user_id=1; UPDATE it11_source.users SET name='changed-user' WHERE user_id=1;")
+        self.match('users', 'waiting_fixture_cdc_probe_restored')
+        status = self.source('SHOW MASTER STATUS').stdout.strip().split('\t')
+        expected = {'phase': 'cdc', 'file': status[0], 'pos': int(status[1])}
+        # The saved row-event position can precede MySQL's transaction end (XID).
+        # Verify the actual pipeline cursor, not equality with the whole server.
+        def committed_probe():
+            actual = self.checkpoint_position()
+            (self.out / 'waiting-fixture-position.json').write_text(json.dumps({'before': {'file': before[0], 'pos': int(before[1])}, 'server': expected, 'committed': actual}, indent=2))
+            return actual if actual['file'] == expected['file'] and int(before[1]) < actual['pos'] <= expected['pos'] and self.rows('users', True) == self.rows('users') else None
+        committed = self.wait('waiting fixture committed CDC probe', committed_probe)
+        self.check('waiting_fixture_has_committed_cdc_boundary', True, committed=committed, server=expected)
+        self.compose('restart', 'etl')
+        self.wait_ready(NAME)
+        observed = self.pipeline_named(NAME)
+        self.check('quiet_resumed_run_has_real_zero_write_counter', observed['id'] == self.pipeline_id
+                   and observed['status'] == 'running' and observed['stats']['records_written'] == 0,
+                   observed_status=observed['status'], records_written=observed['stats']['records_written'])
+        self.browser('reload')
+        self.ui('waiting_for_this_run_never_claims_existing_content_verified',
+            "await page.getByTestId('integrity-waiting-data').waitFor();\n"
+            "await page.getByTestId('integrity-not-verified').waitFor();\n"
+            "if (await page.getByTestId('integrity-report').count()) throw new Error('old content claimed after restart');\n"
+            "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('resumed task changed ID');")
+        quiet = self.reconcile_multi('quiet_resumed_run_current_content', list(TABLES))
+        self.check('quiet_resumed_run_verifies_existing_content_with_zero_new_writes', all(row['verdict'] == 'match' and row['content_compared'] for row in quiet['tables']))
+        for table in TABLES:
+            self.match(table, 'quiet_resumed_run_independent_rows_' + table)
+
     def run(self):
         self.prepare()
         self.started = True
@@ -246,6 +380,8 @@ class MultiTableUI(FirstSyncUI):
         self.selection()
         if self.phase == 'preflight':
             self.preflight()
+        if self.phase == 'verification':
+            self.verification()
         self.receipt['result'] = 'passed'
 
 
@@ -254,7 +390,7 @@ def main():
     parser.add_argument('--cli', required=True)
     parser.add_argument('--image', required=True)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--phase', choices=('selection', 'preflight'), default='selection')
+    parser.add_argument('--phase', choices=('selection', 'preflight', 'verification'), default='selection')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     probe = MultiTableUI(args.cli, args.image, args.out, args.phase)
@@ -263,6 +399,13 @@ def main():
     except Exception as error:
         probe.receipt.update(result='failed', error=probe.safe(error), error_trace=probe.safe(traceback.format_exc()))
         print('ERROR ' + probe.safe(error), flush=True)
+        if getattr(probe, 'pipeline_id', None):
+            try:
+                row = probe.pipeline_named(NAME)
+                diagnostic = {'status': row.get('status'), 'stats': row.get('stats'), 'checkpoint': probe.checkpoint(), 'dlq': probe.dlq_rows()}
+                (args.out / 'failure-runtime.json').write_text(probe.safe(json.dumps(diagnostic, indent=2)))
+            except Exception:
+                pass
         if probe.browser_started:
             try:
                 snapshot, _ = probe.browser('snapshot', check=False)

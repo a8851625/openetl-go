@@ -355,6 +355,9 @@ export type ReconcileReport = {
 };
 
 export type ReconcileCapabilities = {
+  pipeline_id?: string;
+  table_scope?: 'explicit_tables' | 'unknown';
+  tables?: { source_table: string; target_table?: string }[];
   supported?: boolean;
   source_types?: string[];
   sink_types?: string[];

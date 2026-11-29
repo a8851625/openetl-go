@@ -283,6 +283,14 @@ isolation, and no automatic retry of a half-finished pass (re-run it — the pas
 source and target tables; `GET` on the same path returns the supported matrix
 and limits.
 
+The GET response also binds `pipeline_id` to the requested task. When the spec
+declares explicit tables, it returns `table_scope: "explicit_tables"` and
+`tables: [{source_table, target_table?}]` for the existing UI selector. Wildcard
+or unavailable table contracts return `table_scope: "unknown"`. MySQL snapshot+CDC
+to ClickHouse targets use the same processor-then-template resolution as multi-table preflight;
+ambiguous routes remain unverified. Checkbox selection with no tables disables
+the UI action; the existing API `tables: []` still means the server's default scope.
+
 ```sh
 curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \
   -H 'Content-Type: application/json' \
