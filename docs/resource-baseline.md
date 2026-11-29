@@ -181,7 +181,7 @@ records the >100k-row cases on its own declared platform and toolchain.
 | SQLite/MySQL/PostgreSQL concurrency with checkpoint p50/p95/p99 | Passed 2026-09-16: 1/4/8/16/32 concurrent pipelines × 3 backends, 20 s observation windows, all `sustained_offered_load=YES` |
 | SQLite pipeline capacity/queueing boundary | Passed 2026-09-16: see the inflection analysis below — at 32 pipelines sqlite p95 checkpoint latency reaches 63 ms (p99 247 ms) with 890 acquisition waits; the write-queueing degradation is measurable and starts between 8 and 16 pipelines |
 | Optional ClickHouse batch/flush/concurrency/native/HTTP/async profile | Decision recorded 2026-09-05 (T3.5): batch/async profile merged into this baseline; old invalid values replaced by the mysql_batch→ClickHouse native path measurement above |
-| CI thresholds | Strict v2 JSON validation and warning budgets wired; full local run and 12 parser/failure tests passed, hosted Actions not run |
+| CI thresholds | Strict v2 JSON validation and warning budgets wired; the `bench-baseline` job has executed 17 times in hosted Actions as of 2026-11-09 (14 produced valid measurements, 3 early failures were a missing `rg`, fixed in `81ab3d8`). All 14 valid runs recorded zero budget warnings. Promotion to blocking is **not yet decided** and is blocked on two metric-definition defects — see [bench-gate-decision.md](./bench-gate-decision.md) |
 
 ## Pipeline capacity curves (2026-09-16, T3.6-B)
 
@@ -197,7 +197,15 @@ sharing one topic at 5,000 rows/s per pipeline, 20 s observation window after
 growth ≤5%.
 
 Raw evidence: `docs/evidence/it3-baseline-20260916/` (`baseline-result.json`,
-`capacity-result.json`, per-case files and server logs).
+`capacity-result.json`, `manifest.json`).
+
+Correction (2026-11-09): earlier versions of this line also claimed "per-case files and
+server logs" were archived here. They are not on disk — the directory holds only the three
+JSON files above. `capacity-result.json` still references per-observation files such as
+`curve-mysql-n001-r0-observation.json` and `path-0-r0-observation.json`, none of which were
+committed. The aggregate numbers in the tables below are derived from
+`capacity-result.json` and remain reproducible via `hack/bench-capacity.sh`; the per-case
+raw dumps are not retrievable from this repository.
 
 | Backend | Pipelines | Committed rows/s (sum) | Checkpoint p50/p95/p99 (ms) | Steady RSS (MiB) | Pool waits |
 | --- | --- | --- | --- | --- | --- |

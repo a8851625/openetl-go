@@ -4,13 +4,35 @@
 
 ## [Unreleased]
 
+## [0.2.12-beta.22] - 2026-11-29
+
+### 主要更新
+
+- 通过连接和库表向导配置首条 MySQL→ClickHouse 同步：先导入已有数据，再持续同步新增、修改和删除。
+- 核验目标当前业务行，使用共同的标量编码和摘要；行数、内容核验、不支持类型和具体数据差异分别显示。
+- 同一任务内修复故障、预演补传、明确确认重放并核对恢复结果。部分补传保留已完成数量，剩余量来自完整筛选范围。
+- 连接修改保护已持久化的管道引用；加密配置、恢复身份、补传结果与目标确认在重启和备份恢复后仍可保留。
+- 资源度量使用 Docker/Podman 一致的 v3 镜像层口径；默认二进制和镜像体积执行显式预算，耗时和 RSS 保留为观测。
+
+### 发布验证
+
+发布必须通过 source、SQLite/MySQL/PostgreSQL storage、frontend 和 exact-candidate 门禁。候选覆盖24个必需场景、七条 tagged 路径、真实首同步/恢复 UI 和可执行文件绑定的 readiness。发布直接晋升已保存镜像并上传相同的 default/extism 归档及 checksum。
+
+### 升级说明与边界
+
+升级前备份 metadata 并保留原 `ETL_SPEC_ENCRYPTION_KEY`。继续使用稳定业务主键和目标 upsert/source-order 模式；默认是 checkpointed at-least-once，重放可能再次投递。新的全量＋增量入门示例使用独立管道身份，请按 quickstart 执行。
+
+本版本仍为 beta。distributed 有独立 beta 边界；MaxCompute 写入仍为 experimental/禁用。首次任务用户研究尚待参与者。MySQL→ClickHouse 内容核验仅覆盖已声明标量类型和原始单表路径。
+
+### 交付细节与历史审计
+
+以下保留原交付说明和2026-11-09的历史审计状态；当前路径认证、资源口径和预算决策以候选产物及 IT-9/IT-10 验收记录为准。
+
 ### 修复
 
 - 首条 MySQL→ClickHouse 任务使用全量快照＋增量同步、真实连接/库表默认配置及稳定任务 ID。核验按当前业务行和可比较的标量摘要读取，明确不支持/未知范围及行数与内容检查的区别。失败数据预检显示可补传数量；实际补传保留部分完成结果，并读取完整筛选范围的剩余数量。 源端按完整库表名选择事件，避免混入其他表的数据或 DDL。 MySQL 新增可空列时，ClickHouse 保留对应 NULL 类型，使重新快照和补传能够写入历史空值；入门环境等待完成初始化且认证成功的数据库服务。
 
 - 发布候选在构建、认证和晋升间保留同一镜像、可执行文件及十个默认/extism 归档。源码、配置/二进制哈希、实际用例与执行窗口共同阻断缺失、失败、跳过、过期或篡改证据；发布消费已保存产物，并核对 registry push 返回的不可变摘要。DLQ 维护备份同时保留旧 SQL NULL 与 JSON 形态。
-
-- MySQL integration smoke 对账实际提交的 1000 个业务键及字段；共享 runner 的写入耗时保留为观测，不再使用绝对耗时门槛。
 
 - DLQ 恢复保留服务端稳定身份、捕获时的端点/连接上下文及试运行/重放结果，重启和死信删除后仍可查询。结果落盘失败保留目标确认并返回 503；主动丢弃和留存到期单独记录。任务深链保留精确范围并拒绝无效或敏感参数。三种 SQL backend 与真实容器 21 项 API/UI 检查通过。
 
@@ -18,51 +40,37 @@
 
 - 运行健康状态使用服务端阈值与当前信号：写入熔断、DLQ 数量未知及配置恢复失败在现有四个入口一致可见。熔断冷却先于批次提交期限，默认 30 秒冷却后可正常恢复。Go race tests、9 个前端契约和真实容器 14 个 API/UI 检查通过。
 
-## [0.2.12-beta.21] - 2026-11-09
-
-### 修复
-
-- **DAG 画布可以通过一个根本跑不起来的拓扑。** `validateAndCreate` 只检查画布上「存在」一个
-  source 和一个 sink，因此两个互不相连的节点也能显示 `Validation passed`——服务端 preflight
-  只校验单节点配置，没有 DAG 拓扑上下文。现在在调用服务端之前先校验拓扑：缺数据源/数据汇、
-  数据汇从任何数据源都不可达、孤立节点、自环、重复边与环路。环检测改用 Tarjan SCC，因为
-  Kahn 剥离会把环路下游的无辜节点误判为环内。出问题的节点会红框高亮，错误锚定到
-  `dag.nodes.<id>`，`Open node` 会把节点滚动到视口内。
-- **拖拽出会成环的连接**现在在拖拽时即被拒绝并给出提示，而不是生成一张稍后才失败、且不指出
-  是哪条边的图。
-- **画布刷新即全部丢失**，而向导一直有本地草稿。现在草稿按 pipeline id 持久化，挂载时恢复，
-  创建/更新成功后清除，未保存时离开页面会拦截。
-- **删除节点原本立即生效且不可撤销**，现在走统一的确认弹窗。
-- **新节点被放在视口之外**（硬编码的 lane 坐标会把 Sink 放到画布下方约 500px 处，而视口没那
-  么高），看起来就像「点了没反应」。现在节点落在当前视口中心并做展开，连续添加也不会重叠。
-- **DAG 节点属性面板遮住画布**，现改为停靠列，画布让出宽度。
-- **ConfigForm 在输入过程中没有任何反馈。** 清空必填字段后界面毫无反应，要等到提交才报错。
-  现在必填字段在失焦后即时校验，描述与错误用 `aria-describedby` 关联，`map` 字段的非法 JSON
-  会保留用户原文并标红，而不是静默吞掉。
-- **密码无法核对**：`password` 字段没有显示/隐藏切换，也没有任何字段带 `autocomplete`，
-  密码管理器无法填充凭据。
-- **原始 schema key 泄漏到界面**（`field.path`、`field.has_header`）。未映射字段现在渲染为可读
-  标签，原始 key 保留在 `title` 中。
-- **Dashboard 健康统计与自己的管道列表互相矛盾**：统计卡只渲染九个健康桶中的五个，
-  `completed`/`scheduled`/`starting`/`unknown` 的管道直接消失，于是出现「0/3 healthy」旁边三条
-  却标着 `Healthy`。现在所有非零桶都会渲染，行徽章显示真实派生状态。
-- 详情页与列表对 batch 管道显示 `uptime 0s` 和 `CDC Lag` 的空卡，这两个都是流式概念。
-- 重复入口清理：`Create from wizard` 与 `New pipeline` 是同一个处理函数却用了两个标签；
-  Connections 页把自己的标题重复了三遍；DLQ 面板重复了空态文案；向导摘要预填了上次草稿的
-  连接配置并重复了草稿已保存的提示。
+- **认证门禁无法发现过期的 provenance。** `hack/check-connector-evidence.sh` 此前只验证
+  certified commit 是否为 HEAD 的祖先，因此一份声称「在早于其所列脚本的 commit 上重跑过」的
+  manifest 依然能通过。新增的 `checkRecordProvenance` 还要求：每个被列出的脚本在该记录 commit
+  上确实存在，且其最后修改时间不晚于该记录的 `finished_at`。用被撤回的 manifest 重建后验证：
+  门禁报出 `script hack/e2e-doris-source-order.sh did not exist at record commit fe8692d4` 并
+  以非零退出。
+- **MySQL integration smoke 在共享 runner 上以 170ms 失败。** 现改为对账实际提交的
+  1000 个 fixture 主键与业务字段，写入耗时记录到日志。Go 1.24.13 与隔离 MySQL 8 的
+  targeted race tests 通过，PR run 45652762125 的 integration job 也已通过。
+  最终发布门禁还需完成路径与候选资产的新认证。
+- **`bench-baseline` 污染了自己的 provenance。** 该 job 把日志 tee 到仓库根目录的
+  `baseline-run.log`，而该文件未被忽略，导致 `git status --porcelain` 永不为空、每次记录都带
+  `source.dirty: true`。现已在 `.gitignore` 中补 `/baseline-run.log`。
+- **英文 CHANGELOG 混入中文内容。** beta.21 的 34 条条目中有 15 条只有中文，且文件自身的
+  intro 行也是中文；现全部为英文。
 
 ### 变更
 
-- 长连接器表单（超过 8 个字段）按连接配置 / 任务行为分组，并给出 scope 图例。
-- DAG 工具栏分组补充无障碍标签，空态用图标替换 emoji，空图与小屏下隐藏 MiniMap
-  （小屏同时提示画布编辑需要桌面端）。
+- **connector evidence manifest 按真实重跑重写。** 2026-11-09 重新执行了 16 条认证脚本中的
+  13 条，manifest 现携带真实时间窗口与镜像 digest。`s3` 与 `doris` 因镜像仓库不可达无法运行，
+  标记为 `verified: false` 并呈现 `partial`，在它们重跑前 `-strict` 会失败。本条撤回此前
+  那条声称「16 个脚本全部在 `fe8692d` 上通过」的记录；详见 `docs/ROADMAP.zh.md` EV-1。
+- **distributed 重认证现在覆盖真实多进程拓扑。** `hack/e2e-distributed.sh` 此前运行时
+  `OPENETL_BIN` 分支被 skip，因此「三个以上独立进程」这条验收项从未真正执行。2026-11-09
+  以 1 master + 2 worker 独立 OS 进程对共享 MySQL 执行：worker 在线注册、未认证注册返回 401、
+  重新分配与 fencing 用例通过。
 
-### 测试
-
-- 新增 16 个拓扑校验单测（`web/src/lib/dag-topology.test.ts`，用 `node --test` 运行）。
-- 完整 UI e2e 套件 `hack/e2e-ui.sh`：296 通过 / 0 失败。
+## [0.2.12-beta.21] - 2026-11-09
 
 ### 新增
+
 - **postgres_cdc 升级为 production**，并补齐真实 PostgreSQL 16 认证链路
   （`hack/e2e-postgres-cdc.sh`）：insert/update/delete 经 metadata 主键 upsert 落库、空闲跨越
   `wal_sender_timeout` 的 keepalive、checkpoint 重启不重复回放、TRUNCATE 按默认策略 fail-closed。
@@ -70,13 +78,16 @@
   从不携带 `Metadata.Key`；仅含键的旧元组（`K`）被按"前 N 列"解码而非 replica identity 列；
   默认 replica identity（`d`）对主键未变的 UPDATE 不发旧元组，这类更新被判 `update_before_image_missing`
   进入 DLQ；TRUNCATE 解析把关系计数读晚一个字节，导致 TRUNCATE 被静默忽略却仍报告安全策略。
-- **连接器证据回写**：16 个认证脚本在当前 commit/image 上全部重跑通过并回写 manifest，含新增的
-  Doris `source_order` 排序证明与 `postgres_cdc` 记录；`hack/check-connector-evidence.sh -strict` 恢复通过。
+- **连接器证据重跑（16 条中 13 条通过，2 条 blocked）**：认证脚本在当前代码树与镜像上重新执行，
+  16 条中 13 条通过，manifest 按真实时间窗口与镜像 digest 重写。有两条路径在认证主机上无法运行——
+  `s3`（`quay.io/minio/mc` 不可达）与 `doris`（两条脚本都需要 Doris FE/BE 镜像）——其记录标记为
+  `verified: false` 并呈现 `partial`，在它们重跑前 `hack/check-connector-evidence.sh -strict` 会失败。
+  本条取代此前那条「16 个脚本全部通过」的记录：该记录指向的 commit 早于其中两个脚本的存在，
+  且门禁现在会校验脚本在记录 commit 上是否存在、以及脚本是否在声称窗口之后被修改。
+  详见 `docs/ROADMAP.zh.md` 的 EV-1。
 - **数据完整性页签的 UI e2e 覆盖**（`hack/e2e-ui.sh` N1-N9a）：页签、对账表单、重同步表单与禁用/守卫态，
   以及 pipeline 两端无 SQL 查询面时的诚实拒绝路径。同时修复 `GET /pipelines/{id}/reconcile` 对未知
   pipeline 返回 200（现为 404），并把对账拒绝信息改为可操作的英文提示。
-
-### Added
 
 - **Doris 源序写入 + 写入确认 + 类型同步 + 三类 sink 的 metadata 主键 + 对账行级差异 +
   对象输出压缩 + beta 连接器加固**：详见英文 CHANGELOG 的对应条目（IT-7 T7.3/T7.4、Doris
@@ -144,6 +155,48 @@
   e2e `mysql_snap_cdc__ch_rmt_composite_pk` 5/5 case 通过；全量 `-e2e.strict`
   回归通过。复合键不参与 `shard_*` MOD 分片（降级不分片，INFO）；含
   nullable/不可排序列的复合键回退为跳过（语义同无主键表）。
+
+### 变更
+
+- 长连接器表单（超过 8 个字段）按连接配置 / 任务行为分组，并给出 scope 图例。
+- DAG 工具栏分组补充无障碍标签，空态用图标替换 emoji，空图与小屏下隐藏 MiniMap
+  （小屏同时提示画布编辑需要桌面端）。
+
+### 修复
+
+- **DAG 画布可以通过一个根本跑不起来的拓扑。** `validateAndCreate` 只检查画布上「存在」一个
+  source 和一个 sink，因此两个互不相连的节点也能显示 `Validation passed`——服务端 preflight
+  只校验单节点配置，没有 DAG 拓扑上下文。现在在调用服务端之前先校验拓扑：缺数据源/数据汇、
+  数据汇从任何数据源都不可达、孤立节点、自环、重复边与环路。环检测改用 Tarjan SCC，因为
+  Kahn 剥离会把环路下游的无辜节点误判为环内。出问题的节点会红框高亮，错误锚定到
+  `dag.nodes.<id>`，`Open node` 会把节点滚动到视口内。
+- **拖拽出会成环的连接**现在在拖拽时即被拒绝并给出提示，而不是生成一张稍后才失败、且不指出
+  是哪条边的图。
+- **画布刷新即全部丢失**，而向导一直有本地草稿。现在草稿按 pipeline id 持久化，挂载时恢复，
+  创建/更新成功后清除，未保存时离开页面会拦截。
+- **删除节点原本立即生效且不可撤销**，现在走统一的确认弹窗。
+- **新节点被放在视口之外**（硬编码的 lane 坐标会把 Sink 放到画布下方约 500px 处，而视口没那
+  么高），看起来就像「点了没反应」。现在节点落在当前视口中心并做展开，连续添加也不会重叠。
+- **DAG 节点属性面板遮住画布**，现改为停靠列，画布让出宽度。
+- **ConfigForm 在输入过程中没有任何反馈。** 清空必填字段后界面毫无反应，要等到提交才报错。
+  现在必填字段在失焦后即时校验，描述与错误用 `aria-describedby` 关联，`map` 字段的非法 JSON
+  会保留用户原文并标红，而不是静默吞掉。
+- **密码无法核对**：`password` 字段没有显示/隐藏切换，也没有任何字段带 `autocomplete`，
+  密码管理器无法填充凭据。
+- **原始 schema key 泄漏到界面**（`field.path`、`field.has_header`）。未映射字段现在渲染为可读
+  标签，原始 key 保留在 `title` 中。
+- **Dashboard 健康统计与自己的管道列表互相矛盾**：统计卡只渲染九个健康桶中的五个，
+  `completed`/`scheduled`/`starting`/`unknown` 的管道直接消失，于是出现「0/3 healthy」旁边三条
+  却标着 `Healthy`。现在所有非零桶都会渲染，行徽章显示真实派生状态。
+- 详情页与列表对 batch 管道显示 `uptime 0s` 和 `CDC Lag` 的空卡，这两个都是流式概念。
+- 重复入口清理：`Create from wizard` 与 `New pipeline` 是同一个处理函数却用了两个标签；
+  Connections 页把自己的标题重复了三遍；DLQ 面板重复了空态文案；向导摘要预填了上次草稿的
+  连接配置并重复了草稿已保存的提示。
+
+### 测试
+
+- 新增 16 个拓扑校验单测（`web/src/lib/dag-topology.test.ts`，用 `node --test` 运行）。
+- 完整 UI e2e 套件 `hack/e2e-ui.sh`：296 通过 / 0 失败。
 
 ## [v0.2.12-beta.20] — 2026-09-21 — UI 加固 + ClickHouse 写入契约（IT-5）+ GA 收口评估
 

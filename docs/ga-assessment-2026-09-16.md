@@ -32,6 +32,14 @@
 2. distributed 形态在当前版本重新执行 PR-D1 多进程恢复/fencing 认证，或明确文档只声明 standalone。
 3. 完成一个版本周期的 CI 观测预算噪声量化（resource-baseline warning→blocking 决策）。
 
+**2026-11-09 复核进展**（详见 [bench-gate-decision.md](./bench-gate-decision.md) 与 `docs/ROADMAP.zh.md` EV-1）：
+
+| # | 状态 | 说明 |
+| --- | --- | --- |
+| 1 | **首轮未闭合（历史）** | 16 个认证脚本中 13 个已在当时的树上重跑通过；`s3` 与 `doris` 两条因镜像仓库不可达而未执行，manifest 已如实置 `verified: false`，`-strict` 因此失败。参见 EV-1。 |
+| 2 | **部分闭合** | 2026-11-09 已补齐真实多进程拓扑（1 master + 2 worker 独立进程，此前 `OPENETL_BIN` 分支被 skip），但结果绑定的是工作树 HEAD 与本地构建二进制，未绑定发布候选 commit + 发布镜像 digest。distributed 仍保持 beta。 |
+| 3 | **已取得数据，仍未决** | `bench-baseline` job 在托管 Actions 上已执行 17 次 / 14 次有效观测，跨 beta.19→beta.21（约 59 天），零预算告警；但两个指标口径缺陷（Docker 29 的镜像体积语义变化、`source.dirty` 自污染）使阈值不可可靠设定。其中 `source.dirty` 自污染已于 2026-11-09 修复（`.gitignore` 补 `/baseline-run.log`）。结论为「暂维持 warning」，解除条件见该文件 §5。 |
+
 ## 五条项目级发布门槛核验
 
 | # | 门槛 | 判定 | 证据 |

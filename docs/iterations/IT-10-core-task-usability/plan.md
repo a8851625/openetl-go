@@ -209,7 +209,8 @@ runtime/script/workflow/fixture 变动仍须重新认证，不增加全局 allow
 
 ## 检查、风险与外部输入
 
-按增量先窄后宽；以下是执行命令计划，当前未运行，不是通过证据：
+按增量先窄后宽；以下为验收入口，实际运行结果见[evidence/acceptance.md](./evidence/acceptance.md)。
+当前HEAD CI46193699649与源/候选/Delivery聚合通过，T10.1–T10.4已交付。
 
 | 范围 | 检查入口 |
 | --- | --- |
