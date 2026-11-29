@@ -1,0 +1,18 @@
+
+> sync-canal-etl-ui@0.2.12-beta.21 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2180 modules transformed.
+rendering chunks...
+computing gzip size...
+../resource/public/index.html                     0.90 kB │ gzip:   0.48 kB
+../resource/public/assets/index-D-9Cb5JM.css     78.83 kB │ gzip:  13.79 kB
+../resource/public/assets/index-CIZGvXU5.js   1,106.86 kB │ gzip: 333.44 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.54s

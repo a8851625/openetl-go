@@ -89,6 +89,15 @@ func translateAddColumn(stmt string, sourceDialect, targetDialect Dialect) (*Res
 	if colType != "" {
 		colType = translateColumnType(colType, sourceDialect, targetDialect)
 	}
+	if sourceDialect == DialectMySQL && targetDialect == DialectClickHouse {
+		nullable, err := mysqlAddedColumnNullable(stmt, colName)
+		if err != nil {
+			return nil, err
+		}
+		if nullable {
+			colType = "Nullable(" + colType + ")"
+		}
+	}
 
 	result := &Result{}
 	switch targetDialect {
@@ -323,7 +332,7 @@ func keepParentheses(original, newBase string) string {
 // ── DDL Parsers ─────────────────────────────────────────────────────
 
 var (
-	addColRe    = regexp.MustCompile(`(?i)ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:` + "`" + `?(\w+)` + "`" + `?\.)?` + "`" + `?(\w+)` + "`" + `?\s+ADD\s+(?:COLUMN\s+)?` + "`" + `?(\w+)` + "`" + `?\s+(.+?)(?:\s+(?:FIRST|AFTER|NOT\s+NULL|DEFAULT|COMMENT|COLLATE|CHARACTER\s+SET).*)?$`)
+	addColRe    = regexp.MustCompile(`(?i)ALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:` + "`" + `?(\w+)` + "`" + `?\.)?` + "`" + `?(\w+)` + "`" + `?\s+ADD\s+(?:COLUMN\s+)?` + "`" + `?(\w+)` + "`" + `?\s+(.+?)(?:\s+(?:FIRST|AFTER|NOT\s+NULL|NULL|AUTO_INCREMENT|PRIMARY\s+KEY|UNIQUE|DEFAULT|COMMENT|COLLATE|CHARACTER\s+SET).*)?$`)
 	dropColRe   = regexp.MustCompile(`(?i)ALTER\s+TABLE\s+(?:` + "`" + `?(\w+)` + "`" + `?\.)?` + "`" + `?(\w+)` + "`" + `?\s+DROP\s+(?:COLUMN\s+)?` + "`" + `?(\w+)` + "`" + `?`)
 	modifyColRe = regexp.MustCompile(`(?i)ALTER\s+TABLE\s+(?:` + "`" + `?(\w+)` + "`" + `?\.)?` + "`" + `?(\w+)` + "`" + `?\s+MODIFY\s+(?:COLUMN\s+)?` + "`" + `?(\w+)` + "`" + `?\s+(.+?)(?:\s+(?:FIRST|AFTER|NOT\s+NULL|DEFAULT|COMMENT).*)?$`)
 	changeColRe = regexp.MustCompile(`(?i)ALTER\s+TABLE\s+(?:` + "`" + `?(\w+)` + "`" + `?\.)?` + "`" + `?(\w+)` + "`" + `?\s+CHANGE\s+(?:COLUMN\s+)?` + "`" + `?(\w+)` + "`" + `?\s+` + "`" + `?(\w+)` + "`" + `?\s+(.+?)(?:\s+(?:FIRST|AFTER|NOT\s+NULL|DEFAULT|COMMENT).*)?$`)

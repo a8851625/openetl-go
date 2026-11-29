@@ -33,9 +33,21 @@ checkpoint。strict/non-strict 启动配置与处置流程见
 
 ## DLQ API
 
+DLQ 列表追加 `total` / `total_known`，表示完整筛选范围的剩余行数，与当前页 `limit` / `offset` 无关。
+计数失败或旧/自定义 backend 不提供时返回 `total_known:false`；不能用当前页数量或 0 代替未知。
+补传部分失败仍可能返回已完成数量，例如 `{"replayed":19,"error":"..."}`；这 19 条同样计入
+`dlq_replay_count`。操作后重新读取相同筛选范围的总数；服务端未报告的失败数量保持未知。
+dry-run 的 `replayable` 表示“可补传”，不表示已经写入目标或已经完成补传。
+
 死信记录包含 `error_class` 字段，表示运行时对失败原因的分类。当前分类包括 `transient`（瞬时错误）、`data`（数据错误）、`schema`（模式错误）、`auth`（认证错误）、`config`（配置错误）、`programming`（编程错误）和 `unknown`（未知错误）。重试策略使用相同的分类：transient 和 unknown 错误会重试，而 data/schema/auth/config/programming 错误会快速失败进入 DLQ 或直接使操作失败。
 
 ### 列出 DLQ 记录
+
+新增 `row_id` 十进制字符串用于精确行定位，保留数字 `id` 兼容旧客户端。
+可通过 `recovery_event_id`、`id`、`node_id`、`connection_name` 精确约束列表、
+试运行、重放和删除范围；无效、空值或重复身份参数会被拒绝。
+服务端恢复 UUID、关联字段、留存结果及故障边界见
+[恢复追踪契约](./recovery-tracking.md)。
 `GET /api/v2/dlq/{pipeline}`
 
 查询参数：
@@ -61,6 +73,12 @@ curl -H "X-API-Token: $ETL_API_TOKEN" \
 ```
 
 ### 重放 DLQ 记录
+
+`GET /api/v2/recovery-events?pipeline_id=<uuid>` 和
+`GET /api/v2/recovery-events/<uuid>` 可在重启、死信移除及管道删除后查询结果。
+试运行只记录身份预检结果，不写目标、不改变死信交付状态。
+恢复结果落盘失败返回 `503 / recovery_metadata_unavailable`，保留 `sink_acked`
+死信；重启后重试只完成清理。主动丢弃或 TTL/容量驱逐不会被记为重放成功。
 `POST /api/v2/dlq/{pipeline}/replay`
 `POST /api/v2/dlq/{pipeline}/{id}/replay`
 
@@ -226,13 +244,27 @@ curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \
 该表有单一数值主键，则再做分桶摘要比较，定位是哪一段 key 漂移。
 
 判定值：`match`、`count_mismatch`、`content_mismatch`、`schema_mismatch`、
-`missing_target_table`、`error`。每次响应都带 `limits`，明确它不是 exactly-once 证明。
+`missing_target_table`、`unsupported`、`error`。每次响应都带 `limits`，明确它不是 exactly-once 证明。
+
+MySQL → ClickHouse 的内容核验使用同一套 `sha256-prefix64-sum/v1` 方法与
+`scalar-null-length-utf8-hex/v1` 编码，行级样例使用 `sha256/v1`；不直接比较 CRC32 与 sipHash64。
+当前支持整数、VARCHAR/TEXT、精度不超过 38 且 scale 不超过 18 的兼容 DECIMAL、DATE，
+以及 UTC 口径下不超过 6 位小数的 DATETIME。目标时间精度不能低于源端；JSON/BLOB、浮点、
+TIMESTAMP、FixedString 和未经证明的类型/时区返回 `unsupported`，不会因两边行数相同而报告内容一致。
+
+ClickHouse `source_order` 核验先检查真实 engine/version/delete 列契约，然后所有读取使用同一
+`FINAL` 合并后排除 tombstone 的当前业务视图。计数、内容摘要、桶和样例均不统计物理历史版本。
+每表追加 `source_read_mode` / `target_read_mode`、`digest_method` / `digest_encoding` /
+`row_digest_method`、`content_compared` 和 `comparison_scope`：`full_table_digest` 表示整表摘要，
+`count_only` 仅表示行数，`none` 表示尚无可用比较。行级差异仍为有界样例，不能替代全量逐字段对账。
+`source_rows_known` / `target_rows_known` 为 false 时行数未知；客户端应显示未知，不把缺结果或查询失败显示为 0。
+`deep:false` 下的 `match` 只说明行数一致；旧响应缺少这些字段时显示范围未知。
 
 支持的组合（两端都需要 SQL 查询面）：
 
 | Source | Sink |
 | --- | --- |
-| `mysql_batch`、`mysql_cdc`、`mysql_snapshot_cdc` | `mysql`、`doris`、`clickhouse`、`postgres` |
+| `mysql_batch`、`mysql_cdc`、`mysql_snapshot_cdc` | `mysql`、`doris`；`clickhouse` 按上方标量范围；`postgres` 当前仅行数 |
 | `postgres_cdc` | `postgres` |
 
 Kafka / 文件 / HTTP / 对象存储 / Elasticsearch 端没有 SQL 查询面，会带明确原因拒绝。

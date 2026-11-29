@@ -33,11 +33,32 @@ Repair the stored spec or referenced connection and restart; restore-state
 updates never reset the checkpoint. See [runtime-modes.md](./runtime-modes.md)
 for strict/non-strict startup configuration and recovery procedure.
 
+## Current pipeline health
+
+`GET /api/v2/metrics` returns per-pipeline `health`, `circuit_breaker_state` and the
+`health_thresholds` used to compute that response (`checkpoint_stale_seconds` and
+`cdc_lag_ms`). Clients consume that health and threshold snapshot for their
+status and issue labels.
+
+An open circuit is degraded. An unreadable DLQ count is `dlq_file_count: -1`
+and health is unknown when no other current degradation is confirmed.
+Unknown health makes the overall health endpoint degraded (HTTP 503).
+Restoration failure remains `restore_failed` in API/metrics and appears as a
+failed, actionable pipeline in the UI. Historical error counters and the last
+observed error remain diagnostic after recovery.
+
 ## DLQ APIs
 
 Dead-letter records include `error_class` when the runtime can classify the failure. Current classes are `transient`, `data`, `schema`, `auth`, `config`, `programming`, and `unknown`. Retry policy uses the same classifier: transient and unknown errors are retried, while data/schema/auth/config/programming errors fail fast into DLQ or fail the operation.
 
 ### List DLQ Records
+
+The response includes `total` and `total_known` for the complete matching filter scope,
+independent of `limit`/`offset`. When the count fails or a custom backend does not
+provide it, `total_known:false` means unknown; clients must not replace it with a page length or zero.
+
+Recovery association and retained outcomes are described in
+[Durable recovery records](./recovery-tracking.md).
 `GET /api/v2/dlq/{pipeline}`
 
 Query parameters:
@@ -66,6 +87,16 @@ curl -H "X-API-Token: $ETL_API_TOKEN" \
 ```
 
 ### Replay DLQ Records
+
+A failed replay can still return a confirmed completed prefix, for example
+`{"replayed":19,"error":"..."}`. Those completed rows count toward `dlq_replay_count`
+even when the request fails. Refresh the same filtered list for the remaining total;
+unreported failure counts remain unknown. Dry-run `replayable` means eligible for
+replay and does not count as a sink write or a completed replay.
+
+Recovery metadata errors return HTTP `503` with
+`code: recovery_metadata_unavailable`; retained `sink_acked` rows can be retried
+to finalize cleanup without rewriting the sink.
 `POST /api/v2/dlq/{pipeline}/replay`
 `POST /api/v2/dlq/{pipeline}/{id}/replay`
 
@@ -265,8 +296,27 @@ table has a single numeric key — a bucketed digest comparison that localises
 which key range drifted.
 
 Verdicts: `match`, `count_mismatch`, `content_mismatch`, `schema_mismatch`,
-`missing_target_table`, `error`. Every response carries `limits`, so the report
+`missing_target_table`, `unsupported`, `error`. Every response carries `limits`, so the report
 cannot be mistaken for an exactly-once proof.
+
+MySQL → ClickHouse content checks use the same `sha256-prefix64-sum/v1` method and
+`scalar-null-length-utf8-hex/v1` encoding; row samples use `sha256/v1`. CRC32 and
+sipHash64 values are never compared directly. Supported scalar pairs are integers,
+VARCHAR/TEXT, compatible DECIMAL (precision ≤38, scale ≤18), DATE, and UTC DATETIME
+with at most 6 fractional digits and no target precision loss. JSON/BLOB, floating
+point, TIMESTAMP, FixedString and unverified types/timezones return `unsupported`.
+
+For ClickHouse `source_order`, the actual engine/version/tombstone contract is
+checked first. Counts, digests, buckets and samples all read the same current
+business view: `FINAL` version merge followed by tombstone exclusion. Physical
+history rows are not current business rows.
+
+Each table includes `source_read_mode` / `target_read_mode`, `digest_method` /
+`digest_encoding` / `row_digest_method`, `content_compared`, and `comparison_scope`:
+`full_table_digest`, `count_only`, or `none`. Row differences remain bounded samples.
+`source_rows_known` / `target_rows_known` being false means unknown, not zero.
+A `match` with `deep:false` proves only matching row counts. Older responses missing
+these fields have unknown comparison scope and must not be shown as verified content.
 
 `sample_rows` (0 = off, max 100) adds a **row-level diff**: inside the first mismatching buckets
 (up to 3, or the head of the table when no bucket key is available) the reconciler reads up to
@@ -280,7 +330,7 @@ Supported pairs (both ends need a SQL query surface):
 
 | Source | Sinks |
 | --- | --- |
-| `mysql_batch`, `mysql_cdc`, `mysql_snapshot_cdc` | `mysql`, `doris`, `clickhouse`, `postgres` |
+| `mysql_batch`, `mysql_cdc`, `mysql_snapshot_cdc` | `mysql`, `doris`; `clickhouse` within the scalar range above; `postgres` currently count-only |
 | `postgres_cdc` | `postgres` |
 
 Kafka / file / http / object-store / Elasticsearch ends are rejected with an
@@ -425,6 +475,29 @@ Response:
   "opened": true
 }
 ```
+
+## Saved Connection References and Deletion
+
+`GET /api/v2/connections/{name}/references` returns `connection_name`, `known`,
+`references`, and `unreadable_specs`. References identify the stable pipeline ID,
+display name, source/transform/sink endpoint, and DAG node ID when applicable.
+The current persisted spec is authoritative, including YAML hot loads, encrypted
+specs and the legacy DLQ sink reference. Historical versions are excluded.
+Connector config and secrets are never included in this response.
+
+The preview is a snapshot. `DELETE /api/v2/connections/{name}` checks again inside
+the same SQL coordination boundary used by current-spec writes and connection
+kind/type changes. Referenced connections return HTTP 409 with `code:
+connection_in_use` and the affected identities. New or updated specs that race
+with deletion fail with `connection_missing_or_incompatible`; the current spec,
+version and optional checkpoint reset are rolled back together.
+
+An unreadable or undecryptable legacy spec sets `known: false` and blocks deletion.
+Repair the listed spec or configure its decryption key, then repeat the preview.
+Inline overrides and compatible connection config changes remain supported.
+The offline backup fidelity path preserves legacy rows as they were; it does not
+silently remove unknown references. Coordination metadata itself is not user
+backup content. SQLite, MySQL and PostgreSQL enforce the same boundary.
 
 ## Saved Connection Context
 

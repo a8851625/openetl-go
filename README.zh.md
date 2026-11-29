@@ -40,11 +40,12 @@ OpenETL-Go 的目标不是替代 Flink/Spark 的复杂有状态流计算、Airfl
 
 ## 快速开始
 
-启动内置的 MySQL CDC 到 ClickHouse 示例：
+启动单表 MySQL 全量＋CDC 到 ClickHouse 示例：
 
 ```bash
-docker compose -f docker-compose.quickstart.yml up -d
-# podman 用户: podman compose -f docker-compose.quickstart.yml up -d
+./hack/quickstart-env.sh
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --build
+# podman 用户: 把 docker 换成 podman
 ```
 
 然后打开：
@@ -52,7 +53,9 @@ docker compose -f docker-compose.quickstart.yml up -d
 - Web UI 和代理后的 API：<http://localhost:8000>
 - ETL API 直连端口：<http://localhost:8001>
 
-示例 spec 从 [`pipes-quickstart/`](./pipes-quickstart) 加载。完整步骤见
+在 UI 填入 `.env` 的 API token；复用数据时保留其加密密钥。
+fresh 示例会复制已有100行订单并持续跟随变更，默认仅加载
+[`pipes-quickstart/first-sync/`](./pipes-quickstart/first-sync)。完整步骤见
 [docs/quickstart.zh.md](./docs/quickstart.zh.md)。
 
 ## 最小 Pipeline Spec
@@ -132,7 +135,7 @@ Kafka/MySQL CDC 事实流
 docker run -d --name openetl-go -p 8000:8000 -p 8001:8001 \
   -v "$PWD/pipes:/app/pipes" \
   -e ETL_API_TOKEN="$(openssl rand -hex 16)" \
-  ghcr.io/a8851625/openetl-go:v0.2.12-beta.21
+  ghcr.io/a8851625/openetl-go:v0.2.12-beta.22
 # podman 用户: 把 docker 换成 podman
 # 生产部署请用 docker-compose.yml（必填 secret + 固定 OPENETL_IMAGE）。
 ```

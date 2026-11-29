@@ -1,0 +1,7 @@
+{
+  "scope": "real ClickHouse native/http scalar source-nullability",
+  "container": "it10-null-28b0c40c14b8",
+  "clickhouse_version": "24.3.18.7",
+  "test_exit_code": 0,
+  "cleanup_passed": true
+}

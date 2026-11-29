@@ -3,35 +3,39 @@ version: '3.8'
 # ════════════════════════════════════════════════════════════════════
 # OpenETL-Go — Quick Start
 #
-# One-command demo: MySQL CDC → ClickHouse
+# Demo: MySQL existing rows + CDC → ClickHouse (one table).
+# Prepare .env as described in docs/quickstart.zh.md before starting.
 #
-#   CONTAINER_CLI="${CONTAINER_CLI:-$(command -v podman || command -v docker)}"
-#   "$CONTAINER_CLI" compose -f docker-compose.quickstart.yml up -d
+#   CONTAINER_CLI="${CONTAINER_CLI:-$(command -v docker || command -v podman)}"
+#   "$CONTAINER_CLI" compose --env-file .env -f docker-compose.quickstart.yml up -d --build
 #
 # Then open: http://localhost:8000
 #
-# Cleanup: "$CONTAINER_CLI" compose -f docker-compose.quickstart.yml down -v
+# Stop without deleting data: use the same command with down.
+# Remove volumes only after explicitly choosing to discard this demo's data.
 # ════════════════════════════════════════════════════════════════════
 
 services:
   # ── MySQL Source (CDC) ────────────────────────────────────────────
   mysql:
     image: docker.io/library/mysql:8.0
-    container_name: quickstart-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_ROOT_PASSWORD: "${QUICKSTART_MYSQL_ROOT_PASSWORD:-root123}"
       MYSQL_DATABASE: dzh3136_go
       MYSQL_USER: etl
-      MYSQL_PASSWORD: etl123
+      MYSQL_PASSWORD: "${QUICKSTART_MYSQL_PASSWORD:-etl123}"
       TZ: UTC
     ports:
-      - "13306:3306"
+      - "127.0.0.1:13306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
-      - ./testdata/mysql/init:/docker-entrypoint-initdb.d:ro
+      - ./testdata/first-sync/mysql:/docker-entrypoint-initdb.d:ro
+    networks:
+      default:
+        aliases: [quickstart-mysql]
     healthcheck:
-      test: ["CMD", "mysql", "-h", "localhost", "-u", "root", "-proot123", "-e", "SELECT 1"]
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u root -e 'SELECT 1' >/dev/null 2>&1"]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -46,21 +50,25 @@ services:
 
   # ── ClickHouse Sink ──────────────────────────────────────────────
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:24.3-alpine
-    container_name: quickstart-clickhouse
+    image: docker.io/clickhouse/clickhouse-server:24.3
     restart: unless-stopped
     environment:
       CLICKHOUSE_USER: default
-      CLICKHOUSE_PASSWORD: "clickhouse"
+      CLICKHOUSE_PASSWORD: "${QUICKSTART_CLICKHOUSE_PASSWORD:-clickhouse}"
       TZ: UTC
     ports:
-      - "8124:8123"
-      - "9001:9000"
+      - "127.0.0.1:8124:8123"
+      - "127.0.0.1:9001:9000"
     volumes:
       - clickhouse-data:/var/lib/clickhouse
       - ./testdata/clickhouse/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      default:
+        aliases: [quickstart-clickhouse]
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      # The init scripts use a temporary server. Require PID 1 to be the
+      # final server and verify the configured user over TCP before app start.
+      test: ["CMD-SHELL", "case \"$$(cat /proc/1/comm)\" in clickhouse*) clickhouse-client --host 127.0.0.1 --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1' >/dev/null 2>&1 ;; *) exit 1 ;; esac"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -70,7 +78,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: quickstart-etl
     restart: unless-stopped
     depends_on:
       mysql:
@@ -78,17 +85,20 @@ services:
       clickhouse:
         condition: service_healthy
     ports:
-      - "8000:8000"   # Web UI + API (proxied)
-      - "8001:8001"   # ETL API (direct)
+      - "127.0.0.1:8000:8000"   # Web UI + API (proxied)
+      - "127.0.0.1:8001:8001"   # ETL API (direct)
     environment:
       TZ: UTC
-      ETL_API_TOKEN: ""   # Set to enable API auth
+      ETL_API_TOKEN: "${ETL_API_TOKEN:?Create .env using docs/quickstart.zh.md}"
+      ETL_SPEC_ENCRYPTION_KEY: "${ETL_SPEC_ENCRYPTION_KEY:?Keep the original key when reusing data; see docs/quickstart.zh.md}"
+      ETL_RESTORE_STRICT: "true"
+      QUICKSTART_MYSQL_PASSWORD: "${QUICKSTART_MYSQL_PASSWORD:-etl123}"
+      QUICKSTART_CLICKHOUSE_PASSWORD: "${QUICKSTART_CLICKHOUSE_PASSWORD:-clickhouse}"
     volumes:
       - etl-data:/app/data
-      # 默认加载 pipes-quickstart/ 下的所有 demo spec。
-      # 想跑自定义 spec：把你的 yaml 放到 ./pipes/ 下，改挂载为 - ./pipes:/app/pipes:ro
-      # testdata/pipes-* 是 e2e 夹具，不要照抄，见 testdata/README.md。
-      - ./pipes-quickstart:/app/pipes:ro
+      # Only the full+CDC first example is loaded by default. Legacy examples
+      # remain in pipes-quickstart/ and can be mounted explicitly.
+      - ./pipes-quickstart/first-sync:/app/pipes:ro
     # Config is embedded; override via env if needed
 
 volumes:

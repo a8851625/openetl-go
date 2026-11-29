@@ -1,0 +1,7 @@
+{
+  "scope": "actual engine honors current .dockerignore",
+  "image": "localhost/openetl-it10-env-probe:03e7c25899c3",
+  "exit_code": 0,
+  "cleanup_passed": true,
+  "passed": true
+}

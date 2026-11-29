@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -347,15 +346,7 @@ func (s *MySQLCDCSource) canalConfig() *canal.Config {
 	cfg.Flavor = "mysql"
 	cfg.ServerID = s.serverID
 	cfg.Dump.ExecutionPath = ""
-	for _, table := range s.tables {
-		if table == "*" {
-			cfg.IncludeTableRegex = append(cfg.IncludeTableRegex,
-				fmt.Sprintf("%s\\..*", s.database))
-		} else {
-			cfg.IncludeTableRegex = append(cfg.IncludeTableRegex,
-				fmt.Sprintf("%s\\.%s", s.database, regexp.QuoteMeta(table)))
-		}
-	}
+	cfg.IncludeTableRegex = mysqlTablePatterns(s.database, s.tables)
 	return cfg
 }
 
@@ -488,7 +479,13 @@ func (r *mysqlCDCRecordReader) Close() error {
 
 type mysqlCDCHandler struct {
 	canal.DummyEventHandler
-	reader *mysqlCDCRecordReader
+	reader     *mysqlCDCRecordReader
+	ddlChanged []mysqlChangedTable // canal invokes table/DDL callbacks serially
+}
+
+func (h *mysqlCDCHandler) OnTableChanged(_ *replication.EventHeader, database, table string) error {
+	h.ddlChanged = append(h.ddlChanged, mysqlChangedTable{database: database, table: table})
+	return nil
 }
 
 func (h *mysqlCDCHandler) OnRow(e *canal.RowsEvent) error {
@@ -621,14 +618,23 @@ func (h *mysqlCDCHandler) OnPosSynced(header *replication.EventHeader, pos mysql
 // execute the DDL statement on the target; others will see it in metadata
 // and can log or ignore it.
 func (h *mysqlCDCHandler) OnDDL(header *replication.EventHeader, p mysql.Position, e *replication.QueryEvent) error {
+	changed := h.ddlChanged
+	h.ddlChanged = nil
 	ddl := string(e.Query)
 	if ddl == "" {
 		return nil
+	}
+	target, selected, err := mysqlDDLTarget(h.reader.source.database, h.reader.source.tables, changed)
+	if err != nil {
+		return err
 	}
 	h.reader.mu.Lock()
 	h.reader.lastPosName = p.Name
 	h.reader.lastPos = uint32(p.Pos)
 	h.reader.mu.Unlock()
+	if !selected {
+		return nil
+	}
 
 	rec := core.Record{
 		Operation: core.OpDDL,
@@ -636,8 +642,8 @@ func (h *mysqlCDCHandler) OnDDL(header *replication.EventHeader, p mysql.Positio
 			Source:      h.reader.source.name,
 			SourceType:  core.SourceTypeMySQLCDC,
 			SourcePhase: core.SourcePhaseCDC,
-			Database:    h.reader.source.database,
-			Table:       extractDDLTable(ddl),
+			Database:    target.database,
+			Table:       target.table,
 			Timestamp:   time.Now(),
 			BinlogFile:  p.Name,
 			BinlogPos:   uint32(p.Pos),

@@ -1,10 +1,275 @@
 # OpenETL-Go Release Notes
 
-本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12-beta.22] - 2026-11-29
+
+### Highlights
+
+- Configure a first MySQL-to-ClickHouse sync through the connection/table wizard, import existing rows with snapshot + CDC, and keep later inserts, updates and deletes synchronized.
+- Verify current business rows with a shared scalar encoding and digest. Counts, content verification, unsupported types and concrete row differences are shown separately.
+- Repair a failed task, preview replay eligibility, explicitly replay retained records and verify recovery. Partial replay keeps confirmed completions and reports the real filtered backlog.
+- Connection changes protect persisted pipeline references. Encrypted specs, recovery identities, replay outcomes and acknowledgements survive restart and backup/restore.
+- Resource measurements use a reproducible v3 image-layer definition across Docker and Podman. Selected default binary/image sizes enforce explicit policies; timing and RSS remain observations.
+
+### Release validation
+
+Publication requires the source, SQLite/MySQL/PostgreSQL storage, frontend and exact-candidate gates. The candidate covers 24 mandatory scenarios, seven tagged paths, real first-sync/recovery UI and executable-bound readiness. The publisher promotes the saved image and uploads the same tested default/extism archives and checksum file.
+
+### Upgrade guidance and limits
+
+Back up metadata and keep the original `ETL_SPEC_ENCRYPTION_KEY` before upgrading. Keep stable business keys and sink upsert/source-order modes: delivery remains checkpointed at-least-once and replay may resend records. Follow the quickstart guide for the new snapshot + CDC example; it has its own pipeline identity.
+
+This is a beta release. Distributed mode has separate beta boundaries; MaxCompute writing remains experimental/disabled. First-task user research is pending. MySQL-to-ClickHouse content verification is limited to the declared scalar types and raw single-table path.
+
+### Delivery and historical audit details
+
+The entries below preserve the original delivery notes and the dated 2026-11-09 audit state. Current path certification and size-policy decisions are recorded in the candidate artifacts and the IT-9/IT-10 acceptance documents.
+
+### Fixed
+
+- The first MySQL-to-ClickHouse task uses full snapshot plus CDC, real connection/schema defaults and stable task IDs. Verification reads current business rows with comparable scalar digests, reports unsupported/unknown scope, and distinguishes row counts from content checks. DLQ preview reports eligibility; replay retains confirmed partial completions and reads the complete filtered remaining count. Source selection excludes unrelated table row and DDL events. MySQL nullable ADD COLUMN definitions stay nullable in ClickHouse so resnapshot and replay preserve NULLs; quickstart waits for the final authenticated database server.
+
+- Release candidates preserve the tested image, executable and ten default/extism archives through build, certification and promotion. Source/config/binary hashes, raw case results and execution windows gate publication; missing, failed, skipped, stale or mutated evidence blocks it. The publisher loads the saved assets and verifies the digest returned by the registry push. DLQ maintenance backups also preserve legacy SQL NULL and JSON shape.
+
+- DLQ recovery now retains server-owned identities, captured endpoint/connection context and dry-run/replay outcomes across restart and row removal. Result persistence failures retain sink acknowledgements and return 503; discard/retention is recorded separately. Exact task links preserve scope and reject invalid or sensitive parameters. Verified on three SQL backends and 21 real-container API/UI checks.
+
+- Saved connection deletion and kind/type changes now protect references in current persisted linear/DAG specs under a shared SQL transaction guard. The reference API and deletion dialog show stable affected pipeline/node IDs; encrypted or unreadable legacy specs block deletion. Verified across SQLite/MySQL/PostgreSQL, backup/restore, concurrent spec mutation and a nine-check real-container API/YAML/UI run.
+
+- Running health now follows the server thresholds and current signals: an open write circuit, an unreadable DLQ count, and failed spec restoration appear consistently across the existing UI. Circuit cooldown precedes the batch commit deadline, so the default 30-second cooldown can recover without exhausting it. Verified with Go race tests, nine frontend contracts and 14 real-container API/UI checks.
+
+- **The certification gate could not detect stale provenance.** `hack/check-connector-evidence.sh`
+  only asked whether the certified commit was an ancestor of HEAD, so a manifest claiming a re-run on
+  a commit that predates the scripts it names still passed. `checkRecordProvenance` now also requires
+  every named script to exist at the record commit and to have been last modified no later than the
+  record's `finished_at`. Verified against a reconstruction of the retracted manifest: the gate now
+  reports `script hack/e2e-doris-source-order.sh did not exist at record commit fe8692d4` and exits
+  non-zero.
+- **The MySQL integration smoke failed at 170 ms on a shared runner.** The test now reconciles
+  all 1000 committed fixture keys and business fields, and records write latency in its log.
+  Go 1.24.13 with an isolated MySQL 8 instance passed the targeted race tests. PR run
+  45652762125 also passed its integration job. The final release gate additionally requires
+  fresh path and candidate-asset certification.
+- **`bench-baseline` polluted its own provenance.** The job tees its log to `baseline-run.log` in the
+  repository root, which was not ignored, so `git status --porcelain` was never empty and every
+  recorded measurement carried `source.dirty: true`. `/baseline-run.log` is now in `.gitignore`.
+- **The English changelog contained Chinese content.** 15 of the 34 beta.21 entries were
+  Chinese-only, and the file's own intro line was Chinese; all are now English.
+
+### Changed
+
+- **The connector evidence manifest was rewritten from real re-runs.** 13 of 16 certification
+  scripts were re-executed on 2026-11-09 and the manifest now carries the actual window and image
+  digest. `s3` and `doris` could not run (registry unreachable) and are marked `verified: false` with
+  `partial` readiness, so `-strict` fails until they run. This retracts an earlier record that
+  claimed all 16 scripts had passed on commit `fe8692d`; see EV-1 in `docs/ROADMAP.zh.md`.
+- **Distributed re-certification now covers a real multi-process topology.** `hack/e2e-distributed.sh`
+  was previously run with the `OPENETL_BIN` branch skipped, so the "three or more independent
+  processes" acceptance criterion had never actually executed. On 2026-11-09 it ran with one master
+  plus two worker OS processes against shared MySQL: workers registered online, an unauthenticated
+  register was rejected with 401, and reassignment/fencing cases passed.
+
 ## [0.2.12-beta.21] - 2026-11-09
+
+### Added
+
+- **postgres_cdc promoted to production** with a real-PostgreSQL 16 certification path
+  (`hack/e2e-postgres-cdc.sh`): insert/update/delete propagation with metadata primary-key upsert,
+  idle keepalive across `wal_sender_timeout`, checkpoint restart without duplicate replay, and
+  TRUNCATE failing closed. The path uncovered and fixed four decoder bugs: the primary-key discovery
+  query selected a non-existent alias (`rc.relname`) so records never carried `Metadata.Key`; a
+  key-only old tuple (`K`) was decoded against the first N relation columns instead of the
+  replica-identity columns; the default replica identity (`d`) publishes no old tuple for a
+  key-unchanged UPDATE, so those updates were rejected as `update_before_image_missing` and DLQ'd;
+  and the TRUNCATE parser read the relation count one byte late so TRUNCATE was silently ignored
+  despite the safe-by-default policy.
+- **Connector evidence re-run (13 of 16 green, 2 blocked)**: the certification scripts were
+  re-executed against the current tree and image; 13 of 16 passed and the manifest was rewritten with
+  the real window and image digest. Two paths could not run on the certifying host — `s3`
+  (`quay.io/minio/mc` unreachable) and `doris` (both scripts need the Doris FE/BE images) — so their
+  records are marked `verified: false` and report `partial`, and
+  `hack/check-connector-evidence.sh -strict` fails until they run. This supersedes an earlier record
+  that claimed all 16 scripts had passed on a commit that predates two of them; the checker now
+  verifies script existence at the record commit and rejects scripts modified after the claimed
+  window. See EV-1 in `docs/ROADMAP.zh.md`.
+- **UI e2e coverage for the data-integrity tab** (N1-N9a in `hack/e2e-ui.sh`): the tab, reconcile form,
+  resync form + disabled/guard states, and the honest rejection path when a pipeline's ends are not
+  SQL-queryable. Also fixed `GET /pipelines/{id}/reconcile` returning 200 for an unknown pipeline
+  (now 404) and made the reconcile rejection messages actionable English instead of Chinese-only.
+
+- **Doris source-order write closure (IT-7 T7.3/T7.4)**: `version_mode: source_order` now really
+  injects `core.SourceOrder()`'s source-side position into `sequence_column`, so a late-arriving old
+  event no longer overwrites newer state; an UPDATE that changes the primary key additionally emits a
+  delete of the old key, avoiding a leftover stale row. `sequence_type: bigint` rejects positions
+  beyond `MaxInt64` instead of letting Doris BIGINT wrap silently. Preflight gains a Doris-side
+  capability gate that shares `checkSourceOrderCapability` with ClickHouse: sources without a durable
+  order, window transforms, `write_mode=insert`, `batch_mode!=upsert`, a sequence column colliding
+  with the primary key, and the reserved column name `__DORIS_DELETE_SIGN` all fail closed.
+- **Doris write acknowledgement and dedup boundary**: new `SinkCommitMetadata` writes each Stream Load
+  batch's deterministic label (plus batch ordinal/row count/table distribution) into the checkpoint's
+  `sink_commit.native`, so crash-window replay is absorbed by Doris label dedup;
+  `dedup_mode=unique_key` also covers delete batches (native DELETE carries no label).
+- **Doris `schema_drift: sync`**: beyond `add_columns`, type widening (`INT`→`BIGINT`,
+  `VARCHAR(32)`→`VARCHAR(128)`) is supported via `ALTER ... MODIFY COLUMN`; narrowing requests are
+  rejected outright rather than truncating data.
+- **`pk_columns_from_metadata` extended to JDBC / Elasticsearch / Redis**: JDBC resolves each table's
+  primary key per record to drive upsert/delete, ES uses it to generate a stable document `_id` (the
+  same business row updating no longer produces duplicate documents), and Redis uses it to generate
+  the key; MaxCompute/ODPS explicitly rejects the flag because it has no upsert/UNIQUE KEY contract.
+- **Row-level reconcile differences**: `POST /pipelines/{id}/reconcile` gains `sample_rows`, which
+  samples by key inside the first mismatching bucket and classifies rows by digest into
+  `missing_in_target` / `extra_in_target` / `value_mismatch`, returning `row_diffs` +
+  `row_diff_scope` + `row_diff_truncated`.
+- **Reconcile/resync frontend**: the pipeline detail page gains a "Data integrity" tab that triggers a
+  reconcile in the page (table, sample row count, whether to compare digests), shows per-table
+  verdicts/buckets/row-level differences, and submits a single-table resync once the pipeline is
+  stopped.
+- **Object-output lakehouse convergence**: the manifest gains a content-level `batch_id` (a cross-day
+  replay no longer produces a second commit record) plus `kind: compaction` / `replaces` /
+  `source_batch_ids`; new `POST /api/v2/pipelines/{id}/output/compact` merges small files by day
+  (dry-run supported, replaced objects are not deleted, re-runnable).
+- **Beta connector hardening**: the REST family supports `next_url_field` (Salesforce
+  `nextRecordsUrl` switches to URL pagination, breaking past the SOQL 2000-row offset limit), backs
+  off and retries on `403 + x-ratelimit-remaining: 0` (GitHub primary rate limit) using
+  `retry-after`/`x-ratelimit-reset`, and stops paginating when the cursor does not advance; the
+  Feishu sheet source retries 429/5xx/rate-limit code 99991400 with backoff and force-refreshes once
+  on token-invalid codes (99991663 et al.); Elasticsearch allows configuring only `index_template`
+  (multi-table dispatch) and fails closed when a delete lacks a stable `_id`.
+- **Dimension-table incremental refresh (lookup `incremental_column`)**: `lookup`'s `mode: cache` no
+  longer only supports full-table reloads. With `incremental_column` (+ `incremental_query`)
+  configured, the first full load establishes a high-water mark and subsequent loads only fetch rows
+  updated on that monotonic column and merge them into the cache by key;
+  `incremental_delete_column` supports soft deletes, and `full_refresh_interval_sec` acts as the
+  fallback full refresh for hard deletes/rows whose mark did not move. Incremental failure falls back
+  to a full reload automatically (never a half-updated cache), and the high-water mark is not
+  persisted (the first load after restart is a full one). New metrics `incremental_merge` /
+  `incremental_rows` / `incremental_deleted` / `incremental_skips`; spec validation requires
+  `incremental_column` and `incremental_query` to appear together, the query to contain exactly one
+  placeholder, and the feature to be used only with `mode=cache`.
+- **Data-integrity closure (reconcile / object commit manifest / single-table resync / keyless-table
+  snapshot)**:
+  - **Data reconcile**: `POST /api/v2/pipelines/{id}/reconcile` compares source and target databases
+    directly — per-table row counts, a whole-table content digest over the columns both ends share
+    (skippable with `deep:false`), and, when they mismatch and a single numeric primary key exists, a
+    bucketed digest that locates which key range drifted. Verdicts are
+    `match`/`count_mismatch`/`content_mismatch`/`schema_mismatch`/`missing_target_table`/`error`, and
+    the response always carries `limits` (including that NULL and a literal are indistinguishable,
+    that only shared columns are compared, and that `transforms` pipelines are refused a verdict), so
+    the result is never dressed up as an exactly-once proof. It supports
+    `mysql_batch`/`mysql_cdc`/`mysql_snapshot_cdc`/`postgres_cdc` sources against
+    `mysql`/`doris`/`clickhouse`/`postgres` targets, and refuses Kafka/file/object-storage ends
+    outright. A `GET` on the same path returns the support matrix and limitations.
+  - **S3/File commit manifest (manifest)**: `s3` and `file_sink` gain `manifest` / `manifest_prefix`.
+    When enabled it commits in two steps — data object first, manifest object second — where the
+    manifest records object key, sha256, byte count, row count and batch ordinal, is named from its
+    content (replaying the same batch rewrites the same manifest), and is written into the checkpoint
+    as `sink_commit.native.manifest_key`. Readers treat the `_manifests/` reference set as the
+    committed view, so an unreferenced object is a crash-window leftover that can be safely deleted.
+    New `sink.ReadLocalManifests` / `sink.CommittedObjectKeys` for readers to reuse; preflight
+    recommends enabling it for every `s3`/`file_sink` pipeline.
+  - **Single-table resync**: `POST /api/v2/pipelines/{id}/resync` re-runs the snapshot phase for the
+    named tables only (deletes those tables' snapshot cursors, keeps the existing binlog position as
+    the new handoff, and returns the phase to `snapshot`); unnamed tables keep their cursors and are
+    not re-delivered. It requires the pipeline to be quiescent (409 `pipeline_not_quiescent`),
+    supports `mysql_snapshot_cdc` only, and states in the response that the sink must upsert. Before
+    this, recovering a single table required a whole-database `checkpoint/reset` replay.
+  - **Keyless-table snapshot**: `mysql_snapshot_cdc` gains `no_pk_snapshot: skip|hash`. In `hash`
+    mode a table with no usable primary key is no longer skipped: it is streamed inside a consistent
+    snapshot transaction and written with a synthetic `_row_hash` (sha256 over sorted column values)
+    as the primary key, passed to the sink via `Metadata.PrimaryKeyColumns`/`Key`, making replay and
+    mid-run restarts idempotent. Spec validation requires
+    `sink.config.pk_columns_from_metadata: true`; the preflight snapshot_coverage plan gains a
+    `row_hash` category and suggests enabling it for skipped tables. The known costs (rows with
+    identical column values collapse, the scan cannot resume mid-way, undo log is held for the
+    duration) are documented.
+- **DLQ semantics hardening (dedup / checkpoint invariant / replay state machine / metric
+  definitions)**:
+  - Idempotent DLQ writes: `dead_letters` gains a `(job_name, record_hash)` unique key, so a repeat
+    capture (restart, rebalance, source replay) refreshes the original row and increments `attempt`
+    (1 on first capture) instead of accumulating duplicate rows; the migration backfills historical
+    `record_hash` values and dedupes them.
+  - Checkpoint invariant alignment: once a failed record has durably reached the DLQ, a sink write
+    failure is allowed to advance the checkpoint (consistent with the source/transform/identity
+    paths), so a single poison record no longer pins the position at the last fully-successful batch
+    and a restart no longer replays the whole span into the DLQ again. A DLQ write failure still
+    blocks the checkpoint and puts the record into a bounded retry queue (≤1000); the block is lifted
+    automatically once the DLQ recovers, without restarting the process.
+  - A DLQ write failure no longer trips the circuit breaker of a healthy sink (circuit breaking
+    belongs to sink dependencies).
+  - Replay state machine: serialized per pipeline (concurrent replay returns 400), detached from the
+    HTTP request context (10-minute cap, so a client disconnect no longer aborts a batch), drains the
+    backlog oldest-first, and reuses the `allow_unsafe` duplicate-boundary gate; DAG replay reuses the
+    metadata-PK identity gate, and legacy identity repair no longer rejects DAG rows.
+  - A real dry-run: `POST /api/v2/dlq/{pipeline}/replay?dry_run=1` returns a per-row identity verdict
+    (`replayable` / `blocked` + reason) without writing the sink or changing DLQ state.
+  - Metric definitions: `GET /api/v2/pipelines` gains `dlq_backlog` / `dlq_backlog_known`, plus
+    `etl_dlq_evicted_total`; health is no longer driven by cumulative `records_dlq`/`records_failed`
+    or a sticky `last_error`, and the `etl_dlq_file_count` help text now describes the current
+    backlog.
+  - API truthfulness: delete-all returns the real count (no longer `-1`, so `dlq_delete_count` cannot
+    go negative), DLQ listing gains `offset` / `error_class` filters, LIKE wildcards are escaped, and
+    `DeleteDeadLetterByID` is scoped by job.
+  - Retention: `ETL_DLQ_MAX_COUNT` becomes a deterministic oldest-first cleanup path with a new
+    eviction alert; deleting a pipeline purges its DLQ rows in the same transaction.
+  - Configuration-surface convergence: the unreferenced file-based DLQ implementation is removed;
+    `dlq.enable` / `dlq.sink` are marked deprecated+ignored with a validation warning; the misleading
+    "DLQ disabled" preflight/AI suggestion is gone.
+  - UI: backlog consistently uses `dlq_backlog` (`records_dlq` is shown only as a cumulative write
+    count); the DLQ page gains pagination, `error_class` filtering, input debounce, `replay_state`
+    display with a blocking hint, and a real dry-run result panel.
+- **restart_policy UI configuration and spec round-trip preservation (UI-G)**: both the wizard's
+  Safety step and the DAG Designer's Advanced drawer offer a `restart_policy`
+  (mode/max_restarts/initial_delay_ms/max_delay_ms/backoff_multiplier) progressively-disclosed form
+  (EN/ZH; leaving it unconfigured is equivalent to `never` and does not change existing behaviour,
+  and the help text explains checkpoint recovery and the at-least-once replay boundary); a spec
+  containing `restart_policy` keeps every value through wizard YAML import → form edit → submit
+  (fixing a defect where re-saving in the UI silently dropped that protection, and draft restore
+  preserves it too); the Pipeline detail page truthfully shows either the configured policy or the
+  "not configured (never)" state; `docs/etl-config-schema.md` documents this top-level field. Real
+  container UI E2E 281/281 (G1.1–G4.3).
+- **UI-F control-plane truthfulness and safety (UI-F.1–F.7)**: an invalid Pipeline Detail route
+  fails closed instead of falling back to the selected/default pipeline; the Settings dialog route
+  has a single source of truth; Worker/Connection/Plugin deletion requires an object-specific
+  confirmation (cancel/Esc/overlay/Close perform zero DELETEs, confirm issues exactly one request for
+  the target, and when connection reference relationships cannot be confirmed the UI says so instead
+  of inventing impact); Audit/Connectors/Extensions read failures and empty states are mutually
+  exclusive (503 shows an explainable error + retry); the Workers task area states honestly when
+  telemetry is absent; key inputs get stable label associations; all control-plane pages avoid
+  whole-page horizontal scroll at 390px (the DAG palette scrolls locally). Real container UI E2E
+  265/265 (all F1–F6 assertions).
+- **UI interaction and small-screen hardening (UI-D.1–D.6)**: batch start/stop confirmation and its
+  results are localized (EN/ZH) and state the interruption/replay boundary for streaming pipelines
+  honestly, with disabled + visible-reason states when there is no target; Connections/Schedules/My
+  Plugins avoid whole-page horizontal scroll at 390px; the wizard step bar is discoverable on mobile
+  (progress/aria-current/auto-scroll); the top-bar refresh state is truthful (first load / refresh
+  keeping data / failure, with an accessible label on the icon button). Real container UI E2E 209/209
+  (D1–D5).
+- **mysql_snapshot_cdc composite primary-key snapshot (IT-6)**: the snapshot cursor supports
+  composite PRIMARY KEYs. Auto-detection (`information_schema.KEY_COLUMN_USAGE`, ordered by
+  `ORDINAL_POSITION`) paginates by row-value comparison
+  (`WHERE (a, b) > (?, ?) ORDER BY a, b LIMIT n`, using the composite index) when every key column is
+  `NOT NULL` and of a sortable type (integer family / `CHAR` / `VARCHAR` / `BINARY` / `VARBINARY` /
+  `DATE` / `DATETIME` / `TIMESTAMP`); snapshot records carry full composite-key metadata (all columns
+  in `PrimaryKeyColumns` plus a JSON-object `Metadata.Key`, the same format as CDC records), so
+  ClickHouse `pk_columns_from_metadata` builds an `ORDER BY (a, b)` table and merges versions with
+  zero changes. The checkpoint gains an optional `last_composite_cursors` field (byte-compatible with
+  old checkpoints); crash/restart recovery from a composite cursor loses no rows and replays no
+  prefix. `spec validate`/preflight gains `snapshot_coverage` visibility: before startup it prints
+  each table's snapshot plan (numeric/ordered/composite cursor) and the skipped-table list (per-table
+  WARN). The `mysql_snap_cdc__ch_rmt_composite_pk` e2e passes 5/5 cases and the full `-e2e.strict`
+  regression passes. Composite keys do not participate in `shard_*` MOD sharding (degrades to no
+  sharding, INFO); a composite key containing a nullable or unsortable column falls back to being
+  skipped (same semantics as a keyless table).
+
+### Changed
+
+- Long connector schemas (>8 fields) are grouped into connection / task-behaviour sections with a
+  scope legend.
+- DAG toolbar groups are labelled for assistive tech, the empty state uses an icon instead of an
+  emoji, and the minimap is hidden on an empty graph and on small screens (which now also state
+  that graph editing needs a desktop).
 
 ### Fixed
 
@@ -47,174 +312,11 @@
   state copy; the wizard summary pre-filled the previous draft's connections and duplicated the
   draft-saved notice.
 
-### Changed
-
-- Long connector schemas (>8 fields) are grouped into connection / task-behaviour sections with a
-  scope legend.
-- DAG toolbar groups are labelled for assistive tech, the empty state uses an icon instead of an
-  emoji, and the minimap is hidden on an empty graph and on small screens (which now also state
-  that graph editing needs a desktop).
-
 ### Tests
 
 - 16 new unit tests for the topology checker (`web/src/lib/dag-topology.test.ts`, run with
   `node --test`).
 - Full UI e2e suite `hack/e2e-ui.sh`: 296 passed / 0 failed.
-
-### Added
-- **postgres_cdc promoted to production** with a real-PostgreSQL 16 certification path
-  (`hack/e2e-postgres-cdc.sh`): insert/update/delete propagation with metadata primary-key upsert,
-  idle keepalive across `wal_sender_timeout`, checkpoint restart without duplicate replay, and
-  TRUNCATE failing closed. The path uncovered and fixed four decoder bugs: the primary-key discovery
-  query selected a non-existent alias (`rc.relname`) so records never carried `Metadata.Key`; a
-  key-only old tuple (`K`) was decoded against the first N relation columns instead of the
-  replica-identity columns; the default replica identity (`d`) publishes no old tuple for a
-  key-unchanged UPDATE, so those updates were rejected as `update_before_image_missing` and DLQ'd;
-  and the TRUNCATE parser read the relation count one byte late so TRUNCATE was silently ignored
-  despite the safe-by-default policy.
-- **Connector evidence rebind**: all 16 certification scripts re-run green and the manifest rebound
-  to the current commit/image, including the new Doris `source_order` ordering proof and the
-  `postgres_cdc` record. `hack/check-connector-evidence.sh -strict` passes again.
-- **UI e2e coverage for the data-integrity tab** (N1-N9a in `hack/e2e-ui.sh`): the tab, reconcile form,
-  resync form + disabled/guard states, and the honest rejection path when a pipeline's ends are not
-  SQL-queryable. Also fixed `GET /pipelines/{id}/reconcile` returning 200 for an unknown pipeline
-  (now 404) and made the reconcile rejection messages actionable English instead of Chinese-only.
-
-### Added
-
-- **Doris 源序写入闭环（IT-7 T7.3/T7.4）**：`version_mode: source_order` 现在真正把
-  `core.SourceOrder()` 的源端位置注入 `sequence_column`，旧事件到达时不再覆盖新状态；
-  主键变更的 UPDATE 会额外生成旧主键的删除，避免残留旧行。`sequence_type: bigint` 会对超过
-  `MaxInt64` 的位置直接报错（Doris BIGINT 会静默回绕）。preflight 增加 Doris 侧能力门禁，
-  与 ClickHouse 共用 `checkSourceOrderCapability`：无持久序的源、window 变换、`write_mode=insert`、
-  `batch_mode!=upsert`、序列列与主键冲突、保留列名 `__DORIS_DELETE_SIGN` 全部 fail-closed。
-- **Doris 写入确认与去重边界**：新增 `SinkCommitMetadata`，把每批 Stream Load 的确定性 label
-  （及批序号/行数/表分布）写入 checkpoint 的 `sink_commit.native`，崩溃窗口重放由 Doris label
-  去重吸收；`dedup_mode=unique_key` 覆盖删除批次（原生 DELETE 无 label）。
-- **Doris `schema_drift: sync`**：在 `add_columns` 之外支持类型加宽（`INT`→`BIGINT`、
-  `VARCHAR(32)`→`VARCHAR(128)`）的 `ALTER ... MODIFY COLUMN`；收窄请求直接拒绝而不是截断数据。
-- **`pk_columns_from_metadata` 扩展到 JDBC / Elasticsearch / Redis**：JDBC 按记录解析每表主键
-  驱动 upsert/delete，ES 用它生成稳定的文档 `_id`（同一业务行更新不再产生重复文档），Redis 用它
-  生成 key；MaxCompute/ODPS 因为没有 upsert/UNIQUE KEY 契约而显式拒绝该开关。
-- **对账行级差异**：`POST /pipelines/{id}/reconcile` 新增 `sample_rows`，在首个不一致分桶内按 key
-  采样并按行摘要分类出 `missing_in_target` / `extra_in_target` / `value_mismatch`，返回
-  `row_diffs` + `row_diff_scope` + `row_diff_truncated`。
-- **对账/重同步前端**：pipeline 详情页新增「数据完整性」页签，可在页面上触发对账（表、采样行数、
-  是否比较摘要）、查看逐表判定/分桶/行级差异，并在 pipeline 停止后提交单表重同步。
-- **对象输出湖仓化收敛**：manifest 增加内容级 `batch_id`（跨日重放不再产生第二条提交记录）与
-  `kind: compaction` / `replaces` / `source_batch_ids`；新增
-  `POST /api/v2/pipelines/{id}/output/compact` 按天合并小文件（可 dry-run、不删除被替换对象、
-  可重复执行）。
-- **beta 连接器加固**：REST 家族支持 `next_url_field`（Salesforce `nextRecordsUrl` 改走 URL 分页，
-  突破 SOQL offset 2000 行上限）、对 `403 + x-ratelimit-remaining: 0`（GitHub 主限流）按
-  `retry-after`/`x-ratelimit-reset` 退避重试、游标不前进时停止分页；飞书表格源支持 429/5xx/
-  频率限制码 99991400 退避重试，并在 token 失效码（99991663 等）时强制刷新一次；
-  Elasticsearch 允许只配 `index_template`（多表分发），删除缺少稳定 `_id` 时 fail-closed。
-- **维表增量刷新（lookup `incremental_column`）**：`lookup` 的 `mode: cache` 不再只能整表重载。
-  配置 `incremental_column`（+ `incremental_query`）后，首次全量加载建立高水位，之后只拉取
-  单调列更新的行并按键合并进缓存；`incremental_delete_column` 支持软删除，
-  `full_refresh_interval_sec` 作为硬删除/标记未变行的兜底全量刷新。增量失败自动回退全量重载
-  （不留半更新缓存），高水位不持久化（重启后首次为全量）。新增指标
-  `incremental_merge` / `incremental_rows` / `incremental_deleted` / `incremental_skips`；
-  spec 校验强制 `incremental_column` 与 `incremental_query` 成对出现、查询含且仅含一个占位符、
-  且只用于 `mode=cache`。
-- **数据完整性闭环（对账 / 对象提交清单 / 单表重同步 / 无主键表快照）**：
-  - **数据对账**：`POST /api/v2/pipelines/{id}/reconcile` 直接比较源库与目标库——
-    逐表行数、两端共有列的整表内容摘要（`deep:false` 可跳过），不一致且存在单一数值
-    主键时再做分桶摘要，定位是哪一段 key 漂移。判定值
-    `match`/`count_mismatch`/`content_mismatch`/`schema_mismatch`/`missing_target_table`/`error`，
-    响应固定携带 `limits`（含 NULL 与字面量不可区分、仅比较共有列、`transforms`
-    pipeline 拒绝给出结论等），不会把结果伪装成 exactly-once 证明。支持
-    `mysql_batch`/`mysql_cdc`/`mysql_snapshot_cdc`/`postgres_cdc` 源对
-    `mysql`/`doris`/`clickhouse`/`postgres` 目标，Kafka/文件/对象存储端显式拒绝。
-    同路径 `GET` 返回支持矩阵与限制。
-  - **S3/File 提交清单（manifest）**：`s3` 与 `file_sink` 新增 `manifest` / `manifest_prefix`。
-    开启后按"先数据对象、后 manifest 对象"两步提交，manifest 记录对象 key、sha256、
-    字节数、行数与批次序号，名称由内容派生（重放同一批次只重写同一个 manifest），
-    并作为 `sink_commit.native.manifest_key` 写入 checkpoint。读取侧以
-    `_manifests/` 引用集为已提交视图，未被引用的对象即崩溃窗口残留，可安全删除。
-    新增 `sink.ReadLocalManifests` / `sink.CommittedObjectKeys` 供读取侧复用；
-    preflight 对每个 `s3`/`file_sink` pipeline 建议开启。
-  - **单表重同步**：`POST /api/v2/pipelines/{id}/resync` 只对指定表重跑 snapshot 阶段
-    （删除指定表的快照游标、沿用现有 binlog 位点作为新 handoff、phase 回到
-    `snapshot`），未指定表保留游标且不再重复投递；要求 pipeline 已静止（409
-    `pipeline_not_quiescent`），仅支持 `mysql_snapshot_cdc`，并在响应中给出 sink
-    必须 upsert 等语义说明。此前恢复单表只能 `checkpoint/reset` 全库重放。
-  - **无主键表快照**：`mysql_snapshot_cdc` 新增 `no_pk_snapshot: skip|hash`。`hash`
-    模式下没有可用主键的表不再被跳过：在一致性快照事务内流式读取，写入合成
-    `_row_hash`（列值排序后 sha256）作为主键，经 `Metadata.PrimaryKeyColumns`/`Key`
-    传递给 sink，使重放与中途重启幂等。spec 校验强制要求
-    `sink.config.pk_columns_from_metadata: true`；preflight 的 snapshot_coverage 计划
-    新增 `row_hash` 类别，并对被跳过的表给出开启建议。已知代价（列值完全相同的行
-    合并、扫描不可断点续传、读取期间持有 undo log）已写入文档。
-
-- **DLQ 语义加固（去重 / checkpoint 不变量 / replay 状态机 / 指标口径）**：
-  - DLQ 写入幂等：`dead_letters` 增加 `(job_name, record_hash)` 唯一键，重复捕获
-    （重启、rebalance、源重放）刷新原行并累加 `attempt`（首次为 1），不再累积重复行；
-    迁移自动回填历史 `record_hash` 并去重。
-  - checkpoint 不变量对齐：sink 写失败但失败记录已 durable 落 DLQ 后允许推进
-    checkpoint（与 source/transform/identity 路径一致），单个毒记录不再把位置永久
-    钉在最后一次全成功批次，重启不再重放整段并重复入 DLQ。DLQ 写失败仍阻断
-    checkpoint，并把记录放入有界重试队列（≤1000），DLQ 恢复后自动解除阻断，
-    不再需要重启进程。
-  - DLQ 写失败不再熔断健康的 sink（circuit breaker 属于 sink 依赖）。
-  - replay 状态机：按 pipeline 串行化（并发 replay 返回 400）、脱离 HTTP 请求
-    context（10 分钟上限，客户端断开不再中断批次）、按 oldest-first 排空 backlog、
-    复用 `allow_unsafe` 重复边界门禁；DAG replay 复用 metadata-PK identity 门禁，
-    legacy 身份修复不再拒绝 DAG 行。
-  - 新增真实 dry-run：`POST /api/v2/dlq/{pipeline}/replay?dry_run=1` 返回逐行
-    identity 判定（`replayable` / `blocked` + reason），不写 sink、不改 DLQ 状态。
-  - 指标口径：新增 `GET /api/v2/pipelines` 的 `dlq_backlog` / `dlq_backlog_known`
-    与 `etl_dlq_evicted_total`；health 不再由累计 `records_dlq`/`records_failed`
-    或 sticky `last_error` 驱动；`etl_dlq_file_count` 帮助文本改为当前 backlog。
-  - API 真实性：全量删除返回真实计数（不再返回 `-1`，`dlq_delete_count` 不会变负）、
-    DLQ 列表新增 `offset` / `error_class` 过滤、LIKE 通配符转义、
-    `DeleteDeadLetterByID` 按 job 限定。
-  - 保留策略：`ETL_DLQ_MAX_COUNT` 改为确定性 oldest-first 清理并新增驱逐告警；
-    删除 pipeline 在同一事务内清理其 DLQ 行。
-  - 配置面收敛：删除无引用的文件 DLQ 实现；`dlq.enable` / `dlq.sink` 标注
-    deprecated+ignored 并给出校验告警；移除误导性的 "DLQ disabled" preflight/AI 建议。
-  - UI：backlog 统一使用 `dlq_backlog`（`records_dlq` 仅作累计写入展示）；DLQ 页
-    新增分页、`error_class` 筛选、输入防抖、`replay_state` 展示与阻断提示、真实
-    dry-run 结果面板。
-- **restart_policy 的 UI 配置与 spec 往返保持（UI-G）**：向导 Safety 步与
-  DAG Designer Advanced 抽屉均提供 `restart_policy`（mode/max_restarts/
-  initial_delay_ms/max_delay_ms/backoff_multiplier）渐进披露表单（EN/ZH，
-  默认未配置等价 `never` 且不改变现有行为，帮助文本说明 checkpoint 恢复
-  与 at-least-once 重放边界）；含 `restart_policy` 的 spec 经向导 YAML 导入
-  →表单编辑→提交后字段逐值保留（修复 UI 再保存静默丢失该保护的缺陷，
-  草稿恢复同样保留）；Pipeline 详情页如实显示已配置 policy 或「未配置
-  （never）」两态；`docs/etl-config-schema.md` 补齐该顶层字段文档。
-  真实容器 UI E2E 281/281（G1.1–G4.3）。
-- **UI-F 控制面真实性与安全（UI-F.1–F.7）**：无效 Pipeline Detail 路由
-  fail-closed 不再回退到选中/默认管道；Settings 弹窗路由单一真相源；
-  Worker/Connection/Plugin 删除强制对象化确认（取消/Esc/overlay/Close 零
-  DELETE，confirm 恰一次目标请求，connection 引用关系不可确认时明确声明，
-  不臆造影响）；Audit/Connectors/Extensions 读取失败与空态互斥（503 显示
-  可解释错误 + retry）；Workers 任务区 telemetry 缺席如实声明；关键输入
-  稳定 label 关联；390px 全控制面页无整页横滚（DAG palette 局部滚动）。
-  真实容器 UI E2E 265/265（F1–F6 全断言）。
-
-- **UI 交互与小屏加固（UI-D.1–D.6）**：批量启停确认与结果本地化（EN/ZH）
-  并如实声明流式管道中断/重放边界，无目标时禁用+原因可见；Connections/
-  Schedules/My Plugins 390px 无整页横滚；向导步进栏移动端可发现（进度/
-  aria-current/自动滚动）；顶栏刷新态真实（首次加载/保数据刷新/失败
-  三态，图标按钮可访问标签）。真实容器 UI E2E 209/209（D1–D5）。
-
-- **mysql_snapshot_cdc 复合主键快照（IT-6）**：快照游标支持复合 PRIMARY KEY。
-  自动探测（`information_schema.KEY_COLUMN_USAGE`，按 `ORDINAL_POSITION` 排序），
-  当全部键列 `NOT NULL` 且为可排序类型（整数族/`CHAR`/`VARCHAR`/`BINARY`/
-  `VARBINARY`/`DATE`/`DATETIME`/`TIMESTAMP`）时，按行值比较游标分页
-  （`WHERE (a, b) > (?, ?) ORDER BY a, b LIMIT n`，走联合索引）；快照记录携带
-  完整复合键元数据（`PrimaryKeyColumns` 全列 + JSON 对象 `Metadata.Key`，与
-  CDC 记录同格式），ClickHouse `pk_columns_from_metadata` 零改动自动建
-  `ORDER BY (a, b)` 表并合并版本。checkpoint 新增可选 `last_composite_cursors`
-  字段（旧 checkpoint 字节级兼容）；崩溃/重启从复合游标恢复无缺行、无前缀重放。
-  `spec validate`/preflight 新增 `snapshot_coverage` 可见性：启动前输出每表快照
-  计划（numeric/ordered/composite 游标）与跳过表清单（逐表 WARN）。
-  e2e `mysql_snap_cdc__ch_rmt_composite_pk` 5/5 case 通过；全量 `-e2e.strict`
-  回归通过。复合键不参与 `shard_*` MOD 分片（降级不分片，INFO）；含
-  nullable/不可排序列的复合键回退为跳过（语义同无主键表）。
 
 ## [v0.2.12-beta.20] — 2026-09-21 — UI hardening + ClickHouse write contract (IT-5) + GA closeout
 

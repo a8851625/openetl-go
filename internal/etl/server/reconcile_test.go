@@ -26,30 +26,30 @@ func TestReconcileSQLGeneration(t *testing.T) {
 	}{
 		{
 			dialect:      reconcileDialectMySQL,
-			countWant:    "SELECT COUNT(*) FROM `orders`",
-			digestWants:  []string{"SELECT COUNT(*), COALESCE(SUM(CRC32(CONCAT_WS(CHAR(1), COALESCE(CAST(`id` AS CHAR), '<NULL>'), COALESCE(CAST(`amount` AS CHAR), '<NULL>')))), 0) FROM `orders`"},
-			bucketWants:  []string{"SELECT MOD(`id`, 16), COUNT(*),", "GROUP BY MOD(`id`, 16) ORDER BY 1"},
+			countWant:    "SELECT COUNT(*) AS `rows` FROM `orders`",
+			digestWants:  []string{"SELECT COUNT(*) AS `rows`, COALESCE(SUM(CRC32(CONCAT_WS(CHAR(1), COALESCE(CAST(`id` AS CHAR), '<NULL>'), COALESCE(CAST(`amount` AS CHAR), '<NULL>')))), 0) AS `digest` FROM `orders`"},
+			bucketWants:  []string{"SELECT MOD(`id`, 16) AS `bucket`, COUNT(*) AS `rows`,", "GROUP BY MOD(`id`, 16) ORDER BY 1"},
 			tableRefWant: "`orders`",
 		},
 		{
 			dialect:      reconcileDialectDoris,
-			countWant:    "SELECT COUNT(*) FROM `orders`",
+			countWant:    "SELECT COUNT(*) AS `rows` FROM `orders`",
 			digestWants:  []string{"COALESCE(SUM(CRC32(CONCAT_WS(CHAR(1), COALESCE(CAST(`id` AS CHAR), '<NULL>'), COALESCE(CAST(`amount` AS CHAR), '<NULL>')))), 0)"},
 			bucketWants:  []string{"GROUP BY MOD(`id`, 16)"},
 			tableRefWant: "`orders`",
 		},
 		{
 			dialect:      reconcileDialectPostgres,
-			countWant:    `SELECT COUNT(*) FROM "public"."orders"`,
+			countWant:    `SELECT COUNT(*) AS "rows" FROM "public"."orders"`,
 			digestWants:  []string{"COALESCE(SUM(hashtextextended(concat_ws(chr(1), COALESCE(\"id\"::text, '<NULL>'), COALESCE(\"amount\"::text, '<NULL>')), 0)), 0)"},
 			bucketWants:  []string{`GROUP BY MOD("id", 16)`},
 			tableRefWant: `"public"."orders"`,
 		},
 		{
 			dialect:      reconcileDialectClickHouse,
-			countWant:    "SELECT COUNT(*) FROM `orders`",
+			countWant:    "SELECT toString(COUNT(*)) AS `rows` FROM `orders`",
 			digestWants:  []string{"COALESCE(sum(sipHash64(arrayStringConcat([coalesce(toString(`id`), '<NULL>'), coalesce(toString(`amount`), '<NULL>')], char(1)))), 0)"},
-			bucketWants:  []string{"SELECT modulo(toInt64(`id`), 16), COUNT(*),", "GROUP BY modulo(toInt64(`id`), 16) ORDER BY 1"},
+			bucketWants:  []string{"SELECT modulo(toInt64(`id`), 16) AS `bucket`, COUNT(*) AS `rows`,", "GROUP BY modulo(toInt64(`id`), 16) ORDER BY 1"},
 			tableRefWant: "`orders`",
 		},
 	}
@@ -182,7 +182,7 @@ func (f *fakeReconcileDB) side(role, dialect string) *reconcileSide {
 					rows = append(rows, []string{fmt.Sprint(bucket), v[0], v[1]})
 				}
 				return rows, nil
-			case strings.Contains(sqlText, "COUNT(*),"):
+			case len(keys) == 2 && keys[0] == "rows" && strings.Contains(sqlText, "COUNT(*)"):
 				table := fakeTableOf(sqlText)
 				return [][]string{{fmt.Sprint(f.counts[table]), f.digests[table]}}, nil
 			case strings.HasPrefix(sqlText, "SELECT COUNT(*)"):
@@ -583,7 +583,7 @@ func TestReconcileRowLevelDiffSamplesKeys(t *testing.T) {
 		counts:  map[string]int64{"orders": 3},
 		digests: map[string]string{"orders": "100"},
 		buckets: map[string]map[int][2]string{
-			"orders": {0: {"2", "a"}, 1: {"1", "c"}},
+			"orders": {0: {"2", "70"}, 1: {"1", "30"}},
 		},
 		rows: map[string][][2]string{
 			"orders": {{"1", "a"}, {"2", "b"}, {"3", "c"}},
@@ -595,7 +595,7 @@ func TestReconcileRowLevelDiffSamplesKeys(t *testing.T) {
 		counts:  map[string]int64{"orders": 3},
 		digests: map[string]string{"orders": "200"},
 		buckets: map[string]map[int][2]string{
-			"orders": {0: {"2", "x"}, 1: {"0", "0"}},
+			"orders": {0: {"2", "200"}, 1: {"0", "0"}},
 		},
 		rows: map[string][][2]string{
 			"orders": {{"1", "a"}, {"2", "x"}, {"4", "d"}},

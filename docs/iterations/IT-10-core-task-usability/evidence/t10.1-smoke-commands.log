@@ -1,0 +1,65 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -p openetl-first-sync-b8af9704c57c -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:it10-t1-schema-20261129 -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-b8af9704c57c-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-b8af9704c57c-mysql mysql -u root --batch --raw --skip-column-names -e INSERT INTO dzh3136_go.orders VALUES
+                    (101,1,10100,'order-101','2026-11-28 00:00:00');
+                    UPDATE dzh3136_go.orders SET revision=2,amount_cents=2999,
+                    note='updated-order-1',updated_at='2026-11-28 01:00:00' WHERE id=1;
+                    DELETE FROM dzh3136_go.orders WHERE id=2; -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-b8af9704c57c-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman cp openetl-first-sync-b8af9704c57c-etl:/app/main /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/main -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c stop etl -> exit 0
+podman cp openetl-first-sync-b8af9704c57c-etl:/app/data/. /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/before_restart-state -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d --no-deps --force-recreate etl -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-b8af9704c57c-mysql mysql -u root --batch --raw --skip-column-names -e INSERT INTO dzh3136_go.orders VALUES
+                    (102,1,10200,'order-102','2026-11-28 00:00:00'); -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-b8af9704c57c-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c stop etl -> exit 0
+podman cp openetl-first-sync-b8af9704c57c-etl:/app/data/. /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/before_wrong_key-state -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d --no-deps --force-recreate etl -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-etl -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c stop etl -> exit 0
+podman cp openetl-first-sync-b8af9704c57c-etl:/app/data/. /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/after_wrong_key-state -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d --no-deps --force-recreate etl -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d --no-deps --force-recreate etl -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-etl -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-etl -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c up -d --no-deps --force-recreate etl -> exit 0
+podman exec openetl-first-sync-b8af9704c57c-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-mysql -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-clickhouse -> exit 0
+podman logs openetl-first-sync-b8af9704c57c-etl -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-5np5v7ll/compose.yaml -p openetl-first-sync-b8af9704c57c down -v --remove-orphans -> exit 0

@@ -32,6 +32,7 @@ func runConformanceSuite(t *testing.T, newStore func(t *testing.T) (storage.Stor
 	t.Run("CheckpointCRUD", func(t *testing.T) { testCheckpointCRUD(t, newStore) })
 	t.Run("CheckpointConcurrent", func(t *testing.T) { testCheckpointConcurrent(t, newStore) })
 	t.Run("DLQ", func(t *testing.T) { testDLQ(t, newStore) })
+	t.Run("DLQFilteredCount", func(t *testing.T) { testDLQFilteredCount(t, newStore) })
 	t.Run("DLQTTLPurge", func(t *testing.T) { testDLQTTLPurge(t, newStore) })
 	t.Run("Audit", func(t *testing.T) { testAudit(t, newStore) })
 	t.Run("RunHistory", func(t *testing.T) { testRunHistory(t, newStore) })
@@ -39,8 +40,49 @@ func runConformanceSuite(t *testing.T, newStore func(t *testing.T) (storage.Stor
 	t.Run("Tasks", func(t *testing.T) { testTasks(t, newStore) })
 	t.Run("Plugins", func(t *testing.T) { testPlugins(t, newStore) })
 	t.Run("Connections", func(t *testing.T) { testConnections(t, newStore) })
+	t.Run("ConnectionReferences", func(t *testing.T) { testConnectionReferences(t, newStore) })
+	t.Run("Recovery", func(t *testing.T) { testRecovery(t, newStore) })
+	t.Run("RecoveryLegacyMigration", func(t *testing.T) { testRecoveryLegacyMigration(t, newStore) })
 	t.Run("Settings", func(t *testing.T) { testSettings(t, newStore) })
 	t.Run("SecretFields", func(t *testing.T) { testSecretFields(t, newStore) })
+}
+
+func testDLQFilteredCount(t *testing.T, newStore func(t *testing.T) (storage.Storage, func())) {
+	s, cleanup := newStore(t)
+	defer cleanup()
+	counter, ok := s.(storage.FilteredDLQCounter)
+	if !ok {
+		t.Fatal("advertised SQL backend does not provide filtered DLQ counts")
+	}
+	ctx := context.Background()
+	for i := 0; i < 120; i++ {
+		class, node, value := "sink", "node-a", "literal_%!"
+		if i%2 != 0 {
+			class, node, value = "schema", "node-b", "ordinary"
+		}
+		if err := s.WriteDeadLetter(ctx, &storage.DLQRecord{JobName: "filtered-count", ErrorClass: class, DAGNode: node,
+			Record: core.Record{Operation: core.OpInsert, Data: map[string]any{"id": i, "value": value}}, CreatedAt: time.Now()}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := s.WriteDeadLetter(ctx, &storage.DLQRecord{JobName: "other-count", ErrorClass: "sink", Record: core.Record{Operation: core.OpInsert, Data: map[string]any{"id": -1}}, CreatedAt: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		filter storage.DLQFilter
+		want   int64
+	}{
+		{storage.DLQFilter{JobName: "filtered-count", Limit: 1, Offset: 100}, 120},
+		{storage.DLQFilter{JobName: "filtered-count", ErrorClass: "schema", Limit: 2, Offset: 40}, 60},
+		{storage.DLQFilter{JobName: "filtered-count", DAGNode: "node-a", Contains: "literal_%!", Limit: 1}, 60},
+		{storage.DLQFilter{JobName: "filtered-count", ErrorClass: "schema", DAGNode: "node-a"}, 0},
+		{storage.DLQFilter{JobName: "other-count"}, 1},
+	} {
+		got, err := counter.CountDeadLettersFiltered(ctx, tc.filter)
+		if err != nil || got != tc.want {
+			t.Fatalf("count %+v = %d err=%v, want %d", tc.filter, got, err, tc.want)
+		}
+	}
 }
 
 // ── Pipeline definitions ─────────────────────────────────────────────

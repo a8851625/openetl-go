@@ -1,8 +1,8 @@
 {
   "path_id": "mysql_cdc__mysql_upsert",
-  "commit": "d82ddc50eaab03a3fbc2fda043d7b4d5422396ca",
-  "run_started_at": "2026-11-09T00:34:07Z",
-  "runner": "local",
+  "commit": "1d4a8aa585d2915ecb74c7d7fbee0539b1a4e3d8",
+  "run_started_at": "2026-11-29T09:25:18Z",
+  "runner": "github-actions",
   "deps": {
     "harness": "e2e",
     "mysql": "docker.io/library/mysql:8.0"
@@ -26,5 +26,9 @@
     }
   ],
   "result": "passed",
-  "finished_at": "2026-11-09T00:34:11Z"
+  "finished_at": "2026-11-29T09:25:21Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "0277e003a433ff62a199d62607c34005bff022d2cc7e1a9c7b7f8e2fa6a84abd"
+  }
 }

@@ -4,6 +4,19 @@
 > 方法：按 [ROADMAP](./ROADMAP.zh.md)「项目级发布门槛」五条 + [IT-4 spec](./iterations/IT-4-ga-closeout/spec.md)
 > 十项验收逐条核验；证据只认当前版本实际执行结果。本判定保守：证据不完整即 fail。
 
+## 2026-11-26 技术修复复核
+
+下方表格是历史基线。当前候选技术证据见
+[GA-C1 验收矩阵](./iterations/P1-technical-closure-20261126/ga-evidence.md)：
+`898af75` 的 23 个 mandatory cases 与十个平台/variant 归档已通过，
+源码、镜像配置、可执行文件、真实窗口和结果相互绑定。发布流程消费保存的产物，
+并在独立 loopback registry 验证 load/tag/push/pull 后的配置与 executable SHA。
+冻结实现的 source、exact-candidate 和 Delivery Passed 聚合门禁全部 success
+（run 45711062461，36/36 jobs）；GA-C1 已 delivered。最终 bookkeeping HEAD 检查见 PR #13。
+
+本复核只关闭 P1 技术范围。外部用户研究仍缺 3–5 名参与者；distributed 与 EV-3
+预算决策保持既有边界。未发布新版本，不据此移除项目 beta 或提高 connector maturity。
+
 ## 结论（显式判定）
 
 | 声明分级 | 判定 | 一句话理由 |
@@ -18,6 +31,14 @@
 1. 在发布候选 commit（changelog 冻结后）重跑两条 forced primary path + 14 个 shell 认证脚本，重绑 connector-evidence manifest（certified_commit/certified_image 指向发布 commit 与发布镜像 digest）。
 2. distributed 形态在当前版本重新执行 PR-D1 多进程恢复/fencing 认证，或明确文档只声明 standalone。
 3. 完成一个版本周期的 CI 观测预算噪声量化（resource-baseline warning→blocking 决策）。
+
+**2026-11-09 复核进展**（详见 [bench-gate-decision.md](./bench-gate-decision.md) 与 `docs/ROADMAP.zh.md` EV-1）：
+
+| # | 状态 | 说明 |
+| --- | --- | --- |
+| 1 | **首轮未闭合（历史）** | 16 个认证脚本中 13 个已在当时的树上重跑通过；`s3` 与 `doris` 两条因镜像仓库不可达而未执行，manifest 已如实置 `verified: false`，`-strict` 因此失败。参见 EV-1。 |
+| 2 | **部分闭合** | 2026-11-09 已补齐真实多进程拓扑（1 master + 2 worker 独立进程，此前 `OPENETL_BIN` 分支被 skip），但结果绑定的是工作树 HEAD 与本地构建二进制，未绑定发布候选 commit + 发布镜像 digest。distributed 仍保持 beta。 |
+| 3 | **已取得数据，仍未决** | `bench-baseline` job 在托管 Actions 上已执行 17 次 / 14 次有效观测，跨 beta.19→beta.21（约 59 天），零预算告警；但两个指标口径缺陷（Docker 29 的镜像体积语义变化、`source.dirty` 自污染）使阈值不可可靠设定。其中 `source.dirty` 自污染已于 2026-11-09 修复（`.gitignore` 补 `/baseline-run.log`）。结论为「暂维持 warning」，解除条件见该文件 §5。 |
 
 ## 五条项目级发布门槛核验
 

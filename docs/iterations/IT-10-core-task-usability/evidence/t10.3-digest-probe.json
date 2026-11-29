@@ -1,0 +1,172 @@
+{
+  "format": "openetl-first-sync-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-57359c0840b9",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "baseline_actual_100_rows_match",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "canonical_null_string_decimal_datetime_date_and_sha256",
+      "passed": true,
+      "rows": 8,
+      "result": "passed"
+    },
+    {
+      "name": "sha256_big_endian_prefix64_decimal_sum",
+      "passed": true,
+      "source_sum": "72671121404402758780",
+      "target_sum": "72671121404402758780",
+      "result": "passed"
+    },
+    {
+      "name": "baseline_incorrect_reconcile_reproduced",
+      "passed": true,
+      "verdict": "count_mismatch",
+      "source_rows": 100,
+      "target_rows": 0,
+      "result": "passed"
+    }
+  ],
+  "phase": "probe",
+  "image": "localhost/openetl-go:it10-t2-final-20261129",
+  "started_at": "2026-11-28T17:52:20Z",
+  "image_config_digest": "4cecffef79b217f80451b5a25c8e6a4d81d14e74035d8c403899480808a9abb1",
+  "compose_sha256": "de92f4d805fd3d12e6b62a8fc1535f2a1cb6dbc7e2c2c9288c46b7f0db57d626",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "dependencies": {
+    "mysql": "8.0.46",
+    "clickhouse": "24.3.18.7"
+  },
+  "probe_rows": {
+    "source": [
+      {
+        "id": "-3",
+        "prefix": "12902935336184422904",
+        "encoded": "V2:2D33;V4:302E3030;N;V26:323032362D31312D32382030303A30303A30302E303030303030;V10:323032362D31312D3238;",
+        "row_hash": "b3106f53591ba1f8ee3e76575622d022eb6872d102882ea372a947313deb0a15"
+      },
+      {
+        "id": "-2",
+        "prefix": "16850263084358986773",
+        "encoded": "V2:2D32;V5:2D302E3130;V0:;V26:323032362D31312D32382030303A30303A30302E313233343536;V10:323032362D31312D3238;",
+        "row_hash": "e9d828ffab186c154f817fcb013c13a20217fecfa251cc436bb48224d8c227e2"
+      },
+      {
+        "id": "-1",
+        "prefix": "893957571138420302",
+        "encoded": "V2:2D31;V6:3132332E3430;V6:3C4E554C4C3E;V26:323032362D31312D32382030303A30303A30302E303031303030;V10:323032362D31312D3238;",
+        "row_hash": "0c67f9acaff9fe4e22782f5d4d296454a48028673b8adaf1eaa09f768483904e"
+      },
+      {
+        "id": "0",
+        "prefix": "1013699690967157006",
+        "encoded": "V1:30;V13:393939393939393939392E3939;V2:4E3B;V26:323032362D31312D32382030303A30303A30302E303030303031;V10:323032362D31312D3238;",
+        "row_hash": "0e11627f8505490eee0a03e753e55c981ad56f8b24a11072ce540afddd99f6e5"
+      },
+      {
+        "id": "1",
+        "prefix": "6649204157039739882",
+        "encoded": "V1:31;V6:2D31322E3334;V3:610162;V26:323032362D31312D32382030303A30303A30302E393939393939;V10:323032362D31312D3238;",
+        "row_hash": "5c46b7f3ab6783ead2aaab08cc3efc526ecc1f46ff037db644866c5e6800fcb2"
+      },
+      {
+        "id": "2",
+        "prefix": "5602657188801383638",
+        "encoded": "V1:32;V5:38302E3030;V10:E8AEA2E58D95F09F988A;V26:323032362D31312D32382030303A30303A30302E303030303130;V10:323032362D31312D3238;",
+        "row_hash": "4dc0a30770cb8cd6b5e19d8e3ca4ee0a0dac24d8bc60110d8fd5efea66c305b6"
+      },
+      {
+        "id": "3",
+        "prefix": "13997986468395966199",
+        "encoded": "V1:33;V4:312E3031;V12:73616D652D7072656669783A;V26:323032362D31312D32382030303A30303A30302E313233303030;V10:323032362D31312D3238;",
+        "row_hash": "c242d6874b775ef7c4d06c01cb21073033ac596b1fe647f88638471204253397"
+      },
+      {
+        "id": "7",
+        "prefix": "14760417907516682076",
+        "encoded": "V1:37;N;N;N;N;",
+        "row_hash": "ccd789e201d8af5c4b38ed997732230c2c74dced1ab151130f22f47f24c0d330"
+      }
+    ],
+    "target": [
+      {
+        "id": "-3",
+        "encoded": "V2:2D33;V4:302E3030;N;V26:323032362D31312D32382030303A30303A30302E303030303030;V10:323032362D31312D3238;",
+        "row_hash": "b3106f53591ba1f8ee3e76575622d022eb6872d102882ea372a947313deb0a15",
+        "prefix": "12902935336184422904"
+      },
+      {
+        "id": "-2",
+        "encoded": "V2:2D32;V5:2D302E3130;V0:;V26:323032362D31312D32382030303A30303A30302E313233343536;V10:323032362D31312D3238;",
+        "row_hash": "e9d828ffab186c154f817fcb013c13a20217fecfa251cc436bb48224d8c227e2",
+        "prefix": "16850263084358986773"
+      },
+      {
+        "id": "-1",
+        "encoded": "V2:2D31;V6:3132332E3430;V6:3C4E554C4C3E;V26:323032362D31312D32382030303A30303A30302E303031303030;V10:323032362D31312D3238;",
+        "row_hash": "0c67f9acaff9fe4e22782f5d4d296454a48028673b8adaf1eaa09f768483904e",
+        "prefix": "893957571138420302"
+      },
+      {
+        "id": "0",
+        "encoded": "V1:30;V13:393939393939393939392E3939;V2:4E3B;V26:323032362D31312D32382030303A30303A30302E303030303031;V10:323032362D31312D3238;",
+        "row_hash": "0e11627f8505490eee0a03e753e55c981ad56f8b24a11072ce540afddd99f6e5",
+        "prefix": "1013699690967157006"
+      },
+      {
+        "id": "1",
+        "encoded": "V1:31;V6:2D31322E3334;V3:610162;V26:323032362D31312D32382030303A30303A30302E393939393939;V10:323032362D31312D3238;",
+        "row_hash": "5c46b7f3ab6783ead2aaab08cc3efc526ecc1f46ff037db644866c5e6800fcb2",
+        "prefix": "6649204157039739882"
+      },
+      {
+        "id": "2",
+        "encoded": "V1:32;V5:38302E3030;V10:E8AEA2E58D95F09F988A;V26:323032362D31312D32382030303A30303A30302E303030303130;V10:323032362D31312D3238;",
+        "row_hash": "4dc0a30770cb8cd6b5e19d8e3ca4ee0a0dac24d8bc60110d8fd5efea66c305b6",
+        "prefix": "5602657188801383638"
+      },
+      {
+        "id": "3",
+        "encoded": "V1:33;V4:312E3031;V12:73616D652D7072656669783A;V26:323032362D31312D32382030303A30303A30302E313233303030;V10:323032362D31312D3238;",
+        "row_hash": "c242d6874b775ef7c4d06c01cb21073033ac596b1fe647f88638471204253397",
+        "prefix": "13997986468395966199"
+      },
+      {
+        "id": "7",
+        "encoded": "V1:37;N;N;N;N;",
+        "row_hash": "ccd789e201d8af5c4b38ed997732230c2c74dced1ab151130f22f47f24c0d330",
+        "prefix": "14760417907516682076"
+      }
+    ]
+  },
+  "sql": {
+    "source": "SELECT JSON_OBJECT('id',CAST(id AS CHAR),'encoded',CONCAT(IF(`id` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`amount` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`note` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`updated_at` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),':',HEX(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),';')),IF(`day` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`day`,'%Y-%m-%d')),':',HEX(DATE_FORMAT(`day`,'%Y-%m-%d')),';'))),'row_hash',SHA2(CONCAT(IF(`id` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`amount` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`note` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`updated_at` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),':',HEX(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),';')),IF(`day` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`day`,'%Y-%m-%d')),':',HEX(DATE_FORMAT(`day`,'%Y-%m-%d')),';'))),256),'prefix',CAST(CAST(CONV(SUBSTRING(SHA2(CONCAT(IF(`id` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`id` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`amount` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`amount` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`note` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),':',HEX(CAST(`note` AS CHAR CHARACTER SET utf8mb4)),';')),IF(`updated_at` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),':',HEX(DATE_FORMAT(`updated_at`,'%Y-%m-%d %H:%i:%s.%f')),';')),IF(`day` IS NULL,'N;',CONCAT('V',OCTET_LENGTH(DATE_FORMAT(`day`,'%Y-%m-%d')),':',HEX(DATE_FORMAT(`day`,'%Y-%m-%d')),';'))),256),1,16),16,10) AS DECIMAL(65,0)) AS CHAR)) FROM dzh3136_go.digest_probe ORDER BY id",
+    "target": "SELECT toString(id) AS id,CONCAT(if(isNull(`id`),'N;',concat('V',toString(length(ifNull(toString(`id`),''))),':',hex(ifNull(toString(`id`),'')),';')),if(isNull(`amount`),'N;',concat('V',toString(length(toDecimalString(`amount`,2))),':',hex(toDecimalString(`amount`,2)),';')),if(isNull(`note`),'N;',concat('V',toString(length(ifNull(toString(`note`),''))),':',hex(ifNull(toString(`note`),'')),';')),if(isNull(`updated_at`),'N;',concat('V',toString(length(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC'))),':',hex(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC')),';')),if(isNull(`day`),'N;',concat('V',toString(length(ifNull(toString(`day`),''))),':',hex(ifNull(toString(`day`),'')),';'))) AS encoded,lower(hex(SHA256(CONCAT(if(isNull(`id`),'N;',concat('V',toString(length(ifNull(toString(`id`),''))),':',hex(ifNull(toString(`id`),'')),';')),if(isNull(`amount`),'N;',concat('V',toString(length(toDecimalString(`amount`,2))),':',hex(toDecimalString(`amount`,2)),';')),if(isNull(`note`),'N;',concat('V',toString(length(ifNull(toString(`note`),''))),':',hex(ifNull(toString(`note`),'')),';')),if(isNull(`updated_at`),'N;',concat('V',toString(length(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC'))),':',hex(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC')),';')),if(isNull(`day`),'N;',concat('V',toString(length(ifNull(toString(`day`),''))),':',hex(ifNull(toString(`day`),'')),';')))))) AS row_hash,toString(toDecimal256(reinterpretAsUInt64(reverse(substring(SHA256(CONCAT(if(isNull(`id`),'N;',concat('V',toString(length(ifNull(toString(`id`),''))),':',hex(ifNull(toString(`id`),'')),';')),if(isNull(`amount`),'N;',concat('V',toString(length(toDecimalString(`amount`,2))),':',hex(toDecimalString(`amount`,2)),';')),if(isNull(`note`),'N;',concat('V',toString(length(ifNull(toString(`note`),''))),':',hex(ifNull(toString(`note`),'')),';')),if(isNull(`updated_at`),'N;',concat('V',toString(length(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC'))),':',hex(formatDateTime(toDateTime64(`updated_at`,6),'%Y-%m-%d %H:%i:%s.%f','UTC')),';')),if(isNull(`day`),'N;',concat('V',toString(length(ifNull(toString(`day`),''))),':',hex(ifNull(toString(`day`),'')),';')))),1,8))),0)) AS prefix FROM dzh3136_go.digest_probe ORDER BY id FORMAT JSONEachRow"
+  },
+  "encoding": "scalar-null-length-utf8-hex/v1",
+  "aggregate_method": "sha256-prefix64-sum/v1",
+  "row_method": "sha256/v1",
+  "timezones": {
+    "mysql_session": "SYSTEM",
+    "clickhouse": "UTC"
+  },
+  "baseline_reconcile": {
+    "verdict": "count_mismatch",
+    "source_rows": 100,
+    "target_rows": 0
+  },
+  "result": "passed",
+  "finished_at": "2026-11-28T17:52:37Z",
+  "cleanup_passed": true
+}

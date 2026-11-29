@@ -473,6 +473,9 @@ func introspectMySQLSource(ctx context.Context, cfg map[string]any, result *conn
 	for _, table := range tableNames {
 		result.Tables = append(result.Tables, tableMetadata{Database: dbName, Name: table})
 	}
+	if err := populateMySQLSourceTableMetadata(ctx, db, dbName, result.Tables); err != nil {
+		return err
+	}
 	target := str(cfg, "table")
 	if target == "" {
 		tables := stringSlice(cfg["tables"])
@@ -490,6 +493,60 @@ func introspectMySQLSource(ctx context.Context, cfg map[string]any, result *conn
 		if str(cfg, "query") == "" {
 			result.Sample, _ = sampleSQLTable(ctx, db, "mysql", target)
 		}
+	}
+	return nil
+}
+
+// The table picker needs schema/keys even when the saved connection has no
+// table. Read metadata for its already bounded table list in two queries.
+func populateMySQLSourceTableMetadata(ctx context.Context, db *sql.DB, database string, tables []tableMetadata) error {
+	if len(tables) == 0 {
+		return nil
+	}
+	args := []any{database}
+	placeholders := make([]string, len(tables))
+	for i, table := range tables {
+		args = append(args, table.Name)
+		placeholders[i] = "?"
+	}
+	filter := "table_schema = ? AND table_name IN (" + strings.Join(placeholders, ",") + ")"
+	columns := map[string][]columnMetadata{}
+	rows, err := db.QueryContext(ctx, "SELECT table_name,column_name,column_type,is_nullable FROM information_schema.columns WHERE "+filter+" ORDER BY table_name,ordinal_position", args...)
+	if err != nil {
+		return fmt.Errorf("read MySQL table-picker columns: %w", err)
+	}
+	for rows.Next() {
+		var table, name, typ, nullable string
+		if err := rows.Scan(&table, &name, &typ, &nullable); err != nil {
+			rows.Close()
+			return fmt.Errorf("scan MySQL table-picker column: %w", err)
+		}
+		columns[table] = append(columns[table], columnMetadata{Name: name, DataType: typ, Nullable: strings.EqualFold(nullable, "YES")})
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return fmt.Errorf("read MySQL table-picker columns: %w", err)
+	}
+	rows.Close()
+	keys := map[string][]string{}
+	rows, err = db.QueryContext(ctx, "SELECT table_name,column_name FROM information_schema.statistics WHERE "+filter+" AND index_name='PRIMARY' ORDER BY table_name,seq_in_index", args...)
+	if err != nil {
+		return fmt.Errorf("read MySQL table-picker primary keys: %w", err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var table, name string
+		if err := rows.Scan(&table, &name); err != nil {
+			return fmt.Errorf("scan MySQL table-picker primary key: %w", err)
+		}
+		keys[table] = append(keys[table], name)
+	}
+	if err := rows.Err(); err != nil {
+		return fmt.Errorf("read MySQL table-picker primary keys: %w", err)
+	}
+	for i := range tables {
+		tables[i].Columns = columns[tables[i].Name]
+		tables[i].PrimaryKey = keys[tables[i].Name]
 	}
 	return nil
 }

@@ -1,0 +1,96 @@
+[1/3] STEP 1/6: FROM node:20-alpine AS frontend
+[1/3] STEP 2/6: WORKDIR /src/web
+--> Using cache 48d9bff038c7ebca0ef0248df164ed10a7fa91e0ac3f1aa5ba324008c3bfa3ba
+--> 48d9bff038c7
+[1/3] STEP 3/6: COPY web/package.json web/package-lock.json ./
+--> Using cache ad4d876685fbf3b1fa09d8a9023410697244b4ec67958fab9521edf3d547c925
+--> ad4d876685fb
+[1/3] STEP 4/6: RUN npm ci --no-audit --no-fund
+--> Using cache f29a65983e0c20fc90b3d0b2e03d1cdb1b1e0e681c39e26ed6e34955ae3f442e
+--> f29a65983e0c
+[1/3] STEP 5/6: COPY web/ ./
+--> Using cache d310b3cc3cfef7f0951b09f9f1b9c20f79ac6cb2051554fa0f31c4ce6757bbef
+--> d310b3cc3cfe
+[1/3] STEP 6/6: RUN npm run build
+--> Using cache 19fdc4ba8f4bb448725b21f7334504f1d9af32c189540ffcbd4240cebe15eb1b
+--> 19fdc4ba8f4b
+[2/3] STEP 1/12: FROM golang:1.24-alpine AS builder
+[2/3] STEP 2/12: WORKDIR /app
+--> Using cache b123819e370d81928bdfe8f60fcc7e6c677253daf374e253073f3eb40f6da719
+--> b123819e370d
+[2/3] STEP 3/12: RUN apk add --no-cache bash curl git ca-certificates tzdata
+--> Using cache a9b61e367e5e1b562f1587761b2440106ffad1dbeb33aaa29c555555e1697d95
+--> a9b61e367e5e
+[2/3] STEP 4/12: COPY go.mod go.sum ./
+--> Using cache 71ed6fb067011eccbd4ccadf214c6950ae34eea2952cf5ab12fc3ae00aa2bf3b
+--> 71ed6fb06701
+[2/3] STEP 5/12: ARG GOPROXY=https://proxy.golang.org,direct
+--> Using cache 141c33b633f64be465962f22515ccdfb2e2c435aa88101164450498eef4307cc
+--> 141c33b633f6
+[2/3] STEP 6/12: ENV GOPROXY=${GOPROXY}
+--> Using cache 0e963b43cca3e8715e95d17b7cc68cb899865b1b4de7ac8fbd3af0cb396542dd
+--> 0e963b43cca3
+[2/3] STEP 7/12: RUN go mod download
+--> Using cache 674f6b4eda233f44eb00d2b76a9f1b514d0d52c5a1dcf757d4f49322cc990c45
+--> 674f6b4eda23
+[2/3] STEP 8/12: COPY . .
+--> 7bdc2b90c5aa
+[2/3] STEP 9/12: COPY --from=frontend /src/resource/public ./resource/public
+--> 7f28ab59e23c
+[2/3] STEP 10/12: RUN SKIP_UI=1 ./hack/pack.sh
+Downloading gf CLI: https://github.com/gogf/gf/releases/download/v2.10.0/gf_linux_arm64
+v2.10.0
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.24.13 linux/arm64
+  GF Version(go.mod):
+    github.com/gogf/gf/v2@v2.10.0
+CLI Detail:
+  Installed At: /tmp/gf-1
+  Built Go Version: go1.25.6
+  Built GF Version: v2.10.0
+  Git Commit: 2026-01-26 20:37:48 8c8c7c8c71ce428b8d81cd3967c1912fb4ce727b
+  Built Time: 2026-01-26 20:39:57
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2026-11-28T17:17:20Z
+a3272581fedb244e31bef376f5eefe4c7c5fb9905dfa26cf7add06753091ddc5  /tmp/gf-1
+Packing resource -> internal/packed/packed.go via /tmp/gf-1
+path 'internal/packed/packed.go' is not empty, files might be overwrote, continue? [y/n]: done!
+OK: internal/packed/packed.go (469726 bytes, gres.Add present)
+--> 0de9972361ed
+[2/3] STEP 11/12: ARG GO_BUILD_TAGS=""
+--> 3dd4d779035e
+[2/3] STEP 12/12: RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -tags="${GO_BUILD_TAGS}" -ldflags="-s -w" -o /app/main .
+--> bc6fd241d2fa
+[3/3] STEP 1/12: FROM alpine:3.19
+[3/3] STEP 2/12: WORKDIR /app
+--> Using cache d3617552593024a479669c811fd2f952ef22d18de5072503d5368aef2577a37c
+--> d36175525930
+[3/3] STEP 3/12: RUN apk add --no-cache ca-certificates tzdata
+--> Using cache 258f172347e537d2e718b69e4777b9b55a1c5463401c4169c42f772b4d2ecd49
+--> 258f172347e5
+[3/3] STEP 4/12: RUN addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl
+--> Using cache 9125aec032b2af3480fd2f2bb0940c903b2cfcbcd374e19c25f0ba2729600ee9
+--> 9125aec032b2
+[3/3] STEP 5/12: COPY --from=builder /app/main .
+--> d862d2daa227
+[3/3] STEP 6/12: COPY --from=builder /app/resource ./resource
+--> 7904bdfada0e
+[3/3] STEP 7/12: COPY --from=builder /app/manifest ./manifest
+--> 551c43b6bd49
+[3/3] STEP 8/12: RUN mkdir -p pipes data/checkpoint data/dlq data/output && chown -R etl:etl /app
+--> 072f6ec534f8
+[3/3] STEP 9/12: USER etl
+--> 717fea03d0d5
+[3/3] STEP 10/12: EXPOSE 8000 8001
+--> 7faf5a27cddd
+[3/3] STEP 11/12: HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:8000/api/v2/health >/dev/null 2>&1 ||       wget --no-check-certificate -qO- https://localhost:8000/api/v2/health >/dev/null 2>&1 || exit 1
+time="2026-11-29T01:18:37+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 165a26239b38
+[3/3] STEP 12/12: CMD ["./main"]
+[3/3] COMMIT openetl-go:it10-t2-final-20261129
+time="2026-11-29T01:18:37+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 4cecffef79b2
+Successfully tagged localhost/openetl-go:it10-t2-final-20261129
+4cecffef79b217f80451b5a25c8e6a4d81d14e74035d8c403899480808a9abb1

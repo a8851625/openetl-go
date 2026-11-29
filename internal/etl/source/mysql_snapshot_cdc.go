@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -793,25 +792,20 @@ func (s *MySQLSnapshotCDCSource) newCanal(reader *snapshotCDCReader) (*canal.Can
 	cfg.Flavor = "mysql"
 	cfg.ServerID = s.serverID
 	cfg.Dump.ExecutionPath = ""
-	if len(s.tables) > 0 {
-		regexes := make([]string, 0, len(s.tables))
-		for _, t := range s.tables {
-			if t == "*" {
-				regexes = append(regexes, fmt.Sprintf("%s\\..*", s.database))
-			} else {
-				regexes = append(regexes, fmt.Sprintf("%s\\.%s", s.database, regexp.QuoteMeta(t)))
-			}
-		}
-		cfg.IncludeTableRegex = regexes
-	} else {
-		cfg.IncludeTableRegex = []string{fmt.Sprintf("%s\\.%s", s.database, regexp.QuoteMeta(s.table))}
-	}
+	cfg.IncludeTableRegex = mysqlTablePatterns(s.database, s.cdcTables())
 	c, err := canal.NewCanal(cfg)
 	if err != nil {
 		return nil, fmt.Errorf("create canal (host %s:%d, db %s): %w", s.host, s.port, s.database, err) // P5-15: WHERE context
 	}
 	c.SetEventHandler(&snapshotCDCHandler{reader: reader})
 	return c, nil
+}
+
+func (s *MySQLSnapshotCDCSource) cdcTables() []string {
+	if len(s.tables) > 0 {
+		return s.tables
+	}
+	return []string{s.table}
 }
 
 func (r *snapshotCDCReader) run(ctx context.Context) {
@@ -2255,7 +2249,13 @@ func (r *snapshotCDCReader) closeCanal() {
 
 type snapshotCDCHandler struct {
 	canal.DummyEventHandler
-	reader *snapshotCDCReader
+	reader     *snapshotCDCReader
+	ddlChanged []mysqlChangedTable // canal invokes table/DDL callbacks serially
+}
+
+func (h *snapshotCDCHandler) OnTableChanged(_ *replication.EventHeader, database, table string) error {
+	h.ddlChanged = append(h.ddlChanged, mysqlChangedTable{database: database, table: table})
+	return nil
 }
 
 func (h *snapshotCDCHandler) OnRow(e *canal.RowsEvent) error {
@@ -2366,14 +2366,23 @@ func (h *snapshotCDCHandler) OnRotate(header *replication.EventHeader, e *replic
 
 // OnDDL captures DDL events during the CDC phase.
 func (h *snapshotCDCHandler) OnDDL(header *replication.EventHeader, p mysql.Position, e *replication.QueryEvent) error {
+	changed := h.ddlChanged
+	h.ddlChanged = nil
 	ddl := string(e.Query)
 	if ddl == "" {
 		return nil
+	}
+	target, selected, err := mysqlDDLTarget(h.reader.source.database, h.reader.source.cdcTables(), changed)
+	if err != nil {
+		return err
 	}
 	h.reader.mu.Lock()
 	h.reader.file = p.Name
 	h.reader.pos = uint32(p.Pos)
 	h.reader.mu.Unlock()
+	if !selected {
+		return nil
+	}
 
 	rec := core.Record{
 		Operation: core.OpDDL,
@@ -2381,8 +2390,8 @@ func (h *snapshotCDCHandler) OnDDL(header *replication.EventHeader, p mysql.Posi
 			Source:      h.reader.source.name,
 			SourceType:  core.SourceTypeMySQLSnapshotCDC,
 			SourcePhase: core.SourcePhaseCDC,
-			Database:    h.reader.source.database,
-			Table:       extractDDLTable(ddl),
+			Database:    target.database,
+			Table:       target.table,
 			Timestamp:   time.Now(),
 			BinlogFile:  p.Name,
 			BinlogPos:   uint32(p.Pos),

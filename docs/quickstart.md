@@ -1,124 +1,109 @@
 # ETL/CDC Quick Start
 
-> A lightweight, self-hosted, open-source CDC/ETL runtime for data synchronization, cleansing, and aggregation. Define `Source -> Transform -> Sink` pipelines with YAML, API, or Web UI, using connectors such as MySQL CDC, Kafka, ClickHouse, PostgreSQL, Doris, Elasticsearch, and S3.
+Run one **existing MySQL table + continuous CDC → ClickHouse** example, then connect your own table.
+YAML, API and UI operate the same `Source -> Transform -> Sink` spec.
+This is a local disposable demo; use the [production checklist](#6-production-deployment-checklist)
+and [product positioning](./positioning.md) for production guidance.
 
-OpenETL-Go fits common sync, cleansing, enrichment, deduplication, and tumbling-window aggregation jobs. It is not positioned as a Flink/Spark-grade stream processor, an Airflow-grade workflow orchestrator, or an Airbyte-grade SaaS ELT catalog. See [product positioning](./positioning.md).
+## 1. Prepare credentials and start
 
----
-
-## 1. Environment Setup (5 minutes)
-
-### One-Click Container Compose
-
-```bash
-# Clone the repo
-git clone <repo-url> openetl-go
-cd openetl-go
-
-# Start all dependencies (MySQL, ClickHouse, MinIO, Redpanda) + ETL service
-docker compose -f docker-compose.quickstart.yml up -d
-# podman users: replace `docker` with `podman`
-
-# Verify
-curl http://localhost:8000/api/v2/health
-# → {"status":"ok","storage":"ok",...}
-```
-
-### Configure API Token (Required for Production)
+From the repository root, with Docker Compose or Podman Compose installed:
 
 ```bash
-# Generate a random token
-export ETL_API_TOKEN=$(openssl rand -hex 16)
-
-# (Optional) Generate spec encryption key
-export ETL_SPEC_ENCRYPTION_KEY=$(openssl rand -base64 32)
-
-# Restart the service
-docker compose -f docker-compose.quickstart.yml restart etl
+./hack/quickstart-env.sh
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --build
+# Podman users: replace docker with podman.
 ```
 
----
+The helper creates a mode-0600 `.env` once and preserves an existing file/key.
+Credentials and temporary files are excluded from Git and the image build context.
+Keep the original encryption key when reusing data. Shell variables override
+values in env-file, so use the key matching your stored metadata.
+Compose explains missing token/key inputs before starting.
 
-## 2. Create Your First Pipeline (3 minutes)
+Open `http://localhost:8000` and enter `ETL_API_TOKEN` from `.env` in the API Token settings.
+Health remains reachable; pipeline/connection operations require the token.
 
-### Option 1: Web UI Wizard
+| Service | Host address | Address used by the app | Demo account |
+| --- | --- | --- | --- |
+| Web UI/proxied API | `http://localhost:8000` | — | API token from `.env` |
+| MySQL | `127.0.0.1:13306` | `mysql:3306` | `etl` / `etl123`, local demo only |
+| ClickHouse HTTP | `http://127.0.0.1:8124` | `clickhouse:8123` | `default` / `clickhouse`, local demo only |
 
-Visit `http://localhost:8000`, open **Pipelines**, and click **Create from wizard**.
+Only MySQL, ClickHouse and the app are started. Connections originate in the app,
+so `localhost` does not identify another database container.
+Optional env-file values `QUICKSTART_MYSQL_PASSWORD`, `QUICKSTART_MYSQL_ROOT_PASSWORD`
+and `QUICKSTART_CLICKHOUSE_PASSWORD` customize fresh demo passwords; existing
+volumes do not recreate database accounts or change their passwords.
 
-The wizard creates normal pipeline specs for database sync, Kafka detail/aggregate,
-Debezium CDC, Kafka parser, and file/HTTP landing tasks. Pick a template, review
-the descriptor-driven source/sink schema summary, run **Transform dry-run**, then
-run **Validate + preflight**. If preflight reports a field or connector issue,
-fix the form or YAML panel and validate again. Click **Create and start** only
-after preflight passes.
+## 2. Verify the example, then use your own table
 
-The generated YAML remains visible and editable; **Sync YAML to form** lets you
-round-trip edits back into the form before creating the pipeline.
+### Existing data and subsequent changes
 
-### Option 1b: Web UI Designer
+Fresh MySQL initialization creates 100 synthetic `orders`. The app loads only
+[`quickstart-orders-live`](../pipes-quickstart/first-sync/mysql-orders-to-clickhouse.yaml):
 
-Visit `http://localhost:8000/#/designer` and drag-and-drop to build advanced DAGs visually.
-After configuring an OpenAI-compatible LLM in Settings, the Designer AI tab can
-draft ordinary YAML from a prompt. Review the generated diff, missing fields,
-risk flags, and required confirmations before applying it to the canvas; the
-result still has to pass **Validate + preflight** before creation.
+- `mysql_snapshot_cdc` copies existing rows, then resumes CDC from its saved binlog handoff.
+- No Transform is configured. The separate `orders_current` target/name does not
+  reinterpret a legacy CDC checkpoint or replace an earlier demo table.
+- Source-owned versions and `ReplacingMergeTree(_version, _is_deleted)` absorb replay.
+  UPDATE/DELETE retain versions/tombstones; read current business rows with `FINAL`.
+- Auto-create preserves source nullability from Describe; the fixture includes NULL notes.
+  NULL values sent to a non-nullable existing column report a write error; explicitly
+  repair the target type or configure a transform.
 
-### Option 2: YAML Declaration
-
-Create `pipes/my-first-pipeline.yaml`:
-
-```yaml
-name: mysql-to-clickhouse
-
-source:
-  type: mysql_cdc
-  config:
-    host: quickstart-mysql
-    port: 3306
-    user: root
-    password: root123
-    database: dzh3136_go
-    tables: ["orders"]
-
-transforms:
-  - type: add_field
-    config:
-      field: _synced_at
-      value: "now()"
-
-sink:
-  type: clickhouse
-  config:
-    host: quickstart-clickhouse
-    port: 8123
-    protocol: http
-    user: default
-    password: clickhouse
-    database: dzh3136_go
-    auto_create: true
-    schema_drift: add_columns
-
-batch_size: 1000
-flush_interval_ms: 1000
-checkpoint_interval_sec: 30
-```
-
-Pipeline files are **hot-reloaded** (no restart needed). They appear at `http://localhost:8000/#/pipelines` within seconds.
-
-### Option 3: API Creation
+Inspect `quickstart-orders-live` in Pipelines. Verify its first delivery with the actual target query:
 
 ```bash
-curl -X POST http://localhost:8000/api/v2/pipelines \
-  -H "Content-Type: application/json" \
-  -H "X-API-Token: $ETL_API_TOKEN" \
-  -d '{"spec": {"name": "my-pipeline", "source": {"type": "file", "config": {"path": "/tmp/in.jsonl"}}, "sink": {"type": "file_sink", "config": {"output_dir": "/tmp"}}}}'
+docker compose --env-file .env -f docker-compose.quickstart.yml exec clickhouse \
+  sh -c 'clickhouse-client --user "$CLICKHOUSE_USER" --password "$CLICKHOUSE_PASSWORD" --query "SELECT count() FROM dzh3136_go.orders_current FINAL"'
+# A fresh demo returns 100 after its initial delivery.
 ```
 
----
+### Connect your own data
+
+Use **Create from wizard**, choose database sync and select actual source/target
+connections and a table. Choose `mysql_snapshot_cdc` for existing rows plus later
+changes; `mysql_cdc` alone does not backfill historical rows.
+The source account needs SELECT, replication and consistent-snapshot permissions.
+Use field/permission remediation when preflight fails.
+
+Choose an independent target table; confirm its key, auto-create/DDL,
+`source_order` and deletion semantics. Leave Transform empty for the first path;
+if you add cleansing, retain it and check the supported verification scope.
+Run **Validate + preflight** and review create and start results separately.
+Designer/AI/worker/script configuration is not required; advanced YAML/API inputs remain available.
+
+YAML users may copy the first spec with their own connections, table, unique
+pipeline name and independent target. Changing the Compose specs mount requires
+recreating the app; hot reload applies only to files inside an already mounted
+spec directory. See [example modes](../pipes-quickstart/README.md).
+
+### Restart and existing data
+
+```bash
+# Keep the same key; recreate the app to apply environment changes.
+docker compose --env-file .env -f docker-compose.quickstart.yml up -d --force-recreate etl
+# Stop without deleting data.
+docker compose --env-file .env -f docker-compose.quickstart.yml down
+```
+
+An existing MySQL volume does not rerun the new initializer, gain 100 sample rows
+or automatically gain replication permissions. Stored app pipelines/checkpoints
+are retained; changing mounts does not delete them. Use an independent Compose
+project/volumes for a clean demo. Use `down -v` only after explicitly choosing to
+discard this demo's data. Do not reuse a `mysql_cdc` checkpoint under a
+`mysql_snapshot_cdc` spec, or mix version domains from different source lineages.
+
+Production uses [production config](../manifest/examples/config.production.yaml),
+`docker-compose.yml` and the checklist below, with its own credentials/TLS/backup settings.
 
 ## 3. Pipeline Management
 
 ```bash
+# Read the token from the generated demo .env without executing its contents.
+TOKEN="$(sed -n 's/^ETL_API_TOKEN=//p' .env)"
+
 # List all pipelines
 curl -H "X-API-Token: $TOKEN" http://localhost:8000/api/v2/pipelines
 

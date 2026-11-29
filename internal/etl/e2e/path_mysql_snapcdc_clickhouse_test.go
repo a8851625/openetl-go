@@ -151,7 +151,7 @@ dlq:
 	waitCH := func(sql, want string) {
 		t.Helper()
 		if err := ch.WaitValue(sql, want, 90*time.Second); err != nil {
-			t.Fatal(err)
+			t.Fatalf("%v\n%s", err, srv.LogTail())
 		}
 	}
 	waitCheckpointCDC := func() {
@@ -195,6 +195,8 @@ dlq:
 		srcDB, table, srcDB, table))
 	waitCH(fmt.Sprintf(
 		"SELECT count() FROM system.columns WHERE database = '%s' AND table = '%s' AND name = 'loyalty'", chDB, table), "1")
+	waitCH(fmt.Sprintf("SELECT type FROM system.columns WHERE database = '%s' AND table = '%s' AND name = 'loyalty'", chDB, table), "Nullable(String)")
+	waitCH(fmt.Sprintf("SELECT count() FROM %s.%s FINAL WHERE isNull(loyalty)", chDB, table), "5")
 	waitCH(fmt.Sprintf("SELECT count() FROM %s.%s FINAL WHERE id = 7 AND loyalty = 'gold'", chDB, table), "1")
 	waitCheckpointCDC()
 	t.Logf("case schema_drift OK: loyalty add-column propagated")
