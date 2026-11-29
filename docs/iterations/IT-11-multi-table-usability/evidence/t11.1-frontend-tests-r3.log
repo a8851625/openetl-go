@@ -1,0 +1,41 @@
+
+> sync-canal-etl-ui@0.2.12-beta.21 test
+> node --test tests/*.test.cjs
+
+✔ remaining backlog comes from the complete filtered SQL count (0.459708ms)
+✔ partial HTTP failure retains completed rows and does not invent failed zero (0.07525ms)
+✔ dry-run counts eligibility independently of actual writes (0.071167ms)
+✔ missing, failed and invalid measurements remain unknown (0.097125ms)
+✔ count-only and older results cannot become verified content (0.516792ms)
+✔ a mixed or empty report cannot certify all table content (0.094708ms)
+✔ unknown read scope stays explicit for older or unsupported backends (0.070959ms)
+✔ an open write circuit is actionable and recovers after it closes (0.756042ms)
+✔ failed restoration appears in issues and the failed health count (0.123375ms)
+✔ an unreadable DLQ backlog remains unknown and actionable (0.102125ms)
+✔ confirmed degradation remains visible when another signal is unknown (0.060375ms)
+✔ server health applies configured thresholds in both directions (0.075125ms)
+✔ legacy metrics retain default thresholds and cumulative errors stay diagnostic (0.068542ms)
+✔ issue classification uses the same threshold snapshot as server health (0.474ms)
+✔ missing or stale metrics cannot confirm healthy delivery (0.066584ms)
+✔ stable IDs keep metrics separate for pipelines with the same display name (0.097541ms)
+✔ task identity and filter context survives route serialization on existing pages (1.588292ms)
+✔ invalid, duplicate and sensitive identity parameters yield explicit safe state (0.306166ms)
+✔ a task cannot silently select a different pipeline in a detail route (0.082375ms)
+✔ legacy navigation stays usable without inventing recovery identity (0.127792ms)
+✔ row identity uses the exact server string and refuses rounded legacy numbers (0.084083ms)
+✔ known association comes from the stored record and mismatches are visible (0.108542ms)
+✔ wizard keeps unexposed spec fields while structured edits and removals remain authoritative (6.390958ms)
+✔ real table selection emits a per-table snapshot key map and synchronizes table selectors (0.397084ms)
+✔ connection refresh keeps advanced behavior fields while connection credentials stay in the catalog (0.113208ms)
+✔ multi-table snapshot preserves different real keys and does not spread a scalar cursor to other tables (0.2245ms)
+✔ multi-table routing defaults cannot replace an imported target or explicitly edited keys (0.107417ms)
+✔ source refresh preserves the chosen database and cannot invent a global cursor for multi-table data (0.118291ms)
+✔ retained spec drafts redact secrets and preserve catalog/environment references (0.315333ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287.047875

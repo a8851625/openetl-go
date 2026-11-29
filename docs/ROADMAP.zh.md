@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-11-29，规划代码基线 `2fc2ae3`；已发布基线 v0.2.12-beta.21）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；本次执行窗口没有active主任务。
+> 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；当前唯一 active 主任务为 IT-11（T11.1 delivered；下一 T11.2）。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -105,6 +105,48 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 不纳入新 connector、第二数据场景、容量治理、全局 redesign、SQL planner、distributed 或发布/merge。
 缺 native runtime/固定镜像/隔离空间时，owner 为环境维护者，解除测试为真实首批/对账 smoke；
 内部读侧/类型问题属于本项实现，不假报外部阻塞。
+
+## 2026-11-29 IT-11：多表接入、逐表核验与恢复
+
+状态：`active`；Round: 1/5 closed；T11.1 delivered，T11.2–T11.4 queued；下一 T11.2。
+用户/优先级决定：用户明确设置目标“完成下个迭代的任务领取，开发测试验证”，
+授权上一轮多表候选晋级并执行，接续 IT-10 核心能力简单易用方向。无其他 active 被移走；
+CH-C5–C8 顺序/候选状态、UI-E 外部用户研究 blocker 均保留。
+
+结果：在同一 MySQL 库选择 orders/order_items/users，一次配置到独立 ClickHouse 目标；
+逐表确认已有数据和后续 CRUD，到同一 pipeline 恢复并核对故障结果。
+Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24.3、无 Transform、业务键/source_order。
+三件套：[spec](./iterations/IT-11-multi-table-usability/spec.md)、[plan](./iterations/IT-11-multi-table-usability/plan.md)、
+[tasks](./iterations/IT-11-multi-table-usability/tasks.md)；[claim](./iterations/IT-11-multi-table-usability/evidence/t11.1.md)。
+
+| 顺序 | 增量 | 状态 | 小时 |
+| --- | --- | --- | ---: |
+| 1/5 | T11.1 多表选择/普通 spec/真实首批与 CRUD | `delivered` | 6 |
+| 2/5 | T11.2 逐表 target/schema/DDL/preflight | `queued` | 8 |
+| 3/5 | T11.3 同对象逐表当前态核验 | `queued` | 8 |
+| 4/5 | T11.4 恢复/resync/重放与最终候选证据 | `queued` | 10 |
+
+1 人参考容量 40 h（32＋8 buffer），默认五轮；第五仅补必需验收或安全交接。
+
+本轮必需验收（继承候选 A1–A10，不放宽）：
+
+| ID | 判定 | 证据范围 |
+| --- | --- | --- |
+| A1 | 在真实 UI 勾选三张表并生成同一普通 spec，默认不编辑 JSON/YAML；单表旧草稿/高级字段不丢失 | descriptor/introspection、spec/API/UI 往返和真实浏览器 |
+| A2 | 映射、真实业务键、snapshot 覆盖、版本/删除语义逐表可确认；三表不能意外写到同一固定目标 | 实际配置、preflight 与目标 DDL；故意冲突负向 |
+| A3 | 逐表阻断/警告/未知与真实权限/schema/可达性一致；缺主键不得静默转成仅增量或跳过历史 | 缺主键、缺权限、旧目标不兼容和不可达负向；保持已有 blocking/warning 契约 |
+| A4 | 三张表初始数据分别到达，随后各表 INSERT/UPDATE/DELETE 到达；未选表不被同步 | 合成 fixture：orders 100 行、order_items 50 行、users 20 行；源/目标按各自业务键核对 |
+| A5 | 逐表核验使用 ClickHouse 当前可见状态及共同编码/摘要；相同数据、真实差异、不支持类型分别正确 | 静置 fixture；同数不同内容负向；单表差异；支持范围沿用 IT-10 |
+| A6 | 创建、启动、等待数据、已核验与未知分别报告；同一 ID 的直达、刷新和返回保留对象 | 完整 app/UI 及现有生命周期 API，不引入假成功状态 |
+| A7 | 对一张表的受控目标错误，DLQ 记录与身份不串表；修复后的 dry-run/replay 和剩余量真实 | 含不同表身份的故障记录；dry-run 不写目标/不删 DLQ；按实际 identity 核对恢复 |
+| A8 | 选定表 resync 要求停止并确认暂停其他表的影响；不能借机清空其他表数据或 checkpoint | 现有 resync API/代际隔离；重同步前后核对三张表；不得承诺它修复任意目标多余行 |
+| A9 | crash、重启、checkpoint reset/replay 后每张表的数据均可核对，重复按业务键/源序吸收；DLQ 保存失败仍阻断 | 同一 app 候选的真实恢复及失败注入；沿用 checkpointed at-least-once |
+| A10 | 新多表 UI/data 证据来自同一保存候选，文档及 metadata 保持声明一致，最终门禁通过 | 相关 unit/race、frontend、UI/data e2e、三 storage 与 exact-candidate/Delivery；不删旧 case、不增 allowlist |
+
+
+完成只由 [acceptance](./iterations/IT-11-multi-table-usability/evidence/acceptance.md) 的实际证据判定。
+保留共享 checkpoint、durable DLQ、at-least-once、source_order/tombstone、resync 停止/代际隔离；
+不承诺跨表原子或独立恢复；不纳入 connector 扩展、Transform 对账、global redesign、distributed、发布/合并。
 
 ## 产品定位与边界
 

@@ -117,6 +117,41 @@ func singleDescribableMySQLTable(tables []string) (string, bool) {
 	return table, true
 }
 
+func explicitMySQLTableSet(tables []string) bool {
+	if len(tables) < 2 {
+		return false
+	}
+	for _, table := range tables {
+		if strings.TrimSpace(table) == "" || strings.ContainsAny(table, "*?%") {
+			return false
+		}
+	}
+	return true
+}
+
+func describeMySQLTableSetSchema(ctx context.Context, db *sql.DB, database string, tables []string) (core.SchemaInfo, error) {
+	if table, ok := singleDescribableMySQLTable(tables); ok {
+		return describeMySQLTableSchema(ctx, db, database, table, nil)
+	}
+	if !explicitMySQLTableSet(tables) {
+		return core.SchemaInfo{}, nil
+	}
+	result := core.SchemaInfo{TableSchemas: make(map[string][]core.ColumnInfo)}
+	for _, table := range tables {
+		dbName, tableName := mysqlInfoSchemaTarget(database, strings.TrimSpace(table))
+		key := dbName + "." + tableName
+		if _, exists := result.TableSchemas[key]; exists {
+			continue
+		}
+		schema, err := describeMySQLTableSchema(ctx, db, dbName, tableName, nil)
+		if err != nil {
+			return core.SchemaInfo{}, err
+		}
+		result.TableSchemas[key] = schema.Columns
+	}
+	return result, nil
+}
+
 func mysqlInfoSchemaTarget(database, table string) (string, string) {
 	if idx := strings.LastIndex(table, "."); idx > 0 && idx < len(table)-1 {
 		return table[:idx], table[idx+1:]

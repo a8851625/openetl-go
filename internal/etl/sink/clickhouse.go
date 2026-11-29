@@ -50,7 +50,7 @@ type ClickHouseSink struct {
 	conn        driver.Conn
 	schemas     map[string][]clickhouseColumn
 	// Immutable source metadata supplies nullability for typed auto-create.
-	sourceSchemaColumns atomic.Pointer[map[string]core.ColumnInfo]
+	sourceSchemaColumns atomic.Pointer[clickhouseSourceSchemas]
 	// engineCache stores the table engine per table name
 	engineCache     map[string]string
 	localTableCache map[string]string
@@ -319,23 +319,60 @@ func NewClickHouseSink(config map[string]any) (*ClickHouseSink, error) {
 
 func (s *ClickHouseSink) Name() string { return s.name }
 
+type clickhouseSourceSchemas struct {
+	columns map[string]core.ColumnInfo
+	tables  map[string]map[string]core.ColumnInfo
+}
+
+func clickhouseSourceColumns(columns []core.ColumnInfo) map[string]core.ColumnInfo {
+	result := make(map[string]core.ColumnInfo, len(columns))
+	for _, column := range columns {
+		if name := strings.TrimSpace(column.Name); name != "" {
+			result[strings.ToLower(name)] = column
+		}
+	}
+	return result
+}
+
 // SetSourceSchema implements core.SourceSchemaConsumer. A non-NULL first row
 // must not turn a nullable source column into a non-nullable target column.
 func (s *ClickHouseSink) SetSourceSchema(schema core.SchemaInfo) {
-	columns := make(map[string]core.ColumnInfo, len(schema.Columns))
-	for _, column := range schema.Columns {
-		if name := strings.TrimSpace(column.Name); name != "" {
-			columns[strings.ToLower(name)] = column
+	s.sourceSchemaColumns.Store(&clickhouseSourceSchemas{columns: clickhouseSourceColumns(schema.Columns)})
+}
+
+func (s *ClickHouseSink) SetSourceTableSchemas(schemas map[string][]core.ColumnInfo) {
+	result := &clickhouseSourceSchemas{tables: make(map[string]map[string]core.ColumnInfo, len(schemas))}
+	for table, columns := range schemas {
+		result.tables[table] = clickhouseSourceColumns(columns)
+	}
+	s.sourceSchemaColumns.Store(result)
+}
+
+func (s *ClickHouseSink) resolveRecordColumnDDL(rec core.Record, name string, value any, declared string) string {
+	var sourceColumn core.ColumnInfo
+	if schemas := s.sourceSchemaColumns.Load(); schemas != nil {
+		key := rec.Metadata.Table
+		if !strings.Contains(key, ".") && rec.Metadata.Database != "" {
+			key = rec.Metadata.Database + "." + key
+		}
+		if columns, exists := schemas.tables[key]; exists {
+			sourceColumn = columns[strings.ToLower(name)]
+		} else {
+			sourceColumn = schemas.columns[strings.ToLower(name)]
 		}
 	}
-	s.sourceSchemaColumns.Store(&columns)
+	return resolveClickHouseSourceColumnDDL(name, value, declared, sourceColumn)
 }
 
 func (s *ClickHouseSink) resolveColumnDDL(name string, value any, declared string) string {
 	var sourceColumn core.ColumnInfo
-	if columns := s.sourceSchemaColumns.Load(); columns != nil {
-		sourceColumn = (*columns)[strings.ToLower(name)]
+	if schema := s.sourceSchemaColumns.Load(); schema != nil {
+		sourceColumn = schema.columns[strings.ToLower(name)]
 	}
+	return resolveClickHouseSourceColumnDDL(name, value, declared, sourceColumn)
+}
+
+func resolveClickHouseSourceColumnDDL(name string, value any, declared string, sourceColumn core.ColumnInfo) string {
 	if strings.TrimSpace(declared) == "" {
 		declared = sourceColumn.DataType
 	}
@@ -1406,7 +1443,7 @@ func (s *ClickHouseSink) ensureColumns(ctx context.Context, tableName string, re
 					typeMismatches[name] = desiredType
 				}
 			} else {
-				missing[name] = s.resolveColumnDDL(name, value, declared)
+				missing[name] = s.resolveRecordColumnDDL(rec, name, value, declared)
 			}
 		}
 	}
@@ -1490,7 +1527,7 @@ func (s *ClickHouseSink) createTable(ctx context.Context, tableName string, reco
 				continue
 			}
 			if _, ok := types[name]; !ok {
-				types[name] = s.resolveColumnDDL(name, value, declared[name])
+				types[name] = s.resolveRecordColumnDDL(rec, name, value, declared[name])
 			}
 		}
 	}

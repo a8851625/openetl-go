@@ -217,6 +217,9 @@ type PipelineKeySetter interface {
 // SchemaInfo describes the schema of a source or sink for validation.
 type SchemaInfo struct {
 	Columns []ColumnInfo
+	// TableSchemas keeps heterogeneous source schemas separate. Keys are
+	// qualified source database.table names; flat validators still use Columns.
+	TableSchemas map[string][]ColumnInfo `json:"table_schemas,omitempty"`
 }
 
 // ColumnInfo describes a single column.

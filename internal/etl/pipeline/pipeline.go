@@ -692,6 +692,12 @@ func (r *Runner) Start(ctx context.Context) error {
 				r.logInfo(fmt.Sprintf("Schema validated: %d columns", len(schema.Columns)))
 			}
 		}
+		if len(schema.TableSchemas) > 0 {
+			if consumer, ok := sourceTableSchemaConsumerForSink(r.sink); ok {
+				consumer.SetSourceTableSchemas(schema.TableSchemas)
+				r.logInfo(fmt.Sprintf("Source table schemas applied to sink for typed auto_create: %d tables", len(schema.TableSchemas)))
+			}
+		}
 	}
 
 	var cp *core.Checkpoint
@@ -767,6 +773,17 @@ func sourceSchemaConsumerForSink(sink core.Sink) (core.SourceSchemaConsumer, boo
 	}
 	if hook, ok := sink.(*SinkWriteHook); ok {
 		consumer, ok := hook.Sink.(core.SourceSchemaConsumer)
+		return consumer, ok
+	}
+	return nil, false
+}
+
+func sourceTableSchemaConsumerForSink(sink core.Sink) (core.SourceTableSchemaConsumer, bool) {
+	if consumer, ok := sink.(core.SourceTableSchemaConsumer); ok {
+		return consumer, true
+	}
+	if hook, ok := sink.(*SinkWriteHook); ok {
+		consumer, ok := hook.Sink.(core.SourceTableSchemaConsumer)
 		return consumer, ok
 	}
 	return nil, false

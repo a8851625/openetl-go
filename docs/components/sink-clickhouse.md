@@ -37,6 +37,15 @@ INSERT-only outputs such as the current `window` aggregate, which has no single 
   Production async inserts must keep `async_insert_wait: true` so sink acknowledgement means ClickHouse
   completed the insert; this is still at-least-once, not a source/checkpoint/sink transaction.
 
+## Routed source nullability
+
+Explicit mysql_snapshot_cdc multi-table descriptions are consumed by qualified source database.table,
+so a nullable column in orders is not confused with a same-named column in users. Each routed target
+uses the declared source nullability for auto-create/add-columns; a non-NULL first row cannot make
+a nullable source column String. Unknown source namespaces never borrow another table's schema.
+This keeps the original non-Nullable NULL write rejection and DLQ contract.
+See [IT-11 T11.1 evidence](../iterations/IT-11-multi-table-usability/evidence/t11.1.md).
+
 ## Record Shape
 
 ### Source-order mapping

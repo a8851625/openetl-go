@@ -15,6 +15,12 @@ type SourceSchemaConsumer interface {
 	SetSourceSchema(schema SchemaInfo)
 }
 
+// SourceTableSchemaConsumer optionally consumes qualified, per-source-table
+// metadata without treating heterogeneous columns as one flat schema.
+type SourceTableSchemaConsumer interface {
+	SetSourceTableSchemas(schemas map[string][]ColumnInfo)
+}
+
 // ── Schema Management Abstraction ────────────────────────────────────
 
 // SchemaManager handles auto-creation and schema-drift detection for sinks.
@@ -44,10 +50,10 @@ const (
 // information. Embedded by sink implementations to avoid repeated
 // information_schema queries.
 type SchemaCache struct {
-	mu                sync.RWMutex
-	knownTables       map[string]bool              // tableName → exists
-	knownColumns      map[string]map[string]bool   // tableName → set of column names
-	generatedColumns  map[string]map[string]bool   // tableKey → set of GENERATED column names
+	mu               sync.RWMutex
+	knownTables      map[string]bool            // tableName → exists
+	knownColumns     map[string]map[string]bool // tableName → set of column names
+	generatedColumns map[string]map[string]bool // tableKey → set of GENERATED column names
 }
 
 func NewSchemaCache() *SchemaCache {

@@ -1,6 +1,7 @@
 package pipeline
 
 import (
+	"context"
 	"errors"
 	"reflect"
 	"strings"
@@ -13,6 +14,44 @@ import (
 type sourceSchemaSink struct {
 	schemaValidatingSink
 	received core.SchemaInfo
+}
+
+type tableSchemaTestSource struct{ schemaSource }
+
+func (s *tableSchemaTestSource) Open(context.Context, *core.Checkpoint) (core.RecordReader, error) {
+	atomic.AddInt32(&s.openCalls, 1)
+	return nil, errors.New("stop after table schema publication")
+}
+
+type tableSchemaTestSink struct {
+	schemaValidatingSink
+	received map[string][]core.ColumnInfo
+}
+
+func (s *tableSchemaTestSink) SetSourceTableSchemas(schemas map[string][]core.ColumnInfo) {
+	s.received = schemas
+}
+
+func TestRunnerPassesQualifiedSourceTableSchemasBeforeRead(t *testing.T) {
+	for _, wrapped := range []bool{false, true} {
+		src := &tableSchemaTestSource{schemaSource: schemaSource{schema: core.SchemaInfo{TableSchemas: map[string][]core.ColumnInfo{
+			"business.orders": {{Name: "note", DataType: "varchar(64)", Nullable: true}},
+			"business.users":  {{Name: "note", DataType: "bigint"}},
+		}}}}
+		snk := &tableSchemaTestSink{schemaValidatingSink: schemaValidatingSink{validateErr: errors.New("flat validation must not run")}}
+		var target core.Sink = snk
+		if wrapped {
+			target = &SinkWriteHook{Hooks: &MetricsHooks{}, Sink: snk}
+		}
+		runner := &Runner{spec: &Spec{Name: "source-table-schema"}, source: src, sink: target}
+		err := runner.Start(t.Context())
+		if err == nil || !strings.Contains(err.Error(), "stop after table schema publication") {
+			t.Fatalf("Start(wrapped=%v) = %v", wrapped, err)
+		}
+		if atomic.LoadInt32(&src.openCalls) != 1 || !reflect.DeepEqual(snk.received, src.schema.TableSchemas) {
+			t.Fatalf("table schema did not arrive before reads: %+v", snk.received)
+		}
+	}
 }
 
 func (s *sourceSchemaSink) SetSourceSchema(schema core.SchemaInfo) {

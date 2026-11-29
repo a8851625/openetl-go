@@ -35,7 +35,7 @@ import type {
   TFunc,
 } from '@/lib/types';
 import { ArrowLeft, ArrowRight, Check, GitBranch, Save } from 'lucide-react';
-import { connectionBehaviorConfig, isWizardSecretReference, mergeWizardSpec, scrubWizardSpec, snapshotTableConfig } from './wizard-spec';
+import { connectionBehaviorConfig, isWizardSecretReference, mergeWizardSpec, multiTableClickHouseConfig, scrubWizardSpec, selectedSnapshotTables, snapshotTableConfig, snapshotTablesConfig, sourceConnectionConfig } from './wizard-spec';
 
 const WIZARD_DRAFT_KEY = 'etl_wizard_draft_v1';
 const WIZARD_SECRET_SENTINEL = '__secret_omitted__';
@@ -354,6 +354,8 @@ export function FirstTaskWizard({
   const [name, setName] = useState(restored?.name || 'mysql-orders-live');
   const [specBase, setSpecBase] = useState<Record<string, unknown> | null>(restored?.specBase || null);
   const [sinkKeysEdited, setSinkKeysEdited] = useState(restored?.sinkKeysEdited ?? Boolean(restored));
+  const [sinkRoutingEdited, setSinkRoutingEdited] = useState(restored?.sinkRoutingEdited ?? Boolean(restored));
+  const [sourceMultiOpen, setSourceMultiOpen] = useState(false);
   const [sourceType, setSourceType] = useState(restored?.sourceType || template.sourceTypes[0]);
   const [sinkType, setSinkType] = useState(restored?.sinkType || template.sinkTypes[0]);
   const [sourceConfigText, setSourceConfigText] = useState(
@@ -467,9 +469,12 @@ export function FirstTaskWizard({
   };
 
   const editSinkConfigText = (text: string) => {
-    if (JSON.stringify(parseJSONObject(text).pk_columns) !== JSON.stringify(parseJSONObject(sinkConfigText).pk_columns)) {
+    const next = parseJSONObject(text);
+    const previous = parseJSONObject(sinkConfigText);
+    if (JSON.stringify(next.pk_columns) !== JSON.stringify(previous.pk_columns) || next.pk_columns_from_metadata !== previous.pk_columns_from_metadata) {
       setSinkKeysEdited(true);
     }
+    if (next.table !== previous.table || next.table_template !== previous.table_template) setSinkRoutingEdited(true);
     setWizardTouched(true);
     setSinkConfigText(text);
   };
@@ -555,9 +560,13 @@ export function FirstTaskWizard({
   const sinkConfig = parseJSONObject(sinkConfigText);
   const transformConfigs = parseTransformList(transformsText);
   // Compact form: only essentials up front; full schema stays under "More options".
-  const sourceEssentialFields = essentialFields(sourceFields, sourceConfig);
+  const sourceEssentialFields = essentialFields(sourceFields, sourceConfig).filter((field) => !(template.id === 'database-sync'
+    && sourceType === 'mysql_snapshot_cdc' && (sourceContext?.introspection?.tables?.length || 0) > 0 && sourceContext?.introspection?.ok !== false
+    && selectedSnapshotTables(sourceConfig).length > 1 && ['table', 'tables', 'pk_column', 'pk_columns', 'skip_no_pk_tables', 'no_pk_snapshot', 'cdc_on_binlog_purged'].includes(field.name)));
   const sinkEssentialFields = template.id === 'database-sync' && sinkType === 'clickhouse'
-    ? sinkFields.filter((field) => field.required || ['table', 'pk_columns', 'auto_create'].includes(field.name))
+    ? sinkFields.filter((field) => field.required || (selectedSnapshotTables(sourceConfig).length > 1
+      ? ['table', 'table_template', 'pk_columns_from_metadata', 'auto_create', ...(Array.isArray(sinkConfig.pk_columns) && sinkConfig.pk_columns.length ? ['pk_columns'] : [])]
+      : ['table', 'pk_columns', 'auto_create']).includes(field.name))
     : essentialFields(sinkFields, sinkConfig);
   const sourceHiddenCount = Math.max(0, sourceFields.length - sourceEssentialFields.length);
   const sinkHiddenCount = Math.max(0, sinkFields.length - sinkEssentialFields.length);
@@ -782,6 +791,7 @@ export function FirstTaskWizard({
       templateId,
       specBase: scrubWizardSpec(specBase, secretFieldNames),
       sinkKeysEdited,
+      sinkRoutingEdited,
       runtimeTouched,
       name,
       sourceType,
@@ -817,6 +827,7 @@ export function FirstTaskWizard({
     templateId,
     specBase,
     sinkKeysEdited,
+    sinkRoutingEdited,
     runtimeTouched,
     name,
     sourceType,
@@ -884,6 +895,8 @@ export function FirstTaskWizard({
     setTemplateId(nextId);
     setSpecBase(null);
     setSinkKeysEdited(false);
+    setSinkRoutingEdited(false);
+    setSourceMultiOpen(false);
     setSourceType(nextSource);
     setSinkType(nextSink);
     setSourceConfigText(prettyJSON(seedSourceConfig(nextSource)));
@@ -952,9 +965,9 @@ export function FirstTaskWizard({
     const data = await api<ConnectionContext>(`/api/v2/connections/${encodeURIComponent(name)}/context`);
     if (target === 'source') {
       if (data.connection?.type) setSourceType(data.connection.type);
-      const introDb = data.introspection?.databases?.[0] || String((data.connection?.config as Record<string, unknown>)?.database || '');
+      const introDb = String((data.connection?.config as Record<string, unknown>)?.database || data.introspection?.databases?.[0] || '');
       setCurrentDatabase(introDb || String(((data.introspection?.tables || [])[0]?.database) || ''));
-      setSourceConfigText((previous: string) => prettyJSON(connectionBehaviorConfig(
+      setSourceConfigText((previous: string) => prettyJSON(sourceConnectionConfig(
         seedBehaviorConfig('source', data.connection?.type || sourceType),
         data.connection?.type === sourceType ? parseJSONObject(previous) : {},
         filterFieldsByScope((schema?.data?.sources?.[data.connection?.type || sourceType] || []) as PluginSchemaField[], 'connection').map((field) => field.name),
@@ -1135,6 +1148,7 @@ export function FirstTaskWizard({
       if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('Pipeline YAML must be an object');
       setSpecBase(spec);
       setSinkKeysEdited(true);
+      setSinkRoutingEdited(true);
       setRuntimeTouched(true);
       setName(spec.name || name);
       if (spec.source?.type) {
@@ -1374,10 +1388,13 @@ export function FirstTaskWizard({
     const recCount = ctx.recommendations?.length || 0;
     const isSource = title === 'Source';
     const introDatabases = intro?.databases || [];
-    const selectedDatabase = title === 'Source' ? currentDatabase : sinkDatabase;
+    const currentCfg = parseJSONText(isSource ? sourceConfigText : sinkConfigText, {}) as Record<string, unknown>;
+    const selectedDatabase = isSource ? String(currentCfg.database || currentDatabase) : sinkDatabase;
     const introTables = tablesForDatabase(intro?.tables, selectedDatabase);
     const introTopics = intro?.topics || [];
-    const currentCfg = parseJSONText(isSource ? sourceConfigText : sinkConfigText, {}) as Record<string, unknown>;
+    const pickedTables = selectedSnapshotTables(currentCfg);
+    const supportsMultiPick = isSource && sourceType === 'mysql_snapshot_cdc' && template.id === 'database-sync';
+    const multiPick = supportsMultiPick && (sourceMultiOpen || pickedTables.length > 1);
     const supportsDbTable = isSource
       ? ['mysql_batch', 'mysql_cdc', 'mysql_snapshot_cdc', 'postgres_cdc'].includes(sourceType)
       : ['mysql', 'postgres', 'postgresql', 'clickhouse', 'doris'].includes(sinkType);
@@ -1420,7 +1437,13 @@ export function FirstTaskWizard({
                     const db = e.target.value;
                     if (isSource) setCurrentDatabase(db);
                     else setSinkDatabase(db);
-                    applyPick(db ? { database: db } : {});
+                    if (supportsMultiPick && db !== selectedDatabase) {
+                      const next = snapshotTablesConfig(currentCfg, []);
+                      const keys = { ...(next.pk_columns as Record<string, unknown>) };
+                      for (const table of pickedTables) delete keys[table];
+                      setSourceConfigText(prettyJSON({ ...next, database: db, pk_columns: keys }));
+                      setWizardTouched(true);
+                    } else if (db !== selectedDatabase) applyPick(db ? { database: db } : {});
                   }}
                 >
                   <option value="">— {t('wizard.introPickDatabase')} —</option>
@@ -1434,7 +1457,7 @@ export function FirstTaskWizard({
               <label className="mb-1 block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 {t('wizard.introTable')}
               </label>
-              <select
+              {!multiPick && <select
                 data-testid={`${title.toLowerCase()}-intro-table`}
                 className={wizardSelectClass}
                 value={cfgTable}
@@ -1459,8 +1482,47 @@ export function FirstTaskWizard({
                     {tb.name}{tb.primary_key?.length ? ` · PK: ${tb.primary_key.join(',')}` : ''}
                   </option>
                 ))}
-              </select>
+              </select>}
+              {supportsMultiPick && (
+                <Button variant="outline" size="sm" className="mt-2" data-testid="source-multi-picker-toggle"
+                  disabled={multiPick && pickedTables.length > 1}
+                  onClick={() => setSourceMultiOpen(!multiPick)}>
+                  {t(multiPick ? 'wizard.singleTablePick' : 'wizard.multipleTablePick')}
+                </Button>
+              )}
             </div>
+            {multiPick && (
+              <fieldset className="space-y-2 sm:col-span-2" data-testid="source-multi-table-picker">
+                <legend className="mb-2 font-medium">{t('wizard.selectedTables')} ({pickedTables.length})</legend>
+                <p className="text-muted-foreground">{t('wizard.multiTablePickHint')}</p>
+                <div className="max-h-64 overflow-y-auto rounded border divide-y">
+                  {introTables.map((table) => (
+                    <label key={table.name} className="flex items-center gap-3 px-3 py-2">
+                      <input type="checkbox" data-testid={`source-multi-table-${table.name}`} checked={pickedTables.includes(table.name)}
+                        onChange={(event) => {
+                          const names = event.target.checked ? [...pickedTables, table.name] : pickedTables.filter((name) => name !== table.name);
+                          const selected = names.map((name) => introTables.find((item) => item.name === name) || { name });
+                          setSourceConfigText(prettyJSON(snapshotTablesConfig(currentCfg, selected)));
+                          if (sinkType === 'clickhouse' && names.length > 1) {
+                            setSinkConfigText(prettyJSON(multiTableClickHouseConfig(parseJSONObject(sinkConfigText), sinkRoutingEdited || Boolean(tableMappingText), sinkKeysEdited)));
+                          } else if (names.length === 1 && !sinkKeysEdited) {
+                            setSinkConfigText(mergeConfigText(sinkConfigText, { pk_columns: selected[0].primary_key || [] }));
+                          }
+                          setWizardTouched(true);
+                          setResult(null);
+                        }} />
+                      <span className="flex-1">{table.name}</span>
+                      <span className={table.primary_key?.length ? 'text-muted-foreground' : 'text-amber-700'}>
+                        {table.primary_key?.length ? `PK: ${table.primary_key.join(', ')}` : t('wizard.tableNoKey')}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {pickedTables.some((name) => !introTables.some((table) => table.name === name)) && (
+                  <p className="text-amber-700">{t('wizard.unlistedSelectedTables')}: {pickedTables.filter((name) => !introTables.some((table) => table.name === name)).join(', ')}</p>
+                )}
+              </fieldset>
+            )}
           </div>
         )}
         {ok && isKafka && introTopics.length > 0 && (
@@ -2000,6 +2062,7 @@ export function FirstTaskWizard({
                       setSinkMoreOpen(false);
                       setSinkConfigText(prettyJSON(seedSinkConfig(e.target.value)));
                       setSinkKeysEdited(false);
+                      setSinkRoutingEdited(false);
                     }}
                   >
                     {template.sinkTypes.map((tp) => (
