@@ -1,0 +1,38 @@
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.888s
+ok  	github.com/a8851625/openetl-go/internal/etl/checkpoint	1.693s
+ok  	github.com/a8851625/openetl-go/internal/etl/core	2.147s
+?   	github.com/a8851625/openetl-go/internal/etl/core/contracttest	[no test files]
+?   	github.com/a8851625/openetl-go/internal/etl/e2e	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e/harness	2.427s
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-488947881/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+ok  	github.com/a8851625/openetl-go/internal/etl/master	3.872s
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	4.623s
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-2757172707/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+# github.com/a8851625/openetl-go/internal/etl/transform.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-979943939/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+# github.com/a8851625/openetl-go/internal/logic/app.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-2103171308/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	63.255s
+ok  	github.com/a8851625/openetl-go/internal/etl/plugin/pluginsystem	1.337s
+?   	github.com/a8851625/openetl-go/internal/etl/registry	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/retry	1.546s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	165.288s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink	16.745s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/ddl	1.913s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/typing	3.754s
+ok  	github.com/a8851625/openetl-go/internal/etl/source	5.011s
+ok  	github.com/a8851625/openetl-go/internal/etl/state	3.564s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	10.961s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	29.734s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	4.073s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	2.443s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.700s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.334s
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.358s
+ok  	github.com/a8851625/openetl-go/internal/etl/transform	5.913s
+ok  	github.com/a8851625/openetl-go/internal/etl/worker	5.909s
+?   	github.com/a8851625/openetl-go/internal/logic	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/logic/app	1.827s

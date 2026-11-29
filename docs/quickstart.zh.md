@@ -66,6 +66,17 @@ docker compose --env-file .env -f docker-compose.quickstart.yml exec clickhouse 
 执行 **Validate + preflight**，分别查看创建和启动的实际结果。
 默认不要求使用 Designer、AI、worker 或编写脚本；已有高级 YAML/API 入口仍可使用。
 
+同一个 MySQL 库需要同步多张表时，在来源步骤切换多表选择，只勾选所需表。
+向导读取真实主键并为每张表保留独立键；ClickHouse 默认按 `{table}_synced` 路由，
+使用 `pk_columns_from_metadata` 与 `source_order`。在逐表预检中确认目标、历史数据覆盖、
+键和建表预览；不可达/高级配置的 unknown 表示尚未验证，不代表已经可以安全写入。
+
+进入同一任务的核验页，直接勾选要核验的表。报告比较当前业务行与共同摘要，
+行数相同仍可能内容不同；count-only、不支持类型和读取故障不会显示内容已核验。
+需要补传时先修复目标问题，在 DLQ 页做真实 dry-run，再明确确认 replay 并查看剩余量。
+单表重同步也需先停止整个任务：其他表会一起暂停，共享 checkpoint 和 binlog anchor。
+重同步不清目标，也不自动处理目标多余行；完成后重新核验每张受影响的表。
+
 YAML 用户可从首例复制一份，改成自己的连接、数据库、表、唯一 pipeline name 和独立目标。
 在当前 Compose 下，替换 specs 挂载需要重新创建 app 容器；仅在已挂载的目录里增加文件才会被热加载。
 示例与更早的仅增量/批量管道区别见 [pipes-quickstart 说明](../pipes-quickstart/README.md)。

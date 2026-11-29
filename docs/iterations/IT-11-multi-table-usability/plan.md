@@ -73,6 +73,13 @@ hack/multi_table_ui_e2e.py、release_candidate.py、test_release_candidate.py、
 本轮 docs/evidence、CHANGELOG 双语、组件/API/配置/quickstart 文档；正常 resource/public。
 若对应实际实现文件名字不同，先记录唯一映射，再修改；允许目录不表示可以广泛重构。
 
+T11.4 实际API映射已核对：DLQ list/replay在server.go的handleDLQAction，dry-run在dlq_dry_run.go，
+recovery_api.go提供恢复事件列表/状态；resync在resync.go调用setManagedCheckpoint的代际隔离。
+只有真实多表验收暴露必要缺口时才改这些实现，不用单表回归替代混合身份/共享checkpoint证据。
+T11.4 R1真实失败：全表补传后已start运行，但列表仍显示旧stopped，resync按钮短暂可用。
+增补允许reconcile.go及近测试，在既有GET context返回runner实际pipeline_status，UI随列表status变化刷新；
+不改变POST resync的存储/代际门禁，避免依赖陈旧列表宣称可重同步。
+
 ## 数据与回滚
 
 MySQL snapshot 游标及 CDC file/pos、每表 PK metadata 为已有源事实；checkpoint 为共享 envelope。

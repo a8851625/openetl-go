@@ -290,6 +290,9 @@ or unavailable table contracts return `table_scope: "unknown"`. MySQL snapshot+C
 to ClickHouse targets use the same processor-then-template resolution as multi-table preflight;
 ambiguous routes remain unverified. Checkbox selection with no tables disables
 the UI action; the existing API `tables: []` still means the server's default scope.
+When a runner exists, `pipeline_status` reports its observed runtime status so
+the resync UI can avoid relying on a stale list row. POST resync still enforces
+the quiescent-state and checkpoint-generation gate independently.
 
 ```sh
 curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \

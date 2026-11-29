@@ -1202,6 +1202,9 @@ func (s *Server) handlePipelineReconcile(w http.ResponseWriter, r *http.Request,
 	case http.MethodGet:
 		capabilities := reconcileCapabilities()
 		capabilities["pipeline_id"] = id
+		if runner != nil {
+			capabilities["pipeline_status"] = string(runner.Status())
+		}
 		capabilities["table_scope"] = "unknown"
 		tables, unsupported := reconcileSourceTables(spec)
 		configured := stringSlice(spec.Source.Config["tables"])

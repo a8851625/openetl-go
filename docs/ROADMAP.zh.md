@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
 > 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；当前 active 主任务为 IT-11（T11.1–T11.3 delivered，T11.4 queued）。
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；当前 active 主任务为 IT-11（T11.1–T11.3 delivered，当前仅T11.4 active）。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -108,7 +108,7 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 
 ## 2026-11-29 IT-11：多表接入、逐表核验与恢复
 
-状态：`active`；Round: 3/5；T11.1–T11.3 delivered，T11.4 queued。
+状态：`active`；Round: 4/5；T11.1–T11.3 delivered，当前仅T11.4 active。
 用户/优先级决定：用户明确设置目标“完成下个迭代的任务领取，开发测试验证”，
 授权上一轮多表候选晋级并执行，接续 IT-10 核心能力简单易用方向。无其他 active 被移走；
 CH-C5–C8 顺序/候选状态、UI-E 外部用户研究 blocker 均保留。
@@ -124,7 +124,7 @@ Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24
 | 1/5 | T11.1 多表选择/普通 spec/真实首批与 CRUD | `delivered` | 6 |
 | 2/5 | T11.2 逐表 target/schema/DDL/preflight | `delivered` | 8 |
 | 3/5 | T11.3 同对象逐表当前态核验 | `delivered` | 8 |
-| 4/5 | T11.4 恢复/resync/重放与最终候选证据 | `queued` | 10 |
+| 4/5 | T11.4 恢复/resync/重放与最终候选证据 | `active` | 10 |
 
 1 人参考容量 40 h（32＋8 buffer），默认五轮；第五仅补必需验收或安全交接。
 

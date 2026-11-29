@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import time
 import traceback
+from urllib.parse import urlencode
 
 from first_sync_smoke import PIPELINE, ROOT, digest_rows
 from first_sync_ui_e2e import FirstSyncUI
@@ -247,6 +248,127 @@ class MultiTableUI(FirstSyncUI):
         (self.out / (label + '.json')).write_text(json.dumps(report, indent=2))
         return report
 
+    def insert_multi_row(self, table, key, label):
+        status = self.source('SHOW MASTER STATUS').stdout.strip().split('\t')
+        values = {'orders': f"({key},{key * 100},'{label}-orders')", 'order_items': f'({key},1,7)', 'users': f"({key},'{label}-users')"}
+        self.source('INSERT INTO it11_source.' + table + ' VALUES ' + values[table])
+        return {'phase': 'cdc', 'file': status[0], 'pos': int(status[1])}
+
+    def recovery(self):
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        spec = json.loads(json.dumps(self.selected_spec))
+        spec.update(batch_size=1, checkpoint_interval_sec=1, flush_interval_ms=100,
+                    retry={'max_attempts': 1, 'initial_interval_ms': 100, 'max_interval_ms': 100},
+                    circuit_breaker={'max_failures': 1, 'window_sec': 60, 'cooldown_sec': 2})
+        self.http('PUT', 'pipelines', {'id': self.pipeline_id, 'spec': spec, 'reset_checkpoint': False})
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        self.start_sqlite_client()
+        self.target('ALTER TABLE dzh3136_go.users_synced ADD CONSTRAINT it11_user_fault CHECK user_id!=201')
+        for table in TABLES:
+            self.insert_multi_row(table, 201, 'table-fault')
+        one = self.wait('users-only durable fault', lambda: rows if len(rows := self.dlq_rows()) == 1 else None)
+        self.check('one_table_fault_keeps_users_identity', one[0]['record']['metadata']['table'] == 'users' and one[0]['record']['data']['user_id'] == 201)
+        for table in ('orders', 'order_items'):
+            self.match(table, 'other_table_continues_during_users_fault_' + table)
+        self.target('ALTER TABLE dzh3136_go.users_synced DROP CONSTRAINT it11_user_fault')
+        self.set_clickhouse_reachable(False)
+        for table in TABLES:
+            self.insert_multi_row(table, 202, 'mixed-outage')
+        before = self.wait('four mixed-identity DLQ rows', lambda: rows if len(rows := self.dlq_rows()) == 4 else None)
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        self.set_clickhouse_reachable(True)
+        self.wait('mixed recovery target reachable', lambda: self.target('SELECT 1', check=False).returncode == 0)
+        identities = [(row['record']['metadata']['table'], row['record']['data'][TABLES[row['record']['metadata']['table']][0]]) for row in before]
+        self.check('mixed_dlq_has_exact_table_and_key_identity', sorted(identities) == sorted([('users', 201), ('orders', 202), ('order_items', 202), ('users', 202)]), identities=identities)
+        query = urlencode({'pipeline_id': self.pipeline_id, 'connection_name': SINK})
+        self.browser('goto', self.url + '/#/dlq?' + query)
+        targets_before = {table: self.rows(table, True) for table in TABLES}
+        self.ui('mixed_identity_real_dry_run',
+            "await page.getByRole('button',{name:'Open replay confirm',exact:true}).click();\n"
+            "await page.getByTestId('dlq-dry-run').click(); await page.getByTestId('dlq-replay-result').waitFor();\n"
+            "if ((await page.getByTestId('dlq-result-completed').innerText())!=='4') throw new Error('wrong eligibility');\n"
+            "if (!(await page.getByTestId('dlq-replay-result').innerText()).includes('no data was written')) throw new Error('preview claims writes');")
+        self.check('mixed_dry_run_writes_no_data_and_deletes_no_dlq', before == self.dlq_rows() and all(self.rows(table, True) == rows for table, rows in targets_before.items()))
+        self.target('ALTER TABLE dzh3136_go.users_synced ADD CONSTRAINT it11_replay_fault CHECK user_id!=202')
+        partial = self.ui_replay('mixed_partial_replay')
+        remaining = self.dlq_rows()
+        self.check('mixed_partial_replay_has_real_completed_prefix_and_remaining', partial['status'] >= 400 and partial['body']['replayed'] == 3 and len(remaining) == 1 and remaining[0]['record']['metadata']['table'] == 'users' and remaining[0]['record']['data']['user_id'] == 202)
+        self.ui('mixed_partial_outcome_reports_real_backlog',
+            "await page.getByTestId('dlq-result-error').waitFor();\n"
+            "if ((await page.getByTestId('dlq-result-completed').innerText())!=='3' || (await page.getByTestId('dlq-result-remaining').innerText())!=='1') throw new Error('partial counts invented');")
+        self.target('ALTER TABLE dzh3136_go.users_synced DROP CONSTRAINT it11_replay_fault')
+        final = self.ui_replay('mixed_final_replay')
+        self.check('mixed_replay_drains_real_remaining_record', final['status'] == 200 and final['body']['replayed'] == 1 and self.dlq_rows() == [])
+        for table in TABLES:
+            self.match(table, 'mixed_replay_returns_each_record_to_its_target_' + table)
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        self.browser('goto', self.url + '/#/pipelines/' + self.pipeline_id + '/integrity')
+        self.ui('resync_running_task_is_disabled_and_shared_impact_visible',
+            "await page.getByTestId('integrity-resync-selection').waitFor();\n"
+            "await page.getByTestId('integrity-resync-select-users').check();\n"
+            "if (!(await page.getByTestId('integrity-resync').isDisabled())) throw new Error('running resync enabled');\n"
+            "for (const table of ['orders','order_items','users']) if (!(await page.getByTestId('integrity-resync-shared-impact').innerText()).includes(table)) throw new Error('pause impact missing');")
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/resync', {'tables': ['users']}, expected=409)
+        self.check('backend_resync_requires_quiescent_whole_pipeline', True)
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        self.target('ALTER TABLE dzh3136_go.users_synced DELETE WHERE user_id=3 SETTINGS mutations_sync=2')
+        preserved = {table: self.rows(table, True) for table in ('orders', 'order_items')}
+        checkpoint_before = self.checkpoint()
+        self.browser('reload')
+        self.ui('confirm_only_users_resync_with_other_table_pause',
+            "await page.getByTestId('integrity-resync-selection').waitFor(); await page.getByTestId('integrity-resync-select-users').check();\n"
+            "await page.getByTestId('integrity-resync').click(); await page.getByTestId('confirm-dialog').waitFor();\n"
+            "for (const table of ['orders','order_items','users']) if (!(await page.getByTestId('confirm-dialog').innerText()).includes(table)) throw new Error('shared pause missing in confirmation');")
+        resync = self.ui('selected_table_resync_request',
+            "const response=page.waitForResponse(res=>res.request().method()==='POST' && res.url().includes('/pipelines/" + self.pipeline_id + "/resync'));\n"
+            "await page.getByTestId('confirm-dialog-confirm').click(); const result=await response; if(result.status()!==200) throw new Error(await result.text()); return JSON.stringify(await result.json());", data=True)
+        old = checkpoint_before['position'].get('source', checkpoint_before['position'])
+        new_cp = self.checkpoint()['position']; new = new_cp.get('source', new_cp)
+        self.check('resync_preserves_other_table_data_and_shared_anchor', resync['tables'] == ['users'] and old['file'] == new['file'] and old['pos'] == new['pos'] and new['phase'] == 'snapshot' and all(self.rows(table, True) == rows for table, rows in preserved.items()) and all(new.get('last_ids', {}).get(table) == old.get('last_ids', {}).get(table) for table in ('orders', 'order_items')))
+        self.source("UPDATE it11_source.orders SET note='paused-order-current' WHERE order_id=1; INSERT INTO it11_source.order_items VALUES (203,1,9);")
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        for table in TABLES:
+            self.match(table, 'selected_resync_recovers_table_and_paused_changes_' + table)
+        # Acknowledgement/crash and persistence failure use the actual SQL store.
+        marker = self.insert_multi_row('users', 250, 'durable-marker')
+        self.match('users', 'normal_cdc_before_crash_gate')
+        self.wait_checkpoint_position(marker, 'multi_normal_cdc_boundary_committed')
+        self.hold_checkpoint_writes()
+        try:
+            before_crash = self.checkpoint_position()
+            for table in TABLES:
+                last = self.insert_multi_row(table, 301, 'acked-before-checkpoint')
+            for table in TABLES:
+                self.match(table, 'sink_acked_before_checkpoint_' + table)
+            self.check('multi_sink_ack_precedes_checkpoint_commit', self.checkpoint_position() == before_crash and last != before_crash)
+            self.command([self.cli, 'kill', '--signal', 'KILL', self.project + '-etl'])
+        finally:
+            self.release_checkpoint_writes()
+        self.compose('start', 'etl'); self.wait_ready(NAME)
+        for table in TABLES:
+            self.match(table, 'multi_ack_checkpoint_crash_replay_no_loss_' + table)
+        self.wait_checkpoint_position(last, 'multi_crash_replayed_boundary_committed')
+        before_failed = self.checkpoint_position()
+        self.sqlite("CREATE TRIGGER it11_dlq_failure BEFORE INSERT ON dead_letters BEGIN SELECT RAISE(FAIL,'controlled IT11 DLQ persistence failure'); END;")
+        self.set_clickhouse_reachable(False)
+        for table in TABLES:
+            failed = self.insert_multi_row(table, 401, 'undurable-failure')
+        self.wait('multi durable DLQ failure observed', lambda: any(self.pipeline_id in line and 'DLQ write FAILED' in line for line in self.command([self.cli, 'logs', self.project + '-etl'], check=False).stdout.splitlines()))
+        self.check('multi_dlq_save_failure_cannot_advance_checkpoint', self.checkpoint_position() == before_failed and failed != before_failed and not self.dlq_rows())
+        self.command([self.cli, 'kill', '--signal', 'KILL', self.project + '-etl'])
+        self.sqlite('DROP TRIGGER it11_dlq_failure'); self.set_clickhouse_reachable(True)
+        self.compose('start', 'etl'); self.wait_ready(NAME)
+        for table in TABLES:
+            self.match(table, 'multi_undurable_failure_restart_no_loss_' + table)
+        self.wait_checkpoint_position(failed, 'multi_undurable_source_replay_boundary_committed')
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/checkpoint/reset')
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        for table in TABLES:
+            self.match(table, 'multi_checkpoint_reset_replay_absorbed_' + table)
+        report = self.reconcile_multi('multi_final_current_data_after_all_recovery', list(TABLES), ui=False)
+        self.check('multi_final_current_content_matches_after_recovery', all(row['verdict'] == 'match' and row['content_compared'] for row in report['tables']) and not self.dlq_rows())
+
     def verification(self):
         self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
         route = self.url + '/#/pipelines/' + self.pipeline_id
@@ -378,10 +500,12 @@ class MultiTableUI(FirstSyncUI):
         self.http('POST', 'pipelines/' + demo['id'] + '/stop')
         self.catalog()
         self.selection()
-        if self.phase == 'preflight':
+        if self.phase in ('preflight', 'all'):
             self.preflight()
-        if self.phase == 'verification':
+        if self.phase in ('verification', 'all'):
             self.verification()
+        if self.phase in ('recovery', 'all'):
+            self.recovery()
         self.receipt['result'] = 'passed'
 
 
@@ -390,7 +514,7 @@ def main():
     parser.add_argument('--cli', required=True)
     parser.add_argument('--image', required=True)
     parser.add_argument('--out', required=True, type=Path)
-    parser.add_argument('--phase', choices=('selection', 'preflight', 'verification'), default='selection')
+    parser.add_argument('--phase', choices=('selection', 'preflight', 'verification', 'recovery', 'all'), default='selection')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     probe = MultiTableUI(args.cli, args.image, args.out, args.phase)

@@ -58,6 +58,21 @@ func TestReconcileClickHouseRoutingMatchesProcessorThenTemplate(t *testing.T) {
 	}
 }
 
+func TestReconcileCapabilitiesExposeActualRunnerStatusForResync(t *testing.T) {
+	spec := &pipeline.Spec{Source: pipeline.SourceSpec{Type: "mysql_snapshot_cdc", Config: map[string]any{"tables": []string{"orders", "users"}}}}
+	for _, status := range []pipeline.Status{pipeline.StatusRunning, pipeline.StatusStopped, pipeline.StatusPaused} {
+		response := httptest.NewRecorder()
+		(&Server{}).handlePipelineReconcile(response, httptest.NewRequest(http.MethodGet, "/", nil), "stable-id", spec, &checkpointVisibilityRunner{status: status})
+		var result map[string]any
+		if err := json.Unmarshal(response.Body.Bytes(), &result); err != nil {
+			t.Fatal(err)
+		}
+		if result["pipeline_status"] != string(status) {
+			t.Fatalf("runtime status missing: %s", response.Body.String())
+		}
+	}
+}
+
 // ── SQL generation ───────────────────────────────────────────────────────────
 
 func TestReconcileSQLGeneration(t *testing.T) {

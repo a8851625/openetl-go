@@ -92,6 +92,12 @@ class CandidateGateTest(unittest.TestCase):
                              "executable_sha256": selected["sha256"], "core_smoke_sha256": rc.sha(folder / "probe/core/result.json"),
                              "checks": [{"name": n, "result": "passed"} for n in rc.FIRST_SYNC_CHECKS]}
                     rc.save(folder / "probe/result.json", probe)
+                if name == "multi-table":
+                    probe = {"format": "openetl-multi-table-ui/v1", "result": "passed", "phase": "all", "cleanup_passed": True,
+                             "image_id": self.data["image"]["engine_id"], "image_config_digest": self.data["image"]["id"],
+                             "executable_sha256": selected["sha256"],
+                             "checks": [{"name": n, "passed": True, "result": "passed"} for n in rc.MULTI_TABLE_CHECKS]}
+                    rc.save(folder / "probe/result.json", probe)
             value = {"name": name, "source_commit": "a" * 40, "image_id": self.data["image"]["id"],
                      "execution_image_id": self.data["image"]["engine_id"], "execution_config_id": self.data["image"]["id"],
                      "binary_sha256": selected["sha256"], "started_at": rc.utc(), "finished_at": rc.utc(),
@@ -219,6 +225,20 @@ class CandidateGateTest(unittest.TestCase):
             rc.save(path, probe)
             with self.assertRaisesRegex(ValueError, "partial"):
                 rc.verify_first_sync_probe(folder, self.data)
+
+    def test_multi_table_requires_all_acceptance_and_exact_executable(self):
+        folder = rc.case_dir(self.base, "multi-table")
+        path = folder / "probe/result.json"
+        original = json.loads(path.read_text())
+        rc.verify_multi_table_probe(folder, self.data, execution_image_id=self.data["image"]["engine_id"])
+        for key, value in (("phase", "selection"), ("cleanup_passed", False), ("executable_sha256", "0" * 64), ("image_config_digest", self.data["image"]["engine_id"])):
+            with self.subTest(key=key):
+                probe = dict(original); probe[key] = value; rc.save(path, probe)
+                with self.assertRaisesRegex(ValueError, "complete preserved app"):
+                    rc.verify_multi_table_probe(folder, self.data, execution_image_id=self.data["image"]["engine_id"])
+        probe = dict(original); probe["checks"] = original["checks"][:-1]; rc.save(path, probe)
+        with self.assertRaisesRegex(ValueError, "complete preserved app"):
+            rc.verify_multi_table_probe(folder, self.data)
 
     def test_first_sync_requires_core_and_actual_executable(self):
         folder = rc.case_dir(self.base, "first-sync")

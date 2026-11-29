@@ -67,6 +67,8 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
   const [sampleRows, setSampleRows] = useState('20');
   const [deep, setDeep] = useState(true);
   const [resyncInput, setResyncInput] = useState('');
+  const [checkedResyncTables, setCheckedResyncTables] = useState<string[]>([]);
+  const [manualResync, setManualResync] = useState(false);
   const [resyncBusy, setResyncBusy] = useState(false);
   const [resyncResult, setResyncResult] = useState<ResyncResult | null>(null);
   const [resyncError, setResyncError] = useState('');
@@ -77,10 +79,8 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
   // real server-side selection, including an explicit empty checkbox selection.
   const selectableTables = tableContext.length > 1 ? tableContext : [];
   const parsedTables = integritySelectedTables(selectableTables.map((table) => table.source_table), checkedTables, tablesFilter, manualTables);
-  const resyncTables = resyncInput
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean);
+  const resyncTables = integritySelectedTables(selectableTables.map((table) => table.source_table), checkedResyncTables, resyncInput, manualResync);
+  const resyncNeedsStop = !['stopped', 'paused', 'failed', 'completed'].includes(capabilities?.pipeline_status ?? status ?? '');
 
   useEffect(() => {
     let cancelled = false;
@@ -93,7 +93,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
       .catch((err) => { if (!cancelled) setError(apiErrorSummary(err, t('integrity.loadFailed'))); })
       .finally(() => { if (!cancelled) setContextLoading(false); });
     return () => { cancelled = true; };
-  }, [pipelineId, t]);
+  }, [pipelineId, t, status]);
 
   async function loadCapabilities() {
     try {
@@ -283,25 +283,40 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground">{t('integrity.resyncHint')}</p>
-          {status === 'running' ? (
+          {selectableTables.length > 0 && <p className="text-xs text-amber-700" data-testid="integrity-resync-shared-impact">{t('integrity.resyncSharedImpact')} {selectableTables.map((table) => table.source_table).join(', ')}</p>}
+          <p className="text-xs text-muted-foreground">{t('integrity.resyncScopeLimit')}</p>
+          {resyncNeedsStop ? (
             <p className="text-xs text-amber-600 dark:text-amber-400">{t('integrity.resyncNeedsStop')}</p>
           ) : null}
+          {selectableTables.length > 0 && <fieldset className="space-y-2" data-testid="integrity-resync-selection">
+            <legend className="mb-2 text-xs font-medium">{t('integrity.resyncChooseTables')}</legend>
+            {selectableTables.map((table) => <label key={table.source_table} className="flex items-center gap-2 text-sm"><input type="checkbox" data-testid={`integrity-resync-select-${table.source_table}`} checked={resyncTables.includes(table.source_table)} onChange={(event) => {
+              setManualResync(false);
+              setCheckedResyncTables((current) => { const selected = manualResync ? resyncTables : current; return event.target.checked ? [...selected, table.source_table] : selected.filter((name) => name !== table.source_table); });
+              setResyncResult(null);
+            }} />{table.source_table}</label>)}
+          </fieldset>}
           <div className="flex flex-wrap items-end gap-2">
-            <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            <details open={!selectableTables.length} className="text-xs text-muted-foreground">
+              <summary className="mb-2 cursor-pointer">{t('integrity.manualTableFilter')}</summary>
+              {selectableTables.length > 0 && <label className="mb-2 flex items-center gap-2"><input type="checkbox" checked={manualResync} onChange={(event) => setManualResync(event.target.checked)} />{t('integrity.useManualFilter')}</label>}
+              <label className="flex flex-col gap-1">
               {t('integrity.tables')}
               <Input
                 className="w-64"
                 data-testid="integrity-resync-tables"
                 placeholder={t('integrity.resyncPlaceholder')}
                 value={resyncInput}
+                disabled={selectableTables.length > 0 && !manualResync}
                 onChange={(event) => setResyncInput(event.target.value)}
               />
-            </label>
+              </label>
+            </details>
             <Button
               size="sm"
               variant="outline"
               data-testid="integrity-resync"
-              disabled={resyncBusy || resyncTables.length === 0}
+              disabled={resyncBusy || resyncNeedsStop || resyncTables.length === 0}
               onClick={() => setConfirmResync(true)}
             >
               {resyncBusy ? t('integrity.resyncing') : t('integrity.resync')}
@@ -330,7 +345,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
         open={confirmResync}
         onOpenChange={setConfirmResync}
         title={t('integrity.resyncConfirmTitle')}
-        description={`${t('integrity.resyncConfirmBody')} ${resyncTables.join(', ')}`}
+        description={`${t('integrity.resyncConfirmBody')} ${resyncTables.join(', ')}${selectableTables.length > 0 ? ` · ${t('integrity.resyncSharedImpact')} ${selectableTables.map((table) => table.source_table).join(', ')}` : ''}`}
         confirmLabel={t('integrity.resync')}
         onConfirm={() => void onResync()}
       />

@@ -135,7 +135,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [p1-health, p1-references, p1-recovery, first-sync]
+        name: [p1-health, p1-references, p1-recovery, first-sync, multi-table]
     env:
       P1_CANDIDATE_DIR: /tmp/openetl-candidate
       CONTAINER_CLI: docker
