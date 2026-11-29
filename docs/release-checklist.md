@@ -151,3 +151,23 @@ each assessment.
 ## Candidate bytes and post-build evidence
 
 New releases use [candidate build/certify/promote](./candidate-release.md). The publisher loads/uploads the certified image and archives and retains a registry receipt; it does not rebuild after the gate. External connector evidence is bound to the running executable SHA and source commit. PR acceptance includes the exact-candidate aggregate.
+
+## v0.2.12-beta.22 merge and release preparation (2026-11-29)
+
+The user authorized merging all current branch content and publishing the next beta.
+The branch includes P1 reliability closure, IT-9 resource metrics, IT-10 first-sync usability,
+the local closeout records and the previously untracked audit/planning documents.
+The checked-in local-build version and README image examples now use beta.22; beta maturity remains unchanged.
+
+Preparation candidate source `1d4a8aa585d2915ecb74c7d7fbee0539b1a4e3d8` passed native certification in
+[run 46246378936](https://github.com/a8851625/openetl-go/actions/runs/46246378936): 24 mandatory cases,
+seven tagged paths/28 checks, source race, three storage backends, frontend, resource and readiness checks.
+The initial source aggregate rejected the stale pre-version-bump manifest; the root's 16 records and
+seven path files were then replaced with the actual newly executed candidate evidence.
+Config: `sha256:84290bf5eb7a3a8d9d636802ddbc1995838225f7821bb401a584663924f3a8a2`;
+executable: `0277e003a433ff62a199d62607c34005bff022d2cc7e1a9c7b7f8e2fa6a84abd`.
+Raw metadata, case logs and probe hashes match the native certificate.
+
+Final branch/main source and candidate gates, beta-tag certification and promotion are still required
+before publication. The tag workflow builds the non-snapshot beta.22 assets, certifies them and promotes
+those same bytes. Preparation snapshot assets are not the beta publication assets.
