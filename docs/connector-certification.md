@@ -35,7 +35,33 @@ unverified record is reported as `partial` / `production_with_review` without
 changing connector maturity. Missing or malformed records are `missing`, and
 an expired verified record is `partial`.
 
-### Current candidate evidence — 2026-11-26
+### Current candidate evidence — 2026-11-30 (IT-11)
+
+[Run 46297027791](https://github.com/a8851625/openetl-go/actions/runs/46297027791)
+certified source `a5282193c0da8ce2e564920ba883f6b379199d0a` on native Linux amd64:
+all 25 mandatory cases, seven tagged paths / 28 checks and readiness passed.
+The existing 24 cases remain; the added complete-app multi-table probe passed
+130 checks, and first-sync passed 108 + core17. Both probes and the running
+executable bind to the same saved image configuration and report successful cleanup.
+
+The saved configuration is
+`sha256:dd6216dde5741e5134c4d3ce11fa47dc5aabd420a66e1e9d0a79edadabad2a39`;
+the executable read directly from its saved layers hashes to
+`7a03c0077b1e81b6138060278c17a65f8efa0f018d14d08e434719968a712b58`.
+The actual execution provider ID is separately recorded as
+`sha256:f28f07467c2ce906a716571223a978dd2de6acdcac404856fcf0d169663730a1`.
+All ten platform archives, checksums, raw case/probe/log hashes and image executable
+bytes were verified from artifact `candidate-certified-46297027791-1`.
+The root manifest and seven path files were copied from that artifact without
+changing their certification window or identity. Connector maturity is unchanged.
+
+This first CI run finished 35 successful / 3 failed jobs: the old root manifest
+was stale, causing the source and Delivery aggregates to fail. Its actual
+source/race, three storage matrices, frontend, resource and candidate checks
+passed. Final current-branch Delivery remains required after this evidence refresh;
+IT-11/T11.4 remains active until that gate passes.
+
+### 2026-11-26 candidate evidence
 
 [GA-C1 evidence](./iterations/P1-technical-closure-20261126/ga-evidence.md) records
 candidate `898af75d1f90a954154d74eb53c3737f38e51b8f` from
