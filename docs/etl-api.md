@@ -454,6 +454,17 @@ When preflight has enough context, the response also includes
 `sink.config.auto_create_topic=true`, `batch_size=500`, or `dlq.enable=true`.
 The Web wizard can apply these patches to the draft spec before creation.
 
+For explicit multi-table `mysql_snapshot_cdc -> clickhouse` direct sync,
+`preflight.tables` contains `source_table`, `target_table`, `primary_keys`,
+`sink_keys`, `snapshot` (runtime cursor kind/key), `version_mode`,
+`version_column`, `delete_column`, `status`, `schema_status`, per-table
+`issues`/`field_issues` and `ddl_preview`. Status is `passed`, `warning`,
+`blocked` or `unknown`; schema status is `compatible`, `auto_create`,
+`incompatible` or `unknown`. DDL is previewed, never executed. Generic target
+outages remain non-blocking warnings but their table checks stay `unknown`.
+Advanced transform/routing scopes remain unverified; global source/connector
+checks still apply even when a particular table's schema is compatible.
+
 ## Connection Test
 
 Build and optionally open one source, sink, or transform config without creating a pipeline.

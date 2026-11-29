@@ -1,11 +1,11 @@
 # IT-11 领取任务
 
-用户授权：完成下个迭代的任务领取、开发、测试验证。仅一个 active 增量，T11.1 已 delivered，下一 T11.2。
+用户授权：完成下个迭代的任务领取、开发、测试验证。仅一个 active 增量，T11.1/T11.2 delivered；Round: 2/5 closed，T11.3 queued。
 
 | Round | 增量 | 状态 | 依赖 | 小时 | 证据 |
 | --- | --- | --- | --- | ---: | --- |
 | 1/5 | T11.1 真实选表到写入（A1/A4） | delivered | IT-10 delivered、native 服务与完整 app | 6 | evidence/t11.1.md |
-| 2/5 | T11.2 后端逐表预检（A2/A3） | queued | T11.1 delivered | 8 | evidence/t11.2.md |
+| 2/5 | T11.2 后端逐表预检（A2/A3） | delivered | T11.1 delivered | 8 | evidence/t11.2.md |
 | 3/5 | T11.3 逐表核验（A5/A6） | queued | T11.2 delivered | 8 | evidence/t11.3.md |
 | 4/5 | T11.4 恢复与最终认证（A7–A10） | queued | T11.3 delivered | 10 | evidence/t11.4.md、acceptance.md |
 | 5/5 | 必需补验收/安全交接 | queued | 仅补上述必需证据，不领取新范围 | 8 buffer | evidence/acceptance.md |

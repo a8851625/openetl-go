@@ -32,6 +32,7 @@ import type {
   ConnectionContext,
   ConnectionEntry,
   ConnectionRecommendation,
+  PreflightTableResult,
   TFunc,
 } from '@/lib/types';
 import { ArrowLeft, ArrowRight, Check, GitBranch, Save } from 'lucide-react';
@@ -111,6 +112,7 @@ type ValidateResult = {
     issues?: ApiIssue[];
     field_issues?: ApiIssue[];
     ddl_preview?: { dialect: string; table: string; statements?: string[]; warnings?: string[] };
+    tables?: PreflightTableResult[];
     guidance?: { level: string; category: string; code: string; message: string; action?: string }[];
     readiness?: {
       kind: string;
@@ -2628,7 +2630,9 @@ export function FirstTaskWizard({
                         ? 'Preflight failed'
                         : validatedNotReady
                           ? `Validated with reachability warnings — not ready to start (${reachabilityWarnings.length})`
-                          : 'Preflight passed'}{' '}
+                          : result.preflight?.tables?.some((table) => table.status === 'unknown')
+                            ? t('wizard.tablesUnverified')
+                            : 'Preflight passed'}{' '}
                       · {result.preflight?.summary || 'validation complete'}
                       <span className="ml-2 text-[11px] font-normal opacity-75">
                         {(result.errors?.length || 0) + (result.warnings?.length || 0) + (result.preflight?.issues?.length || 0) + validationFieldIssues.length} issue(s)
@@ -2639,9 +2643,27 @@ export function FirstTaskWizard({
                   {(result.errors || []).map((msg, i) => (
                     <div key={`error-${i}`} className="break-words whitespace-pre-wrap text-xs text-rose-700">{msg}</div>
                   ))}
-                  {(result.warnings || []).map((msg, i) => (
-                    <div key={`warning-${i}`} className="break-words whitespace-pre-wrap text-xs">{msg}</div>
-                  ))}
+                  {!!result.preflight?.tables?.length && (
+                    <div className="mt-3 space-y-3" data-testid="wizard-table-preflight">
+                      <div className="font-semibold">{t('wizard.tablePreflight')}</div>
+                      {result.preflight.tables.map((table) => (
+                        <div key={table.source_table} className="border-t border-border pt-3 text-xs" data-testid={`preflight-table-${table.source_table}`} data-status={table.status}>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-mono font-semibold">{table.source_table} → {table.target_table || t('wizard.targetUnknown')}</span>
+                            <span>{t(`wizard.tableStatus.${table.status}`)}</span>
+                          </div>
+                          <div className="mt-1">{t('wizard.tableKeys')}: {table.sink_keys?.join(', ') || '—'} · {t('wizard.tableSnapshot')}: {table.snapshot.kind} · {t('wizard.tableSchema')}: {t(`wizard.tableSchema.${table.schema_status}`)}</div>
+                          <div className="mt-1 text-muted-foreground">{table.version_mode} · {table.version_column} / {table.delete_column}</div>
+                          {(table.issues || []).map((issue, index) => <div key={index} className="mt-2 break-words">{issue.message}{issue.remediation && <div className="text-muted-foreground">{issue.remediation}</div>}</div>)}
+                          {table.ddl_preview && <details className="mt-2"><summary className="cursor-pointer">{t('wizard.tableDDL')}</summary><pre className="mt-2 overflow-auto whitespace-pre-wrap font-mono">{table.ddl_preview.statements?.join('\n')}</pre>{table.ddl_preview.warnings?.map((warning, index) => <div key={index}>{warning}</div>)}</details>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {!!result.warnings?.length && <details open={!result.preflight?.tables?.length} className="mt-3 text-xs">
+                    <summary className="cursor-pointer font-semibold">{t('wizard.otherNotices')} ({result.warnings.length})</summary>
+                    {result.warnings.map((msg, i) => <div key={`warning-${i}`} className="mt-2 break-words whitespace-pre-wrap">{msg}</div>)}
+                  </details>}
                   {(result.preflight?.issues || []).map((issue, i) => (
                     <div key={`issue-${i}`} className="mt-2 rounded border border-border bg-card/70 p-2 text-xs">
                       <div className="font-semibold">{issue.level} · {issue.check}</div>
@@ -2650,8 +2672,8 @@ export function FirstTaskWizard({
                     </div>
                   ))}
                   {validationFieldIssues.map((issue, i) => (
-                    <div key={`field-${i}`} className="mt-2 rounded border border-rose-200 bg-card/70 p-2 text-xs">
-                      <div className="font-semibold">{issue.field} · {issue.check || 'field validation'}</div>
+                    <details key={`field-${i}`} open={issue.level === 'error' || !result.preflight?.tables?.length} className="mt-2 rounded border border-border bg-card/70 p-2 text-xs">
+                      <summary className="cursor-pointer font-semibold">{issue.field} · {issue.check || 'field validation'}</summary>
                       <div className="break-words whitespace-pre-wrap">{issue.message}</div>
                       {issue.remediation && <div className="mt-1 break-words whitespace-pre-wrap text-muted-foreground">Fix: {issue.remediation}</div>}
                       {issue.field && (
@@ -2659,7 +2681,7 @@ export function FirstTaskWizard({
                           {t('wizard.openField')}
                         </Button>
                       )}
-                    </div>
+                    </details>
                   ))}
                   {(result.preflight?.recommendations || []).map((rec, i) => (
                     <div key={`recommendation-${rec.path}-${i}`} className="mt-2 rounded border border-border bg-card/70 p-2 text-xs">

@@ -1,0 +1,373 @@
+{
+  "issues": [
+    {
+      "code": "snapshot_coverage",
+      "level": "info",
+      "scope": "field",
+      "field": "source.config.tables",
+      "check": "snapshot_coverage",
+      "message": "snapshot plan: 3 table(s) snapshotted (3 numeric / 0 ordered / 0 composite cursor), 0 skipped for no usable key: ",
+      "remediation": "{\"tables_total\":0,\"tables_snapshotted\":3,\"tables_snapshotted_by_row_hash\":0,\"tables_skipped_no_pk\":0,\"entries\":[{\"table\":\"orders\",\"kind\":\"numeric\",\"key\":[\"order_id\"]},{\"table\":\"order_items\",\"kind\":\"numeric\",\"key\":[\"item_id\"]},{\"table\":\"users\",\"kind\":\"numeric\",\"key\":[\"user_id\"]}]}"
+    }
+  ],
+  "preflight": {
+    "passed": true,
+    "field_issues": [
+      {
+        "level": "info",
+        "field": "source.config.tables",
+        "check": "snapshot_coverage",
+        "source_type": "mysql_snapshot_cdc",
+        "message": "snapshot plan: 3 table(s) snapshotted (3 numeric / 0 ordered / 0 composite cursor), 0 skipped for no usable key: ",
+        "remediation": "{\"tables_total\":0,\"tables_snapshotted\":3,\"tables_snapshotted_by_row_hash\":0,\"tables_skipped_no_pk\":0,\"entries\":[{\"table\":\"orders\",\"kind\":\"numeric\",\"key\":[\"order_id\"]},{\"table\":\"order_items\",\"kind\":\"numeric\",\"key\":[\"item_id\"]},{\"table\":\"users\",\"kind\":\"numeric\",\"key\":[\"user_id\"]}]}"
+      }
+    ],
+    "tables": [
+      {
+        "source_table": "it11_source.order_items",
+        "target_table": "dzh3136_go.order_items_synced",
+        "primary_keys": [
+          "item_id"
+        ],
+        "sink_keys": [
+          "item_id"
+        ],
+        "snapshot": {
+          "table": "it11_source.order_items",
+          "kind": "numeric",
+          "key": [
+            "item_id"
+          ]
+        },
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "status": "passed",
+        "schema_status": "auto_create",
+        "ddl_preview": {
+          "dialect": "clickhouse",
+          "table": "dzh3136_go.order_items_synced",
+          "statements": [
+            "CREATE TABLE IF NOT EXISTS `dzh3136_go`.`order_items_synced` (\n  `item_id` Int64,\n  `order_id` Int64,\n  `quantity` Int64,\n  `_version` UInt64,\n  `_is_deleted` UInt8\n) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`item_id`);"
+          ]
+        }
+      },
+      {
+        "source_table": "it11_source.orders",
+        "target_table": "dzh3136_go.orders_synced",
+        "primary_keys": [
+          "order_id"
+        ],
+        "sink_keys": [
+          "order_id"
+        ],
+        "snapshot": {
+          "table": "it11_source.orders",
+          "kind": "numeric",
+          "key": [
+            "order_id"
+          ]
+        },
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "status": "passed",
+        "schema_status": "auto_create",
+        "ddl_preview": {
+          "dialect": "clickhouse",
+          "table": "dzh3136_go.orders_synced",
+          "statements": [
+            "CREATE TABLE IF NOT EXISTS `dzh3136_go`.`orders_synced` (\n  `amount_cents` Int64,\n  `note` Nullable(String),\n  `order_id` Int64,\n  `_version` UInt64,\n  `_is_deleted` UInt8\n) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`order_id`);"
+          ]
+        }
+      },
+      {
+        "source_table": "it11_source.users",
+        "target_table": "dzh3136_go.users_synced",
+        "primary_keys": [
+          "user_id"
+        ],
+        "sink_keys": [
+          "user_id"
+        ],
+        "snapshot": {
+          "table": "it11_source.users",
+          "kind": "numeric",
+          "key": [
+            "user_id"
+          ]
+        },
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "status": "passed",
+        "schema_status": "auto_create",
+        "ddl_preview": {
+          "dialect": "clickhouse",
+          "table": "dzh3136_go.users_synced",
+          "statements": [
+            "CREATE TABLE IF NOT EXISTS `dzh3136_go`.`users_synced` (\n  `name` Nullable(String),\n  `user_id` Int64,\n  `_version` UInt64,\n  `_is_deleted` UInt8\n) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`user_id`);"
+          ]
+        }
+      }
+    ],
+    "guidance": [
+      {
+        "level": "info",
+        "category": "delivery",
+        "code": "delivery-at-least-once",
+        "message": "pipelines use at-least-once delivery; records may replay after restart, checkpoint reset, or transient sink failure",
+        "action": "use business keys with upsert/replace, ReplacingMergeTree-style sinks, or an explicit deduplicate transform when duplicates are not acceptable"
+      },
+      {
+        "level": "info",
+        "category": "checkpoint",
+        "code": "checkpoint-bounds-replay",
+        "message": "source \"mysql_snapshot_cdc\" can replay from the last committed checkpoint",
+        "action": "keep checkpoint_interval_sec and batch_size small enough for the duplicate/replay window your sink can absorb"
+      },
+      {
+        "level": "info",
+        "category": "dlq",
+        "code": "dlq-replay",
+        "message": "failed records are persisted to the configured SQL storage backend and can be replayed for linear pipelines and node-context DAG records",
+        "action": "review DLQ before checkpoint reset or bulk replay; legacy DAG DLQ records without dag_node context require manual recovery"
+      }
+    ],
+    "readiness": [
+      {
+        "kind": "source",
+        "type": "mysql_snapshot_cdc",
+        "maturity": "production",
+        "status": "production_ready",
+        "summary": "Production maturity with required readiness gates passing.",
+        "gates": [
+          {
+            "code": "registered",
+            "label": "Registered implementation",
+            "status": "pass",
+            "evidence": "connector registry contains this implementation",
+            "remediation": "register the connector implementation or remove it from public metadata"
+          },
+          {
+            "code": "config_schema",
+            "label": "Typed config schema",
+            "status": "pass",
+            "evidence": "plugin schema exposes fields, defaults, secrets, and required markers",
+            "remediation": "add config fields to internal/etl/server/schema.go"
+          },
+          {
+            "code": "schedule_policy",
+            "label": "Schedule policy",
+            "status": "pass",
+            "evidence": "source descriptor exposes supported_schedules/default_schedule",
+            "remediation": "add source schedule policy in pipeline schedule validation"
+          },
+          {
+            "code": "schema_introspection",
+            "label": "Schema introspection",
+            "status": "pass",
+            "evidence": "single-table SchemaDescriptor plus per-table multi-table/wildcard preflight contract"
+          },
+          {
+            "code": "checkpoint",
+            "label": "Checkpoint/replay boundary",
+            "status": "pass",
+            "evidence": "source metadata declares checkpoint support"
+          },
+          {
+            "code": "remote_preflight",
+            "label": "Remote preflight",
+            "status": "pass",
+            "evidence": "preflight opens MySQL and checks binlog format, row image, replication grants, server_id, and configured tables"
+          },
+          {
+            "code": "e2e_evidence",
+            "label": "E2E evidence",
+            "status": "pass",
+            "evidence": "hack/e2e-snapshot-cdc.sh, hack/e2e-snapshot-cdc-clickhouse.sh; Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
+            "evidence_metadata": {
+              "commit": "1d4a8aa585d2915ecb74c7d7fbee0539b1a4e3d8",
+              "image": "sha256:84290bf5eb7a3a8d9d636802ddbc1995838225f7821bb401a584663924f3a8a2",
+              "binary_sha256": "0277e003a433ff62a199d62607c34005bff022d2cc7e1a9c7b7f8e2fa6a84abd",
+              "dependencies": {
+                "container_runtime": "Docker version 29.4.2, build 055a478",
+                "fixture_images": "{\"docker.io/clickhouse/clickhouse-server:24.3-alpine\": \"sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1\", \"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}",
+                "go": "go version go1.24.13 linux/amd64"
+              },
+              "started_at": "2026-11-29T09:24:32Z",
+              "finished_at": "2026-11-29T09:25:55Z",
+              "expires_at": "2026-12-29T09:25:55Z",
+              "scripts": [
+                "hack/e2e-snapshot-cdc.sh",
+                "hack/e2e-snapshot-cdc-clickhouse.sh"
+              ],
+              "cases": [
+                "snapshot",
+                "cdc_handoff",
+                "checkpoint_restart",
+                "checkpoint_reset"
+              ],
+              "verified": true,
+              "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "sink",
+        "type": "clickhouse",
+        "maturity": "production",
+        "status": "production_ready",
+        "summary": "Production maturity with required readiness gates passing.",
+        "gates": [
+          {
+            "code": "registered",
+            "label": "Registered implementation",
+            "status": "pass",
+            "evidence": "connector registry contains this implementation",
+            "remediation": "register the connector implementation or remove it from public metadata"
+          },
+          {
+            "code": "config_schema",
+            "label": "Typed config schema",
+            "status": "pass",
+            "evidence": "plugin schema exposes fields, defaults, secrets, and required markers",
+            "remediation": "add config fields to internal/etl/server/schema.go"
+          },
+          {
+            "code": "schema_preflight",
+            "label": "Schema preflight",
+            "status": "pass",
+            "evidence": "sink implements SchemaValidator or equivalent field-level validation"
+          },
+          {
+            "code": "replay_absorption",
+            "label": "Replay absorption",
+            "status": "pass",
+            "evidence": "ReplacingMergeTree-style keys and version columns can absorb replay"
+          },
+          {
+            "code": "remote_preflight",
+            "label": "Remote preflight",
+            "status": "pass",
+            "evidence": "preflight checks real target metadata or permissions"
+          },
+          {
+            "code": "e2e_evidence",
+            "label": "E2E evidence",
+            "status": "pass",
+            "evidence": "hack/e2e-clickhouse.sh, hack/e2e-snapshot-cdc-clickhouse.sh; Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
+            "evidence_metadata": {
+              "commit": "1d4a8aa585d2915ecb74c7d7fbee0539b1a4e3d8",
+              "image": "sha256:84290bf5eb7a3a8d9d636802ddbc1995838225f7821bb401a584663924f3a8a2",
+              "binary_sha256": "0277e003a433ff62a199d62607c34005bff022d2cc7e1a9c7b7f8e2fa6a84abd",
+              "dependencies": {
+                "container_runtime": "Docker version 29.4.2, build 055a478",
+                "fixture_images": "{\"docker.io/clickhouse/clickhouse-server:24.3-alpine\": \"sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1\", \"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}",
+                "go": "go version go1.24.13 linux/amd64"
+              },
+              "started_at": "2026-11-29T09:24:18Z",
+              "finished_at": "2026-11-29T09:25:55Z",
+              "expires_at": "2026-12-29T09:25:55Z",
+              "scripts": [
+                "hack/e2e-clickhouse.sh",
+                "hack/e2e-snapshot-cdc-clickhouse.sh"
+              ],
+              "cases": [
+                "schema_autocreate",
+                "replacing_merge_tree",
+                "outage_replay"
+              ],
+              "verified": true,
+              "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle."
+            }
+          }
+        ]
+      }
+    ],
+    "summary": "all checks passed"
+  },
+  "spec": {
+    "name": "it11-three-tables",
+    "source": {
+      "type": "mysql_snapshot_cdc",
+      "connection": "it11-source",
+      "config": {
+        "cdc_on_binlog_purged": "fail",
+        "consistent_snapshot_lock": true,
+        "database": "it11_source",
+        "host": "mysql",
+        "limit": 1000,
+        "no_pk_snapshot": "skip",
+        "password": "f****c",
+        "pk_columns": {
+          "order_items": "item_id",
+          "orders": "order_id",
+          "users": "user_id"
+        },
+        "port": 3306,
+        "server_id": 12001,
+        "skip_no_pk_tables": false,
+        "tables": [
+          "orders",
+          "order_items",
+          "users"
+        ],
+        "user": "etl"
+      }
+    },
+    "sink": {
+      "type": "clickhouse",
+      "connection": "it11-sink",
+      "config": {
+        "async_insert": false,
+        "async_insert_wait": true,
+        "auto_create": true,
+        "compression": "LZ4",
+        "database": "dzh3136_go",
+        "ddl_policy": "apply",
+        "delete_column": "_is_deleted",
+        "host": "clickhouse",
+        "optimize_interval_sec": 0,
+        "password": "c****7",
+        "pk_columns_from_metadata": true,
+        "port": 8123,
+        "protocol": "http",
+        "schema_drift": "ignore",
+        "table_template": "{table}_synced",
+        "use_final": false,
+        "user": "default",
+        "version_column": "_version",
+        "version_mode": "source_order"
+      }
+    },
+    "schedule": {
+      "type": "streaming"
+    },
+    "retry": {
+      "max_attempts": 3,
+      "initial_interval_ms": 100,
+      "max_interval_ms": 1000
+    },
+    "dlq": {
+      "enable": true,
+      "sink": {
+        "type": ""
+      }
+    },
+    "batch_size": 500,
+    "flush_interval_ms": 1000,
+    "checkpoint_interval_sec": 10,
+    "backpressure_buffer": 100,
+    "tags": [
+      "ui-wizard",
+      "database-sync"
+    ]
+  },
+  "valid": true,
+  "warnings": [
+    "streaming source \"mysql_snapshot_cdc\" with logical_shards=1 runs as a single placement (standalone: local process; master: one continuous worker shard). It is not multi-active: process loss stops this pipeline until restart/reassign. Scale-out options: (1) raise parallelism.sharding.logical_shards for Kafka (<= topic partitions) or multi-table mysql_cdc, (2) split pipelines across multiple standalone instances sharing metadata, (3) use master-worker so single-shard streaming is placed on a worker instead of the control plane.",
+    "[snapshot_coverage] snapshot plan: 3 table(s) snapshotted (3 numeric / 0 ordered / 0 composite cursor), 0 skipped for no usable key:  \u2014 {\"tables_total\":0,\"tables_snapshotted\":3,\"tables_snapshotted_by_row_hash\":0,\"tables_skipped_no_pk\":0,\"entries\":[{\"table\":\"orders\",\"kind\":\"numeric\",\"key\":[\"order_id\"]},{\"table\":\"order_items\",\"kind\":\"numeric\",\"key\":[\"item_id\"]},{\"table\":\"users\",\"kind\":\"numeric\",\"key\":[\"user_id\"]}]}"
+  ]
+}

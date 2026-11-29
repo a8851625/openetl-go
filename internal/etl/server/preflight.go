@@ -95,6 +95,7 @@ type PreflightResult struct {
 	Issues          []PreflightIssue              `json:"issues,omitempty"`
 	FieldIssues     []PreflightFieldIssue         `json:"field_issues,omitempty"`
 	DDLPreview      *PreflightDDLPreview          `json:"ddl_preview,omitempty"`
+	Tables          []PreflightTableResult        `json:"tables,omitempty"`
 	Guidance        []PreflightGuidance           `json:"guidance,omitempty"`
 	Readiness       []PreflightConnectorReadiness `json:"readiness,omitempty"`
 	Recommendations []PreflightRecommendation     `json:"recommendations,omitempty"`
@@ -133,7 +134,7 @@ func (s *Server) RunPreflight(ctx context.Context, spec *pipeline.Spec) *Preflig
 	// Sink checks
 	s.checkStaticSinkConfig(spec, result)
 	s.checkKafkaSink(ctx, spec, result)
-	if spec == nil || strings.ToLower(spec.Sink.Type) != "kafka" {
+	if !s.checkMultiTablePreflight(ctx, spec, result) && (spec == nil || strings.ToLower(spec.Sink.Type) != "kafka") {
 		if sink, ok := s.checkSinkReachable(ctx, spec, result); ok {
 			defer func() { _ = sink.Close() }()
 			if validator, implements := sink.(core.TargetContractValidator); implements {

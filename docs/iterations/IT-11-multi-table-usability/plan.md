@@ -34,6 +34,14 @@ T11.1 第二个必要前置（真实 R2 数据验收失败）：多表 Describe 
 web/src/pages/pipelines/first-task-wizard.tsx、web/src/lib/types.ts、web/src/i18n.ts；fixture/e2e/docs。
 只有证明 sink 的既有 schema 接口缺少本项必要数据时，才补最小接口并记录原因，不重构 writer。
 
+T11.2 必要接口前置：ClickHouse 的现有 ValidateTargetContract 只验证 engine/版本/删除列，
+未检查实际 ORDER BY 与本表业务键是否一致，也未验证 INSERT/auto-create 权限。
+增加只读 ValidatePreflightTable(ctx, keys) 方法（结构化可选接口，不改 core/writer），
+允许 sink/clickhouse.go、clickhouse_preflight.go 和对应测试；通过 system.tables 与
+SHOW GRANTS（当前用户及 enabledRoles）只读检查，绝不执行 DDL/写入。
+真实 R1 证明 ClickHouse 24.3 不支持 CHECK GRANT，失败记录保留；复杂列级/通配授权无法证明时保持 unknown。
+逐表 source coverage 复用 source.ProbeSnapshotCoverage 的运行时解析，不重新发明 composite/override 规则。
+
 ## T11.3：逐表结果与上下文
 
 复用 reconcile 的表列表、target mapping、当前状态和共同标量摘要；向详情提供已选表清单，

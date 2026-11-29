@@ -512,6 +512,64 @@ func (s *ClickHouseSink) ValidateTargetContract(ctx context.Context) error {
 	return nil
 }
 
+// ValidatePreflightTable checks the concrete direct-sync target without writing
+// data or creating tables. The caller has already checked its schema/engine.
+// A successful ping alone cannot establish replacement keys or write grants.
+func (s *ClickHouseSink) ValidatePreflightTable(ctx context.Context, keys []string) (bool, error) {
+	var sortingKey string
+	err := s.queryRowContext(ctx, `SELECT sorting_key FROM system.tables WHERE database = ? AND name = ?`, s.database, s.table).Scan(&sortingKey)
+	exists := err != sql.ErrNoRows
+	if err != nil && err != sql.ErrNoRows {
+		return false, fmt.Errorf("read target sorting key: %w", err)
+	}
+	if exists && s.effectiveVersionMode() == clickHouseVersionModeSourceOrder {
+		if !clickHouseSortingKeyMatches(sortingKey, keys) {
+			return true, fmt.Errorf("clickhouse %s.%s ORDER BY %q does not match the complete business key %v", s.database, s.table, sortingKey, keys)
+		}
+	}
+	if !exists && !s.autoCreate {
+		return false, fmt.Errorf("target table does not exist and auto_create is disabled")
+	}
+	grants := []string{"INSERT"}
+	if !exists {
+		grants = append(grants, "CREATE TABLE")
+	}
+	entities, err := s.preflightGrants(ctx)
+	if err != nil {
+		return exists, err
+	}
+	for _, grant := range grants {
+		allowed, known := clickHousePreflightGrantAllowed(entities, grant, s.database, s.table)
+		if !known {
+			return exists, clickHousePreflightUnknownError{fmt.Sprintf("cannot verify %s privilege for %s.%s from this advanced grant shape", grant, s.database, s.table)}
+		}
+		if !allowed {
+			return exists, fmt.Errorf("missing %s privilege for clickhouse %s.%s", grant, s.database, s.table)
+		}
+	}
+	return exists, nil
+}
+
+func clickHouseSortingKeyMatches(sortingKey string, keys []string) bool {
+	sortingKey = strings.TrimSpace(sortingKey)
+	if strings.HasPrefix(sortingKey, "tuple(") && strings.HasSuffix(sortingKey, ")") {
+		sortingKey = sortingKey[6 : len(sortingKey)-1]
+	} else if strings.HasPrefix(sortingKey, "(") && strings.HasSuffix(sortingKey, ")") {
+		sortingKey = sortingKey[1 : len(sortingKey)-1]
+	}
+	parts := strings.Split(sortingKey, ",")
+	if len(keys) == 0 || len(parts) != len(keys) {
+		return false
+	}
+	for i, part := range parts {
+		// Expressions and extra sorting dimensions are deliberately unproven.
+		if normalizeClickHouseEngineIdentifier(part) != keys[i] {
+			return false
+		}
+	}
+	return true
+}
+
 func (s *ClickHouseSink) Open(ctx context.Context) error {
 	if s.protocol == "http" {
 		return s.openHTTP(ctx)
