@@ -721,6 +721,7 @@ func (s *ClickHouseSink) Write(ctx context.Context, records []core.Record) (err 
 	defer func() {
 		if err != nil {
 			s.recordError()
+			s.invalidateDedupBatch()
 		}
 	}() // P5-12: count write failures
 	// Separate DDL records — they are applied directly, not batched.
@@ -810,13 +811,6 @@ func (s *ClickHouseSink) Write(ctx context.Context, records []core.Record) (err 
 
 	// CH-C1: stamp this logical batch before any table sub-batch goes out.
 	s.beginDedupBatch(records)
-	defer func() {
-		if err != nil {
-			// Any failure path invalidates the pending boundary; only a fully
-			// acknowledged Write may surface commit metadata.
-			s.invalidateDedupBatch()
-		}
-	}()
 
 	for tableName, tb := range batches {
 		start := time.Now()
@@ -1298,6 +1292,11 @@ func (s *ClickHouseSink) writeInsertSelected(ctx context.Context, tableName stri
 	if err != nil {
 		return classifyClickHouseWriteError(fmt.Errorf("prepare batch: %w", err))
 	}
+	defer func() {
+		if !batch.IsSent() {
+			_ = batch.Abort()
+		}
+	}()
 
 	for _, rec := range records {
 		values := make([]any, 0, len(writableCols))
@@ -1438,7 +1437,7 @@ func (s *ClickHouseSink) clickHouseColumnValue(rec core.Record, col clickhouseCo
 		}
 	}
 	if value == nil && !clickHouseNullableType(col.Type) {
-		return nil, fmt.Errorf("clickhouse column %q (%s) cannot preserve source NULL; use a Nullable target column or explicitly transform the value", col.Name, col.Type)
+		return nil, core.ClassifiedError{Class: core.ErrorClassSchema, Err: fmt.Errorf("clickhouse column %q (%s) cannot preserve source NULL; use a Nullable target column or explicitly transform the value", col.Name, col.Type)}
 	}
 	if httpValue {
 		return convertClickHouseHTTPValue(value, col.Type), nil

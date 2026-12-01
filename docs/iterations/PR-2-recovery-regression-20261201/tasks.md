@@ -1,13 +1,13 @@
 # PR-2-RR1 领取与收口
 
-用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1组件增量delivered，RR1.2组件delivered，当前RR1.3 active，Round 3/5。
+用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1/.2/.3组件增量delivered，当前RR1.4 active。继续请求 Round 2/5（原计划 Round 4/5）。
 
 | Round | 增量 | 状态 | 依赖 | 验收 |
 | --- | --- | --- | --- | --- |
 | 1/5 | RR1.1 DLQ 溢出 replay 保护 | delivered | 冻结审查与 IT-11 closeout 已保留 | A1 |
 | 2/5 | RR1.2 durable commit budget/保存失败 | delivered | RR1.1 | A2 |
-| 3/5 | RR1.3 确认覆盖与 NULL 类别 | active | RR1.2 | A3/A4 |
-| 4/5 | RR1.4 完整认证与版本准备 | queued | RR1.3 | A5/A7 |
+| 3/5 | RR1.3 确认覆盖与 NULL 类别 | delivered（组件） | RR1.2 | A3/A4，完整app仍待RR1.4 |
+| 4/5 | RR1.4 完整认证与版本准备 | active | RR1.3 | A5/A7 |
 | 5/5 | RR1.5 main/tag/同字节发布 | queued | RR1.4 | A6/A7 |
 
 ```text
@@ -21,6 +21,20 @@ Non-goals: receipt、提交预算、自动 schema、版本/合并/发布（后�
 Acceptance: 1001+ failures；失败/部分/完整 drain；idle/后续成功；restart replay；其他 block 不被清除
 Data/rollback: 缺口在当前代际保持；不变更 checkpoint/DLQ schema，不删除旧记录
 Evidence: baseline runner race failure；当前 regression/race、后续完整 app 与最终候选补验收
+Result: active
+
+## 继续请求与第四增量 claim
+
+Round: 2/5 (continuation window; planned RR1.4 / original Round 4/5)
+Roadmap item: PR-2-RR1 / RR1.4
+Profile/path: standalone/default; existing 25 saved-candidate cases and three SQL storage backends
+Objective: beta.23 current source and complete saved candidate pass original mandatory gates plus actual 1037-record overflow recovery.
+Eligibility: RR1.3 component native/HTTP 12/12 and runner/checkpoint race passed; full-app evidence remains mandatory.
+Scope: plan RR1.4 version/docs/resource and existing candidate probes/verifier; no allowlist relaxation, no case removal.
+Non-goals: new connector, maturity upgrades, production incident reconciliation without site data.
+Acceptance: source/race/frontend/storage gates; exact-candidate 25 cases/resource/Delivery; original and new multi-table assertions; complete acceptance matrix.
+Data/rollback: same preserved executable/image bytes; no migration, secrets or checkpoint deletion; at-least-once replay with source-order keys.
+Evidence: CI exact head and preserved candidate artifacts, acceptance matrix and final diff.
 Result: active
 Residual/follow-up: RR1.2，保持五轮上限
 ```

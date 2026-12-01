@@ -194,6 +194,12 @@ func TestClickHouseNullAndEmptyStringRemainDistinct(t *testing.T) {
 			if err == nil || !strings.Contains(err.Error(), "cannot preserve source NULL") {
 				t.Fatalf("non-nullable NULL (%s, http=%v) error = %v", typ, httpValue, err)
 			}
+			if httpValue {
+				err = classifyClickHouseWriteError(err)
+			}
+			if core.ClassifyError(err) != core.ErrorClassSchema || core.IsRetryableError(err) {
+				t.Fatalf("non-nullable NULL (%s, http=%v) must remain non-retryable schema: %v", typ, httpValue, err)
+			}
 		}
 		// A missing field in a sparse tombstone keeps its existing behavior.
 		if _, err := s.clickHouseColumnValue(core.Record{Data: map[string]any{}}, clickhouseColumn{Name: "note", Type: "String"}, httpValue); err != nil {

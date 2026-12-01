@@ -361,6 +361,7 @@ class MultiTableUI(FirstSyncUI):
         for table in TABLES:
             self.match(table, 'multi_undurable_failure_restart_no_loss_' + table)
         self.wait_checkpoint_position(failed, 'multi_undurable_source_replay_boundary_committed')
+        self.recovery_overflow()
         self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
         self.http('POST', 'pipelines/' + self.pipeline_id + '/checkpoint/reset')
         self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
@@ -368,6 +369,35 @@ class MultiTableUI(FirstSyncUI):
             self.match(table, 'multi_checkpoint_reset_replay_absorbed_' + table)
         report = self.reconcile_multi('multi_final_current_data_after_all_recovery', list(TABLES), ui=False)
         self.check('multi_final_current_content_matches_after_recovery', all(row['verdict'] == 'match' and row['content_compared'] for row in report['tables']) and not self.dlq_rows())
+
+    def recovery_overflow(self):
+        # PR-2-RR1: actual application/source/target/SQL DLQ, with more
+        # failures than the bounded queue. No runtime debug switch is used.
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')
+        _, stored = self.http('GET', 'pipelines/' + self.pipeline_id + '/spec')
+        spec = stored['spec']
+        spec.update(batch_size=1200, flush_interval_ms=1500)
+        spec['retry'] = {'max_attempts': 1, 'initial_interval_ms': 1, 'max_interval_ms': 1}
+        self.http('PUT', 'pipelines', {'id': self.pipeline_id, 'spec': spec, 'reset_checkpoint': False})
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        self.wait_ready(NAME)
+        before = self.checkpoint_position()
+        self.sqlite("CREATE TRIGGER rr1_dlq_overflow BEFORE INSERT ON dead_letters BEGIN SELECT RAISE(FAIL,'controlled RR1 DLQ outage'); END;")
+        self.target('ALTER TABLE dzh3136_go.users_synced ADD CONSTRAINT rr1_overflow CHECK user_id<10000')
+        values = ','.join("(%d,'overflow-%d')" % (10000 + i, i) for i in range(1037))
+        self.source('INSERT INTO it11_source.users (user_id,name) VALUES ' + values)
+        failed = self.wait('1037-record overflow fails actual application', lambda: row if (row := self.pipeline_named(NAME))['status'] == 'failed' and row['stats'].get('last_error_code') == 'dlq_replay_required' else None)
+        self.check('rr1_queue_overflow_is_visible_failure', failed['stats']['last_error_code'] == 'dlq_replay_required', failed_records=failed['stats'].get('records_failed'))
+        self.check('rr1_overflow_keeps_original_durable_position', self.checkpoint_position() == before and not self.dlq_rows())
+        self.sqlite('DROP TRIGGER rr1_dlq_overflow')
+        self.target('ALTER TABLE dzh3136_go.users_synced DROP CONSTRAINT rr1_overflow')
+        self.http('POST', 'pipelines/' + self.pipeline_id + '/start')
+        self.wait_ready(NAME)
+        self.match('users', 'rr1_overflow_restart_recovers_1037_business_keys')
+        marker = self.insert_multi_row('users', 12000, 'overflow-recovery-marker')
+        self.match('users', 'rr1_overflow_recovery_marker_matches')
+        self.wait_checkpoint_position(marker, 'rr1_overflow_replayed_range_is_durable')
+        self.check('rr1_overflow_restart_has_no_loss_or_pending_dlq', self.rows('users') == self.rows('users', True) and not self.dlq_rows())
 
     def verification(self):
         self.http('POST', 'pipelines/' + self.pipeline_id + '/stop')

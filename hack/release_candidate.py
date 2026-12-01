@@ -54,6 +54,9 @@ MULTI_TABLE_CHECKS = (
     "resync_running_task_is_disabled_and_shared_impact_visible", "backend_resync_requires_quiescent_whole_pipeline",
     "resync_preserves_other_table_data_and_shared_anchor", "multi_sink_ack_precedes_checkpoint_commit",
     "multi_dlq_save_failure_cannot_advance_checkpoint", "multi_final_current_content_matches_after_recovery",
+    "rr1_queue_overflow_is_visible_failure", "rr1_overflow_keeps_original_durable_position",
+    "rr1_overflow_restart_recovers_1037_business_keys", "rr1_overflow_replayed_range_is_durable",
+    "rr1_overflow_restart_has_no_loss_or_pending_dlq",
     *tuple(prefix + table for prefix in (
         "initial_snapshot_", "insert_update_delete_", "mixed_replay_returns_each_record_to_its_target_",
         "selected_resync_recovers_table_and_paused_changes_", "multi_ack_checkpoint_crash_replay_no_loss_",

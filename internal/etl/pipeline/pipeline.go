@@ -155,6 +155,8 @@ type Runner struct {
 	// it even if no later record arrives.
 	pendingCheckpointProcessed []core.Record
 	pendingCheckpointCommitted []core.Record
+	pendingSinkReceipts        []checkpoint.SinkWriteReceipt
+	pendingSinkReceiptError    error
 	// checkpointBlocked prevents a later successful batch from advancing past
 	// a record that could reach neither the sink nor durable DLQ storage. It is
 	// cleared automatically once every queued DLQ entry is durable again and
@@ -613,6 +615,8 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.shutdownCommitDeadline = time.Time{}
 	r.pendingCheckpointProcessed = nil
 	r.pendingCheckpointCommitted = nil
+	r.pendingSinkReceipts = nil
+	r.pendingSinkReceiptError = nil
 	r.checkpointBlocked = false
 	r.checkpointBlockReason = ""
 	r.dlqBlockReason = ""
@@ -1346,7 +1350,9 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		transformed = out
 		batchTransformZeroOutput = len(transformed) == 0
 	} else {
-		transformed, filteredCount, transformFailureCount, checkpointBoundarySafe = r.applyRecordTransforms(ctx, batch)
+		var transformsSafe bool
+		transformed, filteredCount, transformFailureCount, transformsSafe = r.applyRecordTransforms(ctx, batch)
+		checkpointBoundarySafe = checkpointBoundarySafe && transformsSafe
 	}
 
 	// A metadata-PK sink may only see records whose declared primary key is
@@ -1378,13 +1384,18 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && checkpointBoundarySafe && !batchTransformZeroOutput {
 			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
 			defer checkpointCancel()
-			r.saveCommittedCheckpoint(checkpointCtx, processed, nil)
+			r.retainCheckpointBoundary(processed, nil)
+			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
+		}
+		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && !checkpointBoundarySafe && !batchTransformZeroOutput {
+			r.retainCheckpointBoundary(processed, nil)
 		}
 		if !hasBatch && filteredCount == len(processed) && transformFailureCount == 0 {
 			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
 			defer checkpointCancel()
-			r.saveCommittedCheckpoint(checkpointCtx, processed, nil)
+			r.retainCheckpointBoundary(processed, nil)
+			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
 		}
 		reason := fmt.Sprintf("filtered=%d failed=%d source_failed=%d identity_failed=%d", filteredCount, transformFailureCount, sourceFailureCount, identityFailureCount)
@@ -1411,7 +1422,11 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	})
 
 	err := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
-		return r.writeSink(ctx, transformed)
+		writeErr := r.writeSink(ctx, transformed)
+		if writeErr == nil {
+			r.captureSinkReceipt(runCtx, transformed)
+		}
+		return writeErr
 	})
 
 	if err != nil {
@@ -1441,7 +1456,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 			// runCtx still bounds isolation: a shutdown/cancelled pipeline
 			// fails fast exactly as before.
 			isoCtx, isoCancel := context.WithTimeout(runCtx, batchCommitTimeout)
-			goodCount, failures = r.writeRecordsIndividually(isoCtx, transformed)
+			goodCount, failures = r.writeRecordsIndividually(isoCtx, transformed, runCtx)
 			isoCancel()
 		}
 		if goodCount > 0 {
@@ -1451,6 +1466,12 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 			} else {
 				r.logInfo(fmt.Sprintf("Single-row isolation recovered %d/%d records", goodCount, len(transformed)))
 			}
+		}
+		committed := successfulRecords(transformed, failures)
+		if usedPartialBatch && len(committed) > 0 {
+			// The partial-error contract, not a failed batch's cached token,
+			// proves exactly which records were acknowledged.
+			r.captureSinkReceipt(runCtx, committed)
 		}
 
 		for _, f := range failures {
@@ -1491,23 +1512,9 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		// If any DLQ write failed, checkpointBoundarySafe is false and the range
 		// replays exactly as before.
 		if !checkpointBoundarySafe {
+			r.retainCheckpointBoundary(processed, committed)
 			r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 			return
-		}
-		committed := make([]core.Record, 0, len(transformed)-len(failures))
-		if len(failures) == 0 {
-			committed = append(committed, transformed...)
-		} else {
-			failedIdx := make(map[int]struct{}, len(failures))
-			for _, f := range failures {
-				failedIdx[f.idx] = struct{}{}
-			}
-			for i, rec := range transformed {
-				if _, failed := failedIdx[i]; failed {
-					continue
-				}
-				committed = append(committed, rec)
-			}
 		}
 		checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
 		defer checkpointCancel()
@@ -1537,6 +1544,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		checkpointBoundarySafe = true
 	}
 	if !checkpointBoundarySafe {
+		r.retainCheckpointBoundary(processed, transformed)
 		r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 		return
 	}
@@ -1553,15 +1561,21 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 // checkpoint (its records either reached the sink or are durably in the DLQ)
 // and persists it when the throttle allows.
 func (r *Runner) recordCheckpointBoundary(ctx context.Context, processed, committed []core.Record) {
+	if r.retainCheckpointBoundary(processed, committed) {
+		r.flushPendingCheckpoint(ctx, true)
+	}
+}
+
+// Retain even a DLQ-blocked range: once its failures are durable, the original
+// source cursors and acknowledged writes must be part of the same checkpoint.
+func (r *Runner) retainCheckpointBoundary(processed, committed []core.Record) bool {
 	r.mu.Lock()
 	r.uncheckpointedBatches++
 	r.pendingCheckpointProcessed = append(r.pendingCheckpointProcessed, processed...)
 	r.pendingCheckpointCommitted = append(r.pendingCheckpointCommitted, committed...)
 	shouldSave := time.Since(r.lastCheckpointSave) >= r.checkpointInterval || r.uncheckpointedBatches >= 10
 	r.mu.Unlock()
-	if shouldSave {
-		r.flushPendingCheckpoint(ctx, true)
-	}
+	return shouldSave
 }
 
 func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
@@ -1584,6 +1598,8 @@ func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
 	r.mu.Lock()
 	r.pendingCheckpointProcessed = nil
 	r.pendingCheckpointCommitted = nil
+	r.pendingSinkReceipts = nil
+	r.pendingSinkReceiptError = nil
 	r.mu.Unlock()
 	return true
 }
@@ -1713,12 +1729,16 @@ func (r *Runner) applyRecordTransformsParallel(ctx context.Context, batch []core
 // writeRecordsIndividually attempts to write each record one at a time after
 // a batch write failure. This isolates the failing records and allows the
 // good records in the batch to succeed. Returns (successCount, []failedIndexErr).
-func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Record) (int, []failedIndexErr) {
+func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Record, receiptCaller context.Context) (int, []failedIndexErr) {
 	good := 0
 	var failures []failedIndexErr
 	for i, rec := range records {
 		singleErr := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
-			return r.writeSink(ctx, []core.Record{rec})
+			writeErr := r.writeSink(ctx, []core.Record{rec})
+			if writeErr == nil {
+				r.captureSinkReceipt(receiptCaller, []core.Record{rec})
+			}
+			return writeErr
 		})
 		if singleErr == nil {
 			good++
@@ -1740,6 +1760,50 @@ func (r *Runner) writeSink(ctx context.Context, records []core.Record) error {
 	case <-ctx.Done():
 		return ctx.Err()
 	}
+}
+
+func (r *Runner) captureSinkReceipt(caller context.Context, records []core.Record) {
+	ctx, cancelContext := r.durableCommitContext(caller)
+	defer cancelContext()
+	receipt, err := checkpoint.CaptureSinkWriteReceipt(ctx, r.sink, records)
+	r.mu.Lock()
+	if err == nil {
+		r.pendingSinkReceipts = append(r.pendingSinkReceipts, receipt)
+		r.mu.Unlock()
+		return
+	}
+	if r.pendingSinkReceiptError == nil {
+		r.pendingSinkReceiptError = err
+	}
+	reason := "sink commit metadata collection failed: " + err.Error()
+	r.checkpointBlocked = true
+	if r.checkpointBlockReason == "" {
+		r.checkpointBlockReason = reason
+	}
+	r.stats.LastError = reason
+	r.stats.LastErrorCode = "sink_commit_metadata_failed"
+	r.stats.LastErrorRemediation = "Restore the sink acknowledgement contract, then restart from the existing durable checkpoint. Do not bypass receipt validation or advance the checkpoint."
+	cancel := r.cancel
+	r.mu.Unlock()
+	r.setStatus(StatusFailed)
+	if cancel != nil {
+		cancel()
+	}
+	r.handleCheckpointBoundaryError(ctx, reason)
+}
+
+func successfulRecords(records []core.Record, failures []failedIndexErr) []core.Record {
+	failed := make(map[int]bool, len(failures))
+	for _, failure := range failures {
+		failed[failure.idx] = true
+	}
+	committed := make([]core.Record, 0, len(records)-len(failures))
+	for i, rec := range records {
+		if !failed[i] {
+			committed = append(committed, rec)
+		}
+	}
+	return committed
 }
 
 func (r *Runner) partialBatchFailures(err error, records []core.Record) (int, []failedIndexErr, bool) {
@@ -2027,6 +2091,8 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 	r.mu.RLock()
 	blocked := r.checkpointBlocked
 	blockReason := r.checkpointBlockReason
+	receipts := append([]checkpoint.SinkWriteReceipt(nil), r.pendingSinkReceipts...)
+	receiptErr := r.pendingSinkReceiptError
 	r.mu.RUnlock()
 	if blocked {
 		r.handleCheckpointBoundaryError(ctx, "checkpoint blocked until restart: "+blockReason)
@@ -2060,7 +2126,11 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 	}
 	var sinkCommit map[string]any
 	if len(committed) > 0 {
-		sinkCommit, err = checkpoint.BuildSinkCommitMetadata(ctx, r.sink, committed, "")
+		if receiptErr != nil {
+			r.handleCheckpointBoundaryError(ctx, "sink commit receipt collection failed: "+receiptErr.Error())
+			return false
+		}
+		sinkCommit, err = checkpoint.BuildSinkCommitMetadataFromReceipts(r.sink, committed, receipts, "")
 		if err != nil {
 			r.handleCheckpointBoundaryError(ctx, fmt.Sprintf("sink commit metadata collection failed: %v", err))
 			return false

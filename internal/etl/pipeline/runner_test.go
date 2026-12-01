@@ -17,6 +17,7 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/checkpoint"
 	"github.com/a8851625/openetl-go/internal/etl/core"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
+	"github.com/a8851625/openetl-go/internal/etl/retry"
 
 	_ "github.com/a8851625/openetl-go/internal/etl/sink"
 	_ "github.com/a8851625/openetl-go/internal/etl/source"
@@ -242,6 +243,7 @@ func TestRunnerCheckpointThrottleRetainsAllPendingBatches(t *testing.T) {
 		logBuf:             NewLogBuffer(20),
 		checkpointInterval: time.Hour,
 		lastCheckpointSave: time.Now(),
+		retryConfig:        retry.Config{MaxAttempts: 1},
 	}
 	r.writeBatch(context.Background(), []core.Record{{Metadata: core.Metadata{Offset: 11}}})
 	r.writeBatch(context.Background(), []core.Record{{Metadata: core.Metadata{Offset: 22}}})
@@ -590,6 +592,7 @@ func newCheckpointWriteBatchRunner(t *testing.T, transforms core.TransformChain,
 	t.Cleanup(am.Close)
 	return &Runner{
 		spec:            &Spec{Name: "checkpoint-zero-survivor"},
+		retryConfig:     retry.Config{MaxAttempts: 1},
 		transforms:      transforms,
 		sink:            &recordingSink{},
 		checkpointStore: store,

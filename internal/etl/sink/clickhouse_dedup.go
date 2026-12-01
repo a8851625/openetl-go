@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -272,6 +273,10 @@ func (s *ClickHouseSink) SinkCommitMetadata(ctx context.Context) (map[string]any
 func classifyClickHouseWriteError(err error) error {
 	if err == nil {
 		return nil
+	}
+	var classified core.ClassifiedError
+	if errors.As(err, &classified) {
+		return err
 	}
 	msg := strings.ToLower(err.Error())
 	switch {

@@ -69,6 +69,21 @@ checkpoint persistence can replay the batch; source-owned versions and tombstone
 converge for one business key/order domain. Failed writes follow retry/DLQ, and a delayed DLQ replay
 keeps its original source position.
 
+The linear runner freezes the receipt immediately after each successful `Write`,
+including each successful isolated record. A later rejected record cannot invalidate
+those captured receipts. Checkpoints spanning several writes retain every receipt in
+`sink_commit.writes`, with record counts and payload digests checked against the full
+acknowledged range; the last native receipt remains at the legacy `sink_commit.native`
+path. Failed or unknown writes never create a receipt. A receipt collection failure
+fails the run with `sink_commit_metadata_failed` and requires restart from the last
+durable checkpoint. Pending ranges retain their receipts across throttling and a
+recoverable DLQ outage. Overflow still requires source replay after restart.
+
+An explicit source NULL for a known non-Nullable target is a non-retryable `schema`
+error on native and HTTP paths. Use a Nullable target or an explicit transform, then
+restart the task before replay so its target schema cache reflects the repair. NULL
+and an empty string remain distinct; this does not introduce automatic schema changes.
+
 Metadata-PK replay must also carry a complete declared Key. New DLQ rows freeze the raw payload,
 primary-key declaration, format contract, before-image state, and target coordinates. Replay rebuilds
 an incomplete Key only from those frozen facts and validates the transformed record again before this
