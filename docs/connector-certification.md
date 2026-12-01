@@ -59,7 +59,22 @@ This first CI run finished 35 successful / 3 failed jobs: the old root manifest
 was stale, causing the source and Delivery aggregates to fail. Its actual
 source/race, three storage matrices, frontend, resource and candidate checks
 passed. Final current-branch Delivery remains required after this evidence refresh;
-IT-11/T11.4 remains active until that gate passes.
+IT-11/T11.4 remained active until that gate passed.
+
+Final [run 46300079932](https://github.com/a8851625/openetl-go/actions/runs/46300079932)
+on `3d944c8993c069a5b50e110e7639f43bdbd21e62` completed 38/38 jobs successfully,
+including source/race, all three storage matrices, frontend, resource, preserved
+candidate and Delivery. Its original candidate again certified all 25 cases,
+multi130 / first108 + core17, seven paths / 28 checks and readiness.
+The final saved configuration is
+`sha256:0122baa4e983bd5b4363b0da7c3720dc614865b0746c6c5c697ec52b51f3eb5a`,
+with actual executable
+`a572eec5d31ad2dbe6cd9772ac45168e6e03fae2969d0e8793228735d6ab0c28`;
+the final archives, all raw hashes and executable bytes were verified separately.
+See the [IT-11 final record](./iterations/IT-11-multi-table-usability/evidence/t11.4.md).
+The checked-in root remains the byte-for-byte first-run certificate; the final
+source is its evidence-only descendant accepted by the unchanged strict gate.
+This final status and iteration evidence are local post-CI bookkeeping.
 
 ### 2026-11-26 candidate evidence
 

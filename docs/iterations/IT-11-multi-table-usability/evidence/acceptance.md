@@ -1,6 +1,7 @@
 # IT-11 验收矩阵
 
-A1/A4由T11.1真实27项multi与单表回归证据通过，其余逐轮验证，不用计划作为通过。
+2026-11-30：A1–A10全部passed。T11.1–T11.4 delivered，Round: 4/5 closed。
+最终当前提交3d944c8的CI46300079932 38/38与Delivery通过；同一native amd64保存候选25 cases、multi130/single108+core17。
 
 | Criterion | Evidence | Result | Residual |
 | --- | --- | --- | --- |
@@ -13,4 +14,9 @@ A1/A4由T11.1真实27项multi与单表回归证据通过，其余逐轮验证，
 | A7 | [T11.4](./t11.4.md)、同一app multi130：混合4个身份/dry-run零写删/部分3+剩余1/每表正确目标 | passed | 固定三表路径；最终保存候选复验归A10 |
 | A8 | [T11.4](./t11.4.md)、运行禁用与409/停止影响确认/users-only resync/其他表数据游标与旧anchor保留/暂停变化恢复 | passed | 共享checkpoint、整管道暂停；不修复任意目标多余行 |
 | A9 | [T11.4](./t11.4.md)、ack后checkpoint前SIGKILL/失败DLQ INSERT阻断/重启与reset/三表逐行及当前内容匹配 | passed | at-least-once，业务键/source_order吸收重复 |
-| A10 | 本地完整multi130/single108+core17同字节及candidate17单测通过；原24case保留、新增multi-table | unverified | native amd64保存候选、source/三storage/frontend/Delivery与root/path证据仍待最终CI |
+| A10 | [T11.4最终收口](./t11.4.md)、[CI38/38](./ci.json)、[candidate](./candidate.json)/[certification25cases](./certification.json)、[实际字节核对](./candidate-byte-verification.log)、[multi130](./candidate-multi-table.json)/[single108](./candidate-first-sync.json)/[core17](./candidate-first-sync-core.json)、[readiness](./candidate-readiness.json)；source/race/三storage/frontend/resource/strict/Delivery全部通过，原24cases保留 | passed | 当前standalone/default显式三表无Transform范围；无maturity升级 |
+
+技术验收无残余。共享checkpoint、at-least-once、业务键/source_order、整管道暂停与目标多余行需另查的边界保持。
+UI-E的外部3–5人走查仍blocked_external，owner为产品/研究协调人；内部/Playwright通过不替代用户耗时或理解度证据。
+最终源码与根证据已提交/推送至3d944c8及draft PR16；最后验收状态和原始证据回填为本地文档，保持该提交的完整CI结果。
+未新增checker或gate allowlist，未merge/release，未自动领取下个roadmap项。
