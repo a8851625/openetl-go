@@ -75,8 +75,14 @@ Boundary semantics:
   idempotent because it re-writes the same version, not because of the token.
 - **Write failures**: transport failures after a possible server commit classify as `ack unknown`
   (transient — replay-safe); explicit pre-write server rejections classify as `not acked` (auth/schema/
-  data — retry or DLQ). A failed `Write` invalidates the pending boundary: `SinkCommitMetadata` then
-  errors, which blocks checkpoint advancement — the runner never persists an unverifiable boundary.
+  data — retry or DLQ). A failed `Write` invalidates the sink's latest native metadata. The linear
+  runner freezes each successful Write's receipt before another Write can replace it, including
+  isolated records. A checkpoint may cover those acknowledged records plus durable DLQ entries;
+  missing acknowledgement metadata or an undurable DLQ gap prevents advancement. Multiple writes
+  are recorded in `sink_commit.writes`, with count/payload coverage checked against the complete
+  committed range; the final native receipt remains at the legacy `sink_commit.native` path.
+  A known non-Nullable target rejects an explicit source NULL as a non-retryable schema error on
+  both protocols. After repairing the target schema, restart before replay to refresh its cache.
 - **Non-provider sinks** (MySQL, PostgreSQL, Kafka, ...): the checkpoint envelope keeps the generic
   `sink_commit` block without `native` metadata; their duplicate absorption stays as documented in
   their own sections.

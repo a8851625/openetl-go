@@ -34,6 +34,9 @@
 ## 运行时保证
 
 - Checkpoint 在 Sink 写入成功后推进。
+- 线性 runner 在每次成功 Write 后立即冻结确认，逐条隔离、延迟提交与可恢复 DLQ 中断保留完整范围；多次写入存为 `sink_commit.writes`，最后一次 native 确认保留旧路径。提交前校验确认与记录数量/内容一致，不能从后续成功 token 推定早先失败已确认。
+- Checkpoint 仅覆盖已确认写入或 durable DLQ 的记录。队列溢出使任务失败，普通排空不能清除缺口；重启从原 durable checkpoint 重放。真实保存、确认元数据或外部 ack 失败仍不越界。
+- ClickHouse 的已知非 Nullable 列拒绝显式源 NULL，native/HTTP 均使用不重试的 schema 类；NULL 不会变为空串或零值。修复目标 schema 后先重启任务，再重放。
 - 被过滤的记录可推进 checkpoint，因为它们是故意跳过的。
 - 失败记录写入 DLQ，尽可能附带 `error_class` 分类。
 - Transient 和 unknown 错误会重试；config/auth/schema/data/programming 错误快速失败进入 DLQ 或使操作失败。
