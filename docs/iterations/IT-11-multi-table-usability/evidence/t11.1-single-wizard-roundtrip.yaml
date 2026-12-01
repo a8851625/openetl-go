@@ -1,0 +1,60 @@
+name: it10-roundtrip
+source:
+  type: mysql_snapshot_cdc
+  config:
+    pk_column: id
+    skip_no_pk_tables: false
+    no_pk_snapshot: skip
+    limit: 777
+    server_id: 12007
+    consistent_snapshot_lock: true
+    cdc_on_binlog_purged: fail
+    table: orders
+    tables:
+    - orders
+    pk_columns:
+      orders_named_key: order_no
+      orders: id
+  connection: it10-orders-source
+transforms:
+- type: filter
+  config:
+    expression: id > 0
+sink:
+  type: clickhouse
+  config:
+    pk_columns_from_metadata: false
+    version_mode: source_order
+    version_column: _version
+    delete_column: _is_deleted
+    auto_create: true
+    schema_drift: ignore
+    ddl_policy: apply
+    optimize_interval_sec: 0
+    use_final: false
+    compression: LZ4
+    async_insert: false
+    async_insert_wait: true
+    table: orders_roundtrip
+    pk_columns:
+    - id
+  connection: it10-orders-target
+batch_size: 317
+checkpoint_interval_sec: 3
+backpressure_buffer: 231
+retry:
+  max_attempts: 5
+  initial_interval_ms: 125
+  max_interval_ms: 1500
+dlq:
+  enable: true
+tags:
+- owned-roundtrip
+schedule:
+  type: streaming
+restart_policy:
+  mode: on_failure
+  max_restarts: 2
+  initial_delay_ms: 1000
+  max_delay_ms: 10000
+  backoff_multiplier: 2

@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-11-29，规划代码基线 `2fc2ae3`；已发布基线 v0.2.12-beta.21）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；本次执行窗口没有active主任务。
+> 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-02 当前仅 PR-2-RR1 active（RR1.5，继续请求 Round 3/5），用户授权修复后合并 main/发布 beta.23。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -105,6 +105,99 @@ source_order＋业务主键 ReplacingMergeTree。既有多表/复合主键/其�
 不纳入新 connector、第二数据场景、容量治理、全局 redesign、SQL planner、distributed 或发布/merge。
 缺 native runtime/固定镜像/隔离空间时，owner 为环境维护者，解除测试为真实首批/对账 smoke；
 内部读侧/类型问题属于本项实现，不假报外部阻塞。
+
+## 2026-11-29 IT-11：多表接入、逐表核验与恢复
+
+状态：`delivered`（2026-11-30）；Round: 4/5 closed；T11.1–T11.4 delivered，第五轮缓冲未使用。
+用户/优先级决定：用户明确设置目标“完成下个迭代的任务领取，开发测试验证”，
+授权上一轮多表候选晋级并执行，接续 IT-10 核心能力简单易用方向。无其他 active 被移走；
+CH-C5–C8 顺序/候选状态、UI-E 外部用户研究 blocker 均保留。
+
+结果：在同一 MySQL 库选择 orders/order_items/users，一次配置到独立 ClickHouse 目标；
+逐表确认已有数据和后续 CRUD，到同一 pipeline 恢复并核对故障结果。
+Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24.3、无 Transform、业务键/source_order。
+三件套：[spec](./iterations/IT-11-multi-table-usability/spec.md)、[plan](./iterations/IT-11-multi-table-usability/plan.md)、
+[tasks](./iterations/IT-11-multi-table-usability/tasks.md)；[claim](./iterations/IT-11-multi-table-usability/evidence/t11.1.md)。
+
+| 顺序 | 增量 | 状态 | 小时 |
+| --- | --- | --- | ---: |
+| 1/5 | T11.1 多表选择/普通 spec/真实首批与 CRUD | `delivered` | 6 |
+| 2/5 | T11.2 逐表 target/schema/DDL/preflight | `delivered` | 8 |
+| 3/5 | T11.3 同对象逐表当前态核验 | `delivered` | 8 |
+| 4/5 | T11.4 恢复/resync/重放与最终候选证据 | `delivered` | 10 |
+
+1 人参考容量 40 h（32＋8 buffer），默认五轮；第五仅补必需验收或安全交接。
+
+本轮必需验收（继承候选 A1–A10，不放宽）：
+
+| ID | 判定 | 证据范围 |
+| --- | --- | --- |
+| A1 | 在真实 UI 勾选三张表并生成同一普通 spec，默认不编辑 JSON/YAML；单表旧草稿/高级字段不丢失 | descriptor/introspection、spec/API/UI 往返和真实浏览器 |
+| A2 | 映射、真实业务键、snapshot 覆盖、版本/删除语义逐表可确认；三表不能意外写到同一固定目标 | 实际配置、preflight 与目标 DDL；故意冲突负向 |
+| A3 | 逐表阻断/警告/未知与真实权限/schema/可达性一致；缺主键不得静默转成仅增量或跳过历史 | 缺主键、缺权限、旧目标不兼容和不可达负向；保持已有 blocking/warning 契约 |
+| A4 | 三张表初始数据分别到达，随后各表 INSERT/UPDATE/DELETE 到达；未选表不被同步 | 合成 fixture：orders 100 行、order_items 50 行、users 20 行；源/目标按各自业务键核对 |
+| A5 | 逐表核验使用 ClickHouse 当前可见状态及共同编码/摘要；相同数据、真实差异、不支持类型分别正确 | 静置 fixture；同数不同内容负向；单表差异；支持范围沿用 IT-10 |
+| A6 | 创建、启动、等待数据、已核验与未知分别报告；同一 ID 的直达、刷新和返回保留对象 | 完整 app/UI 及现有生命周期 API，不引入假成功状态 |
+| A7 | 对一张表的受控目标错误，DLQ 记录与身份不串表；修复后的 dry-run/replay 和剩余量真实 | 含不同表身份的故障记录；dry-run 不写目标/不删 DLQ；按实际 identity 核对恢复 |
+| A8 | 选定表 resync 要求停止并确认暂停其他表的影响；不能借机清空其他表数据或 checkpoint | 现有 resync API/代际隔离；重同步前后核对三张表；不得承诺它修复任意目标多余行 |
+| A9 | crash、重启、checkpoint reset/replay 后每张表的数据均可核对，重复按业务键/源序吸收；DLQ 保存失败仍阻断 | 同一 app 候选的真实恢复及失败注入；沿用 checkpointed at-least-once |
+| A10 | 新多表 UI/data 证据来自同一保存候选，文档及 metadata 保持声明一致，最终门禁通过 | 相关 unit/race、frontend、UI/data e2e、三 storage 与 exact-candidate/Delivery；不删旧 case、不增 allowlist |
+
+
+完成只由 [acceptance](./iterations/IT-11-multi-table-usability/evidence/acceptance.md) 的实际证据判定。
+最终A1–A10全passed：当前源码3d944c8的CI46300079932 38/38与Delivery通过；native amd64保存候选
+25 mandatory cases、七paths/28 checks、multi130/single108+core17，实际保存镜像/可执行字节和raw哈希核对通过。
+原24cases保留，根16records/七paths按第一轮实测同字节回填；失败历史保留，无新allowlist或maturity升级。
+源码和根证据已推送draft PR16；最后状态与验收证据为本地回填，未merge/release或自动领取下一项。
+保留共享 checkpoint、durable DLQ、at-least-once、source_order/tombstone、resync 停止/代际隔离；
+不承诺跨表原子或独立恢复；不纳入 connector 扩展、Transform 对账、global redesign、distributed、发布/合并。
+
+## 2026-12-01 PR-2-RR1：恢复回归修复与 beta.23
+
+状态：`active`；继续请求 Round: 3/5（原计划 Round 5/5）；RR1.1–RR1.4增量delivered，当前仅RR1.5 active。RR1.4 C4 `ed7b131` 的38/38 jobs及25项保存候选已通过，最终metadata回填后仍须通过合并前检查与main/tag/promotion。RR1.3真实CH native/HTTP 12/12及runner/checkpoint race证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
+用户明确授权“完成修复后将分支合并到 main 然后发布新的 beta 版本”。本项归既有 PR-2/
+PR-2.4 的有界后续，修复 beta.21/.22 恢复边界；无其他 active 被移走，CH-C5–C8 候选与
+UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-once 和原 maturity。
+
+三件套：[spec](./iterations/PR-2-recovery-regression-20261201/spec.md)、
+[plan](./iterations/PR-2-recovery-regression-20261201/plan.md)、
+[tasks/claim](./iterations/PR-2-recovery-regression-20261201/tasks.md)。五个有序 rounds：
+溢出 replay 保护 → durable commit budget → 确认覆盖/NULL → 全量候选认证 → main/tag 同字节发布。
+必需 A1–A7：1001+ failures 不越界并可 restart；真实保存/fence/ack 与 Stop；CH native/HTTP
+隔离/多表/延迟边界和 crash/reset/replay；NULL schema 类；原 source/三storage/frontend/
+25 cases/resource/Delivery；main/tag/promotion 实际证据；文档/版本/secret 一致。
+未满足全部 mandatory checks 不置 delivered；不增 allowlist、不删旧 case、不扩张连接器/事务语义。
+
+2026-12-02 RR1.4 历史证据快照：C3 `624c900` 保存候选全部25项通过，多表136/first-sync108检查与cleanup通过；source/race、integration、三SQL存储、frontend、production、resource job通过。原source aggregate因更新后的幂等契约要求新路径证书而失败，未报告Delivery成功。已下载完整归档并本地verify exit0，原始报告与哈希见 [r4 C3](./iterations/PR-2-recovery-regression-20261201/evidence/r4.md#2026-12-02-c3-saved-candidate-snapshot)。迭代spec/tasks是冻结规范及领取时快照；当前执行状态和最终收口以本节为准。
+
+#### RR1.4 收口与 RR1.5 claim（2026-12-02）
+
+C4 [CI 46690009122](https://github.com/a8851625/openetl-go/actions/runs/46690009122) 在 `ed7b1315555ca72ef692a755c110aa427d0a9993` 全部38个job成功，包括source aggregate、candidate aggregate与Delivery；保存候选25项全部通过。原始归档 `candidate-certified-46690009122-1` 保留所有资产、日志、哈希和报告。原始metadata已读取并验证candidate/connector哈希绑定，43个文件中的七条路径与connector manifest原样回填；未改变allowlist、脚本、runtime或maturity。
+
+| Criterion | Evidence | Result | Residual |
+| --- | --- | --- | --- |
+| A1：1037失败、flush/idle/后续不越界、restart按键对账 | RR1.1 race/restart；C4 multi-table 136 checks，rr1_overflow_*与current FINAL digest | passed | fixture不推定现场事故已无缺失 |
+| A2：fresh budget/真正Save/fence/ack与Stop/crash | RR1.2 context-aware/真实SQLite；C4 unit/integration、MySQL/Postgres真实storage suites、tagged及app crash | passed | at-least-once，重复仍按业务键/源序吸收 |
+| A3：成功Write确认冻结、完整覆盖、unknown不伪造、两协议恢复 | RR1.3 receipt/race、native/HTTP12；C4七tagged paths和app crash/reset/DLQ replay | passed | 线性runner范围；无跨sink事务 |
+| A4：NULL保真、非Nullable schema类不重试 | RR1.3真实CH两协议与core/sink tests；C4 source/integration | passed | 修复目标schema后重启再replay |
+| A5：source/frontend/三storage/25 cases/resource/Delivery | C4 38/38、25/25，保存归档及原哈希 | passed | 最终metadata提交的检查仍作为merge前门槛 |
+| A6：main/tag/同字节promotion与实际发布 | RR1.5 | unverified | 必须完成main/tag独立认证及registry/release核对 |
+| A7：文档/版本/maturity/secret与运行事实一致 | 双语beta.23日期12-02、C4 docs/assets/secret gates；当前diff及严格绑定 | passed for RR1.4 | 发布后仅补现有路线图/发布记录，不扩allowlist |
+
+```text
+Round: 3/5 (continuation; RR1.5 original planned Round 5/5)
+Roadmap item: PR-2-RR1 / RR1.5
+Profile/path: standalone/default; main/tag source and all 25 preserved-candidate cases
+Objective: merge the verified repair into main and publish beta.23 using the independently certified tag assets unchanged
+Eligibility: RR1.1–RR1.4 acceptance/code/candidate evidence passed; explicit user merge/publication authorization retained
+Scope: existing narrowly allowed certificate/roadmap/release-record paths and necessary git/CI/promotion actions
+Non-goals: another roadmap item, runtime/script changes, allowlist additions, maturity upgrades, rebuilding certified tag assets
+Acceptance: final head merge gates; main gates; beta.23 independent source/candidate; original image/archive hashes and registry/release receipts
+Data/rollback: no schema/key/checkpoint migration; preserve source-order at-least-once replay and original archives
+Evidence: exact-head CI, main/tag runs, candidate certificate, promotion receipt, release asset digests
+Result: active
+Residual/follow-up: stop after publication/closeout; no next roadmap claim
+```
 
 ## 产品定位与边界
 

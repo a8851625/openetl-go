@@ -1,0 +1,40 @@
+{
+  "source_commit": "3d944c8993c069a5b50e110e7639f43bdbd21e62",
+  "candidate_sha256": "4f065606668f1d4f4a5f6a7334378c8c921b669df99b117efa92879872426c99",
+  "image_archive_sha256": "f277edc80cfe144c91943a2d55dfeb84a237bc16438fa93ec88e96eb397cd7c8",
+  "image_config": "sha256:0122baa4e983bd5b4363b0da7c3720dc614865b0746c6c5c697ec52b51f3eb5a",
+  "actual_image_executable_sha256": "a572eec5d31ad2dbe6cd9772ac45168e6e03fae2969d0e8793228735d6ab0c28",
+  "cases": 25,
+  "tagged_paths": 7,
+  "tagged_checks": 28,
+  "first_sync_checks": 108,
+  "core_checks": 17,
+  "multi_table_checks": 130,
+  "multi_table_image_config": "sha256:0122baa4e983bd5b4363b0da7c3720dc614865b0746c6c5c697ec52b51f3eb5a",
+  "multi_table_provider": "sha256:bdf3a51f24c4f944be80d56d78a6b0d4f9c82644d32a18813431e16b9b1868bb",
+  "multi_table_observations": {
+    "orders": {
+      "source_rows": 104,
+      "target_rows": 104,
+      "source_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608",
+      "target_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608"
+    },
+    "order_items": {
+      "source_rows": 55,
+      "target_rows": 55,
+      "source_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40",
+      "target_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40"
+    },
+    "users": {
+      "source_rows": 25,
+      "target_rows": 25,
+      "source_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4",
+      "target_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4"
+    }
+  },
+  "first_sync_image_config": "sha256:0122baa4e983bd5b4363b0da7c3720dc614865b0746c6c5c697ec52b51f3eb5a",
+  "first_sync_provider": "sha256:bdf3a51f24c4f944be80d56d78a6b0d4f9c82644d32a18813431e16b9b1868bb",
+  "core_provider": "sha256:bdf3a51f24c4f944be80d56d78a6b0d4f9c82644d32a18813431e16b9b1868bb",
+  "all_raw_asset_log_probe_hashes": "passed"
+}
+PASS exact saved candidate, all mandatory raw receipts, archive configuration and actual image executable bytes; no image execution under emulation

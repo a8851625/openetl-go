@@ -1,0 +1,4 @@
+==> production compose / deploy assets must pin image and require secrets
+NOTE: .goreleaser.yml still publishes :latest as a secondary tag (allowed); production consumers must pin version/digest.
+==> docs release checklist present
+release asset check passed

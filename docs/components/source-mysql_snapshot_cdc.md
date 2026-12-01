@@ -18,6 +18,14 @@ For multiple configured tables and `tables: ["*"]`, preflight expands and descri
 
 Multi-table preflight intentionally omits a single DDL preview. Dynamic per-record targets return `schema-multi-table-partial`; fixed single targets require explicit filtering/table mapping/schema normalization and still return `schema-multi-table-normalized-partial` because post-transform schemas are not inferred by this bounded contract.
 
+## Explicit multi-table source schemas
+
+For an explicit multi-table list, Describe returns qualified database.table entries in SchemaInfo.TableSchemas.
+The optional SourceTableSchemaConsumer receives source column types/nullability before record reads, without
+flattening heterogeneous tables into one schema. ClickHouse uses this for typed auto-create even when the first
+row is non-NULL. Wildcards retain the existing unknown-schema boundary; this is not a cross-table atomic snapshot.
+See [IT-11 T11.1 evidence](../iterations/IT-11-multi-table-usability/evidence/t11.1.md).
+
 ## Checkpoint, DLQ, Idempotency
 Snapshot pagination has a producer read-ahead cursor and a separate durable
 cursor. The producer may fill the in-memory record channel ahead of the sink,

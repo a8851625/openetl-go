@@ -63,8 +63,67 @@ export function snapshotTableConfig(current: Spec, table: string, primaryKey: re
   };
 }
 
+export type SnapshotTableSelection = { name: string; primary_key?: readonly string[] };
+
+export function selectedSnapshotTables(config: Spec): string[] {
+  const value = Array.isArray(config.tables) ? config.tables
+    : typeof config.tables === 'string' ? config.tables.split(',') : [];
+  const names = value.filter((name): name is string => typeof name === 'string').map((name) => name.trim()).filter(Boolean);
+  if (!names.length && typeof config.table === 'string' && config.table.trim()) names.push(config.table.trim());
+  return [...new Set(names)];
+}
+
+/** Explicit selection owns tables; existing per-table key overrides keep their meaning. */
+export function snapshotTablesConfig(current: Spec, tables: readonly SnapshotTableSelection[]): Spec {
+  const selected = [...new Map(tables.map((table) => [table.name, table])).values()];
+  const overrides = { ...object(current.pk_columns) };
+  const previous = selectedSnapshotTables(current);
+  // A legacy scalar key belongs to its previous single table, never every new table.
+  if (previous.length === 1 && !overrides[previous[0]] && typeof current.pk_column === 'string' && current.pk_column) {
+    overrides[previous[0]] = current.pk_column;
+  }
+  for (const table of selected) {
+    if (!overrides[table.name] && table.primary_key?.length) overrides[table.name] = table.primary_key.join(',');
+  }
+  const result: Spec = { ...current, tables: selected.map((table) => table.name), pk_columns: overrides };
+  if (selected.length === 1) {
+    result.table = selected[0].name;
+    result.pk_column = typeof overrides[selected[0].name] === 'string' ? String(overrides[selected[0].name]).split(',')[0] : '';
+  } else {
+    delete result.table;
+    delete result.pk_column;
+  }
+  return result;
+}
+
+/** First-path defaults are recommendations, not permission to rewrite edited targets/keys. */
+export function multiTableClickHouseConfig(current: Spec, preserveRouting: boolean, preserveKeys: boolean): Spec {
+  const result = { ...current };
+  if (!preserveRouting) {
+    delete result.table;
+    result.table_template = '{table}_synced';
+  }
+  if (!preserveKeys) {
+    delete result.pk_columns;
+    result.pk_columns_from_metadata = true;
+  }
+  return result;
+}
+
 export function connectionBehaviorConfig(defaults: Spec, current: Spec, connectionFields: readonly string[]): Spec {
   const result = { ...defaults, ...current };
   for (const field of connectionFields) delete result[field];
+  return result;
+}
+
+/** Source data scope and explicitly selected table identities survive catalog refreshes. */
+export function sourceConnectionConfig(defaults: Spec, current: Spec, connectionFields: readonly string[]): Spec {
+  const result = connectionBehaviorConfig(defaults, current, connectionFields);
+  if (typeof current.database === 'string' && current.database) result.database = current.database;
+  if (selectedSnapshotTables(current).length > 1) {
+    for (const field of ['table', 'pk_column']) {
+      if (!(field in current)) delete result[field];
+    }
+  }
   return result;
 }

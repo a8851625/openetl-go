@@ -1,0 +1,101 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/.env -p openetl-first-sync-4cc2d4838b08 -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman compose version -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:it11-t1-selection-r3-20261129 -> exit 0
+podman save -o /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/complete-app-image.tar --format docker-archive localhost/openetl-go:it11-t1-selection-r3-20261129 -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/compose.yaml -p openetl-first-sync-4cc2d4838b08 up -d -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e SELECT VERSION() -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT version() -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman cp openetl-first-sync-4cc2d4838b08-etl:/app/main /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/complete-app-executable -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-etl sha256sum /proc/1/exe -> exit 0
+GET /api/v2/pipelines -> 200
+POST /api/v2/pipelines/c289064b-2912-4a03-aaca-dc5d059e432e/stop -> 200
+GET /api/v2/pipelines -> 200
+POST /api/v2/connections -> 200
+POST /api/v2/connections -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e CREATE TABLE dzh3136_go.orders_named_key LIKE dzh3136_go.orders; ALTER TABLE dzh3136_go.orders_named_key CHANGE COLUMN id order_no BIGINT NOT NULL; INSERT INTO dzh3136_go.orders_named_key SELECT * FROM dzh3136_go.orders; CREATE TABLE dzh3136_go.orders_without_key AS SELECT * FROM dzh3136_go.orders; -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw open http://127.0.0.1:57943/#/settings -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw localstorage-set etl_lang en -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/actual_ui_token_login.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/default_single_table_full_cdc_path.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/keyless_table_has_clear_remediation.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+POST /api/v2/specs/validate -> 400
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/select_real_orders_and_clickhouse_connections.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+POST /api/v2/specs/validate -> 200
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/default_create_and_start_without_json_yaml_input.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/created_task_route_uses_server_id.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_synced FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw goto http://127.0.0.1:57943/#/pipelines/new?step=safety -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/apply_existing_advanced_yaml.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/draft_refresh_restores_same_connection_metadata.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/reselect_connection_keeps_user_runtime_values.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/edited_target_key_not_overwritten_by_table_selection.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/restore_roundtrip_spec.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/transforms_are_kept_with_scope_explanation.js -> exit 0
+POST /api/v2/specs/validate -> 200
+POST /api/v2/pipelines -> 200
+GET /api/v2/pipelines/a53e7f2b-2b3e-4db6-8aac-eccbb910126d/spec -> 200
+POST /api/v2/pipelines/a53e7f2b-2b3e-4db6-8aac-eccbb910126d/start -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 60
+Received exception from server (version 24.3.18):
+Code: 60. DB::Exception: Received from localhost:9000. DB::Exception: Unknown table expression identifier 'dzh3136_go.orders_roundtrip' in scope SELECT id, revision, amount_cents, note, toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted = 0 ORDER BY id ASC SETTINGS optimize_move_to_prewhere = 0. (UNKNOWN_TABLE)
+(query: SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow)
+
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 60
+Received exception from server (version 24.3.18):
+Code: 60. DB::Exception: Received from localhost:9000. DB::Exception: Unknown table expression identifier 'dzh3136_go.orders_roundtrip' in scope SELECT id, revision, amount_cents, note, toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted = 0 ORDER BY id ASC SETTINGS optimize_move_to_prewhere = 0. (UNKNOWN_TABLE)
+(query: SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow)
+
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+POST /api/v2/pipelines/a53e7f2b-2b3e-4db6-8aac-eccbb910126d/stop -> 200
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/inline_credential_yaml_applied_privately.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/read-private-wizard-draft.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw localstorage-delete etl_wizard_draft_v1 -> exit 0
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query CREATE TABLE dzh3136_go.orders_nonnullable (id Int64, revision Int32, amount_cents Int64, note String, updated_at DateTime64(3), _version UInt64, _is_deleted UInt8) ENGINE=ReplacingMergeTree(_version,_is_deleted) ORDER BY id -> exit 0
+POST /api/v2/specs/validate -> 400
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query CREATE TABLE dzh3136_go.orders_legacy (id Int64, revision Int32, amount_cents Int64, note Nullable(String), updated_at DateTime64(3)) ENGINE=MergeTree ORDER BY id -> exit 0
+POST /api/v2/specs/validate -> 400
+podman exec openetl-first-sync-4cc2d4838b08-clickhouse clickhouse-client --user default --password [REDACTED] --query CREATE TABLE dzh3136_go.orders_bad_schema (id Int64, _version UInt64, _is_deleted UInt8) ENGINE=ReplacingMergeTree(_version,_is_deleted) ORDER BY id -> exit 0
+POST /api/v2/specs/validate -> 400
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-4cc2d4838b08-mysql mysql -u root --batch --raw --skip-column-names -e CREATE USER 'first_sync_restricted'@'%' IDENTIFIED BY '[REDACTED]-restricted'; GRANT SELECT ON dzh3136_go.* TO 'first_sync_restricted'@'%'; -> exit 0
+POST /api/v2/specs/validate -> 400
+POST /api/v2/connections -> 200
+POST /api/v2/specs/validate -> 200
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw goto http://127.0.0.1:57943/#/pipelines/new?step=safety -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/configure_unavailable_sink.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/ui_reports_creation_and_start_failure_separately.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw localstorage-set etl_lang zh -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw goto http://127.0.0.1:57943/#/pipelines/new?step=source -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/chinese_primary_key_remediation_uses_real_schema.js -> exit 0
+playwright-cli -s=openetl-first-sync-4cc2d4838b08-browser --raw close -> exit 0
+podman logs openetl-first-sync-4cc2d4838b08-mysql -> exit 0
+podman logs openetl-first-sync-4cc2d4838b08-clickhouse -> exit 0
+podman logs openetl-first-sync-4cc2d4838b08-etl -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w1aki3c1/compose.yaml -p openetl-first-sync-4cc2d4838b08 down -v --remove-orphans -> exit 0

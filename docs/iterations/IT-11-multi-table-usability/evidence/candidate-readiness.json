@@ -1,0 +1,19 @@
+{
+  "image": "sha256:bdf3a51f24c4f944be80d56d78a6b0d4f9c82644d32a18813431e16b9b1868bb",
+  "image_id": "sha256:bdf3a51f24c4f944be80d56d78a6b0d4f9c82644d32a18813431e16b9b1868bb",
+  "checks": [
+    {
+      "name": "source/executable-bound external certification becomes visible without a rebuild",
+      "result": "passed"
+    },
+    {
+      "name": "a certificate for another executable fails closed",
+      "result": "passed"
+    },
+    {
+      "name": "correct evidence restores readiness on the unchanged image",
+      "result": "passed"
+    }
+  ],
+  "result": "passed"
+}

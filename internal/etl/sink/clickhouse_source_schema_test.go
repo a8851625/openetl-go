@@ -102,6 +102,78 @@ func TestClickHouseSourceSchemaKeepsRecordTypePriority(t *testing.T) {
 	}
 }
 
+func TestClickHouseRoutedSourceSchemaDoesNotMixTablesOrBorrowUnknownNullability(t *testing.T) {
+	s := &ClickHouseSink{}
+	schemas := map[string][]core.ColumnInfo{
+		"business.orders": {{Name: "note", DataType: "varchar(64)", Nullable: true}},
+		"business.users":  {{Name: "note", DataType: "bigint"}},
+	}
+	var consumer core.SourceTableSchemaConsumer = s
+	consumer.SetSourceTableSchemas(schemas)
+	schemas["business.orders"][0].Nullable = false
+	for _, check := range []struct {
+		database, table string
+		value           any
+		want            string
+	}{
+		{"business", "orders", "hello", "Nullable(String)"},
+		{"business", "users", int64(7), "Int64"},
+		{"business", "business.orders", "hello", "Nullable(String)"},
+		{"other", "orders", "hello", "String"},
+	} {
+		record := core.Record{Metadata: core.Metadata{Database: check.database, Table: check.table}}
+		if got := s.resolveRecordColumnDDL(record, "note", check.value, ""); got != check.want {
+			t.Fatalf("%s.%s type = %q, want %q", check.database, check.table, got, check.want)
+		}
+	}
+}
+
+func TestClickHouseRoutedSourceSchemaConcurrentPublication(t *testing.T) {
+	s := &ClickHouseSink{}
+	schemas := map[string][]core.ColumnInfo{"business.orders": {{Name: "note", DataType: "varchar(64)", Nullable: true}}}
+	var workers sync.WaitGroup
+	for i := 0; i < 4; i++ {
+		workers.Add(1)
+		go func() {
+			defer workers.Done()
+			for j := 0; j < 200; j++ {
+				s.SetSourceTableSchemas(schemas)
+				if got := s.resolveRecordColumnDDL(core.Record{Metadata: core.Metadata{Database: "business", Table: "orders"}}, "note", "hello", ""); got != "Nullable(String)" {
+					t.Errorf("published routed type=%s", got)
+				}
+			}
+		}()
+	}
+	workers.Wait()
+}
+
+func TestClickHouseMultiTableAutoCreateUsesDeclaredNullabilityBeforeFirstNull(t *testing.T) {
+	db, mock, err := sqlmock.New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	s, err := NewClickHouseSink(map[string]any{"database": "analytics", "protocol": "http", "auto_create": true, "pk_columns_from_metadata": true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.httpConn = db
+	s.pkByTable = map[string][]string{"orders_synced": {"order_id"}}
+	s.SetSourceTableSchemas(map[string][]core.ColumnInfo{
+		"business.orders": {{Name: "order_id", DataType: "bigint"}, {Name: "note", DataType: "varchar(64)", Nullable: true}},
+		"business.users":  {{Name: "note", DataType: "bigint"}},
+	})
+	ddl := "CREATE TABLE IF NOT EXISTS `analytics`.`orders_synced` (`note` Nullable(String),`order_id` Int64,`_version` UInt64,`_is_deleted` UInt8) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`order_id`)"
+	mock.ExpectExec(regexp.QuoteMeta(ddl)).WillReturnResult(sqlmock.NewResult(0, 0))
+	records := []core.Record{{Data: map[string]any{"order_id": int64(1), "note": "first non-null row"}, Metadata: core.Metadata{Database: "business", Table: "orders"}}}
+	if err := s.createTable(t.Context(), "orders_synced", records); err != nil {
+		t.Fatal(err)
+	}
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestClickHouseNullAndEmptyStringRemainDistinct(t *testing.T) {
 	s := &ClickHouseSink{versionMode: clickHouseVersionModeAppend}
 	for _, httpValue := range []bool{false, true} {
@@ -121,6 +193,12 @@ func TestClickHouseNullAndEmptyStringRemainDistinct(t *testing.T) {
 			_, err := s.clickHouseColumnValue(core.Record{Data: map[string]any{"note": nil}}, clickhouseColumn{Name: "note", Type: typ}, httpValue)
 			if err == nil || !strings.Contains(err.Error(), "cannot preserve source NULL") {
 				t.Fatalf("non-nullable NULL (%s, http=%v) error = %v", typ, httpValue, err)
+			}
+			if httpValue {
+				err = classifyClickHouseWriteError(err)
+			}
+			if core.ClassifyError(err) != core.ErrorClassSchema || core.IsRetryableError(err) {
+				t.Fatalf("non-nullable NULL (%s, http=%v) must remain non-retryable schema: %v", typ, httpValue, err)
 			}
 		}
 		// A missing field in a sparse tombstone keeps its existing behavior.

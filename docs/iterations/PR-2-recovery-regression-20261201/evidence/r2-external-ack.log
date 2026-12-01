@@ -1,0 +1,17 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-3537878555/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestRunnerExternalAckFailureBlocksAndFailsAfterDurableSave
+2026-12-01T10:28:51.067+08:00 [ERRO] [checkpoint-ack-failure] external checkpoint acknowledgement failed: broker unavailable — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:437
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2175
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2123
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerExternalAckFailureBlocksAndFailsAfterDurableSave
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/runner_test.go:1044
+
+--- PASS: TestRunnerExternalAckFailureBlocksAndFailsAfterDurableSave (0.01s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	1.817s

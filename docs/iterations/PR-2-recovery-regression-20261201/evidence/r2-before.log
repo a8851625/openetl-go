@@ -1,0 +1,86 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-840827530/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestRunnerRecoveryCommitUsesFreshContext
+=== RUN   TestRunnerRecoveryCommitUsesFreshContext/context-aware
+=== PAUSE TestRunnerRecoveryCommitUsesFreshContext/context-aware
+=== RUN   TestRunnerRecoveryCommitUsesFreshContext/sqlite
+=== PAUSE TestRunnerRecoveryCommitUsesFreshContext/sqlite
+=== CONT  TestRunnerRecoveryCommitUsesFreshContext/sqlite
+=== CONT  TestRunnerRecoveryCommitUsesFreshContext/context-aware
+2026-12-01T09:53:26.733+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): context deadline exceeded 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:434
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1404
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerRecoveryCommitUsesFreshContext.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/commit_context_test.go:39
+
+2026-12-01T09:53:26.733+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): context deadline exceeded 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:434
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1404
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerRecoveryCommitUsesFreshContext.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/commit_context_test.go:39
+
+2026-12-01T09:53:26.734+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 2/2 records
+2026-12-01T09:53:26.734+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 2/2 records
+2026-12-01T09:53:26.736+08:00 [ERRO] [checkpoint-zero-survivor] checkpoint save failed: context deadline exceeded — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:434
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2080
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1556
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1538
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1491
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerRecoveryCommitUsesFreshContext.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/commit_context_test.go:39
+
+2026-12-01T09:53:26.736+08:00 [ERRO] [checkpoint-zero-survivor] checkpoint save failed: context deadline exceeded — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:434
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2080
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1556
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1538
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1491
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerRecoveryCommitUsesFreshContext.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/commit_context_test.go:39
+
+    commit_context_test.go:42: isolated successes did not commit with healthy context-aware: cp=(*core.Checkpoint)(nil) err=<nil> stats=pipeline.Stats{RecordsRead:0, RecordsWritten:2, RecordsFailed:0, RecordsDLQ:0, BytesRead:0, BytesWritten:0, DLQReplayCount:0, DLQDeleteCount:0, LastError:"checkpoint save failed: context deadline exceeded", LastErrorCode:"", LastErrorRemediation:"", LastCheckpoint:time.Date(1, time.January, 1, 0, 0, 0, 0, time.UTC), StartedAt:<nil>, Uptime:"0s"}
+=== NAME  TestRunnerRecoveryCommitUsesFreshContext/sqlite
+    commit_context_test.go:42: isolated successes did not commit with healthy sqlite: cp=(*core.Checkpoint)(nil) err=<nil> stats=pipeline.Stats{RecordsRead:0, RecordsWritten:2, RecordsFailed:0, RecordsDLQ:0, BytesRead:0, BytesWritten:0, DLQReplayCount:0, DLQDeleteCount:0, LastError:"checkpoint save failed: context deadline exceeded", LastErrorCode:"", LastErrorRemediation:"", LastCheckpoint:time.Date(1, time.January, 1, 0, 0, 0, 0, time.UTC), StartedAt:<nil>, Uptime:"0s"}
+--- FAIL: TestRunnerRecoveryCommitUsesFreshContext (0.00s)
+    --- FAIL: TestRunnerRecoveryCommitUsesFreshContext/context-aware (30.02s)
+    --- FAIL: TestRunnerRecoveryCommitUsesFreshContext/sqlite (30.02s)
+=== RUN   TestRunnerCheckpointSaveFailureFailsRunWithoutAdvancing
+2026-12-01T09:53:26.739+08:00 [ERRO] [checkpoint-zero-survivor] checkpoint save failed: injected durable store outage — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:434
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2080
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1556
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1538
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1524
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerCheckpointSaveFailureFailsRunWithoutAdvancing
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/commit_context_test.go:60
+
+    commit_context_test.go:62: real Save failure must be actionable failed state: status= stats=pipeline.Stats{RecordsRead:0, RecordsWritten:2, RecordsFailed:0, RecordsDLQ:0, BytesRead:0, BytesWritten:0, DLQReplayCount:0, DLQDeleteCount:0, LastError:"checkpoint save failed: injected durable store outage", LastErrorCode:"", LastErrorRemediation:"", LastCheckpoint:time.Date(1, time.January, 1, 0, 0, 0, 0, time.UTC), StartedAt:<nil>, Uptime:"0s"}
+--- FAIL: TestRunnerCheckpointSaveFailureFailsRunWithoutAdvancing (0.00s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	30.917s
+FAIL

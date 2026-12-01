@@ -30,8 +30,9 @@ The fields describe one durable recovery boundary; they are not a distributed tr
 3. Sink acknowledgement metadata, state versions, and source position are saved together.
 4. If state metadata, sink commit metadata, or checkpoint persistence fails, the source checkpoint does not advance and the range replays.
 5. For Kafka/PostgreSQL CDC, the source external acknowledgement is sent after step 3. An external-ack failure blocks further checkpoint advancement and fails/stops the pipeline; restart reopens from the durable checkpoint and may replay the range.
-6. If a failed record cannot be written to the DLQ, later successful batches cannot advance past it during the same run. Restart reopens the source from the last durable checkpoint.
+6. If a failed record cannot be written to the DLQ, later successful batches cannot advance past it during the same run. A retry queue overflow fails the run with `dlq_replay_required`; even a later full queue drain cannot clear its missing-record gap. Restart reopens the source from the last durable checkpoint.
 7. A checkpoint-throttled sink acknowledgement is retained as a pending boundary. The write-loop timer persists it after `checkpoint_interval_sec` even when the stream becomes idle; Stop/EOF force the same boundary to durable storage.
+8. The linear runner captures each successful Write's immutable receipt before the next Write. Isolation, multiple tables, throttle and recoverable DLQ failures retain the complete range. Its payload/count coverage is checked at save; the v1 envelope keeps legacy native metadata and adds `sink_commit.writes` for multiple writes. Missing receipts fail closed; they are never inferred from a later token.
 8. Kafka offset `0` is stored explicitly. Missing partition state is not conflated with the valid zero offset.
 9. Checkpoint storage/read or envelope validation errors fail the pipeline before its source is opened. They are never treated as an empty/new source position.
 10. A valid JSON payload must also pass the source codec's semantic validator before `Source.Open`: required fields, non-negative cursors, source/topic identity, phase, binlog handoff, and LSN/GTID syntax are checked explicitly.
@@ -365,3 +366,15 @@ recovery panel, remediation text, and safe retry action.
 - No atomic transaction across source offset, Redis state, and an external sink.
 - No cross-sink atomic fanout.
 - A replay-safe result depends on the documented sink strategy: upsert/key/version, ReplacingMergeTree, deterministic object key, or explicit deduplication.
+
+## Recovery commit budget
+
+The runner gives checkpoint/state/sink-metadata persistence a fresh bounded
+commit context after sink isolation and durable DLQ routing. An expired initial
+sink-write context is never reused for the recovered checkpoint. Explicit caller
+and shutdown drain deadlines still bound the new stage; caller cancellation
+alone does not abandon an already-read batch. A genuine checkpoint Save error
+fails the run with `checkpoint_save_failed` (or the generation-fenced code) and
+stops source reading. Restore storage and restart from the existing durable
+checkpoint; no time-based unblock or checkpoint reset is used. External source
+acknowledgement remains after durable Save.

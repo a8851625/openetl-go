@@ -765,6 +765,7 @@ export function PipelineDetailPage({
                 t={t}
                 pipelineId={pipeline.id || pipeline.name}
                 status={pipeline.status}
+                recordsWritten={metric?.records_written ?? pipeline.stats.records_written}
               />
             </TabsContent>
 

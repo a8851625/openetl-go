@@ -2,6 +2,7 @@ package checkpoint
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"testing"
 
@@ -11,6 +12,67 @@ import (
 type commitMetadataSink struct {
 	metadata map[string]any
 	err      error
+}
+
+func TestSinkWriteReceiptsFreezeAndCoverCheckpoint(t *testing.T) {
+	records := []core.Record{
+		{Data: map[string]any{"id": 1}, Metadata: core.Metadata{Table: "orders", Offset: 11}},
+		{Data: map[string]any{"id": 2}, Metadata: core.Metadata{Table: "users", Offset: 22}},
+	}
+	native := map[string]any{"token": "first", "tables": map[string]any{"orders": 1}}
+	s := commitMetadataSink{metadata: native}
+	first, err := CaptureSinkWriteReceipt(t.Context(), s, records[:1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	native["token"] = "second"
+	native["tables"].(map[string]any)["orders"] = 999
+	second, err := CaptureSinkWriteReceipt(t.Context(), s, records[1:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The provider is now unavailable; the captured acknowledgements alone
+	// must prove the two earlier writes, including their original tokens.
+	s.err = errors.New("later failed write invalidated provider")
+	meta, err := BuildSinkCommitMetadataFromReceipts(s, records, []SinkWriteReceipt{first, second}, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.Native["token"] != "first" || first.Native["tables"].(map[string]any)["orders"] != json.Number("1") {
+		t.Fatalf("first receipt was mutated: %#v", first)
+	}
+	if meta["record_count"] != 2 || meta["native"].(map[string]any)["token"] != "second" {
+		t.Fatalf("legacy metadata: %#v", meta)
+	}
+	encoded, err := BuildEnvelope(json.RawMessage(`{"offset":22}`), nil, meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	env, ok, err := ParseEnvelope(encoded)
+	if err != nil || !ok || len(env.SinkCommit["writes"].([]any)) != 2 {
+		t.Fatalf("v1 envelope: %#v, %v", env, err)
+	}
+	for name, receipts := range map[string][]SinkWriteReceipt{
+		"missing": {first}, "reordered": {second, first}, "duplicate": {first, first},
+		"not acknowledged": {{Sink: s.Name(), RecordCount: 2, BatchSHA256: first.BatchSHA256}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := BuildSinkCommitMetadataFromReceipts(s, records, receipts, ""); err == nil {
+				t.Fatal("unproven coverage accepted")
+			}
+		})
+	}
+	records[0].Data["id"] = 7
+	if _, err := BuildSinkCommitMetadataFromReceipts(s, records, []SinkWriteReceipt{first, second}, ""); err == nil {
+		t.Fatal("changed payload accepted")
+	}
+}
+
+func TestSinkWriteReceiptRejectsUnpersistableMetadata(t *testing.T) {
+	_, err := CaptureSinkWriteReceipt(t.Context(), commitMetadataSink{metadata: map[string]any{"token": make(chan int)}}, []core.Record{{}})
+	if err == nil {
+		t.Fatal("unpersistable provider metadata accepted")
+	}
 }
 
 func (s commitMetadataSink) Name() string                               { return "commit-test" }

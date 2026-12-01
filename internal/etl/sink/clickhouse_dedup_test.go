@@ -154,6 +154,16 @@ func TestSinkCommitMetadataContract(t *testing.T) {
 	if _, err := s.SinkCommitMetadata(context.Background()); err == nil {
 		t.Fatal("invalidate must clear retrievable metadata")
 	}
+	// Even validation before beginDedupBatch must invalidate a previous
+	// receipt; the rejected UPDATE in append mode never reaches the server.
+	s.finalizeDedupBatch("p", recs, map[string]int{"t": 1})
+	s.versionMode = clickHouseVersionModeAppend
+	if err := s.Write(context.Background(), []core.Record{{Operation: core.OpUpdate}}); err == nil {
+		t.Fatal("append UPDATE unexpectedly succeeded")
+	}
+	if _, err := s.SinkCommitMetadata(context.Background()); err == nil {
+		t.Fatal("early rejected Write left a stale acknowledgement")
+	}
 
 	// Token equality across a simulated replay of the same batch identity.
 	s2 := &ClickHouseSink{protocol: "http"}

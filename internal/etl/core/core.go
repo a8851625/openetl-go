@@ -198,8 +198,11 @@ type SinkMetricsProvider interface {
 }
 
 // SinkCommitMetadataProvider optionally exposes sink-native commit metadata
-// after a successful Write call. The runner stores this together with the
-// source position and state snapshot versions in the checkpoint envelope.
+// immediately after a successful Write call. The linear runner freezes each
+// receipt before another Write can replace it, and stores the complete receipt
+// range with source position and state versions in the checkpoint envelope.
+// A provider used with PartialBatchError must describe exactly the acknowledged
+// subset; it must never return a token from an earlier or failed Write.
 // Returning an error prevents checkpoint advancement: the sink write may have
 // committed, so replay is safer than persisting an unverifiable boundary.
 type SinkCommitMetadataProvider interface {
@@ -217,6 +220,9 @@ type PipelineKeySetter interface {
 // SchemaInfo describes the schema of a source or sink for validation.
 type SchemaInfo struct {
 	Columns []ColumnInfo
+	// TableSchemas keeps heterogeneous source schemas separate. Keys are
+	// qualified source database.table names; flat validators still use Columns.
+	TableSchemas map[string][]ColumnInfo `json:"table_schemas,omitempty"`
 }
 
 // ColumnInfo describes a single column.

@@ -1,0 +1,4 @@
+
+> sync-canal-etl-ui@0.2.12-beta.21 typecheck
+> tsc --noEmit
+

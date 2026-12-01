@@ -4,6 +4,25 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12-beta.23] - 2026-12-02
+
+### Recovery fixes
+
+- A DLQ retry queue overflow now fails the run and keeps its missing-record gap fenced until source replay after restart. A later queue drain cannot silently advance past lost in-memory entries.
+- Recovered writes use a fresh bounded checkpoint commit budget. Real storage and external acknowledgement failures remain visible and fail closed.
+- ClickHouse checkpoints bind every successful write to an immutable receipt across isolation, throttling and delayed DLQ recovery. Non-Nullable NULL rejection stays a non-retryable schema error on both native and HTTP paths. Restart after target schema repair before replay.
+
+### Improvements
+
+- Select several real MySQL tables in the existing snapshot + CDC wizard. Each table keeps its own primary key and ClickHouse target; the normal flow does not require editing key maps or YAML.
+- Review source access, target mapping, business keys, historical coverage, schema and DDL per table before starting. Target collisions and incompatible keys/permissions block the task; unavailable or unverified checks stay explicit.
+- Check current content separately for each selected table. Same-count content differences, count-only checks and unsupported types stay distinct, and refresh/back navigation keeps the same task identity.
+- Choose tables for re-snapshot from the task's actual table list, with a shared-pause confirmation. Preview and replay retained failures using their recorded table/key identity, then check the actual remaining backlog and current data.
+
+### Validation and limits
+
+The full multi-table UI/data/recovery case is mandatory alongside all 24 existing candidate cases. Delivery still requires source/race, SQLite/MySQL/PostgreSQL storage, frontend and preserved-candidate gates. Delivery remains checkpointed at-least-once: use stable business keys/source versions, stop the whole pipeline for selected-table resync, and review extra target rows separately. Connector maturity is unchanged.
+
 ## [0.2.12-beta.22] - 2026-11-29
 
 ### Highlights

@@ -37,6 +37,15 @@ INSERT-only outputs such as the current `window` aggregate, which has no single 
   Production async inserts must keep `async_insert_wait: true` so sink acknowledgement means ClickHouse
   completed the insert; this is still at-least-once, not a source/checkpoint/sink transaction.
 
+## Routed source nullability
+
+Explicit mysql_snapshot_cdc multi-table descriptions are consumed by qualified source database.table,
+so a nullable column in orders is not confused with a same-named column in users. Each routed target
+uses the declared source nullability for auto-create/add-columns; a non-NULL first row cannot make
+a nullable source column String. Unknown source namespaces never borrow another table's schema.
+This keeps the original non-Nullable NULL write rejection and DLQ contract.
+See [IT-11 T11.1 evidence](../iterations/IT-11-multi-table-usability/evidence/t11.1.md).
+
 ## Record Shape
 
 ### Source-order mapping
@@ -59,6 +68,21 @@ Delivery remains checkpointed at-least-once. A crash after ClickHouse acknowledg
 checkpoint persistence can replay the batch; source-owned versions and tombstones make the replay
 converge for one business key/order domain. Failed writes follow retry/DLQ, and a delayed DLQ replay
 keeps its original source position.
+
+The linear runner freezes the receipt immediately after each successful `Write`,
+including each successful isolated record. A later rejected record cannot invalidate
+those captured receipts. Checkpoints spanning several writes retain every receipt in
+`sink_commit.writes`, with record counts and payload digests checked against the full
+acknowledged range; the last native receipt remains at the legacy `sink_commit.native`
+path. Failed or unknown writes never create a receipt. A receipt collection failure
+fails the run with `sink_commit_metadata_failed` and requires restart from the last
+durable checkpoint. Pending ranges retain their receipts across throttling and a
+recoverable DLQ outage. Overflow still requires source replay after restart.
+
+An explicit source NULL for a known non-Nullable target is a non-retryable `schema`
+error on native and HTTP paths. Use a Nullable target or an explicit transform, then
+restart the task before replay so its target schema cache reflects the repair. NULL
+and an empty string remain distinct; this does not introduce automatic schema changes.
 
 Metadata-PK replay must also carry a complete declared Key. New DLQ rows freeze the raw payload,
 primary-key declaration, format contract, before-image state, and target coordinates. Replay rebuilds

@@ -1,0 +1,2 @@
+# Preserve command output exactly, including trailing console whitespace.
+*.log -whitespace

@@ -1,0 +1,29 @@
+{
+  "name": "tagged",
+  "source_commit": "829658153d792b4cfc0eb031d231fe0535d1dc3c",
+  "image_id": "sha256:180163182fb8a6b6229ff58226b4bccfb35b558450f855906418e1493271f9fb",
+  "execution_image_id": "sha256:a237454441ee49f62b9f4c0c3861369956d6dc59ace9eb05969db9cfdcc527ee",
+  "execution_config_id": "sha256:180163182fb8a6b6229ff58226b4bccfb35b558450f855906418e1493271f9fb",
+  "binary_sha256": "36d022192e4949c04d00813d0dade65802b553197efbc8bef12354bb6290b3b7",
+  "started_at": "2026-12-01T15:39:10Z",
+  "finished_at": "2026-12-01T15:42:08Z",
+  "result": "passed",
+  "exit_code": 0,
+  "error": "",
+  "log_sha256": "7cb6d402e7433f8aeed69e1844a7669c57cd1275cd65b8b2abfb05abc0df4dfb",
+  "artifact_sha256": {
+    "paths/ch_dedup_crash_window.json": "76c9e4f2030ad178b8e8ec7cf9b271c24da213ef588eb3691b6b483acf7aa03e",
+    "paths/ch_dedup_crash_window_multitable.json": "24329bc36aee9476b978cc185a565b63079d9fe32197adcdf5e8a5e0194a9b45",
+    "paths/kafka_envelope_roundtrip.json": "3cc3bb6bd0b95ef9717003b275fa96296cb538047b39a07ba5879d07d2050fc0",
+    "paths/mysql_cdc__mysql_upsert.json": "5f58ddc60243efa37a30951512ddd28f1cf8891e65239a4bb2ac44daf94a6bbc",
+    "paths/mysql_snap_cdc__ch_rmt.json": "545c63136d61177babdc0424742cda086b8d2c64fbf0860a9c1867588c4f3364",
+    "paths/mysql_snap_cdc__ch_rmt_composite_pk.json": "871fa650e2006f3ac25638160176b1e4673681f742942bb3b5c2183a4406dd7a",
+    "paths/schema_contract_enforcement.json": "176b10e13a65b713090c3baf587243b9e7dac4da294b6ee9a1bbc7ccbde2a69a"
+  },
+  "container_runtime": "Docker version 29.4.2, build 055a478",
+  "dependency_images": {
+    "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d",
+    "docker.io/clickhouse/clickhouse-server:24.3": "sha256:85b97f63dcfff47790d26bb5d5801637aaddb2b93e5e9aee27a686c2fb2b9916"
+  }
+}

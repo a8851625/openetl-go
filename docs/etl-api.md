@@ -283,6 +283,17 @@ isolation, and no automatic retry of a half-finished pass (re-run it — the pas
 source and target tables; `GET` on the same path returns the supported matrix
 and limits.
 
+The GET response also binds `pipeline_id` to the requested task. When the spec
+declares explicit tables, it returns `table_scope: "explicit_tables"` and
+`tables: [{source_table, target_table?}]` for the existing UI selector. Wildcard
+or unavailable table contracts return `table_scope: "unknown"`. MySQL snapshot+CDC
+to ClickHouse targets use the same processor-then-template resolution as multi-table preflight;
+ambiguous routes remain unverified. Checkbox selection with no tables disables
+the UI action; the existing API `tables: []` still means the server's default scope.
+When a runner exists, `pipeline_status` reports its observed runtime status so
+the resync UI can avoid relying on a stale list row. POST resync still enforces
+the quiescent-state and checkpoint-generation gate independently.
+
 ```sh
 curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \
   -H 'Content-Type: application/json' \
@@ -453,6 +464,17 @@ When preflight has enough context, the response also includes
 `sink.config.prefix=orders/`, `sink.config.key_column=id`,
 `sink.config.auto_create_topic=true`, `batch_size=500`, or `dlq.enable=true`.
 The Web wizard can apply these patches to the draft spec before creation.
+
+For explicit multi-table `mysql_snapshot_cdc -> clickhouse` direct sync,
+`preflight.tables` contains `source_table`, `target_table`, `primary_keys`,
+`sink_keys`, `snapshot` (runtime cursor kind/key), `version_mode`,
+`version_column`, `delete_column`, `status`, `schema_status`, per-table
+`issues`/`field_issues` and `ddl_preview`. Status is `passed`, `warning`,
+`blocked` or `unknown`; schema status is `compatible`, `auto_create`,
+`incompatible` or `unknown`. DDL is previewed, never executed. Generic target
+outages remain non-blocking warnings but their table checks stay `unknown`.
+Advanced transform/routing scopes remain unverified; global source/connector
+checks still apply even when a particular table's schema is compatible.
 
 ## Connection Test
 

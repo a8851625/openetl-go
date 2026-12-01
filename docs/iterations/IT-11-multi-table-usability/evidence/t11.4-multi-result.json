@@ -1,0 +1,1249 @@
+{
+  "format": "openetl-multi-table-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http multi-table",
+  "project": "openetl-first-sync-39fa252bb911",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "existing_single_table_demo_baseline",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_token_login_and_existing_wizard",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_orders",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_order_items",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_multi_selection_does_not_require_raw_key_map",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "saved_sink_connection_and_empty_transforms",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_real_tables_and_distinct_primary_keys",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "one_normal_spec_per_table_target_metadata_keys",
+      "passed": true,
+      "sink_config": {
+        "pk_columns_from_metadata": true,
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "auto_create": true,
+        "schema_drift": "ignore",
+        "ddl_policy": "apply",
+        "optimize_interval_sec": 0,
+        "use_final": false,
+        "compression": "LZ4",
+        "async_insert": false,
+        "async_insert_wait": true,
+        "table_template": "{table}_synced"
+      },
+      "result": "passed"
+    },
+    {
+      "name": "multi_table_draft_survives_reload",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_can_remove_and_restore_one_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_edit_keeps_each_primary_key",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_multitable_runtime_preflight",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "three_concrete_preflight_targets_keys_snapshot_and_ddl",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "create_and_start_without_json_yaml",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "e43670361f6423247009bf12c64f528c53c292727d0f7260c0c7032de5773da2",
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "0d7aff4679a1cfc247340e78804d6f499cf72755231bd611fc75ada7d44c3191",
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "deac6325fc6c735155e567633ab1f9ab29ae8eb033ef93ed813ce226c971c267",
+      "result": "passed"
+    },
+    {
+      "name": "unselected_table_not_created_or_synced",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "created_pipeline_id_route",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "apply_existing_advanced_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "editing_selection_preserves_explicit_target_and_keys",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_fields_and_explicit_routing_survive_selection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_target_collision_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-collision",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "collision_is_per_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "missing_primary_key_blocks_history_skip",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "snapshot-coverage",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "snapshot-table-key",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-business-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "snapshot-coverage",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "snapshot-table-key",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-business-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "missing_key_does_not_hide_valid_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_source_select_permission_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "source-table-exists",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "source-table-read",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "source-table-exists",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "source-table-exists",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "source-table-exists",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "source-table-read",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "source-table-exists",
+          "level": "warning"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "source_permission_failure_identifies_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_old_target_version_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "old_target_failure_identifies_only_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_wrong_target_sorting_key_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "actual_target_insert_permission_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "enabled_role_grant_restores_write_permission",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "role_union_checks_each_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_target_create_permission_blocks",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "table-target-key-permissions",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "unreachable_target_preserves_warning_contract",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "unreachable_tables_remain_unknown",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restore_real_multi_table_spec_for_preflight_ui",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_per_table_preflight_ui",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "preflight_does_not_create_pipeline",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "preflight_does_not_execute_ddl",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "real_selected_table_context_before_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_tables_current_content_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "each_table_has_common_digest_and_current_final_read",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_table_results_are_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_selection_disables_run_and_clears_previous_report",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "real_same_count_different_content_fixture",
+      "passed": true,
+      "source_rows": 20,
+      "target_rows": 20,
+      "source_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "target_sha256": "34fa25ee183b9a9a44295b0503aaa5c6d0a2a4e7684d8800a625ce4581be41e4",
+      "result": "passed"
+    },
+    {
+      "name": "only_users_content_mismatch_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "single_table_content_difference_is_not_count_mismatch",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "single_selected_table_mismatch_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_count_only_check",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "count_only_does_not_verify_content_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "count_only_scope_remains_unverified",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "count_only_ui_has_no_verified_content",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "controlled_content_difference_restored",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "choose_unsupported_orders_and_supported_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_supported_and_unsupported_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unsupported_type_does_not_certify_other_table_or_whole_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_report_ui_remains_unverified",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unreachable_target_clears_old_match_in_ui",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restore_all_table_selection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restored_three_table_content_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "all_current_content_restored",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "verification_final_independent_rows_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "result": "passed"
+    },
+    {
+      "name": "verification_final_independent_rows_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "result": "passed"
+    },
+    {
+      "name": "verification_final_independent_rows_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "refresh_preserves_id_and_requires_current_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "back_preserves_same_pipeline_object",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "forward_preserves_same_pipeline_object",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unknown_id_does_not_pick_another_pipeline",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "direct_link_resolves_same_id_and_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "waiting_fixture_resnapshot_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "result": "passed"
+    },
+    {
+      "name": "waiting_fixture_resnapshot_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "result": "passed"
+    },
+    {
+      "name": "waiting_fixture_resnapshot_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "waiting_fixture_cdc_probe_restored",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "waiting_fixture_has_committed_cdc_boundary",
+      "passed": true,
+      "committed": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 12116
+      },
+      "server": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 12461
+      },
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_has_real_zero_write_counter",
+      "passed": true,
+      "observed_status": "running",
+      "records_written": 0,
+      "result": "passed"
+    },
+    {
+      "name": "waiting_for_this_run_never_claims_existing_content_verified",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_current_content_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_verifies_existing_content_with_zero_new_writes",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_independent_rows_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_independent_rows_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "result": "passed"
+    },
+    {
+      "name": "quiet_resumed_run_independent_rows_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "one_table_fault_keeps_users_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "other_table_continues_during_users_fault_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 101,
+      "rows_sha256": "df65927d239bd1f1c38c618deeb86ff490727d851067c94d78b90242e7c6214a",
+      "result": "passed"
+    },
+    {
+      "name": "other_table_continues_during_users_fault_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 51,
+      "rows_sha256": "1d9602d4b91802c6dd3d4b4579c3fc94860aa37ec61d325428d98b4ea75fb4f5",
+      "result": "passed"
+    },
+    {
+      "name": "mixed_dlq_has_exact_table_and_key_identity",
+      "passed": true,
+      "identities": [
+        [
+          "users",
+          202
+        ],
+        [
+          "order_items",
+          202
+        ],
+        [
+          "orders",
+          202
+        ],
+        [
+          "users",
+          201
+        ]
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "mixed_identity_real_dry_run",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_dry_run_writes_no_data_and_deletes_no_dlq",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_partial_replay-confirm",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_partial_replay_has_real_completed_prefix_and_remaining",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_partial_outcome_reports_real_backlog",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_final_replay-confirm",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_replay_drains_real_remaining_record",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "mixed_replay_returns_each_record_to_its_target_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 102,
+      "rows_sha256": "08ab33481798381a1624aeb88cb51977d87d7c194b71bfe53fd6f724ba1583a3",
+      "result": "passed"
+    },
+    {
+      "name": "mixed_replay_returns_each_record_to_its_target_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 52,
+      "rows_sha256": "827c0d9a27a983154f6f07df8ab75b6df5eff3b21ff39b935e47258f6a9c7fc6",
+      "result": "passed"
+    },
+    {
+      "name": "mixed_replay_returns_each_record_to_its_target_users",
+      "passed": true,
+      "table": "users",
+      "rows": 22,
+      "rows_sha256": "f467df02d876106b22140f789be41c235a8759e0fe5ccf685f36b1df1165b6cd",
+      "result": "passed"
+    },
+    {
+      "name": "resync_running_task_is_disabled_and_shared_impact_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "backend_resync_requires_quiescent_whole_pipeline",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "confirm_only_users_resync_with_other_table_pause",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "resync_preserves_other_table_data_and_shared_anchor",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selected_resync_recovers_table_and_paused_changes_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 102,
+      "rows_sha256": "fba50d5488b5b76797d6bc3ecc0ea1194a2fa7797796f3c0e785eb2b42bc1339",
+      "result": "passed"
+    },
+    {
+      "name": "selected_resync_recovers_table_and_paused_changes_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 53,
+      "rows_sha256": "3e03c80c2ea180ac636ad38fda31d480eef949d54dff2e58d34b0320750dc1a4",
+      "result": "passed"
+    },
+    {
+      "name": "selected_resync_recovers_table_and_paused_changes_users",
+      "passed": true,
+      "table": "users",
+      "rows": 22,
+      "rows_sha256": "f467df02d876106b22140f789be41c235a8759e0fe5ccf685f36b1df1165b6cd",
+      "result": "passed"
+    },
+    {
+      "name": "normal_cdc_before_crash_gate",
+      "passed": true,
+      "table": "users",
+      "rows": 23,
+      "rows_sha256": "d42b6206890ec51929a40dd6a01c467502f231bca0c6e9f429fbae3611cc0f52",
+      "result": "passed"
+    },
+    {
+      "name": "multi_normal_cdc_boundary_committed",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 14999
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 14999
+      },
+      "result": "passed"
+    },
+    {
+      "name": "sink_acked_before_checkpoint_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 103,
+      "rows_sha256": "fea813753c8c92a2d6ca6cd960f8b7e228de5f5cd562d12466e5175e1decc376",
+      "result": "passed"
+    },
+    {
+      "name": "sink_acked_before_checkpoint_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 54,
+      "rows_sha256": "1e9237f5aa93c2934cf3d7e3c30279f4352076beab957197ba6d666da45004db",
+      "result": "passed"
+    },
+    {
+      "name": "sink_acked_before_checkpoint_users",
+      "passed": true,
+      "table": "users",
+      "rows": 24,
+      "rows_sha256": "3fbdfda48f8b036bb2e1614b991939d597c65149564084cbb68f3d8267e9b91a",
+      "result": "passed"
+    },
+    {
+      "name": "multi_sink_ack_precedes_checkpoint_commit",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "multi_ack_checkpoint_crash_replay_no_loss_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 103,
+      "rows_sha256": "fea813753c8c92a2d6ca6cd960f8b7e228de5f5cd562d12466e5175e1decc376",
+      "result": "passed"
+    },
+    {
+      "name": "multi_ack_checkpoint_crash_replay_no_loss_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 54,
+      "rows_sha256": "1e9237f5aa93c2934cf3d7e3c30279f4352076beab957197ba6d666da45004db",
+      "result": "passed"
+    },
+    {
+      "name": "multi_ack_checkpoint_crash_replay_no_loss_users",
+      "passed": true,
+      "table": "users",
+      "rows": 24,
+      "rows_sha256": "3fbdfda48f8b036bb2e1614b991939d597c65149564084cbb68f3d8267e9b91a",
+      "result": "passed"
+    },
+    {
+      "name": "multi_crash_replayed_boundary_committed",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 15948
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 15948
+      },
+      "result": "passed"
+    },
+    {
+      "name": "multi_dlq_save_failure_cannot_advance_checkpoint",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "multi_undurable_failure_restart_no_loss_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 104,
+      "rows_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608",
+      "result": "passed"
+    },
+    {
+      "name": "multi_undurable_failure_restart_no_loss_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 55,
+      "rows_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40",
+      "result": "passed"
+    },
+    {
+      "name": "multi_undurable_failure_restart_no_loss_users",
+      "passed": true,
+      "table": "users",
+      "rows": 25,
+      "rows_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4",
+      "result": "passed"
+    },
+    {
+      "name": "multi_undurable_source_replay_boundary_committed",
+      "passed": true,
+      "expected": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16900
+      },
+      "actual": {
+        "phase": "cdc",
+        "file": "mysql-bin.000003",
+        "pos": 16900
+      },
+      "result": "passed"
+    },
+    {
+      "name": "multi_checkpoint_reset_replay_absorbed_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 104,
+      "rows_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608",
+      "result": "passed"
+    },
+    {
+      "name": "multi_checkpoint_reset_replay_absorbed_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 55,
+      "rows_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40",
+      "result": "passed"
+    },
+    {
+      "name": "multi_checkpoint_reset_replay_absorbed_users",
+      "passed": true,
+      "table": "users",
+      "rows": 25,
+      "rows_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4",
+      "result": "passed"
+    },
+    {
+      "name": "multi_final_current_data_after_all_recovery_same_id_and_exact_tables",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "multi_final_current_content_matches_after_recovery",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "all",
+  "image": "localhost/openetl-go:it11-t4-recovery-r2-20261130",
+  "started_at": "2026-11-29T18:19:19Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "9ec6a5cdbc6893c41addc0a81910163a5b359f806dedf5b6bf0ffdec0aa87dbe",
+  "image_config_digest": "sha256:9ec6a5cdbc6893c41addc0a81910163a5b359f806dedf5b6bf0ffdec0aa87dbe",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "fixture_admin_for_permission_negatives": true,
+  "executable_path": "/app/main",
+  "executable_sha256": "8dc21c5d12ea911c02fd4bc43a607d4944f43b73b37e3410c8a9216058609341",
+  "source_fixture_sha256": "bb250220c4b0693682decdd3a3608db52c5e12a6b761f4ff525f3f129b8bdeb8",
+  "pipeline_id": "a6c4a7b7-9814-49e5-a628-0c18695dc0b9",
+  "table_observations": {
+    "orders": {
+      "source_rows": 104,
+      "target_rows": 104,
+      "source_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608",
+      "target_sha256": "e229c22eff3479b80276a532f90ec4f27616c5bf5d95c32e3d6e08b082ceb608"
+    },
+    "order_items": {
+      "source_rows": 55,
+      "target_rows": 55,
+      "source_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40",
+      "target_sha256": "a0c4fd2dcc7d25a1ab91542f95adefff31f3f674279d5bf46db0b54cce59de40"
+    },
+    "users": {
+      "source_rows": 25,
+      "target_rows": 25,
+      "source_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4",
+      "target_sha256": "6659648ec1e7564e26cde94c159bcac47ebb216d79565b3c27535048fbc8f0d4"
+    }
+  },
+  "replay_results": {
+    "mixed_partial_replay": {
+      "status": 400,
+      "body": {
+        "error": "ack unknown: clickhouse http insert 500: Code: 469. DB::Exception: Constraint `it11_replay_fault` for table dzh3136_go.users_synced (5ba19954-b677-4276-8703-44bf23752ba9) is violated at row 1. Expression: (user_id != 202). Column values: user_id = 202. (VIOLATED_CONSTRAINT) (version 24.3.18.7 (official build))\n",
+        "replayed": 3
+      }
+    },
+    "mixed_final_replay": {
+      "status": 200,
+      "body": {
+        "replayed": 1
+      }
+    }
+  },
+  "result": "passed",
+  "finished_at": "2026-11-29T18:22:09Z",
+  "cleanup_passed": true
+}

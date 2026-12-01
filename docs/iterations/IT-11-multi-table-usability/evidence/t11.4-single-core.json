@@ -1,0 +1,107 @@
+{
+  "format": "openetl-first-sync-smoke/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-b7c6b47068ef",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true
+    },
+    {
+      "name": "token_authentication",
+      "passed": true
+    },
+    {
+      "name": "100_rows_preexist",
+      "passed": true
+    },
+    {
+      "name": "initial_full_snapshot_matches_all_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36"
+    },
+    {
+      "name": "insert_update_delete_matches_all_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "6602d7bf261c88a186447ac327dfe924df2e6eb42c4ba227418e7c679ba385d2",
+      "target_sha256": "6602d7bf261c88a186447ac327dfe924df2e6eb42c4ba227418e7c679ba385d2"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true
+    },
+    {
+      "name": "before_restart_encrypted_spec",
+      "passed": true,
+      "encrypted_values": 2
+    },
+    {
+      "name": "same_key_restart_preserves_data",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "6602d7bf261c88a186447ac327dfe924df2e6eb42c4ba227418e7c679ba385d2",
+      "target_sha256": "6602d7bf261c88a186447ac327dfe924df2e6eb42c4ba227418e7c679ba385d2"
+    },
+    {
+      "name": "cdc_continues_after_restart",
+      "passed": true,
+      "rows": 101,
+      "source_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04",
+      "target_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04"
+    },
+    {
+      "name": "before_wrong_key_encrypted_spec",
+      "passed": true,
+      "encrypted_values": 2
+    },
+    {
+      "name": "wrong_key_not_reported_ready",
+      "passed": true,
+      "http_status": 0,
+      "ciphertext_failure_observed": true
+    },
+    {
+      "name": "after_wrong_key_encrypted_spec",
+      "passed": true,
+      "encrypted_values": 2
+    },
+    {
+      "name": "wrong_key_preserves_encrypted_spec",
+      "passed": true
+    },
+    {
+      "name": "original_key_recovers_existing_state",
+      "passed": true,
+      "rows": 101,
+      "source_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04",
+      "target_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04"
+    },
+    {
+      "name": "incorrect_source_credentials_report_access_denied",
+      "passed": true
+    },
+    {
+      "name": "correct_credentials_recover_preserved_state",
+      "passed": true,
+      "rows": 101,
+      "source_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04",
+      "target_sha256": "59beb9362e76e8b50320b1940d4b47271599558cc28b530acc398fad1b085d04"
+    },
+    {
+      "name": "original_key_preserved",
+      "passed": true
+    }
+  ],
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "9ec6a5cdbc6893c41addc0a81910163a5b359f806dedf5b6bf0ffdec0aa87dbe",
+  "image_config_digest": "sha256:9ec6a5cdbc6893c41addc0a81910163a5b359f806dedf5b6bf0ffdec0aa87dbe",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "executable_path": "/app/main",
+  "executable_sha256": "8dc21c5d12ea911c02fd4bc43a607d4944f43b73b37e3410c8a9216058609341",
+  "result": "passed",
+  "cleanup_passed": true
+}

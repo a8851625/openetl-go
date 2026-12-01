@@ -34,7 +34,35 @@ P1 = {
     "p1-references": "hack/connection_reference_ui_e2e.py",
     "p1-recovery": "hack/recovery_ui_e2e.py",
     "first-sync": "hack/first_sync_ui_e2e.py",
+    "multi-table": "hack/multi_table_ui_e2e.py",
 }
+MULTI_TABLE_CHECKS = (
+    "three_real_tables_and_distinct_primary_keys", "one_normal_spec_per_table_target_metadata_keys",
+    "three_concrete_preflight_targets_keys_snapshot_and_ddl", "actual_target_collision_blocks",
+    "missing_primary_key_blocks_history_skip", "actual_source_select_permission_blocks",
+    "actual_old_target_version_blocks", "actual_wrong_target_sorting_key_blocks",
+    "actual_target_insert_permission_blocks", "enabled_role_grant_restores_write_permission",
+    "actual_target_create_permission_blocks", "unreachable_tables_remain_unknown",
+    "preflight_does_not_execute_ddl", "each_table_has_common_digest_and_current_final_read",
+    "empty_selection_disables_run_and_clears_previous_report", "single_table_content_difference_is_not_count_mismatch",
+    "count_only_scope_remains_unverified", "unsupported_type_does_not_certify_other_table_or_whole_task",
+    "unreachable_target_clears_old_match_in_ui", "refresh_preserves_id_and_requires_current_verification",
+    "direct_link_resolves_same_id_and_tables", "waiting_for_this_run_never_claims_existing_content_verified",
+    "one_table_fault_keeps_users_identity", "mixed_dlq_has_exact_table_and_key_identity",
+    "mixed_dry_run_writes_no_data_and_deletes_no_dlq", "mixed_partial_replay_has_real_completed_prefix_and_remaining",
+    "mixed_partial_outcome_reports_real_backlog", "mixed_replay_drains_real_remaining_record",
+    "resync_running_task_is_disabled_and_shared_impact_visible", "backend_resync_requires_quiescent_whole_pipeline",
+    "resync_preserves_other_table_data_and_shared_anchor", "multi_sink_ack_precedes_checkpoint_commit",
+    "multi_dlq_save_failure_cannot_advance_checkpoint", "multi_final_current_content_matches_after_recovery",
+    "rr1_queue_overflow_is_visible_failure", "rr1_overflow_keeps_original_durable_position",
+    "rr1_overflow_restart_recovers_1037_business_keys", "rr1_overflow_replayed_range_is_durable",
+    "rr1_overflow_restart_has_no_loss_or_pending_dlq",
+    *tuple(prefix + table for prefix in (
+        "initial_snapshot_", "insert_update_delete_", "mixed_replay_returns_each_record_to_its_target_",
+        "selected_resync_recovers_table_and_paused_changes_", "multi_ack_checkpoint_crash_replay_no_loss_",
+        "multi_undurable_failure_restart_no_loss_", "multi_checkpoint_reset_replay_absorbed_",
+    ) for table in ("orders", "order_items", "users")),
+)
 FIRST_SYNC_CHECKS = (
     "same_candidate_complete_first_run_smoke", "initial_demo_stops_before_user_task", "created_task_route_uses_server_id",
     "shared_method_current_read_and_full_scope", "actual_checkpoint_reset_replay_absorbed",
@@ -438,6 +466,19 @@ def verify_first_sync_probe(folder, data, *, execution_image_id=None):
         raise ValueError("partial or mismatched first-sync evidence cannot certify delivery")
 
 
+def verify_multi_table_probe(folder, data, *, execution_image_id=None):
+    probe = json.loads((Path(folder) / "probe/result.json").read_text())
+    checks = probe.get("checks", [])
+    names = {check.get("name") for check in checks}
+    if probe.get("format") != "openetl-multi-table-ui/v1" or probe.get("phase") != "all" \
+            or probe.get("result") != "passed" or probe.get("cleanup_passed") is not True \
+            or not set(MULTI_TABLE_CHECKS).issubset(names) or any(check.get("passed") is not True or check.get("result") != "passed" for check in checks) \
+            or digest(probe.get("image_id", "")) != digest(execution_image_id or probe.get("image_id", "")) \
+            or digest(probe.get("image_config_digest", "")) != digest(data["image"]["id"]) \
+            or probe.get("executable_sha256") != data["image"]["binary_sha256"]:
+        raise ValueError("multi-table evidence does not cover the complete preserved app")
+
+
 def test_env(base, data, execution_image=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("ETL_")}
     for key in ("MYSQL_DSN", "POSTGRES_DSN", "MYSQL_HOST", "PGHOST", "POSTGRES_HOST"):
@@ -486,7 +527,7 @@ def run_case(base, name):
         elif name in P1:
             args = [sys.executable, str(source / P1[name]), "--cli", cli(),
                     "--image", loaded["id"], "--out", str(folder / "probe")]
-            if name == "first-sync": args += ["--phase", "all"]
+            if name in {"first-sync", "multi-table"}: args += ["--phase", "all"]
         else:
             args = [sys.executable, str(source / "hack/candidate_readiness_e2e.py"),
                     "--cli", cli(), "--image", loaded["id"], "--out", str(folder / "probe"),
@@ -514,6 +555,7 @@ def run_case(base, name):
                     or digest(probe["image_id"]) != loaded["id"]:
                 raise ValueError("browser/readiness evidence did not certify this image")
         if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=loaded["id"])
+        if name == "multi-table": verify_multi_table_probe(folder, data, execution_image_id=loaded["id"])
         if config_of_image(loaded["id"])["id"] != data["image"]["id"]:
             raise ValueError("candidate image changed during certification")
         candidate(base)
@@ -562,6 +604,7 @@ def reports(base, names):
         if dt.datetime.now(dt.timezone.utc) - end > dt.timedelta(days=30):
             raise ValueError("mandatory candidate evidence expired; rerun the case on the same bytes")
         if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=value["execution_image_id"])
+        if name == "multi-table": verify_multi_table_probe(folder, data, execution_image_id=value["execution_image_id"])
         out.append(value)
     return out
 

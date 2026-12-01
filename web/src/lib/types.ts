@@ -1,5 +1,21 @@
 // 共享领域类型（从 main.tsx 抽出，业务契约保持不变）
 
+export type PreflightTableResult = {
+  source_table: string;
+  target_table?: string;
+  primary_keys?: string[];
+  sink_keys?: string[];
+  snapshot: { table: string; kind: string; key?: string[] };
+  version_mode: string;
+  version_column: string;
+  delete_column: string;
+  status: 'passed' | 'warning' | 'blocked' | 'unknown';
+  schema_status: 'compatible' | 'auto_create' | 'incompatible' | 'unknown';
+  issues?: { level?: string; check?: string; message: string; remediation?: string }[];
+  field_issues?: { field?: string; message: string }[];
+  ddl_preview?: { dialect: string; table: string; statements?: string[]; warnings?: string[] };
+};
+
 export type PipelineStats = {
   records_read: number;
   records_written: number;
@@ -339,6 +355,10 @@ export type ReconcileReport = {
 };
 
 export type ReconcileCapabilities = {
+  pipeline_id?: string;
+  pipeline_status?: string;
+  table_scope?: 'explicit_tables' | 'unknown';
+  tables?: { source_table: string; target_table?: string }[];
   supported?: boolean;
   source_types?: string[];
   sink_types?: string[];

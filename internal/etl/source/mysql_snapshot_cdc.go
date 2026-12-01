@@ -293,8 +293,8 @@ func NewMySQLSnapshotCDCSource(config map[string]any) (*MySQLSnapshotCDCSource, 
 func (s *MySQLSnapshotCDCSource) Name() string { return s.name }
 
 func (s *MySQLSnapshotCDCSource) Describe(ctx context.Context) (core.SchemaInfo, error) {
-	table, ok := singleDescribableMySQLTable(s.tables)
-	if !ok {
+	_, single := singleDescribableMySQLTable(s.tables)
+	if !single && !explicitMySQLTableSet(s.tables) {
 		return core.SchemaInfo{}, nil
 	}
 	db, err := openMySQLSchemaDB(ctx, s.user, s.password, s.host, s.port, s.database)
@@ -302,7 +302,7 @@ func (s *MySQLSnapshotCDCSource) Describe(ctx context.Context) (core.SchemaInfo,
 		return core.SchemaInfo{}, err
 	}
 	defer db.Close()
-	return describeMySQLTableSchema(ctx, db, s.database, table, nil)
+	return describeMySQLTableSetSchema(ctx, db, s.database, s.tables)
 }
 
 func (s *MySQLSnapshotCDCSource) listTables(ctx context.Context, db *sql.DB) ([]string, error) {

@@ -50,7 +50,7 @@ type ClickHouseSink struct {
 	conn        driver.Conn
 	schemas     map[string][]clickhouseColumn
 	// Immutable source metadata supplies nullability for typed auto-create.
-	sourceSchemaColumns atomic.Pointer[map[string]core.ColumnInfo]
+	sourceSchemaColumns atomic.Pointer[clickhouseSourceSchemas]
 	// engineCache stores the table engine per table name
 	engineCache     map[string]string
 	localTableCache map[string]string
@@ -319,23 +319,60 @@ func NewClickHouseSink(config map[string]any) (*ClickHouseSink, error) {
 
 func (s *ClickHouseSink) Name() string { return s.name }
 
+type clickhouseSourceSchemas struct {
+	columns map[string]core.ColumnInfo
+	tables  map[string]map[string]core.ColumnInfo
+}
+
+func clickhouseSourceColumns(columns []core.ColumnInfo) map[string]core.ColumnInfo {
+	result := make(map[string]core.ColumnInfo, len(columns))
+	for _, column := range columns {
+		if name := strings.TrimSpace(column.Name); name != "" {
+			result[strings.ToLower(name)] = column
+		}
+	}
+	return result
+}
+
 // SetSourceSchema implements core.SourceSchemaConsumer. A non-NULL first row
 // must not turn a nullable source column into a non-nullable target column.
 func (s *ClickHouseSink) SetSourceSchema(schema core.SchemaInfo) {
-	columns := make(map[string]core.ColumnInfo, len(schema.Columns))
-	for _, column := range schema.Columns {
-		if name := strings.TrimSpace(column.Name); name != "" {
-			columns[strings.ToLower(name)] = column
+	s.sourceSchemaColumns.Store(&clickhouseSourceSchemas{columns: clickhouseSourceColumns(schema.Columns)})
+}
+
+func (s *ClickHouseSink) SetSourceTableSchemas(schemas map[string][]core.ColumnInfo) {
+	result := &clickhouseSourceSchemas{tables: make(map[string]map[string]core.ColumnInfo, len(schemas))}
+	for table, columns := range schemas {
+		result.tables[table] = clickhouseSourceColumns(columns)
+	}
+	s.sourceSchemaColumns.Store(result)
+}
+
+func (s *ClickHouseSink) resolveRecordColumnDDL(rec core.Record, name string, value any, declared string) string {
+	var sourceColumn core.ColumnInfo
+	if schemas := s.sourceSchemaColumns.Load(); schemas != nil {
+		key := rec.Metadata.Table
+		if !strings.Contains(key, ".") && rec.Metadata.Database != "" {
+			key = rec.Metadata.Database + "." + key
+		}
+		if columns, exists := schemas.tables[key]; exists {
+			sourceColumn = columns[strings.ToLower(name)]
+		} else {
+			sourceColumn = schemas.columns[strings.ToLower(name)]
 		}
 	}
-	s.sourceSchemaColumns.Store(&columns)
+	return resolveClickHouseSourceColumnDDL(name, value, declared, sourceColumn)
 }
 
 func (s *ClickHouseSink) resolveColumnDDL(name string, value any, declared string) string {
 	var sourceColumn core.ColumnInfo
-	if columns := s.sourceSchemaColumns.Load(); columns != nil {
-		sourceColumn = (*columns)[strings.ToLower(name)]
+	if schema := s.sourceSchemaColumns.Load(); schema != nil {
+		sourceColumn = schema.columns[strings.ToLower(name)]
 	}
+	return resolveClickHouseSourceColumnDDL(name, value, declared, sourceColumn)
+}
+
+func resolveClickHouseSourceColumnDDL(name string, value any, declared string, sourceColumn core.ColumnInfo) string {
 	if strings.TrimSpace(declared) == "" {
 		declared = sourceColumn.DataType
 	}
@@ -473,6 +510,64 @@ func (s *ClickHouseSink) ValidateTargetContract(ctx context.Context) error {
 		return fmt.Errorf("clickhouse version_mode=append requires a non-replacing MergeTree target, but %s.%s uses %s", s.database, s.table, engine)
 	}
 	return nil
+}
+
+// ValidatePreflightTable checks the concrete direct-sync target without writing
+// data or creating tables. The caller has already checked its schema/engine.
+// A successful ping alone cannot establish replacement keys or write grants.
+func (s *ClickHouseSink) ValidatePreflightTable(ctx context.Context, keys []string) (bool, error) {
+	var sortingKey string
+	err := s.queryRowContext(ctx, `SELECT sorting_key FROM system.tables WHERE database = ? AND name = ?`, s.database, s.table).Scan(&sortingKey)
+	exists := err != sql.ErrNoRows
+	if err != nil && err != sql.ErrNoRows {
+		return false, fmt.Errorf("read target sorting key: %w", err)
+	}
+	if exists && s.effectiveVersionMode() == clickHouseVersionModeSourceOrder {
+		if !clickHouseSortingKeyMatches(sortingKey, keys) {
+			return true, fmt.Errorf("clickhouse %s.%s ORDER BY %q does not match the complete business key %v", s.database, s.table, sortingKey, keys)
+		}
+	}
+	if !exists && !s.autoCreate {
+		return false, fmt.Errorf("target table does not exist and auto_create is disabled")
+	}
+	grants := []string{"INSERT"}
+	if !exists {
+		grants = append(grants, "CREATE TABLE")
+	}
+	entities, err := s.preflightGrants(ctx)
+	if err != nil {
+		return exists, err
+	}
+	for _, grant := range grants {
+		allowed, known := clickHousePreflightGrantAllowed(entities, grant, s.database, s.table)
+		if !known {
+			return exists, clickHousePreflightUnknownError{fmt.Sprintf("cannot verify %s privilege for %s.%s from this advanced grant shape", grant, s.database, s.table)}
+		}
+		if !allowed {
+			return exists, fmt.Errorf("missing %s privilege for clickhouse %s.%s", grant, s.database, s.table)
+		}
+	}
+	return exists, nil
+}
+
+func clickHouseSortingKeyMatches(sortingKey string, keys []string) bool {
+	sortingKey = strings.TrimSpace(sortingKey)
+	if strings.HasPrefix(sortingKey, "tuple(") && strings.HasSuffix(sortingKey, ")") {
+		sortingKey = sortingKey[6 : len(sortingKey)-1]
+	} else if strings.HasPrefix(sortingKey, "(") && strings.HasSuffix(sortingKey, ")") {
+		sortingKey = sortingKey[1 : len(sortingKey)-1]
+	}
+	parts := strings.Split(sortingKey, ",")
+	if len(keys) == 0 || len(parts) != len(keys) {
+		return false
+	}
+	for i, part := range parts {
+		// Expressions and extra sorting dimensions are deliberately unproven.
+		if normalizeClickHouseEngineIdentifier(part) != keys[i] {
+			return false
+		}
+	}
+	return true
 }
 
 func (s *ClickHouseSink) Open(ctx context.Context) error {
@@ -626,6 +721,7 @@ func (s *ClickHouseSink) Write(ctx context.Context, records []core.Record) (err 
 	defer func() {
 		if err != nil {
 			s.recordError()
+			s.invalidateDedupBatch()
 		}
 	}() // P5-12: count write failures
 	// Separate DDL records — they are applied directly, not batched.
@@ -715,13 +811,6 @@ func (s *ClickHouseSink) Write(ctx context.Context, records []core.Record) (err 
 
 	// CH-C1: stamp this logical batch before any table sub-batch goes out.
 	s.beginDedupBatch(records)
-	defer func() {
-		if err != nil {
-			// Any failure path invalidates the pending boundary; only a fully
-			// acknowledged Write may surface commit metadata.
-			s.invalidateDedupBatch()
-		}
-	}()
 
 	for tableName, tb := range batches {
 		start := time.Now()
@@ -1203,6 +1292,11 @@ func (s *ClickHouseSink) writeInsertSelected(ctx context.Context, tableName stri
 	if err != nil {
 		return classifyClickHouseWriteError(fmt.Errorf("prepare batch: %w", err))
 	}
+	defer func() {
+		if !batch.IsSent() {
+			_ = batch.Abort()
+		}
+	}()
 
 	for _, rec := range records {
 		values := make([]any, 0, len(writableCols))
@@ -1343,7 +1437,7 @@ func (s *ClickHouseSink) clickHouseColumnValue(rec core.Record, col clickhouseCo
 		}
 	}
 	if value == nil && !clickHouseNullableType(col.Type) {
-		return nil, fmt.Errorf("clickhouse column %q (%s) cannot preserve source NULL; use a Nullable target column or explicitly transform the value", col.Name, col.Type)
+		return nil, core.ClassifiedError{Class: core.ErrorClassSchema, Err: fmt.Errorf("clickhouse column %q (%s) cannot preserve source NULL; use a Nullable target column or explicitly transform the value", col.Name, col.Type)}
 	}
 	if httpValue {
 		return convertClickHouseHTTPValue(value, col.Type), nil
@@ -1406,7 +1500,7 @@ func (s *ClickHouseSink) ensureColumns(ctx context.Context, tableName string, re
 					typeMismatches[name] = desiredType
 				}
 			} else {
-				missing[name] = s.resolveColumnDDL(name, value, declared)
+				missing[name] = s.resolveRecordColumnDDL(rec, name, value, declared)
 			}
 		}
 	}
@@ -1490,7 +1584,7 @@ func (s *ClickHouseSink) createTable(ctx context.Context, tableName string, reco
 				continue
 			}
 			if _, ok := types[name]; !ok {
-				types[name] = s.resolveColumnDDL(name, value, declared[name])
+				types[name] = s.resolveRecordColumnDDL(rec, name, value, declared[name])
 			}
 		}
 	}

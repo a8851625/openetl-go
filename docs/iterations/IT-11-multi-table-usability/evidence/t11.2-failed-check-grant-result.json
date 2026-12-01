@@ -1,0 +1,111 @@
+{
+  "format": "openetl-multi-table-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http multi-table",
+  "project": "openetl-first-sync-af643a1db795",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "existing_single_table_demo_baseline",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_token_login_and_existing_wizard",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_orders",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_order_items",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_multi_selection_does_not_require_raw_key_map",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "saved_sink_connection_and_empty_transforms",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_real_tables_and_distinct_primary_keys",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "one_normal_spec_per_table_target_metadata_keys",
+      "passed": true,
+      "sink_config": {
+        "pk_columns_from_metadata": true,
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "auto_create": true,
+        "schema_drift": "ignore",
+        "ddl_policy": "apply",
+        "optimize_interval_sec": 0,
+        "use_final": false,
+        "compression": "LZ4",
+        "async_insert": false,
+        "async_insert_wait": true,
+        "table_template": "{table}_synced"
+      },
+      "result": "passed"
+    },
+    {
+      "name": "multi_table_draft_survives_reload",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_can_remove_and_restore_one_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_edit_keeps_each_primary_key",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "preflight",
+  "image": "localhost/openetl-go:it11-t2-preflight-r1-20261130",
+  "started_at": "2026-11-29T16:13:15Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "5a94569cfd965cb7f54a34e1cd3737ba9c2fe8caac8087695056e0938441f26c",
+  "image_config_digest": "sha256:5a94569cfd965cb7f54a34e1cd3737ba9c2fe8caac8087695056e0938441f26c",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "executable_path": "/app/main",
+  "executable_sha256": "2b0f42d2fa6fd03bdc4f098c64987636115f1a5f1bd3250bef57355f0c85c031",
+  "source_fixture_sha256": "bb250220c4b0693682decdd3a3608db52c5e12a6b761f4ff525f3f129b8bdeb8",
+  "result": "failed",
+  "error": "POST specs/validate: 400 {'code': 'pipeline_validation_failed', 'error': 'preflight failed', 'errors': [\"it11_source.order_items: cannot verify INSERT privilege for dzh3136_go.order_items_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`order_items_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", \"it11_source.orders: cannot verify INSERT privilege for dzh3136_go.orders_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`orders_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", \"it11_source.users: cannot verify INSERT privilege for dzh3136_go.users_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`users_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", 'snapshot plan: 3 table(s) snapshotted (3 numeric / 0 ordered / 0 composite cursor), 0 skipped for no usable key: ']}",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/multi_table_ui_e2e.py\", line 236, in main\n    probe.run()\n    ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/multi_table_ui_e2e.py\", line 220, in run\n    self.selection()\n    ~~~~~~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/multi_table_ui_e2e.py\", line 106, in selection\n    preflight = self.validate('actual_multitable_runtime_preflight', self.wizard_spec(), True)\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 124, in validate\n    _, result = self.http(\"POST\", \"specs/validate\", {\"spec\": spec}, expected=200 if valid else 400)\n                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 84, in http\n    raise RuntimeError(self.safe(f\"{method} {path}: {code} {summary}\"))\nRuntimeError: POST specs/validate: 400 {'code': 'pipeline_validation_failed', 'error': 'preflight failed', 'errors': [\"it11_source.order_items: cannot verify INSERT privilege for dzh3136_go.order_items_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`order_items_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", \"it11_source.orders: cannot verify INSERT privilege for dzh3136_go.orders_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`orders_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", \"it11_source.users: cannot verify INSERT privilege for dzh3136_go.users_synced: clickhouse [execute]:: 400 code: Code: 62. DB::Exception: Syntax error: failed at position 7 ('GRANT'): GRANT INSERT ON `dzh3136_go`.`users_synced`. Expected one of: ALL TABLES, TABLE. (SYNTAX_ERROR) (version 24.3.18.7 (official build))\\n\", 'snapshot plan: 3 table(s) snapshotted (3 numeric / 0 ordered / 0 composite cursor), 0 skipped for no usable key: ']}\n",
+  "finished_at": "2026-11-29T16:13:46Z",
+  "cleanup_passed": true
+}

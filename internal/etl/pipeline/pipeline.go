@@ -147,14 +147,20 @@ type Runner struct {
 	lastCheckpointSave time.Time
 	// uncheckpointedBatches counts batches written since last checkpoint save.
 	uncheckpointedBatches int64
+	// A fresh durability stage must still finish within the active shutdown
+	// drain budget, rather than extending Stop/Pause by another full timeout.
+	shutdownCommitDeadline time.Time
 	// pendingCheckpoint* retains the latest sink-acknowledged source boundary
 	// when checkpoint saves are throttled. A timer or shutdown flush persists
 	// it even if no later record arrives.
 	pendingCheckpointProcessed []core.Record
 	pendingCheckpointCommitted []core.Record
+	pendingSinkReceipts        []checkpoint.SinkWriteReceipt
+	pendingSinkReceiptError    error
 	// checkpointBlocked prevents a later successful batch from advancing past
 	// a record that could reach neither the sink nor durable DLQ storage. It is
-	// cleared automatically once every queued DLQ entry is durable again, and
+	// cleared automatically once every queued DLQ entry is durable again and
+	// no record overflowed the queue, and
 	// reset on the next Start, when the source reopens from the last durable
 	// checkpoint and replays the unsafe range.
 	checkpointBlocked     bool
@@ -169,8 +175,11 @@ type Runner struct {
 	// replays on restart unless flushPendingDLQ persists the entries first.
 	// Bounded by maxPendingDLQ so a permanently unavailable DLQ backend cannot
 	// grow runner memory without limit.
-	pendingDLQ           []DLQEntry
-	pendingDLQDropped    int64
+	pendingDLQ         []DLQEntry
+	pendingDLQDropped  int64
+	pendingDLQReported int64
+	// Overflow is a replay gap, not just a warning suppression flag. It stays
+	// set until Start reopens the source from the unchanged durable checkpoint.
 	pendingDLQOverflowed bool
 
 	// circuitBreaker pauses the source when sink failures exceed threshold.
@@ -603,13 +612,17 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.stats = Stats{StartedAt: &now}
 	r.lastCheckpointSave = time.Time{}
 	r.uncheckpointedBatches = 0
+	r.shutdownCommitDeadline = time.Time{}
 	r.pendingCheckpointProcessed = nil
 	r.pendingCheckpointCommitted = nil
+	r.pendingSinkReceipts = nil
+	r.pendingSinkReceiptError = nil
 	r.checkpointBlocked = false
 	r.checkpointBlockReason = ""
 	r.dlqBlockReason = ""
 	r.pendingDLQ = nil
 	r.pendingDLQDropped = 0
+	r.pendingDLQReported = 0
 	r.pendingDLQOverflowed = false
 	r.done = make(chan struct{})
 	r.runActive = true
@@ -692,6 +705,12 @@ func (r *Runner) Start(ctx context.Context) error {
 				r.logInfo(fmt.Sprintf("Schema validated: %d columns", len(schema.Columns)))
 			}
 		}
+		if len(schema.TableSchemas) > 0 {
+			if consumer, ok := sourceTableSchemaConsumerForSink(r.sink); ok {
+				consumer.SetSourceTableSchemas(schema.TableSchemas)
+				r.logInfo(fmt.Sprintf("Source table schemas applied to sink for typed auto_create: %d tables", len(schema.TableSchemas)))
+			}
+		}
 	}
 
 	var cp *core.Checkpoint
@@ -772,6 +791,17 @@ func sourceSchemaConsumerForSink(sink core.Sink) (core.SourceSchemaConsumer, boo
 	return nil, false
 }
 
+func sourceTableSchemaConsumerForSink(sink core.Sink) (core.SourceTableSchemaConsumer, bool) {
+	if consumer, ok := sink.(core.SourceTableSchemaConsumer); ok {
+		return consumer, true
+	}
+	if hook, ok := sink.(*SinkWriteHook); ok {
+		consumer, ok := hook.Sink.(core.SourceTableSchemaConsumer)
+		return consumer, ok
+	}
+	return nil, false
+}
+
 func schemaValidatorForSink(sink core.Sink) (core.SchemaValidator, bool) {
 	if validator, ok := sink.(core.SchemaValidator); ok {
 		return validator, true
@@ -802,6 +832,7 @@ func (r *Runner) Stop() error {
 	}
 	r.freezeDurationLocked()
 	r.status = StatusStopped
+	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
 	cancel := r.cancel
 	r.mu.Unlock()
 
@@ -815,8 +846,10 @@ func (r *Runner) Stop() error {
 	// Wait for any in-flight batch commit to finish before returning so
 	// that sink writes / DLQ routing / checkpoint saves already underway
 	// are not observed as "context canceled" failures. writeBatch derives
-	// its own background commit ctx, so this wait is bounded by that
-	// ctx's timeout (30s worst case). The tracker supports concurrent
+	// bounded durability contexts; newly entered stages also honor the shared
+	// shutdown deadline. This wait is bounded by the tracker, and runActive
+	// prevents resources from being reopened until the loops are quiescent.
+	// The tracker supports concurrent
 	// Stop() callers (Stop is documented idempotent), unlike
 	// sync.WaitGroup which forbids concurrent Wait.
 	r.inflightBatch.wait(35 * time.Second)
@@ -840,6 +873,7 @@ func (r *Runner) Pause() error {
 	}
 	r.freezeDurationLocked()
 	r.status = StatusPaused
+	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
 	if r.cancel != nil {
 		r.cancel()
 	}
@@ -1203,6 +1237,23 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 	}
 }
 
+// durableCommitContext preserves durability after caller cancellation while
+// honoring explicit caller and shutdown deadlines. Each stage gets a fresh
+// budget: an exhausted sink/isolation budget cannot poison checkpoint storage.
+func (r *Runner) durableCommitContext(caller context.Context) (context.Context, context.CancelFunc) {
+	deadline := time.Now().Add(batchCommitTimeout)
+	if d, ok := caller.Deadline(); ok && d.Before(deadline) {
+		deadline = d
+	}
+	r.mu.RLock()
+	shutdownDeadline := r.shutdownCommitDeadline
+	r.mu.RUnlock()
+	if !shutdownDeadline.IsZero() && shutdownDeadline.Before(deadline) {
+		deadline = shutdownDeadline
+	}
+	return context.WithDeadline(context.Background(), deadline)
+}
+
 func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	r.inflightBatch.add()
 	defer r.inflightBatch.done()
@@ -1227,21 +1278,13 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	// bounded timeout. If the caller supplied an explicit deadline (e.g.
 	// the 10s shutdown flush path), honor the shorter of the two so that
 	// forced shutdowns still time out.
-	commitCtx, commitCancel := context.WithTimeout(context.Background(), batchCommitTimeout)
+	commitCtx, commitCancel := r.durableCommitContext(ctx)
 	defer commitCancel()
-	if dl, ok := ctx.Deadline(); ok {
-		if dlSub, subErr := context.WithDeadline(commitCtx, dl); subErr == nil {
-			commitCtx, commitCancel = context.WithTimeout(dlSub, time.Until(dl))
-			defer commitCancel()
-		}
-	}
 
-	// Use commitCtx for everything that must reach a durable store: the
-	// transform chain (state checkpoints), the sink write, single-row
-	// isolation, DLQ writes, and the checkpoint save. The original ctx
-	// remains the source-of-truth for "should we still be running", but
-	// by the time we reach writeBatch the batch was already read from the
-	// source — its commit is the at-least-once guarantee.
+	// commitCtx bounds transforms and the initial sink write. DLQ routing has
+	// its own durability budget; isolation and checkpoint persistence each use
+	// a fresh budget. In particular a recovered sink must not hand an expired
+	// initial write context to checkpoint storage.
 	//
 	// runCtx keeps the original "should we still be running" context so that
 	// later stages (single-row isolation) can derive a FRESH deadline after
@@ -1307,7 +1350,9 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		transformed = out
 		batchTransformZeroOutput = len(transformed) == 0
 	} else {
-		transformed, filteredCount, transformFailureCount, checkpointBoundarySafe = r.applyRecordTransforms(ctx, batch)
+		var transformsSafe bool
+		transformed, filteredCount, transformFailureCount, transformsSafe = r.applyRecordTransforms(ctx, batch)
+		checkpointBoundarySafe = checkpointBoundarySafe && transformsSafe
 	}
 
 	// A metadata-PK sink may only see records whose declared primary key is
@@ -1337,11 +1382,20 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		// older zero-survivor transform behavior unchanged: transform failures
 		// may have state/output semantics that this identity gate cannot prove.
 		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && checkpointBoundarySafe && !batchTransformZeroOutput {
-			r.saveCommittedCheckpoint(ctx, processed, nil)
+			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+			defer checkpointCancel()
+			r.retainCheckpointBoundary(processed, nil)
+			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
 		}
+		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && !checkpointBoundarySafe && !batchTransformZeroOutput {
+			r.retainCheckpointBoundary(processed, nil)
+		}
 		if !hasBatch && filteredCount == len(processed) && transformFailureCount == 0 {
-			r.saveCommittedCheckpoint(ctx, processed, nil)
+			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+			defer checkpointCancel()
+			r.retainCheckpointBoundary(processed, nil)
+			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
 		}
 		reason := fmt.Sprintf("filtered=%d failed=%d source_failed=%d identity_failed=%d", filteredCount, transformFailureCount, sourceFailureCount, identityFailureCount)
@@ -1368,7 +1422,11 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	})
 
 	err := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
-		return r.writeSink(ctx, transformed)
+		writeErr := r.writeSink(ctx, transformed)
+		if writeErr == nil {
+			r.captureSinkReceipt(runCtx, transformed)
+		}
+		return writeErr
 	})
 
 	if err != nil {
@@ -1398,7 +1456,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 			// runCtx still bounds isolation: a shutdown/cancelled pipeline
 			// fails fast exactly as before.
 			isoCtx, isoCancel := context.WithTimeout(runCtx, batchCommitTimeout)
-			goodCount, failures = r.writeRecordsIndividually(isoCtx, transformed)
+			goodCount, failures = r.writeRecordsIndividually(isoCtx, transformed, runCtx)
 			isoCancel()
 		}
 		if goodCount > 0 {
@@ -1408,6 +1466,12 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 			} else {
 				r.logInfo(fmt.Sprintf("Single-row isolation recovered %d/%d records", goodCount, len(transformed)))
 			}
+		}
+		committed := successfulRecords(transformed, failures)
+		if usedPartialBatch && len(committed) > 0 {
+			// The partial-error contract, not a failed batch's cached token,
+			// proves exactly which records were acknowledged.
+			r.captureSinkReceipt(runCtx, committed)
 		}
 
 		for _, f := range failures {
@@ -1448,25 +1512,13 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		// If any DLQ write failed, checkpointBoundarySafe is false and the range
 		// replays exactly as before.
 		if !checkpointBoundarySafe {
+			r.retainCheckpointBoundary(processed, committed)
 			r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 			return
 		}
-		committed := make([]core.Record, 0, len(transformed)-len(failures))
-		if len(failures) == 0 {
-			committed = append(committed, transformed...)
-		} else {
-			failedIdx := make(map[int]struct{}, len(failures))
-			for _, f := range failures {
-				failedIdx[f.idx] = struct{}{}
-			}
-			for i, rec := range transformed {
-				if _, failed := failedIdx[i]; failed {
-					continue
-				}
-				committed = append(committed, rec)
-			}
-		}
-		r.recordCheckpointBoundary(ctx, processed, committed)
+		checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+		defer checkpointCancel()
+		r.recordCheckpointBoundary(checkpointCtx, processed, committed)
 		return
 	}
 
@@ -1492,6 +1544,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		checkpointBoundarySafe = true
 	}
 	if !checkpointBoundarySafe {
+		r.retainCheckpointBoundary(processed, transformed)
 		r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 		return
 	}
@@ -1499,22 +1552,30 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	// Retain every successful source record since the last durable save. A
 	// snapshot batch may span tables; keeping only the newest batch would omit
 	// an earlier table's cursor when checkpoint throttling is enabled.
-	r.recordCheckpointBoundary(ctx, processed, transformed)
+	checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+	defer checkpointCancel()
+	r.recordCheckpointBoundary(checkpointCtx, processed, transformed)
 }
 
 // recordCheckpointBoundary accumulates a source boundary that is safe to
 // checkpoint (its records either reached the sink or are durably in the DLQ)
 // and persists it when the throttle allows.
 func (r *Runner) recordCheckpointBoundary(ctx context.Context, processed, committed []core.Record) {
+	if r.retainCheckpointBoundary(processed, committed) {
+		r.flushPendingCheckpoint(ctx, true)
+	}
+}
+
+// Retain even a DLQ-blocked range: once its failures are durable, the original
+// source cursors and acknowledged writes must be part of the same checkpoint.
+func (r *Runner) retainCheckpointBoundary(processed, committed []core.Record) bool {
 	r.mu.Lock()
 	r.uncheckpointedBatches++
 	r.pendingCheckpointProcessed = append(r.pendingCheckpointProcessed, processed...)
 	r.pendingCheckpointCommitted = append(r.pendingCheckpointCommitted, committed...)
 	shouldSave := time.Since(r.lastCheckpointSave) >= r.checkpointInterval || r.uncheckpointedBatches >= 10
 	r.mu.Unlock()
-	if shouldSave {
-		r.flushPendingCheckpoint(ctx, true)
-	}
+	return shouldSave
 }
 
 func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
@@ -1537,6 +1598,8 @@ func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
 	r.mu.Lock()
 	r.pendingCheckpointProcessed = nil
 	r.pendingCheckpointCommitted = nil
+	r.pendingSinkReceipts = nil
+	r.pendingSinkReceiptError = nil
 	r.mu.Unlock()
 	return true
 }
@@ -1666,12 +1729,16 @@ func (r *Runner) applyRecordTransformsParallel(ctx context.Context, batch []core
 // writeRecordsIndividually attempts to write each record one at a time after
 // a batch write failure. This isolates the failing records and allows the
 // good records in the batch to succeed. Returns (successCount, []failedIndexErr).
-func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Record) (int, []failedIndexErr) {
+func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Record, receiptCaller context.Context) (int, []failedIndexErr) {
 	good := 0
 	var failures []failedIndexErr
 	for i, rec := range records {
 		singleErr := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
-			return r.writeSink(ctx, []core.Record{rec})
+			writeErr := r.writeSink(ctx, []core.Record{rec})
+			if writeErr == nil {
+				r.captureSinkReceipt(receiptCaller, []core.Record{rec})
+			}
+			return writeErr
 		})
 		if singleErr == nil {
 			good++
@@ -1693,6 +1760,50 @@ func (r *Runner) writeSink(ctx context.Context, records []core.Record) error {
 	case <-ctx.Done():
 		return ctx.Err()
 	}
+}
+
+func (r *Runner) captureSinkReceipt(caller context.Context, records []core.Record) {
+	ctx, cancelContext := r.durableCommitContext(caller)
+	defer cancelContext()
+	receipt, err := checkpoint.CaptureSinkWriteReceipt(ctx, r.sink, records)
+	r.mu.Lock()
+	if err == nil {
+		r.pendingSinkReceipts = append(r.pendingSinkReceipts, receipt)
+		r.mu.Unlock()
+		return
+	}
+	if r.pendingSinkReceiptError == nil {
+		r.pendingSinkReceiptError = err
+	}
+	reason := "sink commit metadata collection failed: " + err.Error()
+	r.checkpointBlocked = true
+	if r.checkpointBlockReason == "" {
+		r.checkpointBlockReason = reason
+	}
+	r.stats.LastError = reason
+	r.stats.LastErrorCode = "sink_commit_metadata_failed"
+	r.stats.LastErrorRemediation = "Restore the sink acknowledgement contract, then restart from the existing durable checkpoint. Do not bypass receipt validation or advance the checkpoint."
+	cancel := r.cancel
+	r.mu.Unlock()
+	r.setStatus(StatusFailed)
+	if cancel != nil {
+		cancel()
+	}
+	r.handleCheckpointBoundaryError(ctx, reason)
+}
+
+func successfulRecords(records []core.Record, failures []failedIndexErr) []core.Record {
+	failed := make(map[int]bool, len(failures))
+	for _, failure := range failures {
+		failed[failure.idx] = true
+	}
+	committed := make([]core.Record, 0, len(records)-len(failures))
+	for i, rec := range records {
+		if !failed[i] {
+			committed = append(committed, rec)
+		}
+	}
+	return committed
 }
 
 func (r *Runner) partialBatchFailures(err error, records []core.Record) (int, []failedIndexErr, bool) {
@@ -1862,16 +1973,30 @@ func (r *Runner) hasPendingDLQ() bool {
 }
 
 // enqueuePendingDLQ queues a failed DLQ write for retry. Overflow is logged and
-// alerted once; the record is still recoverable because the checkpoint remains
-// blocked and the source range replays on restart.
+// alerted once; the run fails and the checkpoint remains blocked until restart
+// reopens the unchanged durable source range, including records not in the queue.
 func (r *Runner) enqueuePendingDLQ(entry DLQEntry) {
 	r.mu.Lock()
 	if len(r.pendingDLQ) >= maxPendingDLQ {
 		r.pendingDLQDropped++
 		overflowed := !r.pendingDLQOverflowed
 		r.pendingDLQOverflowed = true
+		r.checkpointBlocked = true
+		if r.checkpointBlockReason == "" || r.checkpointBlockReason == r.dlqBlockReason {
+			r.checkpointBlockReason = "DLQ retry queue overflow: source replay required"
+		}
+		cancel := r.cancel
 		r.mu.Unlock()
 		if overflowed {
+			r.mu.Lock()
+			r.stats.LastError = "DLQ retry queue overflow: source replay required"
+			r.stats.LastErrorCode = "dlq_replay_required"
+			r.stats.LastErrorRemediation = "Restore DLQ storage, then restart from the existing durable checkpoint to replay the missing source range. Do not reset or advance the checkpoint."
+			r.mu.Unlock()
+			r.setStatus(StatusFailed)
+			if cancel != nil {
+				cancel()
+			}
 			r.logError(fmt.Sprintf("DLQ retry queue is full (%d entries); further failed records are only recoverable by source replay", maxPendingDLQ))
 			r.alertManager.Send(context.Background(), alert.Event{
 				Level:   alert.LevelError,
@@ -1887,8 +2012,9 @@ func (r *Runner) enqueuePendingDLQ(entry DLQEntry) {
 }
 
 // flushPendingDLQ retries queued DLQ entries. It returns whether the queue is
-// empty afterwards and how many entries this pass persisted. The queue being
-// drained is the only condition under which a DLQ-caused checkpoint block is
+// completely durable afterwards and how many entries this pass persisted. An
+// empty queue with an overflow gap is not durable. A fully persisted queue with
+// no gap is the only condition under which a DLQ-caused checkpoint block is
 // cleared; persisted>0 proves the failures were actually written (an empty queue
 // with persisted==0 means the no-DLQ-writer path blocked the checkpoint, which
 // must stay blocked). The pass is bounded by dlqFlushTimeout so an unavailable
@@ -1902,7 +2028,10 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 	r.pendingDLQ = nil
 	r.mu.Unlock()
 	if len(pending) == 0 {
-		return true, 0
+		r.mu.RLock()
+		drained := !r.pendingDLQOverflowed
+		r.mu.RUnlock()
+		return drained, 0
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), dlqFlushTimeout)
@@ -1925,7 +2054,7 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 	r.mu.Lock()
 	// Entries queued while this pass was running must be preserved.
 	r.pendingDLQ = append(remaining, r.pendingDLQ...)
-	drained = len(r.pendingDLQ) == 0
+	drained = len(r.pendingDLQ) == 0 && !r.pendingDLQOverflowed
 	recovered := false
 	if drained && r.checkpointBlocked && r.dlqBlockReason != "" && r.checkpointBlockReason == r.dlqBlockReason {
 		r.checkpointBlocked = false
@@ -1933,9 +2062,8 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 		r.dlqBlockReason = ""
 		recovered = true
 	}
-	dropped := r.pendingDLQDropped
-	r.pendingDLQOverflowed = false
-	r.pendingDLQDropped = 0
+	dropped := r.pendingDLQDropped - r.pendingDLQReported
+	r.pendingDLQReported = r.pendingDLQDropped
 	r.mu.Unlock()
 
 	if succeeded > 0 {
@@ -1963,6 +2091,8 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 	r.mu.RLock()
 	blocked := r.checkpointBlocked
 	blockReason := r.checkpointBlockReason
+	receipts := append([]checkpoint.SinkWriteReceipt(nil), r.pendingSinkReceipts...)
+	receiptErr := r.pendingSinkReceiptError
 	r.mu.RUnlock()
 	if blocked {
 		r.handleCheckpointBoundaryError(ctx, "checkpoint blocked until restart: "+blockReason)
@@ -1996,7 +2126,11 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 	}
 	var sinkCommit map[string]any
 	if len(committed) > 0 {
-		sinkCommit, err = checkpoint.BuildSinkCommitMetadata(ctx, r.sink, committed, "")
+		if receiptErr != nil {
+			r.handleCheckpointBoundaryError(ctx, "sink commit receipt collection failed: "+receiptErr.Error())
+			return false
+		}
+		sinkCommit, err = checkpoint.BuildSinkCommitMetadataFromReceipts(r.sink, committed, receipts, "")
 		if err != nil {
 			r.handleCheckpointBoundaryError(ctx, fmt.Sprintf("sink commit metadata collection failed: %v", err))
 			return false
@@ -2019,11 +2153,18 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 		r.blockCheckpoint(errMsg)
 		r.mu.Lock()
 		r.stats.LastError = errMsg
+		r.stats.LastErrorCode = "checkpoint_save_failed"
+		r.stats.LastErrorRemediation = "Restore checkpoint storage, then restart from the existing durable checkpoint. Already-written records may replay; do not reset or advance the checkpoint."
 		if errors.Is(saveErr, core.ErrCheckpointFenced) {
 			r.stats.LastErrorCode = "checkpoint_generation_fenced"
 			r.stats.LastErrorRemediation = "Do not retry this stale checkpoint. Inspect the newer lifecycle generation and restart only from its durable checkpoint."
 		}
+		cancel := r.cancel
 		r.mu.Unlock()
+		r.setStatus(StatusFailed)
+		if cancel != nil {
+			cancel()
+		}
 
 		// Checkpoint save failure means already-written data's position
 		// is lost. This is a critical condition: trip the circuit breaker

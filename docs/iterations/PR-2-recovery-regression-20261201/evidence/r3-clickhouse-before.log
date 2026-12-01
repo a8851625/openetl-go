@@ -1,0 +1,71 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-2049607104/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-0
+    clickhouse_receipt_integration_test.go:135: native source=2 written=2 DLQ=0 checkpoint=2; replay FINAL=2; NULL preserved; schema failures not retried
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-1
+2026-12-01T23:20:02.490+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:439
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1440
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerClickHouseReceiptRecoveryIntegration.func3
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/clickhouse_receipt_integration_test.go:97
+
+2026-12-01T23:20:02.496+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 1/2 records
+    clickhouse_receipt_integration_test.go:126: clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-2
+2026-12-01T23:20:02.525+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:439
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1440
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerClickHouseReceiptRecoveryIntegration.func3
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/clickhouse_receipt_integration_test.go:97
+
+2026-12-01T23:20:02.529+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 1/2 records
+    clickhouse_receipt_integration_test.go:126: clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-0
+    clickhouse_receipt_integration_test.go:135: http source=2 written=2 DLQ=0 checkpoint=2; replay FINAL=2; NULL preserved; schema failures not retried
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-1
+2026-12-01T23:20:02.591+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:439
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1440
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerClickHouseReceiptRecoveryIntegration.func3
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/clickhouse_receipt_integration_test.go:97
+
+2026-12-01T23:20:02.594+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 1/2 records
+    clickhouse_receipt_integration_test.go:126: clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+=== RUN   TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-2
+2026-12-01T23:20:02.621+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=2): clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:439
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1440
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerClickHouseReceiptRecoveryIntegration.func3
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/clickhouse_receipt_integration_test.go:97
+
+2026-12-01T23:20:02.624+08:00 [INFO] [checkpoint-zero-survivor] Single-row isolation recovered 1/2 records
+    clickhouse_receipt_integration_test.go:126: clickhouse column "note" (String) cannot preserve source NULL; use a Nullable target column or explicitly transform the value
+    clickhouse_receipt_integration_test.go:62: Post "http://127.0.0.1:18123/": context canceled
+--- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration (0.21s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-0 (0.04s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-1 (0.04s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/native-bad-2 (0.03s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-0 (0.03s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-1 (0.03s)
+    --- FAIL: TestRunnerClickHouseReceiptRecoveryIntegration/http-bad-2 (0.03s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	1.027s
+FAIL
