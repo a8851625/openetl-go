@@ -1,0 +1,38 @@
+# PR-2-RR1 领取与收口
+
+用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1组件增量delivered，当前RR1.2 active，Round 2/5。
+
+| Round | 增量 | 状态 | 依赖 | 验收 |
+| --- | --- | --- | --- | --- |
+| 1/5 | RR1.1 DLQ 溢出 replay 保护 | delivered | 冻结审查与 IT-11 closeout 已保留 | A1 |
+| 2/5 | RR1.2 durable commit budget/保存失败 | active | RR1.1 | A2 |
+| 3/5 | RR1.3 确认覆盖与 NULL 类别 | queued | RR1.2 | A3/A4 |
+| 4/5 | RR1.4 完整认证与版本准备 | queued | RR1.3 | A5/A7 |
+| 5/5 | RR1.5 main/tag/同字节发布 | queued | RR1.4 | A6/A7 |
+
+```text
+Round: 1/5
+Roadmap item: PR-2-RR1 / RR1.1
+Profile/path: standalone linear runner, bounded DLQ queue, SQL durable checkpoint/DLQ
+Objective: queue overflow 后不能越过未持久化记录；保持原 durable range 可重放
+Why eligible: 当前无其他 active；用户授权修复审查发现并发布，归 PR-2 有界后续
+Scope: plan RR1.1 的 runner/tests/契约与本迭代证据
+Non-goals: receipt、提交预算、自动 schema、版本/合并/发布（后续 rounds）
+Acceptance: 1001+ failures；失败/部分/完整 drain；idle/后续成功；restart replay；其他 block 不被清除
+Data/rollback: 缺口在当前代际保持；不变更 checkpoint/DLQ schema，不删除旧记录
+Evidence: baseline runner race failure；当前 regression/race、后续完整 app 与最终候选补验收
+Result: active
+Residual/follow-up: RR1.2，保持五轮上限
+```
+
+## 第二轮 claim
+
+Round: 2/5
+Roadmap item: PR-2-RR1 / RR1.2
+Objective: 恢复后的 checkpoint/state/ack 使用有效的 durable commit budget；真正 Save/fence 失败可见并停止，不把旧 context 失败永久隐藏为 running。
+Eligibility: RR1.1组件/race/restart已通过，真实应用证据仍按最终矩阵补齐。
+Scope: plan RR1.2，runner/context/保存失败测试及契约；不改 receipt/provider。
+Acceptance: commit30s耗尽后完整恢复与可用存储保存；SQLite SQL；shutdown deadline/cancel保留；真实保存错误/fence/external ack不越界。
+Data/rollback: sink ack之后保存；错误保留原source checkpoint与新代际fence，拒绝TTL解锁。
+Evidence: context-aware/SQLite、既有Stop/fence/ack race、最终三backend/current candidate。
+Result: active

@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
 > 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered（T11.1–T11.4，Round 4/5 closed），本次未领取下一主任务。
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-01 当前仅 PR-2-RR1 active（RR1.2，Round 2/5），用户授权修复后合并 main/发布 beta.23。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -151,6 +151,22 @@ Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24
 源码和根证据已推送draft PR16；最后状态与验收证据为本地回填，未merge/release或自动领取下一项。
 保留共享 checkpoint、durable DLQ、at-least-once、source_order/tombstone、resync 停止/代际隔离；
 不承诺跨表原子或独立恢复；不纳入 connector 扩展、Transform 对账、global redesign、distributed、发布/合并。
+
+## 2026-12-01 PR-2-RR1：恢复回归修复与 beta.23
+
+状态：`active`；Round: 2/5；RR1.1组件增量delivered，当前仅RR1.2 active。
+用户明确授权“完成修复后将分支合并到 main 然后发布新的 beta 版本”。本项归既有 PR-2/
+PR-2.4 的有界后续，修复 beta.21/.22 恢复边界；无其他 active 被移走，CH-C5–C8 候选与
+UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-once 和原 maturity。
+
+三件套：[spec](./iterations/PR-2-recovery-regression-20261201/spec.md)、
+[plan](./iterations/PR-2-recovery-regression-20261201/plan.md)、
+[tasks/claim](./iterations/PR-2-recovery-regression-20261201/tasks.md)。五个有序 rounds：
+溢出 replay 保护 → durable commit budget → 确认覆盖/NULL → 全量候选认证 → main/tag 同字节发布。
+必需 A1–A7：1001+ failures 不越界并可 restart；真实保存/fence/ack 与 Stop；CH native/HTTP
+隔离/多表/延迟边界和 crash/reset/replay；NULL schema 类；原 source/三storage/frontend/
+25 cases/resource/Delivery；main/tag/promotion 实际证据；文档/版本/secret 一致。
+未满足全部 mandatory checks 不置 delivered；不增 allowlist、不删旧 case、不扩张连接器/事务语义。
 
 ## 产品定位与边界
 

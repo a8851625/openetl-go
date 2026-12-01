@@ -154,7 +154,8 @@ type Runner struct {
 	pendingCheckpointCommitted []core.Record
 	// checkpointBlocked prevents a later successful batch from advancing past
 	// a record that could reach neither the sink nor durable DLQ storage. It is
-	// cleared automatically once every queued DLQ entry is durable again, and
+	// cleared automatically once every queued DLQ entry is durable again and
+	// no record overflowed the queue, and
 	// reset on the next Start, when the source reopens from the last durable
 	// checkpoint and replays the unsafe range.
 	checkpointBlocked     bool
@@ -169,8 +170,11 @@ type Runner struct {
 	// replays on restart unless flushPendingDLQ persists the entries first.
 	// Bounded by maxPendingDLQ so a permanently unavailable DLQ backend cannot
 	// grow runner memory without limit.
-	pendingDLQ           []DLQEntry
-	pendingDLQDropped    int64
+	pendingDLQ         []DLQEntry
+	pendingDLQDropped  int64
+	pendingDLQReported int64
+	// Overflow is a replay gap, not just a warning suppression flag. It stays
+	// set until Start reopens the source from the unchanged durable checkpoint.
 	pendingDLQOverflowed bool
 
 	// circuitBreaker pauses the source when sink failures exceed threshold.
@@ -610,6 +614,7 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.dlqBlockReason = ""
 	r.pendingDLQ = nil
 	r.pendingDLQDropped = 0
+	r.pendingDLQReported = 0
 	r.pendingDLQOverflowed = false
 	r.done = make(chan struct{})
 	r.runActive = true
@@ -1879,16 +1884,30 @@ func (r *Runner) hasPendingDLQ() bool {
 }
 
 // enqueuePendingDLQ queues a failed DLQ write for retry. Overflow is logged and
-// alerted once; the record is still recoverable because the checkpoint remains
-// blocked and the source range replays on restart.
+// alerted once; the run fails and the checkpoint remains blocked until restart
+// reopens the unchanged durable source range, including records not in the queue.
 func (r *Runner) enqueuePendingDLQ(entry DLQEntry) {
 	r.mu.Lock()
 	if len(r.pendingDLQ) >= maxPendingDLQ {
 		r.pendingDLQDropped++
 		overflowed := !r.pendingDLQOverflowed
 		r.pendingDLQOverflowed = true
+		r.checkpointBlocked = true
+		if r.checkpointBlockReason == "" || r.checkpointBlockReason == r.dlqBlockReason {
+			r.checkpointBlockReason = "DLQ retry queue overflow: source replay required"
+		}
+		cancel := r.cancel
 		r.mu.Unlock()
 		if overflowed {
+			r.mu.Lock()
+			r.stats.LastError = "DLQ retry queue overflow: source replay required"
+			r.stats.LastErrorCode = "dlq_replay_required"
+			r.stats.LastErrorRemediation = "Restore DLQ storage, then restart from the existing durable checkpoint to replay the missing source range. Do not reset or advance the checkpoint."
+			r.mu.Unlock()
+			r.setStatus(StatusFailed)
+			if cancel != nil {
+				cancel()
+			}
 			r.logError(fmt.Sprintf("DLQ retry queue is full (%d entries); further failed records are only recoverable by source replay", maxPendingDLQ))
 			r.alertManager.Send(context.Background(), alert.Event{
 				Level:   alert.LevelError,
@@ -1904,8 +1923,9 @@ func (r *Runner) enqueuePendingDLQ(entry DLQEntry) {
 }
 
 // flushPendingDLQ retries queued DLQ entries. It returns whether the queue is
-// empty afterwards and how many entries this pass persisted. The queue being
-// drained is the only condition under which a DLQ-caused checkpoint block is
+// completely durable afterwards and how many entries this pass persisted. An
+// empty queue with an overflow gap is not durable. A fully persisted queue with
+// no gap is the only condition under which a DLQ-caused checkpoint block is
 // cleared; persisted>0 proves the failures were actually written (an empty queue
 // with persisted==0 means the no-DLQ-writer path blocked the checkpoint, which
 // must stay blocked). The pass is bounded by dlqFlushTimeout so an unavailable
@@ -1919,7 +1939,10 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 	r.pendingDLQ = nil
 	r.mu.Unlock()
 	if len(pending) == 0 {
-		return true, 0
+		r.mu.RLock()
+		drained := !r.pendingDLQOverflowed
+		r.mu.RUnlock()
+		return drained, 0
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), dlqFlushTimeout)
@@ -1942,7 +1965,7 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 	r.mu.Lock()
 	// Entries queued while this pass was running must be preserved.
 	r.pendingDLQ = append(remaining, r.pendingDLQ...)
-	drained = len(r.pendingDLQ) == 0
+	drained = len(r.pendingDLQ) == 0 && !r.pendingDLQOverflowed
 	recovered := false
 	if drained && r.checkpointBlocked && r.dlqBlockReason != "" && r.checkpointBlockReason == r.dlqBlockReason {
 		r.checkpointBlocked = false
@@ -1950,9 +1973,8 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 		r.dlqBlockReason = ""
 		recovered = true
 	}
-	dropped := r.pendingDLQDropped
-	r.pendingDLQOverflowed = false
-	r.pendingDLQDropped = 0
+	dropped := r.pendingDLQDropped - r.pendingDLQReported
+	r.pendingDLQReported = r.pendingDLQDropped
 	r.mu.Unlock()
 
 	if succeeded > 0 {

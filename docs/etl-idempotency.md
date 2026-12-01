@@ -122,3 +122,14 @@ Boundary semantics:
 - Cross-sink atomic fanout is not implemented.
 - Kafka transactional exactly-once is not implemented.
 - First-class S3/file manifest files are not implemented; current protection is deterministic content-addressed object/file keys.
+
+## DLQ retry queue overflow
+
+A failed DLQ write is retried in a bounded in-memory queue. While records remain
+unpersisted, checkpoints cannot cross their source range. If the queue reaches
+1000 entries and another record cannot be queued, the run fails with
+`dlq_replay_required`. Draining the queued entries does not acknowledge records
+that never entered the queue. Restore the metadata/DLQ backend, then restart
+from the existing durable checkpoint. Do not reset or advance that checkpoint;
+source replay is what recovers the overflowed records. Already-written records
+may replay and still require the sink's business-key/version strategy.

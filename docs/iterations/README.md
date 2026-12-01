@@ -26,6 +26,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
+| [PR-2-RR1](./PR-2-recovery-regression-20261201/spec.md) | 恢复边界回归与 beta.23 | PR-2/PR-2.4 有界后续 | IT-11 closeout、审查复现；用户授权 merge/release | `active`（RR1.1 delivered、RR1.2 active，Round 2/5） |
 | [IT-11](./IT-11-multi-table-usability/spec.md) | 多表选择、逐表预检/核验与恢复 | IT-11；T11.1–T11.4 | IT-10 delivered；native MySQL/CH/完整 app | `delivered`（Round 4/5 closed；A1–A10、CI38/38及25 mandatory cases通过） |
 | [IT-10](./IT-10-core-task-usability/spec.md) | 首条数据库同步成功闭环：接入、配置、确认结果、故障续传 | IT-10；T10.1–T10.4 | P4/IT-5/IT-8/P1既有契约；native MySQL/CH/完整app；研究单独保留 | `delivered`（Round 4/5；A1–A9、同一候选24场景和CI46193699649全部37 jobs/Delivery通过） |
 | [P1 技术修复](./P1-technical-closure-20261126/) | 用户授权的五项 P1 技术闭环 | EV-2、P5-H1、PR-0-C1、UI-E-R1、GA-C1 | 按依赖顺序；外部用户研究另行保留 | delivered（Round 5/5：五项技术验收闭合；23-case 候选、同字节晋升和完整 CI 聚合通过；见 [验收记录](./P1-technical-closure-20261126/tasks.md)） |

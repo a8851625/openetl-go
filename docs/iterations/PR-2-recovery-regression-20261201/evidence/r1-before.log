@@ -1,0 +1,190 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-3816666105/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestRunnerDLQOverflowRemainsBlockedAfterRecovery
+=== RUN   TestRunnerDLQOverflowRemainsBlockedAfterRecovery/one_missing
+2026-12-01T08:31:37.610+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=1001): injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1399
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.613+08:00 [ERRO] [checkpoint-zero-survivor] DLQ write FAILED for record (table=): metadata store unavailable | original error: injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1798
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.623+08:00 [ERRO] [checkpoint-zero-survivor] DLQ retry queue is full (1000 entries); further failed records are only recoverable by source replay 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).enqueuePendingDLQ
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1892
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1782
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.624+08:00 [WARN] [checkpoint-zero-survivor] DLQ retry queue dropped 1 record(s) at capacity; they remain recoverable by source replay
+2026-12-01T08:31:37.625+08:00 [ERRO] [checkpoint-zero-survivor] DLQ persistence failed; checkpoint not advanced so the source range will replay — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2121
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1468
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.628+08:00 [INFO] [checkpoint-zero-survivor] DLQ retry recovered 1000 queued record(s)
+2026-12-01T08:31:37.628+08:00 [INFO] [checkpoint-zero-survivor] DLQ persistence recovered; checkpoint block cleared
+    dlq_overflow_test.go:38: checkpoint advanced past a record that reached neither sink nor durable DLQ
+=== RUN   TestRunnerDLQOverflowRemainsBlockedAfterRecovery/multiple_missing
+2026-12-01T08:31:37.631+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=1037): injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1399
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.634+08:00 [ERRO] [checkpoint-zero-survivor] DLQ write FAILED for record (table=): metadata store unavailable | original error: injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1798
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.644+08:00 [ERRO] [checkpoint-zero-survivor] DLQ retry queue is full (1000 entries); further failed records are only recoverable by source replay 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).enqueuePendingDLQ
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1892
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1782
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.645+08:00 [WARN] [checkpoint-zero-survivor] DLQ retry queue dropped 37 record(s) at capacity; they remain recoverable by source replay
+2026-12-01T08:31:37.645+08:00 [ERRO] [checkpoint-zero-survivor] DLQ persistence failed; checkpoint not advanced so the source range will replay — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2121
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1468
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowRemainsBlockedAfterRecovery.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:22
+
+2026-12-01T08:31:37.649+08:00 [INFO] [checkpoint-zero-survivor] DLQ retry recovered 1000 queued record(s)
+2026-12-01T08:31:37.649+08:00 [INFO] [checkpoint-zero-survivor] DLQ persistence recovered; checkpoint block cleared
+    dlq_overflow_test.go:38: checkpoint advanced past a record that reached neither sink nor durable DLQ
+--- FAIL: TestRunnerDLQOverflowRemainsBlockedAfterRecovery (0.05s)
+    --- FAIL: TestRunnerDLQOverflowRemainsBlockedAfterRecovery/one_missing (0.03s)
+    --- FAIL: TestRunnerDLQOverflowRemainsBlockedAfterRecovery/multiple_missing (0.02s)
+=== RUN   TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap
+2026-12-01T08:31:37.651+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=1001): injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1399
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:59
+
+2026-12-01T08:31:37.654+08:00 [ERRO] [checkpoint-zero-survivor] DLQ write FAILED for record (table=): injected DLQ outage | original error: injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1798
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:59
+
+2026-12-01T08:31:37.663+08:00 [ERRO] [checkpoint-zero-survivor] DLQ retry queue is full (1000 entries); further failed records are only recoverable by source replay 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).enqueuePendingDLQ
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1892
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1782
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:59
+
+2026-12-01T08:31:37.665+08:00 [WARN] [checkpoint-zero-survivor] DLQ retry queue dropped 1 record(s) at capacity; they remain recoverable by source replay
+2026-12-01T08:31:37.665+08:00 [ERRO] [checkpoint-zero-survivor] DLQ persistence failed; checkpoint not advanced so the source range will replay — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2121
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1468
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:59
+
+    dlq_overflow_test.go:70: flush lost the replay gap: blocked=true overflowed=false dropped=0
+--- FAIL: TestRunnerDLQOverflowPartialAndCompleteFlushRetainReplayGap (0.02s)
+=== RUN   TestRunnerDLQWithinCapacityStillRecovers
+2026-12-01T08:31:37.668+08:00 [ERRO] [checkpoint-zero-survivor] Write error (batch=1000): injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1399
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQWithinCapacityStillRecovers
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:81
+
+2026-12-01T08:31:37.672+08:00 [ERRO] [checkpoint-zero-survivor] DLQ write FAILED for record (table=): metadata store unavailable | original error: injected write error 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1798
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1431
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQWithinCapacityStillRecovers
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:81
+
+2026-12-01T08:31:37.682+08:00 [ERRO] [checkpoint-zero-survivor] DLQ persistence failed; checkpoint not advanced so the source range will replay — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:430
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:2121
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1468
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerDLQWithinCapacityStillRecovers
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/dlq_overflow_test.go:81
+
+2026-12-01T08:31:37.686+08:00 [INFO] [checkpoint-zero-survivor] DLQ retry recovered 1000 queued record(s)
+2026-12-01T08:31:37.686+08:00 [INFO] [checkpoint-zero-survivor] DLQ persistence recovered; checkpoint block cleared
+--- PASS: TestRunnerDLQWithinCapacityStillRecovers (0.02s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	2.745s
+FAIL

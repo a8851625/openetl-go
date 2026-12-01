@@ -385,3 +385,14 @@ go test -race -count=1 ./internal/etl/telemetry ./internal/etl/alert ./internal/
 ./hack/e2e-backup-restore-sqlite.sh
 ./hack/e2e-production-gate.sh
 ```
+
+## DLQ retry queue overflow (`dlq_replay_required`)
+
+The run has stopped because a failed record could reach neither its sink nor the
+bounded DLQ retry queue. Restore the SQL metadata/DLQ backend first, then restart
+the same pipeline with its existing checkpoint. Verify delivery by business key
+and source version, and inspect any durable DLQ backlog for repair/replay.
+An empty retry queue does not prove the overflowed records are safe. Do not clear
+or advance the checkpoint, delete the DLQ, or enable a time-based unblock: the
+source must replay the missing range. Sink upsert/source-order modes absorb
+records that were already written before the failure.
