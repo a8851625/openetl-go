@@ -1,7 +1,7 @@
 {
   "path_id": "mysql_cdc__mysql_upsert",
-  "commit": "624c9003123f00f46fb5b5a5c2d4173649579a03",
-  "run_started_at": "2026-12-01T16:00:39Z",
+  "commit": "ed7b1315555ca72ef692a755c110aa427d0a9993",
+  "run_started_at": "2026-12-01T16:32:44Z",
   "runner": "github-actions",
   "deps": {
     "harness": "e2e",
@@ -26,9 +26,9 @@
     }
   ],
   "result": "passed",
-  "finished_at": "2026-12-01T16:00:42Z",
+  "finished_at": "2026-12-01T16:32:46Z",
   "asset": {
     "kind": "binary",
-    "binary_sha256": "08f6ba84b8984fe156d9f3490912433d883bcaec2a8a6334eac27085a62320bb"
+    "binary_sha256": "37c81da76f07595bce1b630dbce7c1c980a2d4490e19cd2402800e0a7a517019"
   }
 }
