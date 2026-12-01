@@ -396,3 +396,12 @@ An empty retry queue does not prove the overflowed records are safe. Do not clea
 or advance the checkpoint, delete the DLQ, or enable a time-based unblock: the
 source must replay the missing range. Sink upsert/source-order modes absorb
 records that were already written before the failure.
+
+## Checkpoint save failure (`checkpoint_save_failed`)
+
+The source loop has stopped; the last acknowledged sink records may replay.
+Restore SQL checkpoint storage, then restart the same pipeline from its existing
+durable checkpoint and reconcile by business key/source version. Do not clear
+that checkpoint to silence the failure. `checkpoint_generation_fenced` identifies
+an obsolete run: inspect the newer lifecycle generation before restarting; never
+retry a stale generation or bypass its fence.

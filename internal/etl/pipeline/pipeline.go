@@ -147,6 +147,9 @@ type Runner struct {
 	lastCheckpointSave time.Time
 	// uncheckpointedBatches counts batches written since last checkpoint save.
 	uncheckpointedBatches int64
+	// A fresh durability stage must still finish within the active shutdown
+	// drain budget, rather than extending Stop/Pause by another full timeout.
+	shutdownCommitDeadline time.Time
 	// pendingCheckpoint* retains the latest sink-acknowledged source boundary
 	// when checkpoint saves are throttled. A timer or shutdown flush persists
 	// it even if no later record arrives.
@@ -607,6 +610,7 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.stats = Stats{StartedAt: &now}
 	r.lastCheckpointSave = time.Time{}
 	r.uncheckpointedBatches = 0
+	r.shutdownCommitDeadline = time.Time{}
 	r.pendingCheckpointProcessed = nil
 	r.pendingCheckpointCommitted = nil
 	r.checkpointBlocked = false
@@ -824,6 +828,7 @@ func (r *Runner) Stop() error {
 	}
 	r.freezeDurationLocked()
 	r.status = StatusStopped
+	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
 	cancel := r.cancel
 	r.mu.Unlock()
 
@@ -837,8 +842,10 @@ func (r *Runner) Stop() error {
 	// Wait for any in-flight batch commit to finish before returning so
 	// that sink writes / DLQ routing / checkpoint saves already underway
 	// are not observed as "context canceled" failures. writeBatch derives
-	// its own background commit ctx, so this wait is bounded by that
-	// ctx's timeout (30s worst case). The tracker supports concurrent
+	// bounded durability contexts; newly entered stages also honor the shared
+	// shutdown deadline. This wait is bounded by the tracker, and runActive
+	// prevents resources from being reopened until the loops are quiescent.
+	// The tracker supports concurrent
 	// Stop() callers (Stop is documented idempotent), unlike
 	// sync.WaitGroup which forbids concurrent Wait.
 	r.inflightBatch.wait(35 * time.Second)
@@ -862,6 +869,7 @@ func (r *Runner) Pause() error {
 	}
 	r.freezeDurationLocked()
 	r.status = StatusPaused
+	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
 	if r.cancel != nil {
 		r.cancel()
 	}
@@ -1225,6 +1233,23 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 	}
 }
 
+// durableCommitContext preserves durability after caller cancellation while
+// honoring explicit caller and shutdown deadlines. Each stage gets a fresh
+// budget: an exhausted sink/isolation budget cannot poison checkpoint storage.
+func (r *Runner) durableCommitContext(caller context.Context) (context.Context, context.CancelFunc) {
+	deadline := time.Now().Add(batchCommitTimeout)
+	if d, ok := caller.Deadline(); ok && d.Before(deadline) {
+		deadline = d
+	}
+	r.mu.RLock()
+	shutdownDeadline := r.shutdownCommitDeadline
+	r.mu.RUnlock()
+	if !shutdownDeadline.IsZero() && shutdownDeadline.Before(deadline) {
+		deadline = shutdownDeadline
+	}
+	return context.WithDeadline(context.Background(), deadline)
+}
+
 func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	r.inflightBatch.add()
 	defer r.inflightBatch.done()
@@ -1249,21 +1274,13 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	// bounded timeout. If the caller supplied an explicit deadline (e.g.
 	// the 10s shutdown flush path), honor the shorter of the two so that
 	// forced shutdowns still time out.
-	commitCtx, commitCancel := context.WithTimeout(context.Background(), batchCommitTimeout)
+	commitCtx, commitCancel := r.durableCommitContext(ctx)
 	defer commitCancel()
-	if dl, ok := ctx.Deadline(); ok {
-		if dlSub, subErr := context.WithDeadline(commitCtx, dl); subErr == nil {
-			commitCtx, commitCancel = context.WithTimeout(dlSub, time.Until(dl))
-			defer commitCancel()
-		}
-	}
 
-	// Use commitCtx for everything that must reach a durable store: the
-	// transform chain (state checkpoints), the sink write, single-row
-	// isolation, DLQ writes, and the checkpoint save. The original ctx
-	// remains the source-of-truth for "should we still be running", but
-	// by the time we reach writeBatch the batch was already read from the
-	// source — its commit is the at-least-once guarantee.
+	// commitCtx bounds transforms and the initial sink write. DLQ routing has
+	// its own durability budget; isolation and checkpoint persistence each use
+	// a fresh budget. In particular a recovered sink must not hand an expired
+	// initial write context to checkpoint storage.
 	//
 	// runCtx keeps the original "should we still be running" context so that
 	// later stages (single-row isolation) can derive a FRESH deadline after
@@ -1359,11 +1376,15 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		// older zero-survivor transform behavior unchanged: transform failures
 		// may have state/output semantics that this identity gate cannot prove.
 		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && checkpointBoundarySafe && !batchTransformZeroOutput {
-			r.saveCommittedCheckpoint(ctx, processed, nil)
+			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+			defer checkpointCancel()
+			r.saveCommittedCheckpoint(checkpointCtx, processed, nil)
 			return
 		}
 		if !hasBatch && filteredCount == len(processed) && transformFailureCount == 0 {
-			r.saveCommittedCheckpoint(ctx, processed, nil)
+			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+			defer checkpointCancel()
+			r.saveCommittedCheckpoint(checkpointCtx, processed, nil)
 			return
 		}
 		reason := fmt.Sprintf("filtered=%d failed=%d source_failed=%d identity_failed=%d", filteredCount, transformFailureCount, sourceFailureCount, identityFailureCount)
@@ -1488,7 +1509,9 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 				committed = append(committed, rec)
 			}
 		}
-		r.recordCheckpointBoundary(ctx, processed, committed)
+		checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+		defer checkpointCancel()
+		r.recordCheckpointBoundary(checkpointCtx, processed, committed)
 		return
 	}
 
@@ -1521,7 +1544,9 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 	// Retain every successful source record since the last durable save. A
 	// snapshot batch may span tables; keeping only the newest batch would omit
 	// an earlier table's cursor when checkpoint throttling is enabled.
-	r.recordCheckpointBoundary(ctx, processed, transformed)
+	checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
+	defer checkpointCancel()
+	r.recordCheckpointBoundary(checkpointCtx, processed, transformed)
 }
 
 // recordCheckpointBoundary accumulates a source boundary that is safe to
@@ -2058,11 +2083,18 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 		r.blockCheckpoint(errMsg)
 		r.mu.Lock()
 		r.stats.LastError = errMsg
+		r.stats.LastErrorCode = "checkpoint_save_failed"
+		r.stats.LastErrorRemediation = "Restore checkpoint storage, then restart from the existing durable checkpoint. Already-written records may replay; do not reset or advance the checkpoint."
 		if errors.Is(saveErr, core.ErrCheckpointFenced) {
 			r.stats.LastErrorCode = "checkpoint_generation_fenced"
 			r.stats.LastErrorRemediation = "Do not retry this stale checkpoint. Inspect the newer lifecycle generation and restart only from its durable checkpoint."
 		}
+		cancel := r.cancel
 		r.mu.Unlock()
+		r.setStatus(StatusFailed)
+		if cancel != nil {
+			cancel()
+		}
 
 		// Checkpoint save failure means already-written data's position
 		// is lost. This is a critical condition: trip the circuit breaker

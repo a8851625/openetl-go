@@ -1,12 +1,12 @@
 # PR-2-RR1 领取与收口
 
-用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1组件增量delivered，当前RR1.2 active，Round 2/5。
+用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1组件增量delivered，RR1.2组件delivered，当前RR1.3 active，Round 3/5。
 
 | Round | 增量 | 状态 | 依赖 | 验收 |
 | --- | --- | --- | --- | --- |
 | 1/5 | RR1.1 DLQ 溢出 replay 保护 | delivered | 冻结审查与 IT-11 closeout 已保留 | A1 |
-| 2/5 | RR1.2 durable commit budget/保存失败 | active | RR1.1 | A2 |
-| 3/5 | RR1.3 确认覆盖与 NULL 类别 | queued | RR1.2 | A3/A4 |
+| 2/5 | RR1.2 durable commit budget/保存失败 | delivered | RR1.1 | A2 |
+| 3/5 | RR1.3 确认覆盖与 NULL 类别 | active | RR1.2 | A3/A4 |
 | 4/5 | RR1.4 完整认证与版本准备 | queued | RR1.3 | A5/A7 |
 | 5/5 | RR1.5 main/tag/同字节发布 | queued | RR1.4 | A6/A7 |
 
@@ -35,4 +35,17 @@ Scope: plan RR1.2，runner/context/保存失败测试及契约；不改 receipt/
 Acceptance: commit30s耗尽后完整恢复与可用存储保存；SQLite SQL；shutdown deadline/cancel保留；真实保存错误/fence/external ack不越界。
 Data/rollback: sink ack之后保存；错误保留原source checkpoint与新代际fence，拒绝TTL解锁。
 Evidence: context-aware/SQLite、既有Stop/fence/ack race、最终三backend/current candidate。
+Result: active
+
+## 第三轮 claim
+
+Round: 3/5
+Roadmap item: PR-2-RR1 / RR1.3
+Objective: 每次成功Write的确认绑定成功记录并冻结，跨隔离/延迟保存保留；NULL错误用已有schema类。
+Eligibility: RR1.1/.2组件回归通过；当前仅本增量active。
+Scope: plan RR1.3，runner/checkpoint receipt、ClickHouse近邻tests/两协议integration、必要恢复e2e与契约。
+Non-goals: 伪造ack、独立表checkpoint、跨表事务、新connector或maturity升级。
+Acceptance: 好→坏/坏→好/全恢复、throttle多表/late DLQ；metadata失败仍阻断；receipt冻结/覆盖完整；NULL分类和实际不重试。
+Data/rollback: v1 envelope/旧native兼容；每条成功记录有实际Write receipt，失败在durable DLQ；unknown/fenced仍replay。
+Evidence: targeted/race、native/HTTP真服务、最终候选outage/crash/reset/replay。
 Result: active

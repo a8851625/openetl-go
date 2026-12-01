@@ -1,7 +1,7 @@
 # PR-2-RR1：恢复边界回归修复与 beta.23
 
 2026-12-01 用户明确授权：完成审查确认的修复，将当前分支合并 main，然后发布新的 beta。
-归属既有 PR-2 数据一致性与 PR-2.4 checkpoint 恢复的有界后续；状态 active，RR1.1 delivered / RR1.2 active，Round 2/5。
+归属既有 PR-2 数据一致性与 PR-2.4 checkpoint 恢复的有界后续；状态 active，RR1.1/.2组件delivered / RR1.3 active，Round 3/5。
 基线 3d944c8（运行时）/9550ce2（保留 IT-11 最终验收）；已发布 beta.22，目标 v0.2.12-beta.23。
 当前无其他 active 主任务被移走；CH-C5–C8 候选与 UI-E 外部走查 blocker 保留。
 

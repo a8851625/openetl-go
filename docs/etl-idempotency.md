@@ -133,3 +133,15 @@ that never entered the queue. Restore the metadata/DLQ backend, then restart
 from the existing durable checkpoint. Do not reset or advance that checkpoint;
 source replay is what recovers the overflowed records. Already-written records
 may replay and still require the sink's business-key/version strategy.
+
+## Recovery commit budget
+
+The runner gives checkpoint/state/sink-metadata persistence a fresh bounded
+commit context after sink isolation and durable DLQ routing. An expired initial
+sink-write context is never reused for the recovered checkpoint. Explicit caller
+and shutdown drain deadlines still bound the new stage; caller cancellation
+alone does not abandon an already-read batch. A genuine checkpoint Save error
+fails the run with `checkpoint_save_failed` (or the generation-fenced code) and
+stops source reading. Restore storage and restart from the existing durable
+checkpoint; no time-based unblock or checkpoint reset is used. External source
+acknowledgement remains after durable Save.
