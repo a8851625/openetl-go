@@ -1,8 +1,8 @@
 # PR-2-RR1 领取与收口
 
-用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。主任务 PR-2-RR1 active；RR1.1/.2/.3组件增量delivered，当前RR1.4 active。继续请求 Round 2/5（原计划 Round 4/5）。
+用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。本页保留领取记录与领取时状态快照；当前执行状态、计数与最终收口以 [路线图 PR-2-RR1](../../ROADMAP.zh.md#2026-12-01-pr-2-rr1恢复回归修复与-beta23) 为准。2026-12-02 快照：RR1.1/.2/.3组件增量delivered，RR1.4 active，继续请求 Round 2/5（原计划 Round 4/5）。
 
-| Round | 增量 | 状态 | 依赖 | 验收 |
+| Round | 增量 | 2026-12-02 领取时状态 | 依赖 | 验收 |
 | --- | --- | --- | --- | --- |
 | 1/5 | RR1.1 DLQ 溢出 replay 保护 | delivered | 冻结审查与 IT-11 closeout 已保留 | A1 |
 | 2/5 | RR1.2 durable commit budget/保存失败 | delivered | RR1.1 | A2 |

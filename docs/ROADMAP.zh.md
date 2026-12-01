@@ -168,6 +168,8 @@ UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-o
 25 cases/resource/Delivery；main/tag/promotion 实际证据；文档/版本/secret 一致。
 未满足全部 mandatory checks 不置 delivered；不增 allowlist、不删旧 case、不扩张连接器/事务语义。
 
+2026-12-02 RR1.4 证据快照：C3 `624c900` 保存候选全部25项通过，多表136/first-sync108检查与cleanup通过；source/race、integration、三SQL存储、frontend、production、resource job通过。原source aggregate因更新后的幂等契约要求新路径证书而失败，未报告Delivery成功。已下载完整归档并本地verify exit0，原始报告与哈希见 [r4 C3](./iterations/PR-2-recovery-regression-20261201/evidence/r4.md#2026-12-02-c3-saved-candidate-snapshot)。当前仍RR1.4 active，继续请求Round 2/5；最终回填提交的全门禁、main/tag与同字节发布仍必需。迭代spec/tasks是冻结规范及领取时快照；当前执行状态和最终收口以本节为准。
+
 ## 产品定位与边界
 
 OpenETL-Go 是轻量、自托管、开源的 CDC/ETL 数据同步、清洗和汇聚运行时。核心产品模型始终是：
