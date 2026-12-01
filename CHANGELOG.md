@@ -4,6 +4,14 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12-beta.23] - 2026-12-01
+
+### Recovery fixes
+
+- A DLQ retry queue overflow now fails the run and keeps its missing-record gap fenced until source replay after restart. A later queue drain cannot silently advance past lost in-memory entries.
+- Recovered writes use a fresh bounded checkpoint commit budget. Real storage and external acknowledgement failures remain visible and fail closed.
+- ClickHouse checkpoints bind every successful write to an immutable receipt across isolation, throttling and delayed DLQ recovery. Non-Nullable NULL rejection stays a non-retryable schema error on both native and HTTP paths. Restart after target schema repair before replay.
+
 ### Improvements
 
 - Select several real MySQL tables in the existing snapshot + CDC wizard. Each table keeps its own primary key and ClickHouse target; the normal flow does not require editing key maps or YAML.
