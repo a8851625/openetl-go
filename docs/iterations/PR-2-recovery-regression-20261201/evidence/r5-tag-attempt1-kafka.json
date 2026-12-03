@@ -1,0 +1,19 @@
+{
+  "name": "hack/e2e-kafka.sh",
+  "source_commit": "3c02cbeeb1efe8dd3cad5e4a66ff6a08aa473467",
+  "image_id": "sha256:9a5d0d653d2361baed18393c3e5ba1dda9883c67772499a183a32a948b398ad6",
+  "execution_image_id": "sha256:977c3180395f0b32bda3396a9cc66e347248e9795996c68d30418d7eea6b1f11",
+  "execution_config_id": "sha256:9a5d0d653d2361baed18393c3e5ba1dda9883c67772499a183a32a948b398ad6",
+  "binary_sha256": "aa244602f0807a9d3dc64ce1e71b8b3a902af291a9947c56240a193d007658b1",
+  "started_at": "2026-12-01T18:01:46Z",
+  "finished_at": "2026-12-01T18:03:41Z",
+  "result": "failed",
+  "exit_code": 1,
+  "error": "mandatory case exited 1",
+  "log_sha256": "64ce0ce37bdaf9a70c6220161f67617431ad516303d7a202be3fc0096f1cf12d",
+  "artifact_sha256": {},
+  "container_runtime": "Docker version 29.4.2, build 055a478",
+  "dependency_images": {
+    "docker.io/redpandadata/redpanda:v24.1.1": "sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d"
+  }
+}

@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
 > 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-02 当前仅 PR-2-RR1 active（RR1.5，继续请求 Round 3/5），用户授权修复后合并 main/发布 beta.23。
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-03 PR-2-RR1/RR1.5为blocked_external（新继续窗口 Round 1/5）：main已合并且38/38通过，beta.23 tag首轮Kafka case失败，完整重跑被GitHub Actions major outage阻塞。未发布beta.23，无新active领取。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -154,7 +154,7 @@ Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24
 
 ## 2026-12-01 PR-2-RR1：恢复回归修复与 beta.23
 
-状态：`active`；继续请求 Round: 3/5（原计划 Round 5/5）；RR1.1–RR1.4增量delivered，当前仅RR1.5 active。RR1.4 C4 `ed7b131` 的38/38 jobs及25项保存候选已通过，最终metadata回填后仍须通过合并前检查与main/tag/promotion。RR1.3真实CH native/HTTP 12/12及runner/checkpoint race证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
+状态：`blocked_external`；2026-12-03新继续窗口 Round: 1/5（原计划 RR1.5 / Round 5/5）；RR1.1–RR1.4增量delivered，仅RR1.5待收口。最终分支 `e2a9424` 与合并main `3c02cbe` 均38/38 jobs成功；beta.23 tag首轮source gate通过、Kafka candidate case失败，完整重跑仍未启动，GitHub官方报告Actions major outage。缺失输入：可用的GitHub Actions执行服务；owner：GitHub Actions服务方。解除测试：run 46705345325的重跑启动并通过完整source/candidate/promotion，核对实际prerelease及保存资产哈希；下一领取仍为RR1.5，不移动其他优先级。领取、原始失败与外部事故证据见 [r5](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md)。RR1.3真实CH native/HTTP 12/12及runner/checkpoint race证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
 用户明确授权“完成修复后将分支合并到 main 然后发布新的 beta 版本”。本项归既有 PR-2/
 PR-2.4 的有界后续，修复 beta.21/.22 恢复边界；无其他 active 被移走，CH-C5–C8 候选与
 UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-once 和原 maturity。

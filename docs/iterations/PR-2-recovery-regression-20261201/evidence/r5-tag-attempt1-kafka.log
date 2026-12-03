@@ -1,0 +1,74 @@
+==> Skip image build (E2E_SKIP_BUILD=1, using sha256:977c3180395f0b32bda3396a9cc66e347248e9795996c68d30418d7eea6b1f11)
+==> Start Redpanda
+time="2026-12-01T18:01:48Z" level=warning msg="/tmp/openetl-candidate/results/hack__e2e-kafka.sh/source/docker-compose.dev.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image docker.io/redpandadata/redpanda:v24.1.1 Pulling 
+ 4667f9f5b234 Pulling fs layer 0B
+ b0a0cf830b12 Pulling fs layer 0B
+ ea3902579f3c Pulling fs layer 0B
+ c1145bbeda5f Pulling fs layer 0B
+ 489a045afb83 Pulling fs layer 0B
+ 489a045afb83 Downloading 14.68MB
+ 4667f9f5b234 Downloading 4.194MB
+ b0a0cf830b12 Downloading 29.15MB
+ ea3902579f3c Downloading 4.194MB
+ c1145bbeda5f Download complete 0B
+ 489a045afb83 Downloading 22.02MB
+ 4667f9f5b234 Downloading 33.55MB
+ b0a0cf830b12 Download complete 0B
+ ea3902579f3c Download complete 0B
+ 489a045afb83 Downloading 35.65MB
+ b0a0cf830b12 Extracting 1B
+ 489a045afb83 Downloading 49.28MB
+ 4667f9f5b234 Downloading 62.91MB
+ b0a0cf830b12 Extracting 1B
+ 4667f9f5b234 Download complete 0B
+ 489a045afb83 Download complete 0B
+ b0a0cf830b12 Extracting 1B
+ b0a0cf830b12 Extracting 1B
+ b0a0cf830b12 Extracting 1B
+ b0a0cf830b12 Pull complete 0B
+ ea3902579f3c Extracting 1B
+ c1145bbeda5f Pull complete 0B
+ ea3902579f3c Pull complete 0B
+ 4667f9f5b234 Extracting 1B
+ 489a045afb83 Pull complete 0B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Extracting 1B
+ 4667f9f5b234 Pull complete 0B
+ Image docker.io/redpandadata/redpanda:v24.1.1 Pulled 
+ Network source_default Creating 
+ Network source_default Created 
+ Container etl-redpanda Creating 
+ Container etl-redpanda Created 
+ Container etl-redpanda Starting 
+ Container etl-redpanda Started 
+==> Wait Redpanda
+==> Prepare topics
+==> Reset Kafka sink data
+==> Run file->Kafka pipeline
+e8d8fa348b3a034002610be196c30a794efc2d079aa034ec2c76de965183f386
+{"pipelines":[{"dag":false,"desired_state":"running","dlq_backlog":0,"dlq_backlog_known":true,"generation":1,"id":"170416a8-4387-4111-97b8-494cc3e9f4d4","name":"file-to-kafka","observed_state":"completed","shard_count":1,"shards":[{"index":0,"status":"completed","stats":{"records_read":3,"records_written":3,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:54.20025132Z","uptime":"0s"}}],"spec_summary":{"source":"file","source_mode":"batch","transforms":["identity"],"sink":"kafka","schedule":"once","has_dlq":true},"stats":{"records_read":3,"records_written":3,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:54.20025132Z","uptime":"0s"},"status":"completed","tags":null}]}
+{"pipelines":[{"dag":false,"desired_state":"running","dlq_backlog":0,"dlq_backlog_known":true,"generation":1,"id":"170416a8-4387-4111-97b8-494cc3e9f4d4","name":"file-to-kafka","observed_state":"completed","shard_count":1,"shards":[{"index":0,"status":"completed","stats":{"records_read":3,"records_written":3,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:54.20025132Z","uptime":"0s"}}],"spec_summary":{"source":"file","source_mode":"batch","transforms":["identity"],"sink":"kafka","schedule":"once","has_dlq":true},"stats":{"records_read":3,"records_written":3,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:54.20025132Z","uptime":"0s"},"status":"completed","tags":null}]}
+==> Verify Kafka sink topic
+  "value": "{\"payload\":{\"after\":{\"deleted_at\":null,\"first\":\"Ada\",\"id\":1,\"last\":\"Lovelace\",\"status\":\"active\"},\"before\":null,\"op\":\"c\",\"source\":{\"connector\":\"openetl\",\"db\":\"\",\"event_id\":\"c80763985ede3cee85ee8c10006febac\",\"offset\":1,\"table\":\"customers\",\"ts_ms\":1796148114198},\"ts_ms\":1796148114198},\"schema\":{\"fields\":[{\"field\":\"before\",\"type\":\"struct\",\"fields\":[{\"field\":\"deleted_at\",\"type\":\"string\"},{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"},{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"}]},{\"field\":\"after\",\"type\":\"struct\",\"fields\":[{\"field\":\"deleted_at\",\"type\":\"string\"},{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"},{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"}]},{\"field\":\"source\",\"type\":\"struct\",\"fields\":[{\"field\":\"connector\",\"type\":\"string\"},{\"field\":\"db\",\"type\":\"string\"},{\"field\":\"table\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"},{\"field\":\"event_id\",\"type\":\"string\"},{\"field\":\"file\",\"type\":\"string\"},{\"field\":\"pos\",\"type\":\"int64\"},{\"field\":\"offset\",\"type\":\"int64\"},{\"field\":\"primary_key_columns\",\"type\":\"array\"}]},{\"field\":\"op\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"}],\"type\":\"struct\"}}",
+  "value": "{\"payload\":{\"after\":{\"deleted_at\":null,\"first\":\"Alan\",\"id\":2,\"last\":\"Turing\",\"status\":\"active\"},\"before\":null,\"op\":\"c\",\"source\":{\"connector\":\"openetl\",\"db\":\"\",\"event_id\":\"7e067c8e779aa7d7b97e615ca413cded\",\"offset\":2,\"table\":\"customers\",\"ts_ms\":1796148114198},\"ts_ms\":1796148114198},\"schema\":{\"fields\":[{\"field\":\"before\",\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"},{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"},{\"field\":\"deleted_at\",\"type\":\"string\"}]},{\"field\":\"after\",\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"},{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"},{\"field\":\"deleted_at\",\"type\":\"string\"}]},{\"field\":\"source\",\"type\":\"struct\",\"fields\":[{\"field\":\"connector\",\"type\":\"string\"},{\"field\":\"db\",\"type\":\"string\"},{\"field\":\"table\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"},{\"field\":\"event_id\",\"type\":\"string\"},{\"field\":\"file\",\"type\":\"string\"},{\"field\":\"pos\",\"type\":\"int64\"},{\"field\":\"offset\",\"type\":\"int64\"},{\"field\":\"primary_key_columns\",\"type\":\"array\"}]},{\"field\":\"op\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"}],\"type\":\"struct\"}}",
+  "value": "{\"payload\":{\"after\":{\"deleted_at\":\"2024-01-01 00:00:00\",\"first\":\"Grace\",\"id\":3,\"last\":\"Hopper\",\"status\":\"deleted\"},\"before\":null,\"op\":\"c\",\"source\":{\"connector\":\"openetl\",\"db\":\"\",\"event_id\":\"d9c7733c155eec8f331b3a423bfff379\",\"offset\":3,\"table\":\"customers\",\"ts_ms\":1796148114198},\"ts_ms\":1796148114198},\"schema\":{\"fields\":[{\"field\":\"before\",\"type\":\"struct\",\"fields\":[{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"},{\"field\":\"deleted_at\",\"type\":\"string\"},{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"}]},{\"field\":\"after\",\"type\":\"struct\",\"fields\":[{\"field\":\"last\",\"type\":\"string\"},{\"field\":\"status\",\"type\":\"string\"},{\"field\":\"deleted_at\",\"type\":\"string\"},{\"field\":\"id\",\"type\":\"string\"},{\"field\":\"first\",\"type\":\"string\"}]},{\"field\":\"source\",\"type\":\"struct\",\"fields\":[{\"field\":\"connector\",\"type\":\"string\"},{\"field\":\"db\",\"type\":\"string\"},{\"field\":\"table\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"},{\"field\":\"event_id\",\"type\":\"string\"},{\"field\":\"file\",\"type\":\"string\"},{\"field\":\"pos\",\"type\":\"int64\"},{\"field\":\"offset\",\"type\":\"int64\"},{\"field\":\"primary_key_columns\",\"type\":\"array\"}]},{\"field\":\"op\",\"type\":\"string\"},{\"field\":\"ts_ms\",\"type\":\"int64\"}],\"type\":\"struct\"}}",
+==> Run Kafka->file pipeline
+{"pipelines":[{"dag":false,"desired_state":"running","dlq_backlog":0,"dlq_backlog_known":true,"generation":1,"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","name":"kafka-to-file","observed_state":"running","shard_count":1,"shards":[{"index":0,"status":"running","stats":{"records_read":2,"records_written":2,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:56.660310509Z","started_at":"2026-12-01T18:01:55.083661277Z","uptime":"2s"}}],"spec_summary":{"source":"kafka","source_mode":"streaming","transforms":["identity"],"sink":"file_sink","schedule":"streaming","has_dlq":true,"allow_unsafe":true},"stats":{"records_read":2,"records_written":2,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:56.660310509Z","started_at":"2026-12-01T18:01:55.083661277Z","uptime":"2s"},"status":"running","tags":null}]}
+{"pipelines":[{"dag":false,"desired_state":"running","dlq_backlog":0,"dlq_backlog_known":true,"generation":1,"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","name":"kafka-to-file","observed_state":"running","shard_count":1,"shards":[{"index":0,"status":"running","stats":{"records_read":2,"records_written":2,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:56.660310509Z","started_at":"2026-12-01T18:01:55.083661277Z","uptime":"2s"}}],"spec_summary":{"source":"kafka","source_mode":"streaming","transforms":["identity"],"sink":"file_sink","schedule":"streaming","has_dlq":true,"allow_unsafe":true},"stats":{"records_read":2,"records_written":2,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_checkpoint":"2026-12-01T18:01:56.660310509Z","started_at":"2026-12-01T18:01:55.083661277Z","uptime":"2s"},"status":"running","tags":null}]}
+data-kafka-source/output/kafka/kafka_2026/12/01/94d94cc7885ff9b18130149c288cefc5.jsonl:{"id":101,"name":"Kafka Alice"}
+data-kafka-source/output/kafka/kafka_2026/12/01/83b24223ed6f4f96d9176dd5b7f41096.jsonl:{"id":102,"name":"Kafka Bob"}
+==> Verify checkpoint binds Kafka offset to sink acknowledgement
+{"checkpoint":{"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","job_name":"fc0af8ee-8a42-4288-a599-25638b6b7db5","source":"kafka","position":{"version":1,"source":{"topic":"etl-source-topic","offsets":{"0":1}},"sink_commit":{"acknowledged":true,"last_batch_sha256":"4c1a546f6dadf9da2b0ecc8d7c9ecb07d8e9bc8295a5b206f03578df1553714d","last_record":{"offset":1,"partition":0,"source":"fc0af8ee-8a42-4288-a599-25638b6b7db5","table":"etl-source-topic"},"record_count":1,"sink":"file_sink"},"delivery_mode":"at_least_once"},"generation":1,"timestamp":"2026-12-01T18:01:58.085478758Z"}}
+{"checkpoint":{"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","job_name":"fc0af8ee-8a42-4288-a599-25638b6b7db5","source":"kafka","position":{"version":1,"source":{"topic":"etl-source-topic","offsets":{"0":1}},"sink_commit":{"acknowledged":true,"last_batch_sha256":"4c1a546f6dadf9da2b0ecc8d7c9ecb07d8e9bc8295a5b206f03578df1553714d","last_record":{"offset":1,"partition":0,"source":"fc0af8ee-8a42-4288-a599-25638b6b7db5","table":"etl-source-topic"},"record_count":1,"sink":"file_sink"},"delivery_mode":"at_least_once"},"generation":1,"timestamp":"2026-12-01T18:01:58.085478758Z"}}
+{"checkpoint":{"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","job_name":"fc0af8ee-8a42-4288-a599-25638b6b7db5","source":"kafka","position":{"version":1,"source":{"topic":"etl-source-topic","offsets":{"0":1}},"sink_commit":{"acknowledged":true,"last_batch_sha256":"4c1a546f6dadf9da2b0ecc8d7c9ecb07d8e9bc8295a5b206f03578df1553714d","last_record":{"offset":1,"partition":0,"source":"fc0af8ee-8a42-4288-a599-25638b6b7db5","table":"etl-source-topic"},"record_count":1,"sink":"file_sink"},"delivery_mode":"at_least_once"},"generation":1,"timestamp":"2026-12-01T18:01:58.085478758Z"}}
+==> SIGKILL Kafka consumer, produce while down, and recover from committed checkpoint
+data-kafka-source/output/kafka/kafka_2026/12/01/4c35d1b1b00e27c6b5af48fd3dd5cf1a.jsonl:{"id":103,"name":"Kafka Crash Recovery"}
+==> Restart broker and verify ordinary Kafka source reconnects
+{"pipelines":[{"dag":false,"desired_state":"running","dlq_backlog":0,"dlq_backlog_known":true,"generation":2,"id":"fc0af8ee-8a42-4288-a599-25638b6b7db5","name":"kafka-to-file","observed_state":"failed","shard_count":1,"shards":[{"index":0,"status":"failed","stats":{"records_read":1,"records_written":1,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_error":"checkpoint blocked until restart: external checkpoint acknowledgement failed: commit kafka consumer-group offset: kafka: error while consuming etl-source-topic/0: EOF","last_checkpoint":"0001-01-01T00:00:00Z","uptime":"10s"}}],"spec_summary":{"source":"kafka","source_mode":"streaming","transforms":["identity"],"sink":"file_sink","schedule":"streaming","has_dlq":true,"allow_unsafe":true},"stats":{"records_read":1,"records_written":1,"records_failed":0,"records_dlq":0,"bytes_read":0,"bytes_written":0,"dlq_replay_count":0,"dlq_delete_count":0,"last_error":"checkpoint blocked until restart: external checkpoint acknowledgement failed: commit kafka consumer-group offset: kafka: error while consuming etl-source-topic/0: EOF","last_checkpoint":"0001-01-01T00:00:00Z","uptime":"10s"},"status":"failed","tags":null}]}

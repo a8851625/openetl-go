@@ -1,0 +1,2 @@
+# Keep the failed candidate's original console bytes and SHA256 unchanged.
+r5-tag-attempt1-kafka.log -whitespace

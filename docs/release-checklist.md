@@ -171,3 +171,22 @@ Raw metadata, case logs and probe hashes match the native certificate.
 Final branch/main source and candidate gates, beta-tag certification and promotion are still required
 before publication. The tag workflow builds the non-snapshot beta.22 assets, certifies them and promotes
 those same bytes. Preparation snapshot assets are not the beta publication assets.
+
+## v0.2.12-beta.23 publication handoff (2026-12-03)
+
+PR #16 is merged into `3c02cbeeb1efe8dd3cad5e4a66ff6a08aa473467`; the existing beta.23 tag names
+that same commit. Final branch [46694638767](https://github.com/a8851625/openetl-go/actions/runs/46694638767)
+and main [46701396792](https://github.com/a8851625/openetl-go/actions/runs/46701396792) each passed
+all 38 jobs, including source/race, frontend, three SQL storage backends, resources, 25 saved-candidate
+cases and Delivery. Connector maturity and at-least-once boundaries remain unchanged.
+
+[Tag release 46705345325](https://github.com/a8851625/openetl-go/actions/runs/46705345325) attempt 1
+passed the source gate but failed the Kafka candidate case when broker restart raced external offset
+acknowledgement; the runner failed closed and publication was rejected. The complete rerun is queued
+during GitHub's official Actions major outage. **Beta.23 is not published.**
+
+Status: `blocked_external`; owner: GitHub Actions service provider. Unblock by completing that same
+tag's complete source/candidate/promotion workflow, then comparing the real prerelease/registry assets
+with the certified preserved hashes. Do not move the existing tag, substitute snapshot assets or
+rebuild after certification. Raw failure, official incident, local strict/race checks and the full
+acceptance handoff are recorded in [RR1.5 evidence](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md).
