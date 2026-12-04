@@ -1,0 +1,20 @@
+{
+  "name": "hack/e2e-postgres-cdc.sh",
+  "source_commit": "21e3acbb23fcbc3a68997bf2cc7eb22df4440878",
+  "image_id": "sha256:76f7d92a8ef53e64fd4023a2469e1e7596b157ec702fc21b635943111100cbf0",
+  "execution_image_id": "sha256:0f18b171f532bbed0bbf76d0efecb2928e374893a15e7f6926a5e9312f2f15d9",
+  "execution_config_id": "sha256:76f7d92a8ef53e64fd4023a2469e1e7596b157ec702fc21b635943111100cbf0",
+  "binary_sha256": "463000f67ef1e32c74d72eee356f824616ed78d0c06fad77f0c62254deb29b2c",
+  "started_at": "2026-12-03T01:49:30Z",
+  "finished_at": "2026-12-03T01:49:51Z",
+  "result": "failed",
+  "exit_code": 1,
+  "error": "mandatory case exited 1",
+  "log_sha256": "dcb3fc93c0e5e3303393e8fe2308c92014ac5fe8d1cc0ac1f1497e134e55495d",
+  "artifact_sha256": {},
+  "container_runtime": "Docker version 29.4.2, build 055a478",
+  "dependency_images": {
+    "docker.io/library/mysql:8.0": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "docker.io/library/postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+  }
+}

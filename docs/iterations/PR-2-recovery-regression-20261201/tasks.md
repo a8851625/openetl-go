@@ -1,6 +1,6 @@
 # PR-2-RR1 领取与收口
 
-2026-12-03 当前继续窗口：Round 1/5，RR1.5 `blocked_external`；main 已合并且完整门禁通过，beta.23 tag 完整重跑因 GitHub Actions major outage 尚未启动。Owner：GitHub Actions；解除测试：同一 tag 完整 source/candidate/promotion 通过并核对实际发布资产。下一领取仍为 RR1.5，无新 active。最新领取、失败历史与收口证据见 [r5](./evidence/r5.md)。下表保留原领取快照。
+2026-12-05 继续窗口：Round 1/5，继续 RR1.5；当前执行状态、claim 与收口以 [路线图 RR1.5](../../ROADMAP.zh.md#rr15-继续-claim2026-12-05) 为准。Actions 已恢复，原 tag 的 attempt 2 已开始；当前 main 的 PostgreSQL CDC fixture 就绪边界与新增证据文件提交绑定必须重新认证，不增加 allowlist。原领取、失败历史与外部事故快照见 [r5](./evidence/r5.md)。下表保留原领取快照。
 
 用户于 2026-12-01 明确授权修复、合并 main、发布下一 beta。本页保留领取记录与领取时状态快照；当前执行状态、计数与最终收口以 [路线图 PR-2-RR1](../../ROADMAP.zh.md#2026-12-01-pr-2-rr1恢复回归修复与-beta23) 为准。2026-12-02 快照：RR1.1/.2/.3组件增量delivered，RR1.4 active，继续请求 Round 2/5（原计划 Round 4/5）。
 

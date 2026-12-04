@@ -26,7 +26,7 @@ pass() { echo "  PASS: $1"; }
 fail() { echo "  FAIL: $1" >&2; exit 1; }
 
 pg_sql() { "$CONTAINER_CLI" exec -e PGPASSWORD=pgpass "$PG" psql -U postgres -d "$DB" -Atc "$1"; }
-mysql_sql() { "$CONTAINER_CLI" exec "$MYSQL" mysql -uroot -proot123456 -N -B "$DB" -e "$1"; }
+mysql_sql() { "$CONTAINER_CLI" exec "$MYSQL" mysql -h127.0.0.1 -uroot -proot123456 -N -B "$DB" -e "$1"; }
 
 wait_http() {
   i=0
@@ -47,7 +47,9 @@ wait_pg() {
 wait_mysql() {
   i=0
   while [ "$i" -lt 90 ]; do
-    "$CONTAINER_CLI" exec "$MYSQL" mysql -uroot -proot123456 -e "SELECT 1" >/dev/null 2>&1 && return 0
+    # The image's initialization server exposes a socket but disables TCP.
+    # Wait for the final server so subsequent fixture SQL cannot race its restart.
+    "$CONTAINER_CLI" exec "$MYSQL" mysql -h127.0.0.1 -uroot -proot123456 -e "SELECT 1" >/dev/null 2>&1 && return 0
     i=$((i + 1)); sleep 2
   done
   return 1

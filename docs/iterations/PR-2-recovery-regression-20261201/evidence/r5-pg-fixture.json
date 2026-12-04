@@ -1,0 +1,22 @@
+{
+  "scope": "local PostgreSQL CDC fixture readiness regression; not final current-main or tag certification",
+  "source_base": "21e3acbb23fcbc3a68997bf2cc7eb22df4440878",
+  "script_sha256": "0c77c07aa97de1f5e666723989fa6d20658305d2978c30f7b0f17f2d17f8a6d3",
+  "container_runtime": "Podman native linux/arm64 5.8.4",
+  "image_id": "sha256:74c056236261df87fd5a681fb0875e394c4fe85ee88ac265359bb8a63762dba5",
+  "binary_path": "/app/main",
+  "binary_sha256": "2bbe81d7319ae245fe70288b61b9145275f8c2120b10172157fc5420a8c12223",
+  "command": "CONTAINER_CLI=podman IMAGE=74c056236261 bash hack/e2e-postgres-cdc.sh",
+  "exit_code": 0,
+  "result": "passed",
+  "checks": [
+    "final MySQL TCP service and fixture tables",
+    "publication and logical slot",
+    "INSERT/UPDATE/DELETE with metadata PK and row content",
+    "idle keepalive beyond wal_sender_timeout and confirmed_flush_lsn advancement",
+    "durable LSN stop/start recovery without duplicate rows",
+    "TRUNCATE refused"
+  ],
+  "log_sha256": "3a92a9f53b4fd855a7a1f8f89ff51fa012c27e84b4bc30e932ca070a500133da",
+  "log_file": "r5-pg-fixture.log.gz"
+}

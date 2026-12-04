@@ -182,11 +182,21 @@ cases and Delivery. Connector maturity and at-least-once boundaries remain uncha
 
 [Tag release 46705345325](https://github.com/a8851625/openetl-go/actions/runs/46705345325) attempt 1
 passed the source gate but failed the Kafka candidate case when broker restart raced external offset
-acknowledgement; the runner failed closed and publication was rejected. The complete rerun is queued
-during GitHub's official Actions major outage. **Beta.23 is not published.**
+acknowledgement; the runner failed closed and publication was rejected. The complete rerun was queued
+during GitHub's official Actions major outage. **Beta.23 is not published at the 2026-12-05 continuation claim.**
 
-Status: `blocked_external`; owner: GitHub Actions service provider. Unblock by completing that same
-tag's complete source/candidate/promotion workflow, then comparing the real prerelease/registry assets
-with the certified preserved hashes. Do not move the existing tag, substitute snapshot assets or
-rebuild after certification. Raw failure, official incident, local strict/race checks and the full
-acceptance handoff are recorded in [RR1.5 evidence](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md).
+2026-12-05 continuation: Actions is operational. The old queued run was explicitly cancelled;
+`gh run view` confirmed `completed/cancelled` before `gh run rerun` requested the same tag's complete
+attempt 2, now `in_progress`. Current main `21e3acb` independently requires recertification: run
+47013576273 rejected the new evidence `.gitattributes` under its unchanged strict binding policy,
+and PostgreSQL CDC case 12 connected to MySQL's temporary initialization socket before it restarted.
+Its original log SHA256 is `dcb3fc93c0e5e3303393e8fe2308c92014ac5fe8d1cc0ac1f1497e134e55495d`;
+the mandatory case failed before table creation, not during PostgreSQL decoding. The bounded fix
+waits for the final TCP MySQL service and uses it for fixture SQL. This does not alter application
+checkpoint, external acknowledgement or delivery semantics.
+
+Acceptance remains current main full gates plus the original tag's complete source/candidate/promotion,
+then actual prerelease/registry hashes. Do not move the tag, substitute snapshot assets, add an
+allowlist or rebuild after certification. Current status/claim is in [ROADMAP RR1.5](./ROADMAP.zh.md#rr15-继续-claim2026-12-05);
+the original failure, official incident and dated handoff remain in
+[RR1.5 evidence](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md).
