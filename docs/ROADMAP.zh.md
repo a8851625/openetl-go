@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
 > 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-05继续PR-2-RR1/RR1.5（新窗口 Round 1/5，active）：Actions已恢复，旧tag重跑仍queued；当前main的证据绑定与PostgreSQL CDC fixture启动失败待复核。未发布beta.23，不领取其他主项。
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-05继续PR-2-RR1/RR1.5（新窗口 Round 1/5，active）：main1782415保存候选25/25及根严格绑定通过，最后main聚合门禁待复验；原tag attempt2认证通过，promotion执行中。不领取其他主项。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -154,7 +154,7 @@ Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24
 
 ## 2026-12-01 PR-2-RR1：恢复回归修复与 beta.23
 
-状态：`active`；2026-12-05新继续窗口 Round: 1/5（原计划 RR1.5 / Round 5/5）；RR1.1–RR1.4增量delivered，仅RR1.5待收口。最终分支 `e2a9424` 与合并main `3c02cbe` 均38/38 jobs成功；当前main `21e3acb` 的CI47013576273因证据目录`.gitattributes`变更未重新认证、PostgreSQL CDC fixture连接临时MySQL初始化实例而失败。Actions官方状态已operational；run46705345325仍queued且无新jobs，原tag保留。先修正fixture就绪边界并重新认证当前main，再完成原tag完整source/candidate/promotion与实际prerelease/资产哈希核对；不移动其他优先级。原领取、失败与事故快照见 [r5](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md)，本次claim见下节。RR1.3真实CH native/HTTP 12/12及runner/checkpoint race证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
+状态：`active`；2026-12-05新继续窗口 Round: 1/5（原计划 RR1.5 / Round 5/5）；RR1.1–RR1.4增量delivered，仅RR1.5待收口。最终分支 `e2a9424` 与合并main `3c02cbe` 均38/38 jobs成功。后续main `21e3acb` 的CI47013576273因证据属性未重新认证与MySQL fixture临时初始化socket而失败；修正后 `1782415` 的CI47380534523已通过25/25保存候选与其他source检查，原证书绑定及其聚合项失败历史保留。1.5GB完整归档已下载并verify exit0，根16records/七paths原样回填且strict/asset/diff通过；最后main完整聚合门禁待复验。Actions已恢复，原beta.23 tag保留，run46705345325 attempt2已完成source/candidate认证并正在promotion；实际prerelease/registry/归档哈希核对仍必需。不移动其他优先级。原快照见 [r5](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md)，本次claim及证据见下节；两协议12/12组件证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
 用户明确授权“完成修复后将分支合并到 main 然后发布新的 beta 版本”。本项归既有 PR-2/
 PR-2.4 的有界后续，修复 beta.21/.22 恢复边界；无其他 active 被移走，CH-C5–C8 候选与
 UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-once 和原 maturity。
@@ -220,6 +220,23 @@ Fixture prerequisite: `CONTAINER_CLI=podman IMAGE=74c056236261 bash hack/e2e-pos
 实际完成建表/publication/slot、CRUD、idle/LSN推进、stop/start无重复与TRUNCATE拒绝，exit 0。
 原失败和当前本地scope/image/hash见 [r5 fixture evidence](./iterations/PR-2-recovery-regression-20261201/evidence/r5-pg-fixture.json)；
 该本地检查不替代当前main或tag候选认证。证据目录属性保留，由新候选重新绑定，不增加allowlist。
+
+##### 当前 main 再认证（2026-12-05）
+
+[CI47380534523](https://github.com/a8851625/openetl-go/actions/runs/47380534523)保存候选
+`17824157b97317dbe6b10434356c96b919e7d43b`通过25/25、七paths/28 checks、multi136、first108与core17；
+source/race、frontend、integration、三SQL storage和resource检查通过。原root证书绑定及其聚合项失败，
+所以本次总CI仍为35/38，不将它表述为Delivery通过。
+完整原始`candidate-certified-47380534523-1`（artifact15864347362）下载后，
+`python3 hack/release_candidate.py verify --dir /tmp/openetl-rr1-r5-main-candidate`
+实际输出`Candidate assets and mandatory results verified`，exit0。
+candidate SHA256 `6e3738654effe45ab2bf17e512e4e12af923678368a7229662ba9a683a291e01`；
+certification `d641636a70529a42e42a241ec44cc687d090a7201445af6155e9080f5f54fe71`；
+connector certificate `2b2792bfb04526cc8880bb870967fd14a5aa063ffff26df412bf1cea35586af5`；
+image config `sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7`；
+executable `741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42`。
+全部metadata及七path原hash核对后复制，strict binding/asset scan/diff exit0。
+这是main的snapshot认证，不能作为原tag的发布资产；下一检查为回填后main完整source/candidate/Delivery。
 
 ## 产品定位与边界
 

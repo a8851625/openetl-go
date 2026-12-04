@@ -200,3 +200,15 @@ then actual prerelease/registry hashes. Do not move the tag, substitute snapshot
 allowlist or rebuild after certification. Current status/claim is in [ROADMAP RR1.5](./ROADMAP.zh.md#rr15-继续-claim2026-12-05);
 the original failure, official incident and dated handoff remain in
 [RR1.5 evidence](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md).
+
+Current-main recertification: [47380534523](https://github.com/a8851625/openetl-go/actions/runs/47380534523)
+at `17824157b97317dbe6b10434356c96b919e7d43b` passed all 25 preserved-candidate cases,
+seven paths/28 checks, multi-table136 and first-sync108/core17. Its source checks passed except the old
+root certificate binding; that failure propagated to source and Delivery aggregates (35/38 successful,
+not a complete CI pass). The complete original artifact `candidate-certified-47380534523-1`
+(15864347362) was downloaded and `release_candidate.py verify` returned
+`Candidate assets and mandatory results verified`, exit0. Original root/path metadata hashes were
+checked before copying; strict binding, release asset scan and diff check then passed, exit0.
+Final main full gates remain mandatory after this rebind. Source/snapshot image and metadata hashes
+are recorded in [ROADMAP main recertification](./ROADMAP.zh.md#当前-main-再认证2026-12-05).
+These snapshot assets are not substituted for the independent original-tag publication assets.
