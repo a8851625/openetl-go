@@ -4,7 +4,7 @@
 
 ## [Unreleased]
 
-## [0.2.12-beta.23] - 2026-12-02
+## [0.2.12-beta.23] - 2026-12-05
 
 ### 恢复修复
 
@@ -21,7 +21,9 @@
 
 ### 验证与边界
 
-完整多表 UI/data/recovery 场景已成为必需候选 case，保留全部24个旧场景。交付仍需 source/race、SQLite/MySQL/PostgreSQL storage、frontend 和保存候选门禁通过。默认仍为 checkpointed at-least-once：使用稳定业务键与源版本，指定表重同步需停止整个任务，目标多余行需单独核查；连接器成熟度保持原声明。
+独立 tag [认证与发布](https://github.com/a8851625/openetl-go/actions/runs/46705345325) attempt 2 的38/38 jobs通过，包括source/race、SQLite/MySQL/PostgreSQL storage、frontend、resource和25个保存候选case；保留全部24个旧场景。发布后独立下载核对17个资产的hash，registry config和可执行文件与证书一致；认证后没有重建。原失败与Actions outage记录保留。
+
+默认仍为 checkpointed at-least-once：使用稳定业务键与源版本，指定表重同步需停止整个任务，目标多余行需单独核查；连接器成熟度保持原声明。发布容器认证范围为Linux/amd64，registry没有arm64 entry；arm64可执行文件归档单独提供。完整发布证据、资源口径与限制见 [release checklist](./docs/release-checklist.md#v0212-beta23-publication-handoff-2026-12-03)。
 
 ## [0.2.12-beta.22] - 2026-11-29
 

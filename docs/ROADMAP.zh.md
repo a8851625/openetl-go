@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-11-29，执行代码基线 `aeb9499`；已发布基线 v0.2.12-beta.22）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；2026-12-05继续PR-2-RR1/RR1.5（新窗口 Round 1/5，active）：main1782415保存候选25/25及根严格绑定通过，最后main聚合门禁待复验；原tag attempt2认证通过，promotion执行中。不领取其他主项。
+> 当前执行快照（2026-12-05，代码/fixture基线 `1782415`；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；PR-2-RR1/RR1.5于2026-12-05 delivered（新窗口 Round 1/5 closed）：main83b4cf7的CI47385660580、原tag attempt2均38/38通过；25-case证书、实际prerelease、17资产/registry哈希和发布记录闭合。无新active领取。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -154,7 +154,7 @@ Profile：standalone/default、SQLite、mysql_snapshot_cdc -> ClickHouse HTTP/24
 
 ## 2026-12-01 PR-2-RR1：恢复回归修复与 beta.23
 
-状态：`active`；2026-12-05新继续窗口 Round: 1/5（原计划 RR1.5 / Round 5/5）；RR1.1–RR1.4增量delivered，仅RR1.5待收口。最终分支 `e2a9424` 与合并main `3c02cbe` 均38/38 jobs成功。后续main `21e3acb` 的CI47013576273因证据属性未重新认证与MySQL fixture临时初始化socket而失败；修正后 `1782415` 的CI47380534523已通过25/25保存候选与其他source检查，原证书绑定及其聚合项失败历史保留。1.5GB完整归档已下载并verify exit0，根16records/七paths原样回填且strict/asset/diff通过；最后main完整聚合门禁待复验。Actions已恢复，原beta.23 tag保留，run46705345325 attempt2已完成source/candidate认证并正在promotion；实际prerelease/registry/归档哈希核对仍必需。不移动其他优先级。原快照见 [r5](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md)，本次claim及证据见下节；两协议12/12组件证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
+状态：`delivered`；2026-12-05继续窗口 Round: 1/5 closed（原计划 RR1.5 / Round 5/5）；RR1.1–RR1.5及A1–A7全部闭合。最终分支 `e2a9424` 与合并main `3c02cbe` 均38/38 jobs成功。后续main `21e3acb` 的证据属性/临时MySQL socket失败及 `1782415` 的原证书绑定失败历史保留；保存候选25/25、完整归档verify、根16records/七paths原样回填与strict/asset/diff通过。最后main `83b4cf7`的CI47385660580已completed/success、38/38与Delivery通过；原tag run46705345325 attempt2也38/38与promotion通过。beta.23实际prerelease于2026-12-05发布，17资产、保存bundle与registry config/可执行文件独立hash核对通过；双语日期、发布说明、资源与限制一致。镜像认证范围linux/amd64，arm64归档单独提供；maturity保持，不领取新主项。发布哈希/资源/限制见 [release record](./release-checklist.md#actual-beta23-publication-2026-12-05-asiashanghai)，原快照见 [r5](./iterations/PR-2-recovery-regression-20261201/evidence/r5.md)；两协议12/12组件证据见 [r3](./iterations/PR-2-recovery-regression-20261201/evidence/r3.md)。
 用户明确授权“完成修复后将分支合并到 main 然后发布新的 beta 版本”。本项归既有 PR-2/
 PR-2.4 的有界后续，修复 beta.21/.22 恢复边界；无其他 active 被移走，CH-C5–C8 候选与
 UI-E 外部走查 blocker 保留。目标 v0.2.12-beta.23，仍保持 at-least-once 和原 maturity。
@@ -237,6 +237,30 @@ image config `sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818
 executable `741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42`。
 全部metadata及七path原hash核对后复制，strict binding/asset scan/diff exit0。
 这是main的snapshot认证，不能作为原tag的发布资产；下一检查为回填后main完整source/candidate/Delivery。
+
+##### RR1.5 发布验收与当前剩余项
+
+| Criterion | Evidence | Result | Residual |
+| --- | --- | --- | --- |
+| A1 溢出保护/1037业务键restart无缺失 | RR1.1组件race；C4及当前1782415 multi136保存候选、原日志哈希 | passed | at-least-once，现场事故仍需现场数据对账 |
+| A2 fresh commit budget、真实Save/fence/ack/Stop/crash | RR1.2、C4、当前candidate/source及三SQL真实检查 | passed | 不靠TTL或reset解锁 |
+| A3/A4 native/HTTP冻结receipt覆盖及NULL schema/replay | RR1.3两协议12/12、七tagged paths与当前candidate故障恢复 | passed | operator修复目标后重启再replay |
+| A5 当前main source/storage/frontend/resource/25-case/Delivery | 1782415保存候选25/25；83b4cf7的CI47385660580 completed/success，38/38及Delivery通过；cert job实际输出25 mandatory cases | passed | 根证书与七path原样回填，不增加allowlist |
+| A6 main/tag同字节promotion与实际发布 | main3c02cbe的CI46701396792、tag46705345325 attempt2各38/38；实际prerelease、17资产hash和registry config/binary核对 | passed | 容器linux/amd64，arm64归档独立；原tag不移动 |
+| A7 文档/版本/secret/maturity及最终状态一致 | release notes读回hash、双语changelog日期12-05、strict/asset/diff；本矩阵、迭代索引与release checklist闭合 | passed | spec/plan/tasks/r5保留领取时快照，当前执行状态以本节为准；maturity/UI-E不升级 |
+
+```text
+Round: 1/5 closed
+Roadmap item: PR-2-RR1 / RR1.5
+Profile/path: standalone/default; native/HTTP ClickHouse; three SQL storage backends; unchanged beta.23 tag
+Objective: final main/tag certification and unchanged-byte prerelease publication
+Evidence: CI47385660580 and tag46705345325 attempt2 each completed/success 38/38; 25 mandatory cases; original full bundles and raw hashes; actual17 assets and immutable registry verification; release notes/readiness/architecture/resource record
+Result: delivered
+Residual/follow-up: no required implementation or acceptance gap in this item; no new roadmap claim. UI-E research remains blocked_external; CH-C5–C8 remain candidates. Preserve at-least-once, keys/source versions, whole-pipeline resync pause and explicit amd64 container boundary.
+```
+
+本轮改动及风险核对见 [delivery record](./release-checklist.md#rr15-delivery-record)；
+收口仅修改既有允许的文档/证据路径，不重建已发布资产，不变更原tag或运行时语义。
 
 ## 产品定位与边界
 

@@ -212,3 +212,97 @@ checked before copying; strict binding, release asset scan and diff check then p
 Final main full gates remain mandatory after this rebind. Source/snapshot image and metadata hashes
 are recorded in [ROADMAP main recertification](./ROADMAP.zh.md#当前-main-再认证2026-12-05).
 These snapshot assets are not substituted for the independent original-tag publication assets.
+
+### Actual beta.23 publication (2026-12-05 Asia/Shanghai)
+
+[Release run46705345325](https://github.com/a8851625/openetl-go/actions/runs/46705345325)
+attempt2 is `completed/success`, 38/38 jobs passed, at the unchanged original tag/source
+`3c02cbeeb1efe8dd3cad5e4a66ff6a08aa473467`. The actual
+[GitHub prerelease](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.23)
+is not draft and was published at `2026-12-04T17:19:17Z` (2026-12-05 local date).
+Its complete bundle, all ten default/extism archives, metadata, checksums and promotion receipt
+were downloaded independently after publication. All 17 GitHub-reported asset digests match the
+downloaded bytes; extracting the published bundle and running the unchanged candidate verifier
+also checked every preserved asset, case log and probe hash.
+
+| Published binding | Actual SHA256 / receipt | Result |
+| --- | --- | --- |
+| candidate.json | `37b505c5f473d20c56368047dcd35466a7ef6df854841cc6a7fddaa8636b4179` | passed |
+| certification.json / 25 mandatory cases | `001863e425bf87e01da2636e513ded7e9f50d4a44ff3af9ecee88512fdecd632` | passed |
+| connector-evidence.json | `e963ad4bf375051fc6e4f662271557319321964fcaad5c20f6a53c5a1fa5d8c7` | passed |
+| candidate-bundle.tar.gz | `ac79ed7f298cb8193f4373110302c25e854f6af25c260cd752cd5df0ae0d93dd` | passed |
+| checksums.txt / all 10 archive bytes | `dbc7789ee99709c7b22fb7040636cf9032cd6fc3eef230fdbb3701b21ada5bdf` | passed |
+| promotion.json | `022c02aad5eec497a421ff201937775933e5d35e67eff4e1de9dfc1bcb578e9e` | passed |
+| image configuration | `sha256:3cbc23fe460a8964147043d424e2b4d57af4a63e74689be816cf4c9c17f7070a` | passed |
+| /app/openetl-go | `cb589ea1b28d1793d74c919f444ac4d9b3da75d03f9d134067d26b433cce4d89` | passed |
+| immutable registry image | `ghcr.io/a8851625/openetl-go@sha256:64d02e63d336e2f2bb7395a6b02d2c19c94a4d726493f9b54759db00c286931f` | passed |
+
+Independent commands after publication:
+
+- `gh release download v0.2.12-beta.23 -D /tmp/openetl-rr1-r5-release-assets` then
+  `python3 /tmp/openetl-rr1-r5-audit-release.py /tmp/openetl-rr1-r5-release-assets /tmp/openetl-rr1-r5-tag-candidate /Users/Admin/Documents/workspace/sync-canal-go/hack/release_candidate.py`
+  → `Published bundle, 10 archives, metadata, checksums and promotion binding verified; exit 0`.
+- Comparing each downloaded file's SHA256 to `gh release view --json assets` →
+  `17 GitHub asset digests independently verified; exit 0`.
+- Native Podman host pulled the immutable digest with `--platform linux/amd64`, saved its actual
+  configuration via the existing image helper and read `/app/openetl-go` with `sha256sum`.
+  Config and executable equal the published certificate, exit0. The initial default-arm64 pull
+  failed with exit125 because this image index has no arm64 entry; this is retained as an
+  architecture boundary, not relabelled as a pass or service outage.
+- Same-tag resource artifact15863533477 was downloaded and `bench_baseline.py --check` with
+  the unchanged policy and enforcement returned `Measurements valid; size budgets passed;
+  observation warnings: 0`, exit0. Docker/Podman conformance passed; valid controlled low-policy
+  enforcement failed as intended and observation rollback warned with nonblocking exit.
+
+Measured Dockerfile default on native Linux/amd64, standalone SQLite, 2 CPU and 1GiB runtime limit:
+binary64.37MiB, uncompressed layers140.90MiB, median start-to-health0.301s, idle RSS51.04MiB,
+restored start0.292s. Original v3 report SHA256
+`bdf9fa835730eaca436ad6f2aaaca0511cd5d53caa9f4b60be78400338043ae7`.
+This benchmark image and the independently built release candidate retain their respective IDs;
+these observations do not certify throughput, distributed mode or other capacity profiles.
+
+Public notes include the storage matrix, resource scope, checkpointed at-least-once/RTO boundary,
+backup/key/permission/TLS steps, whole-pipeline resync pause, amd64-only container and separate
+arm64 archives, external readiness certificate mounting, unchanged maturity and pending UI-E research.
+The uploaded notes were read back and compared to their exact source text (SHA256
+`d0db9d90fb1093b08352d4086c11eaf24014b18237f016222d76a1b11d1cba5d`). Final main
+[run47385660580](https://github.com/a8851625/openetl-go/actions/runs/47385660580) at
+`83b4cf76d82c1d5abcf5f67d33ad2a8027bcdbee` is `completed/success`, 38/38 passed including
+source aggregate, all 25 candidate cases and Delivery. Its certified job printed
+`Candidate certification passed: 25 mandatory cases; seven tagged path artifacts`.
+Publication and current-main evidence are independently satisfied.
+
+### RR1.5 delivery record
+
+Round1/5 closed; PR-2-RR1/RR1.5 delivered. A1–A7 are mapped to actual evidence in the
+[roadmap acceptance matrix](./ROADMAP.zh.md#rr15-发布验收与当前剩余项). No other primary item was claimed.
+
+Change inventory (20 files from the 21e3acb continuation baseline):
+
+- `hack/e2e-postgres-cdc.sh`: readiness and fixture SQL use final MySQL TCP service; real local
+  and saved-candidate PostgreSQL CDC CRUD/idle/restart/TRUNCATE checks passed.
+- Iteration `tasks.md`, `evidence/r5.md`, `r5-main-attempt1-pg.json/.log.gz`,
+  `r5-pg-fixture.json/.log.gz`: claim/current-state pointers, original failed bootstrap log and
+  bounded local check with explicit image/scope. Compressed raw hashes were verified; snapshots retained.
+- Seven `docs/evidence/*.json` path reports and
+  `internal/etl/server/evidence/connector-evidence.json`: copied original current candidate evidence
+  after full-asset/case-hash verification; no fabricated rebind or allowlist change.
+- `docs/ROADMAP.zh.md`, `docs/iterations/README.md`, `docs/release-checklist.md`:
+  current status, acceptance, exact candidate/publication receipts, residual scope and handoff.
+- `CHANGELOG.md`, `CHANGELOG.zh.md`: actual publication date, independent verification and tested
+  container architecture boundary. Published notes also state readiness certificate mounting.
+
+Regression surface: the change affects test-fixture bootstrap; application/source/checkpoint/DLQ,
+SQL schema, secret/key handling, UI assets, connector descriptors, maturity and gate exemptions were
+not edited. Adjacent real PostgreSQL CDC behavior and the entire original source/SQL storage/frontend/
+resource/25-case matrix passed on final main; native/HTTP recovery and original failure history remain
+covered and retained. No evidence from standalone is used to certify distributed or user research.
+
+Closeout validation: strict evidence binding, release asset scan, original raw-log hashes, published
+notes readback and `git diff --check` are checked after the final bookkeeping edits. Only existing
+allowed documentation paths change after certification; the tag and published image/archives remain
+unchanged. No required acceptance check is skipped or blocked for RR1.5.
+
+Verdict: DELIVERABLE. Residual operating boundaries are at-least-once replay, stable keys/source
+versions, whole-pipeline resync pause, amd64-only published container, independent arm64 archives and
+external readiness binding. UI-E participants and CH-C5–C8 priority decisions remain outside this item.

@@ -4,7 +4,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.12-beta.23] - 2026-12-02
+## [0.2.12-beta.23] - 2026-12-05
 
 ### Recovery fixes
 
@@ -21,7 +21,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Validation and limits
 
-The full multi-table UI/data/recovery case is mandatory alongside all 24 existing candidate cases. Delivery still requires source/race, SQLite/MySQL/PostgreSQL storage, frontend and preserved-candidate gates. Delivery remains checkpointed at-least-once: use stable business keys/source versions, stop the whole pipeline for selected-table resync, and review extra target rows separately. Connector maturity is unchanged.
+The independent tag [certification and publication](https://github.com/a8851625/openetl-go/actions/runs/46705345325), attempt 2, passed all 38 jobs: source/race, SQLite/MySQL/PostgreSQL storage, frontend, resource and 25 preserved-candidate cases, retaining all 24 original cases. All 17 published asset hashes were independently downloaded and checked; registry config and executable hashes match the certificate. No rebuild followed certification. Original failure and Actions outage records are retained.
+
+Delivery remains checkpointed at-least-once: use stable business keys/source versions, stop the whole pipeline for selected-table resync, and review extra target rows separately. Connector maturity is unchanged. The certified container is Linux/amd64; the registry has no arm64 entry. Arm64 executable archives are provided separately. Full evidence, resource measurement scope and limitations are in the [release checklist](./docs/release-checklist.md#v0212-beta23-publication-handoff-2026-12-03).
 
 ## [0.2.12-beta.22] - 2026-11-29
 
