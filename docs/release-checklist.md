@@ -340,3 +340,24 @@ actual prerelease downloads and both registry aliases remain mandatory. No gate 
 or source-binding exemption was added. Post-certification records use the existing allowed
 ROADMAP/release-checklist bookkeeping paths. At-least-once, best-effort events and connector
 maturity remain unchanged; local IT-12 capacity curves are workload observations.
+
+### beta.24 source gate failure and bounded beta.25 repair
+
+PR17 merged into85e6aa199c16177582df191b93b9ea673a51733f. PR47542574777 and
+main47544528484 each passed38/38. The immutable beta.24 tag source run47546489060
+failed integration: `TestParallelRunnerPauseResumeRebuildsRuntime` returned completed
+after successful Pause. No candidate or publication followed; the run is9/13 success.
+The tag is not moved.
+
+A deterministic test reproduced last-child completion before the parent pause state
+was claimed; another reproduced late cancellation of a replacement generation.
+The bounded repair claims paused under the parent mutex, captures the generation/cancel,
+preserves child failure and leaves checkpoint/sink durability unchanged. IT12-R1 remains
+active and now publishes beta.25 after new PR/main/tag certification. The original
+tag failure and failed regression output remain retained.
+
+Repair verification (Go1.24.13 Linux/arm64 container): three deterministic pause/generation/
+failed-child tests plus the existing pause/resume lifecycle test passed100 consecutive
+race iterations (68.523s). Full pipeline/orchestrator/server race packages passed
+63.844s/5.442s/204.777s. Frontend31/31, typecheck/build and candidate verifier20/20 passed;
+diff check passed. New beta.25 candidate, PR/main/tag and actual publication are still pending.

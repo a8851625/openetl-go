@@ -25,7 +25,7 @@
 ## 2026-12-06 IT-12 发布验收
 
 用户明确授权提交 IT-12、PR 到 main、合并并发布下一个 beta。唯一 active 为
-IT12-R1，目标 v0.2.12-beta.24；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
+IT12-R1，目标 v0.2.12-beta.25；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
 优先级不变。Round: 1/5。领取、范围与证据见
 [发布工作记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)。
 
@@ -40,7 +40,9 @@ registry config/executable 哈希与证书一致。不得用本地 pre-version-b
 证据被正确拒绝，整体35/38 failure；现以实际运行元数据重绑16-script manifest与七个
 path文件，并重新要求PR/main/tag完整门禁。验收结果进入
 [release checklist](./release-checklist.md#v0212-beta24-preparation-2026-12-06-asiashanghai)，
-原领取/失败记录保持历史内容。IT12-R1 仍 active，尚未合并/发布。
+原领取/失败记录保持历史内容。IT12-R1 仍 active。PR17 已合入85e6aa1，PR/main各38/38；tag24的Source integration检出
+实际并行Pause完成竞态（成功Pause返回completed，还可能取消替换generation），9/13 success、
+整体failure且未发布。原tag保留；同一R1补确定性回归与runtime修复，经新PR/main/tag闭合beta.25。
 
 ## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
 
