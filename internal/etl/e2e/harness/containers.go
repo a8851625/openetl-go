@@ -127,9 +127,8 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 		// temporary server runs with skip-networking, so socket-based pings
 		// can succeed before the real server (and the MySQL-created user)
 		// exist — grants issued in that window fail with exit 1.
-		if err := PollUntil(ctx, 3*time.Minute, 2*time.Second, "mysql ready (tcp, sync_user)", func() bool {
-			code, _, err := c.Exec(ctx, []string{"mysql", "-u" + MySQLSyncUser, "-p" + MySQLSyncPassword, "-h127.0.0.1", "-e", "SELECT 1"})
-			return err == nil && code == 0
+		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql ready (tcp, sync_user)", func() (execOutput, int, error) {
+			return execResult(ctx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-u" + MySQLSyncUser, "-p" + MySQLSyncPassword, "-e", "SELECT 1"})
 		}); err != nil {
 			mysqlErr = err
 			return
@@ -148,8 +147,11 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 		inst.Port = mport.Int()
 		// Mirror testdata/mysql/init/01-init.sql grants so per-test databases
 		// work for the sync_user CDC/batch identity.
-		if err := inst.Exec("GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO '" +
-			MySQLSyncUser + "'@'%'; FLUSH PRIVILEGES;"); err != nil {
+		grantSQL := "GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO '" +
+			MySQLSyncUser + "'@'%'; FLUSH PRIVILEGES; SELECT 1;"
+		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql replication grants (tcp, root)", func() (execOutput, int, error) {
+			return execResult(ctx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-uroot", "-p" + MySQLRootPassword, "-e", grantSQL})
+		}); err != nil {
 			mysqlErr = fmt.Errorf("grant replication privileges: %w", err)
 			return
 		}
@@ -162,6 +164,29 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 type execOutput struct {
 	stdout string
 	stderr string
+}
+
+// waitMySQLBootstrap requires the actual query result, not just an exec exit
+// status. Both probes use TCP so the entrypoint's temporary socket-only server
+// cannot admit the fixture; the grants probe also acknowledges the SQL batch.
+func waitMySQLBootstrap(ctx context.Context, timeout, every time.Duration, describe string, query func() (execOutput, int, error)) error {
+	var lastErr error
+	err := PollUntil(ctx, timeout, every, describe, func() bool {
+		out, code, err := query()
+		if err == nil && code == 0 && strings.TrimSpace(out.stdout) == "1" {
+			return true
+		}
+		if err != nil {
+			lastErr = err
+		} else {
+			lastErr = fmt.Errorf("exit %d: stdout=%q stderr=%q", code, strings.TrimSpace(out.stdout), strings.TrimSpace(out.stderr))
+		}
+		return false
+	})
+	if err != nil {
+		return fmt.Errorf("%w; last SQL probe: %v", err, lastErr)
+	}
+	return nil
 }
 
 // SetContainerPaused freezes (pause=true) or resumes (pause=false) a

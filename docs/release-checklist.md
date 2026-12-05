@@ -392,3 +392,48 @@ Version `0.2.12-beta.24-SNAPSHOT-4e37181` identifies this PR preparation artifac
 IT12-R1 remains active, Round1/5. A new full PR gate after the evidence rebind,
 main gate, independent beta.25 tag build/certification/promotion and actual17-asset/
 registry verification remain required. This snapshot does not certify the tag image.
+
+### beta.25 fixture failures and bounded beta.26 prerequisite repair
+
+PR18 merged into `2d1cf778f2b8f4fe8a907035ed74b1d546a5c2f3`; PR47555818985 and
+main47557607537 each passed38/38. The immutable beta.25 release run47559396739
+attempt1 and attempt2 each ended35/38, with no certification/promotion/publication.
+Attempt1 failed before ETL launch while granting MySQL privileges: local socket unavailable,
+strict correctly rejected missing fixture paths (original command log SHA256
+`9ec8e3de020ffdac2c3c3dbe0c79643b84d23dc4804be970fd6605caee172f78`).
+Attempt2 passed tagged paths but PostgreSQL target DDL encountered
+`FATAL: the database system is shutting down` after a socket-based readiness probe
+(original command log SHA256 `0a600c06f0764f370fa4c20a78d5650bc65596dd4100a69645c6525b16086e12`). All other jobs passed; no gate was weakened.
+
+Round: 1/5; Roadmap item: IT12-R1; Result: active; next beta: v0.2.12-beta.26.
+Bounded increment R1-SQL: a fixture may be admitted only after an authenticated TCP query
+returns its expected result; MySQL bootstrap additionally confirms TCP GRANT/FLUSH completion.
+Scope: e2e/harness MySQL startup and its readiness unit tests, e2e-mysql-postgres wait_pg
+and SQL timeout diagnostics, PostgreSQL readiness regressions in the existing candidate verifier test,
+version pins, bilingual release notes, ROADMAP/checklist, later actual evidence rebind.
+Non-goals: production source/sink behavior, checkpoint/DLQ semantics, connector maturity,
+new cases or gate exceptions. Dependencies: existing MySQL8/PostgreSQL16 fixtures and full CI.
+Acceptance: 1) empty successful exec output cannot claim readiness; transient failures retry
+within the bound and timeout retains diagnostics; 2) real cold starts confirm TCP SQL and
+privilege acknowledgement; 3) all25 preserved-candidate cases and PR/main/tag gates pass,
+then actual17 assets and both registry aliases verify. Bootstrap GRANT is idempotent;
+rollback changes fixture startup only and preserves both failed immutable tags.
+
+Local prerequisite checks (Go1.24.13 Linux/arm64 container): all four MySQL bootstrap
+regressions passed100 race repetitions (`go test -race -tags=e2e ./internal/etl/e2e/harness
+-run TestMySQLBootstrap -count=100`, 2.043s). The existing candidate verifier now runs23
+unit tests, including PostgreSQL empty-success, failed-result and timeout-diagnostic
+regressions; all passed. Shell syntax and diff checks passed.
+
+Actual delayed cold-start probes passed6/6 (three MySQL8 plus three PostgreSQL16).
+Each PostgreSQL temporary socket admitted the old probe while TCP was rejected;
+the final shipped wait function admitted only authenticated `analytics:etl` queries.
+Every MySQL startup confirmed TCP SELECT1, the complete GRANT/FLUSH acknowledgement
+and both replication privileges. PG wait function SHA256
+`e6e870fcf177c2d88b37df1d33c9e1970aee272a5bf2453fdafad51ba5c897de`. Local image IDs:
+MySQL `b7e118f56c5963e079252e0d6e2978c9c010eb7fc7aaaec100e367796b5dd08f`; PostgreSQL `c05eced0bdb41ea9b95a656472a6aa4d50cad0d8a2e33d14eb1c53fd6204f2ae`.
+These are fixture startup tests on native arm64 with bounded tmpfs and three-second
+initialization delays because the local container filesystem had123MB free; they
+are not beta.26 application/image certification or workload capacity evidence.
+Frontend31/31, typecheck and build passed; lint has the existing29 warnings and0 errors.
+New source/candidate PR, main, tag and actual published bytes remain required.

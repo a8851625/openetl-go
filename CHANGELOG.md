@@ -4,10 +4,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.12-beta.25] - 2026-12-06
+## [0.2.12-beta.26] - 2026-12-06
+
+- Require actual authenticated TCP SQL results and completed MySQL bootstrap grants before admitting release fixtures. PostgreSQL readiness excludes its temporary socket-only initialization server.
 
 - Fix a concurrent parallel-pause completion race: claim the paused parent state before the last shard exits and cancel only the captured generation; shard failures remain visible.
-
 
 - Add a bounded diagnostic timeline for sink ack/checkpoint/retry/DLQ/replay and pause/resume, with safe correlation IDs, cursor API, Prometheus, retention/sampling, visible observer errors and complete SQL backup fidelity.
 
@@ -23,9 +24,13 @@ Back up metadata and keep the existing encryption key before upgrading. SQL migr
 
 Delivery remains at-least-once. Diagnostics are sampled and best-effort; a crash can lose queued events or unsaved terminal history. Resource budgets bound retained-record charges, not arbitrary connector/plugin allocations or RSS. Connector maturity is unchanged.
 
+## [0.2.12-beta.25] - not published
+
+Two release attempts were blocked by SQL fixture initialization failures before the affected ETL cases launched. The immutable tag and failure records are retained; beta.26 includes the fixture readiness repair and IT-12 delivery.
+
 ## [0.2.12-beta.24] - not published
 
-The tag source gate rejected a parallel-pause lifecycle race. No beta.24 release assets were published; the unchanged tag and failed run are retained. The repair and IT-12 features ship in beta.25.
+The tag source gate rejected a parallel-pause lifecycle race. No beta.24 release assets were published; the unchanged tag and failed run are retained. The repair and IT-12 features ship in beta.26.
 
 ## [0.2.12-beta.23] - 2026-12-05
 

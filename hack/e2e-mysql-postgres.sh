@@ -39,12 +39,17 @@ wait_http() {
 wait_pg() {
   i=0
   while [ "$i" -lt 60 ]; do
-    if "$CONTAINER_CLI" exec "$PG_CONTAINER" pg_isready -U etl -d analytics >/dev/null 2>&1; then
+    # The entrypoint's temporary server accepts socket connections before it
+    # shuts down. Only the final server accepts this authenticated TCP query.
+    if pg_ready_result="$("$CONTAINER_CLI" exec -e PGPASSWORD=etl123 "$PG_CONTAINER" \
+      psql -h 127.0.0.1 -U etl -d analytics -XAt -v ON_ERROR_STOP=1 -c 'SELECT 1' 2>&1)" &&
+      [ "$pg_ready_result" = "1" ]; then
       return 0
     fi
     i=$((i + 1))
     sleep 2
   done
+  printf 'PostgreSQL TCP readiness timed out: %s\n' "$pg_ready_result" >&2
   return 1
 }
 

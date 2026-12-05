@@ -25,7 +25,7 @@
 ## 2026-12-06 IT-12 发布验收
 
 用户明确授权提交 IT-12、PR 到 main、合并并发布下一个 beta。唯一 active 为
-IT12-R1，目标 v0.2.12-beta.25；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
+IT12-R1，目标 v0.2.12-beta.26；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
 优先级不变。Round: 1/5。领取、范围与证据见
 [发布工作记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)。
 
@@ -42,7 +42,10 @@ PR/main各38/38；tag24的Source integration检出并行Pause完成与generation
 已通过25候选场景、七路径、五项历史UI与四协议路径诊断断言。完整1.53GB归档本地
 verify exit0后，实际16-script manifest与七个path文件原字节重绑。该准备运行35/38，
 仅旧root manifest及两聚合失败；attempt1下载停滞取消记录保留。
-IT12-R1仍active，下一步必须新PR/main/tag完整门禁与实际资产/registry对账。
+IT12-R1仍active。PR18已合入2d1cf77，PR47555818985和main47557607537各38/38；
+不可变beta25的47559396739两attempt各35/38，分别在MySQL夹具授权socket不可用、
+PostgreSQL临时服务关闭时失败，均在ETL启动前且未发布。原tag保留；同一R1修正
+SQL夹具真实TCP查询/授权就绪，发布顺延beta26，仍要求新PR/main/tag完整门禁与实际资产对账。
 验收与SHA256进入[release checklist](./release-checklist.md#beta25-certified-preparation-and-evidence-rebind)，
 原[领取/失败记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)保持历史内容。
 
