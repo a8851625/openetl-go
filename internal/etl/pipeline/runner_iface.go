@@ -114,34 +114,51 @@ func (pr *ParallelRunner) IncrementDLQDelete(n int64) {
 func (pr *ParallelRunner) Pause() error {
 	pr.mu.Lock()
 	if pr.status != StatusRunning {
+		status := pr.status
 		pr.mu.Unlock()
-		return fmt.Errorf("pipeline %s is not running (status=%s)", pr.spec.Name, pr.status)
+		return fmt.Errorf("pipeline %s is not running (status=%s)", pr.spec.Name, status)
 	}
 	instances := append([]*Runner(nil), pr.instances...)
+	done, cancel := pr.done, pr.cancel
+	// Claim the parent state before the last child can finish. Done may be
+	// published during child Pause, so late state/cancel reads could otherwise
+	// overwrite completed or affect a replacement generation.
+	pr.freezeDurationLocked()
+	pr.status = StatusPaused
 	pr.mu.Unlock()
+	defer func() {
+		if cancel != nil {
+			cancel()
+		}
+	}()
+	fail := func(err error) error {
+		pr.mu.Lock()
+		if pr.done == done && pr.status == StatusPaused {
+			pr.status = StatusFailed
+		}
+		pr.mu.Unlock()
+		return err
+	}
 
 	// Pause children before cancelling the shared parent context. Otherwise a
 	// child can observe cancellation, finish and close its runtime before its
 	// Pause call, turning a successful pause into a spurious stop error.
 	for _, inst := range instances {
 		status := inst.Status()
+		if status == StatusFailed {
+			return fail(fmt.Errorf("pipeline %s: shard failed during pause", pr.spec.Name))
+		}
 		if status != StatusRunning {
 			continue
 		}
 		if err := inst.Pause(); err != nil {
-			return err
+			// A child can finish between Status and Pause. Its already-closed
+			// runtime is quiescent; an actual failure must remain visible.
+			if status := inst.Status(); status != StatusRunning && status != StatusFailed {
+				continue
+			}
+			return fail(err)
 		}
-	}
-
-	pr.mu.Lock()
-	if pr.status == StatusRunning {
-		pr.freezeDurationLocked()
-		pr.status = StatusPaused
-	}
-	cancel := pr.cancel
-	pr.mu.Unlock()
-	if cancel != nil {
-		cancel()
 	}
 	return nil
 }

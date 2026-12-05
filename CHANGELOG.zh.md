@@ -4,7 +4,10 @@
 
 ## [Unreleased]
 
-## [0.2.12-beta.24] - 2026-12-06
+## [0.2.12-beta.25] - 2026-12-06
+
+- 修复并行暂停与最后分片结束的竞态：提前声明父级 paused，仅取消捕获的当前 generation；分片失败仍可见。
+
 
 - 新增 sink ack/checkpoint/retry/DLQ/replay 与 pause/resume 有界诊断时间线，提供安全关联 ID、游标 API、Prometheus、保留/采样、观测错误可见性和三 SQL backend 备份保真。
 
@@ -19,6 +22,10 @@
 升级前备份元数据并保留原加密密钥。SQL 正向迁移新增运行错误字段和诊断事件表；逻辑备份格式 4 保留这些数据并兼容读取 1–3，旧二进制不能读取格式 4。
 
 数据交付仍为 at-least-once；诊断事件采样且 best-effort，强杀可能丢失队列事件或尚未落库的结束历史。资源预算约束 retained-record 计量，不隔离任意 connector/plugin 分配或 RSS。connector maturity 不变。
+
+## [0.2.12-beta.24] - 未发布
+
+tag 的源码门禁检出并行暂停生命周期竞态，未发布 beta.24 资产；原 tag 与失败运行保留。修复与 IT-12 功能随 beta.25 发布。
 
 ## [0.2.12-beta.23] - 2026-12-05
 

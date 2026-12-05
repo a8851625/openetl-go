@@ -267,6 +267,66 @@ func TestParallelRunnerLifecycle(t *testing.T) {
 	}
 }
 
+func TestParallelPauseClaimsStateBeforeLastChildFinishes(t *testing.T) {
+	done := make(chan struct{})
+	pr := &ParallelRunner{spec: &Spec{Name: "pause-last-child"}, status: StatusRunning,
+		runActive: true, done: done, startedAt: time.Now()}
+	var observed Status
+	child := &Runner{spec: &Spec{Name: "pause-child"}, status: StatusRunning, logBuf: NewLogBuffer(10)}
+	child.cancel = func() {
+		observed = pr.Status()
+		// Completing the final child at this exact boundary must not publish
+		// completed over the parent's successful pause intent.
+		pr.finishRun(done, StatusCompleted)
+	}
+	pr.instances = []*Runner{child}
+	if err := pr.Pause(); err != nil {
+		t.Fatal(err)
+	}
+	if observed != StatusPaused || pr.Status() != StatusPaused {
+		t.Fatalf("child boundary saw %s; parent ended %s; want paused", observed, pr.Status())
+	}
+	select {
+	case <-done:
+	default:
+		t.Fatal("last child did not close Done")
+	}
+}
+
+func TestParallelPauseDoesNotCancelReplacementGeneration(t *testing.T) {
+	done := make(chan struct{})
+	pr := &ParallelRunner{spec: &Spec{Name: "pause-generation"}, status: StatusRunning, runActive: true, done: done}
+	oldCanceled, newCanceled := false, false
+	pr.cancel = func() { oldCanceled = true }
+	child := &Runner{spec: &Spec{Name: "pause-child"}, status: StatusRunning, logBuf: NewLogBuffer(10)}
+	child.cancel = func() {
+		pr.finishRun(done, StatusCompleted)
+		// Model a restart admitted after the old Done barrier, before Pause
+		// returns. The old operation may only cancel its captured context.
+		pr.mu.Lock()
+		pr.done, pr.runActive, pr.status = make(chan struct{}), true, StatusRunning
+		pr.cancel = func() { newCanceled = true }
+		pr.mu.Unlock()
+	}
+	pr.instances = []*Runner{child}
+	if err := pr.Pause(); err != nil {
+		t.Fatal(err)
+	}
+	if !oldCanceled || newCanceled || pr.Status() != StatusRunning {
+		t.Fatalf("old canceled=%v new canceled=%v status=%s", oldCanceled, newCanceled, pr.Status())
+	}
+}
+
+func TestParallelPausePreservesFailedChildAndCancelsRun(t *testing.T) {
+	canceled := false
+	pr := &ParallelRunner{spec: &Spec{Name: "pause-failed-child"}, status: StatusRunning,
+		runActive: true, done: make(chan struct{}), cancel: func() { canceled = true }}
+	pr.instances = []*Runner{{spec: &Spec{Name: "failed-child"}, status: StatusFailed}}
+	if err := pr.Pause(); err == nil || pr.Status() != StatusFailed || !canceled {
+		t.Fatalf("err=%v status=%s canceled=%v", err, pr.Status(), canceled)
+	}
+}
+
 func TestParallelRunnerPauseResumeRebuildsRuntime(t *testing.T) {
 	tmpDir := t.TempDir()
 	spec := &Spec{
