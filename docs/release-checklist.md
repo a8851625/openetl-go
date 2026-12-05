@@ -437,3 +437,31 @@ initialization delays because the local container filesystem had123MB free; they
 are not beta.26 application/image certification or workload capacity evidence.
 Frontend31/31, typecheck and build passed; lint has the existing29 warnings and0 errors.
 New source/candidate PR, main, tag and actual published bytes remain required.
+
+### beta.26 certified preparation and evidence rebind
+
+[PR19](https://github.com/a8851625/openetl-go/pull/19) source
+`bb3066dea37702fe91f224ec102e796652484b0a` completed all25 mandatory cases in
+[47565811955](https://github.com/a8851625/openetl-go/actions/runs/47565811955).
+The repaired MySQL tagged paths and MySQL→PostgreSQL case passed. All five history/UI
+and four native/HTTP single/multi-table diagnostic timeline assertions passed.
+The complete run is35/38: only the stale root manifest and its two aggregates failed.
+
+The complete artifact15952412551 (1,534,016,679 bytes) was downloaded; the unchanged
+`python3 hack/release_candidate.py verify --dir <artifact>` printed
+`Candidate assets and mandatory results verified`, exit0. Its16-script connector manifest
+and seven path JSON files were copied unchanged into the existing root evidence paths,
+after checking archives, image, raw logs/probes and all execution/source bindings.
+
+| Preserved preparation binding | SHA256 / value | Result |
+| --- | --- | --- |
+| candidate.json | `bc41e7c22f50c4caf8a713f2621427b002e8d0cc042632d7fd919f935f1ae1f6` | passed |
+| certification.json / 25 cases | `f3b8369c75decfc3c2d83ee4de98e3e6a8c383966ff8360621dbf8f086acc91f` | passed |
+| connector-evidence.json | `abcaa91b5f2851655df498b22730933d346cc88a5c785fc7ae92a72be9624b19` | passed |
+| Image config | `sha256:57d4357ad13dda528e3a3d534e0d4894d615d06406a3fb6acbd048b50cd0a6ff` | passed |
+| Linux/amd64 executable | `8ccd1bb96cdf086360ca3e1ec1dc5778da0f92cc07deea30645db2e14028b0a3` | passed |
+
+Version `0.2.12-beta.25-SNAPSHOT-bb3066d` identifies preparation only. IT12-R1 remains active,
+Round1/5. The next checks are full PR/main gates after this metadata rebind,
+independent beta.26 tag build/certification/promotion, and actual17-asset/both-registry
+verification. All25 mandatory cases and the exact descendant policy remain unchanged.

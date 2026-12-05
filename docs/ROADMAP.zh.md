@@ -34,19 +34,17 @@ IT12-R1，目标 v0.2.12-beta.26；H1/C5/C6 技术验收保持 delivered，C7/C8
 registry config/executable 哈希与证书一致。不得用本地 pre-version-bump 证据替代
 发布候选；保留 at-least-once、best-effort 和 standalone/amd64 镜像边界。
 
-当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17) 已合入85e6aa1，
-PR/main各38/38；tag24的Source integration检出并行Pause完成与generation取消竞态，
-9/13 success、整体failure且未发布，原tag保留。PR [#18](https://github.com/a8851625/openetl-go/pull/18)
-的有界修复与100次race回归通过；4e37181 的
-[47549246059 attempt2](https://github.com/a8851625/openetl-go/actions/runs/47549246059/attempts/2)
-已通过25候选场景、七路径、五项历史UI与四协议路径诊断断言。完整1.53GB归档本地
-verify exit0后，实际16-script manifest与七个path文件原字节重绑。该准备运行35/38，
-仅旧root manifest及两聚合失败；attempt1下载停滞取消记录保留。
-IT12-R1仍active。PR18已合入2d1cf77，PR47555818985和main47557607537各38/38；
-不可变beta25的47559396739两attempt各35/38，分别在MySQL夹具授权socket不可用、
-PostgreSQL临时服务关闭时失败，均在ETL启动前且未发布。原tag保留；同一R1修正
-SQL夹具真实TCP查询/授权就绪，发布顺延beta26，仍要求新PR/main/tag完整门禁与实际资产对账。
-验收与SHA256进入[release checklist](./release-checklist.md#beta25-certified-preparation-and-evidence-rebind)，
+当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17) 已合入85e6aa1；
+PR [#18](https://github.com/a8851625/openetl-go/pull/18) 已合入2d1cf77，PR/main各38/38。
+不可变beta24源码门禁检出并行Pause竞态；beta25两attempt各35/38，分别在MySQL夹具
+授权socket不可用、PostgreSQL临时服务关闭时失败。均未发布，原tag/失败记录保留。
+同一R1补SQL夹具真实TCP查询/授权确认与诊断，发布顺延beta26，优先级不变。
+PR [#19](https://github.com/a8851625/openetl-go/pull/19) 的bb3066d在
+[47565811955](https://github.com/a8851625/openetl-go/actions/runs/47565811955)通过25候选场景、
+七路径、五项历史UI及四协议路径诊断；两SQL失败路径均通过。完整1.534GB归档本地
+verify exit0后，实际16-script manifest与七path文件原字节重绑。准备运行35/38，
+仅旧root manifest及两聚合失败。IT12-R1仍active，须新PR/main/tag完整门禁和实际资产对账。
+验收与SHA256见[release checklist](./release-checklist.md#beta26-certified-preparation-and-evidence-rebind)，
 原[领取/失败记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)保持历史内容。
 
 ## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
