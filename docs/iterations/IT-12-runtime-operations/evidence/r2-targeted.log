@@ -1,0 +1,46 @@
+=== RUN   TestPoolBackpressureAndRelease
+--- PASS: TestPoolBackpressureAndRelease (0.00s)
+=== RUN   TestPoolCancelAndConcurrentBound
+--- PASS: TestPoolCancelAndConcurrentBound (0.00s)
+=== RUN   TestAdmissionLimitRejectRelease
+--- PASS: TestAdmissionLimitRejectRelease (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.015s
+=== RUN   TestResourceBudgetSlowSinkBackpressureAndRestart
+2026-12-05T02:32:22.572Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:32:22.573Z [INFO] [budget-file] Opening source...
+2026-12-05T02:32:22.573Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:32:22.576Z [INFO] [budget-file] Source exhausted (EOF). written=9 read=10
+2026-12-05T02:32:22.577Z [INFO] [budget-file] Pipeline finished. written=10 read=10 failed=0
+2026-12-05T02:32:22.577Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:32:22.578Z [INFO] [budget-file] Resuming from checkpoint
+2026-12-05T02:32:22.578Z [INFO] [budget-file] Opening source...
+2026-12-05T02:32:22.579Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:32:22.579Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=0
+2026-12-05T02:32:22.580Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetSlowSinkBackpressureAndRestart (0.03s)
+=== RUN   TestResourceBudgetOversizedInputLeavesCheckpoint
+2026-12-05T02:32:22.581Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:32:22.581Z [INFO] [budget-file] Opening source...
+2026-12-05T02:32:22.582Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:32:22.584Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:32:22.584Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetOversizedInputLeavesCheckpoint (0.00s)
+=== RUN   TestResourceBudgetRejectsTransformExpansionBeforeSink
+2026-12-05T02:32:22.585Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:32:22.585Z [INFO] [budget-file] Opening source...
+2026-12-05T02:32:22.586Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:32:22.586Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=1
+2026-12-05T02:32:22.586Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:32:22.587Z [INFO] [budget-file] Pipeline finished. written=0 read=1 failed=0
+--- PASS: TestResourceBudgetRejectsTransformExpansionBeforeSink (0.00s)
+=== RUN   TestResourceBudgetSpecRoundTripAndBounds
+--- PASS: TestResourceBudgetSpecRoundTripAndBounds (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	1.128s
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.015s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	1.133s [no tests to run]

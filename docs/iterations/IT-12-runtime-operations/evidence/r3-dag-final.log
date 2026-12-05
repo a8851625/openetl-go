@@ -1,0 +1,78 @@
+=== RUN   TestDAGBudgetFanoutWaitsForAllTargetsBeforeCheckpoint
+--- PASS: TestDAGBudgetFanoutWaitsForAllTargetsBeforeCheckpoint (0.19s)
+=== RUN   TestDAGBudgetParallelSlowSinkAndRestart
+--- PASS: TestDAGBudgetParallelSlowSinkAndRestart (0.19s)
+=== RUN   TestDAGBudgetTargetFailureDoesNotAdvanceSource
+2026-12-05T03:46:03.289Z [ERRO] sink sink1 write error: target unavailable 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:945
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func5
+    /workspace/internal/etl/orchestrator/resource_budget.go:220
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func7
+    /workspace/internal/etl/orchestrator/resource_budget.go:299
+4.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func8
+    /workspace/internal/etl/orchestrator/resource_budget.go:314
+5.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted
+    /workspace/internal/etl/orchestrator/resource_budget.go:334
+6.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeAndWrite
+    /workspace/internal/etl/orchestrator/executor.go:626
+7.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG.func3
+    /workspace/internal/etl/orchestrator/executor.go:458
+
+2026-12-05T03:46:03.292Z [ERRO] DAG pipeline dag-budget router/writer panic: runtime error: invalid memory address or nil pointer dereference
+goroutine 100 [running]:
+runtime/debug.Stack()
+	/usr/local/go/src/runtime/debug/stack.go:26 +0x6c
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG.func3.1()
+	/workspace/internal/etl/orchestrator/executor.go:448 +0x70
+panic({0x28ebb60?, 0x4d24e70?})
+	/usr/local/go/src/runtime/panic.go:792 +0x124
+github.com/a8851625/openetl-go/internal/etl/storage.(*DLQCompatWriter).WriteDLQ(_, {_, _}, {{0x2c31f37, 0xa}, {{0x2c278e7, 0x6}, 0xc0005d9980, 0x0, {{0x2c31f37, ...}, ...}, ...}, ...})
+	/workspace/internal/etl/storage/dlq_compat.go:47 +0x38
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleFailed(_, {_, _}, {{0x2c278e7, 0x6}, 0xc0005d9980, 0x0, {{0x2c31f37, 0xa}, {0x0, ...}, ...}, ...}, ...)
+	/workspace/internal/etl/orchestrator/executor.go:1290 +0x66c
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink(0xc0008f4000, {0x3242ea0, 0xc0008db5e0}, {0xc0008dc6cb, 0x5}, {0xc000634fc0, 0x1, 0x1}, 0xc0005d9b30, {0xc00063f840, ...})
+	/workspace/internal/etl/orchestrator/executor.go:948 +0x1464
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func5({0xc0008dc6cb, 0x5}, {0x3242ea0, 0xc0008db5e0})
+	/workspace/internal/etl/orchestrator/resource_budget.go:220 +0x16c
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func7({{0xc0008b37d0, {{0x2c278e7, 0x6}, 0xc0005d9920, 0x0, {{...}, {...}, {...}, {...}, {...}, ...}, ...}, ...}, ...})
+	/workspace/internal/etl/orchestrator/resource_budget.go:299 +0xbb8
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func8(...)
+	/workspace/internal/etl/orchestrator/resource_budget.go:314
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted(0xc0008f4000, {0x3242ea0, 0xc0008db5e0}, 0xc0000ded90)
+	/workspace/internal/etl/orchestrator/resource_budget.go:334 +0xd38
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeAndWrite(0xc0008f4000, {0x3242ea0, 0xc0008db5e0}, 0xc0000ded90)
+	/workspace/internal/etl/orchestrator/executor.go:626 +0x234
+github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG.func3()
+	/workspace/internal/etl/orchestrator/executor.go:458 +0xfc
+created by github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG in goroutine 98
+	/workspace/internal/etl/orchestrator/executor.go:444 +0x6d0
+ 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG.func3.1
+    /workspace/internal/etl/orchestrator/executor.go:448
+2.  github.com/a8851625/openetl-go/internal/etl/storage.(*DLQCompatWriter).WriteDLQ
+    /workspace/internal/etl/storage/dlq_compat.go:47
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleFailed
+    /workspace/internal/etl/orchestrator/executor.go:1290
+4.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:948
+5.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func5
+    /workspace/internal/etl/orchestrator/resource_budget.go:220
+6.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func7
+    /workspace/internal/etl/orchestrator/resource_budget.go:299
+7.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted.func8
+    /workspace/internal/etl/orchestrator/resource_budget.go:314
+8.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeBudgeted
+    /workspace/internal/etl/orchestrator/resource_budget.go:334
+9.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).routeAndWrite
+    /workspace/internal/etl/orchestrator/executor.go:626
+10. github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).runDAG.func3
+    /workspace/internal/etl/orchestrator/executor.go:458
+
+--- PASS: TestDAGBudgetTargetFailureDoesNotAdvanceSource (0.19s)
+=== RUN   TestDAGBudgetValidationAndByteCap
+--- PASS: TestDAGBudgetValidationAndByteCap (0.18s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	1.846s

@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -108,6 +109,10 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 				"--default-authentication-plugin=mysql_native_password",
 			},
 			ExposedPorts: []string{"3306/tcp"},
+		}
+		if err := bindOwnedDependencyData(&req, "mysql", "/var/lib/mysql"); err != nil {
+			mysqlErr = err
+			return
 		}
 		c, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 			ContainerRequest: req,
@@ -281,6 +286,10 @@ func ClickHouse(ctx context.Context) (*ClickHouseInstance, error) {
 			},
 			ExposedPorts: []string{"8123/tcp", "9000/tcp"},
 		}
+		if err := bindOwnedDependencyData(&req, "clickhouse", "/var/lib/clickhouse"); err != nil {
+			chErr = err
+			return
+		}
 		c, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 			ContainerRequest: req,
 			Started:          true,
@@ -415,4 +424,40 @@ func CloseAll(ctx context.Context) {
 		_ = chInst.Container.Terminate(ctx)
 		chInst = nil
 	}
+	dependencyDataMu.Lock()
+	defer dependencyDataMu.Unlock()
+	for _, dir := range dependencyDataDirs {
+		_ = os.RemoveAll(dir)
+	}
+	dependencyDataDirs = nil
+}
+
+var dependencyDataMu sync.Mutex
+var dependencyDataDirs []string
+
+// Optional owned bind data keeps local acceptance off a full VM system disk.
+// Defaults retain the existing testcontainer volume behavior.
+func bindOwnedDependencyData(req *testcontainers.ContainerRequest, name, target string) error {
+	root := os.Getenv("E2E_DEPENDENCY_DATA_DIR")
+	if root == "" {
+		return nil
+	}
+	if !filepath.IsAbs(root) {
+		return fmt.Errorf("E2E_DEPENDENCY_DATA_DIR must be absolute")
+	}
+	if err := os.MkdirAll(root, 0755); err != nil {
+		return err
+	}
+	dir, err := os.MkdirTemp(root, name+"-")
+	if err != nil {
+		return err
+	}
+	if err = os.Chmod(dir, 0777); err != nil {
+		return err
+	}
+	req.Binds = append(req.Binds, dir+":"+target)
+	dependencyDataMu.Lock()
+	dependencyDataDirs = append(dependencyDataDirs, dir)
+	dependencyDataMu.Unlock()
+	return nil
 }

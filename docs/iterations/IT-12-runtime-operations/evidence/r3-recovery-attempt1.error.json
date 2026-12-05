@@ -1,0 +1,1 @@
+{"code":"pipeline_not_quiescent","error":"reset checkpoint: pipeline must be stopped or paused for checkpoint mutation: pipeline 28e4fe9b-db94-4527-bd0e-79a7cfed8c74 desired_state=running","remediation":"Stop or pause the pipeline and wait for it to quiesce before resetting its checkpoint."}

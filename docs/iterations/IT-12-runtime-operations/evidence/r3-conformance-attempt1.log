@@ -1,0 +1,76 @@
+go: downloading github.com/docker/docker v27.1.1+incompatible
+go: downloading github.com/docker/go-connections v0.5.0
+go: downloading github.com/testcontainers/testcontainers-go v0.34.0
+go: downloading github.com/moby/docker-image-spec v1.3.1
+go: downloading github.com/docker/go-units v0.5.0
+go: downloading github.com/opencontainers/image-spec v1.1.0
+go: downloading github.com/cpuguy83/dockercfg v0.3.2
+go: downloading dario.cat/mergo v1.0.0
+go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+go: downloading github.com/containerd/platforms v0.2.1
+go: downloading github.com/moby/patternmatcher v0.6.0
+go: downloading github.com/moby/term v0.5.0
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading github.com/containerd/containerd v1.7.18
+go: downloading github.com/containerd/log v0.1.0
+go: downloading github.com/morikuni/aec v1.0.0
+go: downloading github.com/distribution/reference v0.6.0
+go: downloading github.com/moby/sys/sequential v0.5.0
+go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.49.0
+go: downloading github.com/shirou/gopsutil/v3 v3.23.12
+go: downloading github.com/moby/sys/user v0.1.0
+go: downloading github.com/sirupsen/logrus v1.9.3
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading github.com/felixge/httpsnoop v1.0.4
+go: downloading github.com/tklauser/go-sysconf v0.3.12
+go: downloading github.com/tklauser/numcpus v0.6.1
+=== RUN   TestPathClickHouseDedupCrashWindow
+--- FAIL: TestPathClickHouseDedupCrashWindow (0.00s)
+panic: check host "unix:///var/run/docker.sock": docker info: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.46/info": dial unix /var/run/docker.sock: connect: permission denied
+	rootless Docker not found [recovered]
+	panic: check host "unix:///var/run/docker.sock": docker info: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.46/info": dial unix /var/run/docker.sock: connect: permission denied
+	rootless Docker not found
+
+goroutine 3 [running]:
+testing.tRunner.func1.2({0x184efe0, 0x4000750660})
+	/usr/local/go/src/testing/testing.go:1734 +0x1ac
+testing.tRunner.func1()
+	/usr/local/go/src/testing/testing.go:1737 +0x334
+panic({0x184efe0?, 0x4000750660?})
+	/usr/local/go/src/runtime/panic.go:792 +0x124
+github.com/testcontainers/testcontainers-go/internal/core.MustExtractDockerHost.func1()
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/docker_host.go:91 +0x70
+sync.(*Once).doSlow(0x1?, 0x0?)
+	/usr/local/go/src/sync/once.go:78 +0xf0
+sync.(*Once).Do(...)
+	/usr/local/go/src/sync/once.go:69
+github.com/testcontainers/testcontainers-go/internal/core.MustExtractDockerHost({0x1f97740?, 0x387cce0?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/docker_host.go:88 +0x54
+github.com/testcontainers/testcontainers-go/internal/core.NewClient({0x1f97740, 0x387cce0}, {0x0, 0x0, 0x0?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/client.go:17 +0x9c
+github.com/testcontainers/testcontainers-go.NewDockerClientWithOpts({0x1f97740, 0x387cce0}, {0x0, 0x0, 0x0})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/docker_client.go:117 +0x4c
+github.com/testcontainers/testcontainers-go.NewDockerProvider({0x4000725780, 0x2, 0x1b7098c?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/provider.go:143 +0xf0
+github.com/testcontainers/testcontainers-go.ProviderType.GetProvider(0x0, {0x4000872f48, 0x1, 0x0?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/provider.go:114 +0x380
+github.com/testcontainers/testcontainers-go.GenericContainer({_, _}, {{{{0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, ...}, ...}, ...})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/generic.go:59 +0xf0
+github.com/a8851625/openetl-go/internal/etl/e2e/harness.MySQL.func1()
+	/workspace/internal/etl/e2e/harness/containers.go:117 +0x3a0
+sync.(*Once).doSlow(0x400086ce38?, 0x15e078?)
+	/usr/local/go/src/sync/once.go:78 +0xf0
+sync.(*Once).Do(...)
+	/usr/local/go/src/sync/once.go:69
+github.com/a8851625/openetl-go/internal/etl/e2e/harness.MySQL({0x1f97740?, 0x387cce0?})
+	/workspace/internal/etl/e2e/harness/containers.go:91 +0x54
+github.com/a8851625/openetl-go/internal/etl/e2e.TestPathClickHouseDedupCrashWindow(0x400050a700)
+	/workspace/internal/etl/e2e/path_ch_dedup_crash_test.go:33 +0x38
+testing.tRunner(0x400050a700, 0x1ce97e0)
+	/usr/local/go/src/testing/testing.go:1792 +0xe4
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:1851 +0x374
+FAIL	github.com/a8851625/openetl-go/internal/etl/e2e	0.059s
+FAIL

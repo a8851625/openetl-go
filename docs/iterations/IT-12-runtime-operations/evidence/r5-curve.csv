@@ -1,0 +1,5 @@
+pipelines,median_rows_s,max_rss_p95_mib,max_queue_depth,max_inflight_records,max_inflight_bytes,median_sum_pipeline_wait_s,median_wait_count
+1,2034.8,66.7,169,171,131070,11.69,393
+2,3934.0,75.5,169,171,131071,24.04,786
+4,7379.3,84.7,169,171,131072,51.66,1580
+8,11056.3,109.4,169,171,131072,137.8,3172

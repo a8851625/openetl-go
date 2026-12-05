@@ -1,0 +1,55 @@
+=== RUN   TestPathClickHouseDedupCrashWindow
+2026/12/05 04:19:20 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 5.8.4
+  API Version: 1.44
+  Operating System: fedora
+  Total Memory: 15942 MB
+  Testcontainers for Go Version: v0.34.0
+  Resolved Docker Host: unix:///var/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: 50d41c8d3b2abc4db7d2a55ebbcbdb6166804d8e151721ce81896bd35d3ad238
+  Test ProcessID: a1c2ae38-8028-463b-8ae3-ad01ce4dfedf
+2026/12/05 04:19:20 🐳 Creating container for image docker.io/library/mysql:8.0
+2026/12/05 04:19:20 ✅ Container created: 06a02ad192a4
+2026/12/05 04:19:20 🐳 Starting container: 06a02ad192a4
+2026/12/05 04:19:21 ✅ Container started: 06a02ad192a4
+2026/12/05 04:19:21 🔔 Container is ready: 06a02ad192a4
+2026/12/05 04:19:29 🐳 Creating container for image docker.io/clickhouse/clickhouse-server:24.3
+2026/12/05 04:19:29 ✅ Container created: 7ab53949987b
+2026/12/05 04:19:29 🐳 Starting container: 7ab53949987b
+2026/12/05 04:19:29 ✅ Container started: 7ab53949987b
+2026/12/05 04:19:29 🔔 Container is ready: 7ab53949987b
+=== RUN   TestPathClickHouseDedupCrashWindow/native
+    path_ch_dedup_crash_test.go:166: case ack_token_in_checkpoint OK: protocol=native token=54d926330dba… mode=record_only
+    path_ch_dedup_crash_test.go:201: case crash_window_replay OK: protocol=native FINAL=4 replay_duplicates_absorbed=true
+=== RUN   TestPathClickHouseDedupCrashWindow/http
+    path_ch_dedup_crash_test.go:166: case ack_token_in_checkpoint OK: protocol=http token=a5385a1bf39d… mode=record_only
+    path_ch_dedup_crash_test.go:201: case crash_window_replay OK: protocol=http FINAL=4 replay_duplicates_absorbed=true
+=== NAME  TestPathClickHouseDedupCrashWindow
+    evidence.go:123: evidence written: /workspace/docs/iterations/IT-12-runtime-operations/evidence/r3-conformance/ch_dedup_crash_window.json
+--- PASS: TestPathClickHouseDedupCrashWindow (23.20s)
+    --- PASS: TestPathClickHouseDedupCrashWindow/native (6.34s)
+    --- PASS: TestPathClickHouseDedupCrashWindow/http (6.28s)
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/native
+    path_ch_dedup_multitable_test.go:180: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:210: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+    evidence.go:123: evidence written: /workspace/docs/iterations/IT-12-runtime-operations/evidence/r3-conformance/ch_dedup_crash_window_multitable.json
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/http
+    path_ch_dedup_multitable_test.go:180: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:210: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+    evidence.go:123: evidence written: /workspace/docs/iterations/IT-12-runtime-operations/evidence/r3-conformance/ch_dedup_crash_window_multitable.json
+--- PASS: TestPathClickHouseDedupCrashWindowMultiTable (9.83s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/native (4.91s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/http (4.92s)
+PASS
+2026/12/05 04:19:53 🐳 Stopping container: 06a02ad192a4
+2026/12/05 04:20:03 ✅ Container stopped: 06a02ad192a4
+2026/12/05 04:20:03 🐳 Terminating container: 06a02ad192a4
+2026/12/05 04:20:03 🚫 Container terminated: 06a02ad192a4
+2026/12/05 04:20:03 🐳 Stopping container: 7ab53949987b
+2026/12/05 04:20:05 ✅ Container stopped: 7ab53949987b
+2026/12/05 04:20:05 🐳 Terminating container: 7ab53949987b
+2026/12/05 04:20:05 🚫 Container terminated: 7ab53949987b
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e	44.823s
+[exit code: 0]

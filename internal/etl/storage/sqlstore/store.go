@@ -177,7 +177,7 @@ func (s *Store) WipeControlPlane(ctx context.Context) error {
 		return err
 	}
 	tables := []string{
-		"recovery_operations", "recovery_events",
+		"diagnostic_events", "recovery_operations", "recovery_events",
 		"dead_letters", "audit_logs", "run_history", "task_assignments",
 		"checkpoints", "pipeline_versions", "pipelines", "workers",
 		"plugins", "connections", "settings",
@@ -441,6 +441,11 @@ func (s *Store) runVersionedMigrations() error {
  finished_at TIMESTAMP NULL, acknowledged_at TIMESTAMP NULL
 )`},
 		{32, "index recovery identities", "SELECT 1"},
+		{33, "persist run last_error", "ALTER TABLE run_history ADD COLUMN last_error TEXT NOT NULL DEFAULT ''"},
+		{34, "persist run last_error_code", "ALTER TABLE run_history ADD COLUMN last_error_code TEXT NOT NULL DEFAULT ''"},
+		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN last_error_remediation TEXT NOT NULL DEFAULT ''"},
+		{36, "persist diagnostic events", DiagnosticTableDDL("INTEGER PRIMARY KEY AUTOINCREMENT")},
+		{37, "index diagnostic events", "SELECT 1"},
 	}
 
 	for _, m := range migrations {
@@ -468,6 +473,11 @@ func (s *Store) runVersionedMigrations() error {
 			}
 			if _, err := s.db.Exec(`CREATE INDEX IF NOT EXISTS idx_pipelines_name ON pipelines(name)`); err != nil {
 				return fmt.Errorf("create pipeline name index: %w", err)
+			}
+		}
+		if m.version == 37 {
+			if err := s.EnsureDiagnosticIndexes(context.Background()); err != nil {
+				return err
 			}
 		}
 		if m.version == 32 {
@@ -1689,6 +1699,9 @@ func (s *Store) ListAudit(ctx context.Context, limit int) ([]*storage.AuditEntry
 // ── Run history ──────────────────────────────────────────────────────
 
 func (s *Store) RecordRunStart(ctx context.Context, jobName string) (int64, error) {
+	if err := s.injectFailure("run_history.start"); err != nil {
+		return 0, err
+	}
 	query := `INSERT INTO run_history (job_name, status, started_at) VALUES (?, 'running', CURRENT_TIMESTAMP)`
 	if s.dialect.RunHistoryInsertReturningID() {
 		var id int64
@@ -1702,10 +1715,34 @@ func (s *Store) RecordRunStart(ctx context.Context, jobName string) (int64, erro
 	return res.LastInsertId()
 }
 
-func (s *Store) RecordRunEnd(ctx context.Context, runID int64, status string, read, written, failed, dlq, durationMs int64) error {
-	_, err := s.exec(ctx,
-		`UPDATE run_history SET status=?, finished_at=CURRENT_TIMESTAMP, duration_ms=?, records_read=?, records_written=?, records_failed=?, records_dlq=? WHERE id=?`,
-		status, durationMs, read, written, failed, dlq, runID)
+func (s *Store) RecordRunEnd(ctx context.Context, runID int64, status string, read, written, failed, dlq, durationMs int64, failure ...storage.RunError) error {
+	if err := s.injectFailure("run_history.end"); err != nil {
+		return err
+	}
+	detail := storage.RunError{}
+	if len(failure) > 0 {
+		detail = storage.SafeRunError(failure[0])
+	}
+	finished := time.Now().UTC()
+	if detail.CompletedAt != nil {
+		finished = *detail.CompletedAt
+	}
+	result, err := s.exec(ctx,
+		`UPDATE run_history SET status=?, finished_at=?, duration_ms=?, records_read=?, records_written=?, records_failed=?, records_dlq=?, last_error=?, last_error_code=?, last_error_remediation=? WHERE id=?`,
+		status, finished, durationMs, read, written, failed, dlq, detail.LastError, detail.LastErrorCode, detail.LastErrorRemediation, runID)
+	if err != nil {
+		return err
+	}
+	rows, err := result.RowsAffected()
+	if err == nil && rows == 0 {
+		var exists int
+		if lookupErr := s.queryRow(ctx, "SELECT COUNT(*) FROM run_history WHERE id=?", runID).Scan(&exists); lookupErr != nil {
+			return lookupErr
+		}
+		if exists != 1 {
+			return fmt.Errorf("run history %d not found", runID)
+		}
+	}
 	return err
 }
 
@@ -1716,9 +1753,9 @@ func (s *Store) WriteRunRecordFidelity(ctx context.Context, r *storage.RunRecord
 	if r == nil {
 		return fmt.Errorf("nil run record")
 	}
-	return s.insertBackupRow(ctx, "run_history", "id,job_name,status,started_at,finished_at,duration_ms,records_read,records_written,records_failed,records_dlq",
+	return s.insertBackupRow(ctx, "run_history", "id,job_name,status,started_at,finished_at,duration_ms,records_read,records_written,records_failed,records_dlq,last_error,last_error_code,last_error_remediation",
 		r.ID, r.JobName, r.Status, r.StartedAt, r.FinishedAt, r.DurationMs,
-		r.RecordsRead, r.RecordsWritten, r.RecordsFailed, r.RecordsDLQ)
+		r.RecordsRead, r.RecordsWritten, r.RecordsFailed, r.RecordsDLQ, r.LastError, r.LastErrorCode, r.LastErrorRemediation)
 }
 
 func (s *Store) ListRunHistory(ctx context.Context, jobName string, limit int) ([]*storage.RunRecord, error) {
@@ -1726,8 +1763,8 @@ func (s *Store) ListRunHistory(ctx context.Context, jobName string, limit int) (
 		limit = 20
 	}
 	rows, err := s.query(ctx,
-		`SELECT id, job_name, status, started_at, finished_at, duration_ms, records_read, records_written, records_failed, records_dlq
-		 FROM run_history WHERE job_name=? ORDER BY started_at DESC LIMIT ?`, jobName, limit)
+		`SELECT id, job_name, status, started_at, finished_at, duration_ms, records_read, records_written, records_failed, records_dlq, last_error, last_error_code, last_error_remediation
+		 FROM run_history WHERE job_name=? ORDER BY started_at DESC, id DESC LIMIT ?`, jobName, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -1736,7 +1773,7 @@ func (s *Store) ListRunHistory(ctx context.Context, jobName string, limit int) (
 	for rows.Next() {
 		r := &storage.RunRecord{}
 		var finishedAt sql.NullTime
-		if err := rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &finishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ); err != nil {
+		if err := rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &finishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ, &r.LastError, &r.LastErrorCode, &r.LastErrorRemediation); err != nil {
 			return nil, err
 		}
 		if finishedAt.Valid {
@@ -1778,7 +1815,7 @@ func (s *Store) ListRunHistoryPaged(ctx context.Context, afterID int64, limit in
 		limit = 1000
 	}
 	rows, err := s.query(ctx,
-		`SELECT id, job_name, status, started_at, finished_at, duration_ms, records_read, records_written, records_failed, records_dlq
+		`SELECT id, job_name, status, started_at, finished_at, duration_ms, records_read, records_written, records_failed, records_dlq, last_error, last_error_code, last_error_remediation
 		 FROM run_history WHERE id > ? ORDER BY id ASC LIMIT ?`, afterID, limit)
 	if err != nil {
 		return nil, err
@@ -1788,7 +1825,7 @@ func (s *Store) ListRunHistoryPaged(ctx context.Context, afterID int64, limit in
 	for rows.Next() {
 		r := &storage.RunRecord{}
 		var finishedAt sql.NullTime
-		if err := rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &finishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ); err != nil {
+		if err := rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &finishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ, &r.LastError, &r.LastErrorCode, &r.LastErrorRemediation); err != nil {
 			return nil, err
 		}
 		if finishedAt.Valid {
@@ -2488,6 +2525,7 @@ func (s *Store) CountObjects(ctx context.Context) (storage.ObjectCounts, error) 
 		{"task_assignments", &c.Tasks},
 		{"plugins", &c.Plugins},
 		{"connections", &c.Connections},
+		{"diagnostic_events", &c.DiagnosticEvents},
 		{"recovery_events", &c.RecoveryEvents},
 		{"recovery_operations", &c.RecoveryOperations},
 		{"settings", &c.Settings},

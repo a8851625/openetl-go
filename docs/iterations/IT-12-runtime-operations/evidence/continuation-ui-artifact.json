@@ -1,0 +1,7 @@
+{
+  "image_digest": "4c4c83156b4371481575966bc19d1eb835348b73ceb16bf4dc6f5bf3c5bb1bf1",
+  "binary_sha256": "ff2cd74c3dec220e500b5bcb26ab2a4dfc4869e1c8a02c0bf53582732b220218",
+  "profile": "standalone/development",
+  "resource_mount": "current resource/",
+  "data_directory": "/Users/Admin/Documents/workspace/sync-canal-go/.test/it12-cont-ui-0e483147aa/data"
+}

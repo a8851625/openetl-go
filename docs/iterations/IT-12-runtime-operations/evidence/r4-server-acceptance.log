@@ -1,0 +1,35 @@
+COMMAND: set -e; gofmt -w internal/etl/server/diagnostics_test.go internal/etl/server/server.go internal/etl/pipeline/pipeline.go internal/etl/orchestrator/executor.go internal/etl/diagnostics/event.go internal/etl/storage/conformance_backends_test.go; go test -race -p 1 -count=1 -timeout=180s -run Diagnostic -v ./internal/etl/server; go test -race -p 1 -count=1 -timeout=180s -run "BackupRestoreConformance/sqlite/diagnostic" -v ./internal/etl/storage/backup
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/false
+2026-12-05T04:31:58.496Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T04:31:59.101Z [INFO] [0a0e18ea-cf48-4bff-8884-9383fb5ac478] Opening sink...
+2026-12-05T04:31:59.102Z [INFO] [0a0e18ea-cf48-4bff-8884-9383fb5ac478] Opening source...
+2026-12-05T04:31:59.103Z [INFO] [0a0e18ea-cf48-4bff-8884-9383fb5ac478] Pipeline started (file → file_sink)
+2026-12-05T04:31:59.104Z [INFO] [0a0e18ea-cf48-4bff-8884-9383fb5ac478] Source exhausted (EOF). written=0 read=20
+2026-12-05T04:31:59.107Z [INFO] Pipeline started via API: diagnostic-real (0a0e18ea-cf48-4bff-8884-9383fb5ac478)
+2026-12-05T04:31:59.114Z [INFO] [0a0e18ea-cf48-4bff-8884-9383fb5ac478] Pipeline finished. written=20 read=20 failed=0
+2026-12-05T04:31:59.323Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/true
+2026-12-05T04:31:59.657Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T04:32:00.260Z [INFO] [03c7297f-4424-4de6-bbe8-4d5565d53c0e] Opening sink...
+2026-12-05T04:32:00.261Z [INFO] [03c7297f-4424-4de6-bbe8-4d5565d53c0e] Opening source...
+2026-12-05T04:32:00.262Z [INFO] [03c7297f-4424-4de6-bbe8-4d5565d53c0e] Pipeline started (file → file_sink)
+2026-12-05T04:32:00.263Z [INFO] [03c7297f-4424-4de6-bbe8-4d5565d53c0e] Source exhausted (EOF). written=1 read=20
+2026-12-05T04:32:00.264Z [INFO] Pipeline started via API: diagnostic-real (03c7297f-4424-4de6-bbe8-4d5565d53c0e)
+2026-12-05T04:32:00.269Z [INFO] [03c7297f-4424-4de6-bbe8-4d5565d53c0e] Pipeline finished. written=20 read=20 failed=0
+--- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence (2.16s)
+    --- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/false (1.21s)
+    --- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/true (0.95s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	3.274s
+=== RUN   TestBackupRestoreConformance
+=== RUN   TestBackupRestoreConformance/sqlite
+=== RUN   TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore
+    conformance_test.go:80: restore diagnostic_events requires a transaction
+--- FAIL: TestBackupRestoreConformance (0.19s)
+    --- FAIL: TestBackupRestoreConformance/sqlite (0.19s)
+        --- FAIL: TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore (0.00s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup	0.217s
+FAIL
+[exit code: 1]

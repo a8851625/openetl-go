@@ -1,7 +1,7 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-12-05，代码/fixture基线 `1782415`；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
-> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；PR-2-RR1/RR1.5于2026-12-05 delivered（新窗口 Round 1/5 closed）：main83b4cf7的CI47385660580、原tag attempt2均38/38通过；25-case证书、实际prerelease、17资产/registry哈希和发布记录闭合。无新active领取。
+> 当前执行快照（2026-12-05，IT-12 工作区 base HEAD `848db32`；未提交源码另绑定 SHA256，见最终证据；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
+> P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；PR-2-RR1/RR1.5于2026-12-05 delivered（新窗口 Round 1/5 closed）：main83b4cf7的CI47385660580、原tag attempt2均38/38通过；25-case证书、实际prerelease、17资产/registry哈希和发布记录闭合。P5-RH1 已 delivered（Round 1/5）；CH-C5.1 delivered（Round 2/5），整体 CH-C5/CH-C6 delivered（Round 5/5 closed），见下方 IT-12。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
 > UI-E 的外部用户研究继续 `blocked_external`，用户明确要求先完成技术修复。
@@ -21,6 +21,34 @@
 > [contract-preflight.md](./iterations/UI-E-task-flow-recovery/contract-preflight.md)）。
 
 本文只维护尚未完成、可以验收的产品和工程工作。已经交付的功能、测试命令和版本说明进入 [CHANGELOG.zh.md](../CHANGELOG.zh.md)；本文末尾只保留必要的证据索引，不再重复完整实现日志。
+
+## 2026-12-05 IT-12 发布验收
+
+用户明确授权提交 IT-12、PR 到 main、合并并发布下一个 beta。唯一 active 为
+IT12-R1，目标 v0.2.12-beta.24；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
+优先级不变。Round: 1/5。领取、范围与证据见
+[发布工作记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)。
+
+验收：1) IT-12 与版本说明通过 PR/source/exact-candidate 聚合门禁后合入 main；
+2) tag 在 main 上独立完成完整认证和同字节晋升；3) 实际 prerelease、所有资产与
+registry config/executable 哈希与证书一致。不得用本地 pre-version-bump 证据替代
+发布候选；保留 at-least-once、best-effort 和 standalone/amd64 镜像边界。
+
+## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
+
+用户明确要求继续三项，按运行历史 → CH-C5 → CH-C6 执行；候选 C5/C6 晋级，
+原锚点保留，三件套见 [IT-12](./iterations/IT-12-runtime-operations/spec.md)。
+无其他 active 主项被移走，UI-E 外部研究仍 blocked_external；默认 5 rounds。
+
+| 项目 | 状态 | 验收/证据 |
+| --- | --- | --- |
+| P5-RH1 运行历史错误持久化 | `delivered`（Round 1/5） | 三 SQL backend/race/backup、真实 app 重启与 UI 10/10，见 [R1 evidence](./iterations/IT-12-runtime-operations/evidence/r1.md) |
+| CH-C5 资源预算与背压 | `delivered`（Round 3/5） | [C5.2 evidence](./iterations/IT-12-runtime-operations/evidence/r3.md)：DAG/race、12-trial容量曲线、gates、故障恢复与双协议单/多表通过；原锚点保留 |
+| CH-C6 诊断事件流 | `delivered`（Round 5/5） | [最终 evidence](./iterations/IT-12-runtime-operations/evidence/r5.md)：三 backend/backup/cap、实际事件 crash/outage/replay/pause/resume、strict 双协议单/多表与最终12组容量验证通过；best-effort 边界保留 |
+
+IT-12 五轮窗口已结束：H1/C5/C6 mandatory acceptance 全部闭合；没有第六项领取，C7/C8 未晋级。最终候选仅为 standalone 验收，不升级 connector/release maturity；UI-E 外部研究 blocker 保留。
+
+续接验收：最终候选源码/二进制/镜像与 R5 容量和恢复证据一致；完整容器 ETL race、当前候选 UI 10/10、前端 31/31 与预算门禁复验通过，见 [续接收口矩阵](./iterations/IT-12-runtime-operations/evidence/continuation-closeout.md)。
 
 ## 2026-11-26 P1 技术修复窗口
 

@@ -3,6 +3,7 @@ package source
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -282,5 +283,60 @@ func TestFileJSONCheckpointNoCompoundOnRestart(t *testing.T) {
 	}
 	if got[0].Data["id"] != float64(4) || got[1].Data["id"] != float64(5) {
 		t.Errorf("pass3: got ids %v, %v; want 4, 5", got[0].Data["id"], got[1].Data["id"])
+	}
+}
+
+func TestFileJSONRecordCheckpointDoesNotAdvanceWithReadAhead(t *testing.T) {
+	for _, content := range []string{"{\"id\":1}\n{\"id\":2}\n{\"id\":3}\n", "{\"id\":1}\r\n{\"id\":2}\r\n{\"id\":3}", "{\"id\":1}\n{\"id\":2}"} {
+		t.Run(fmt.Sprint(len(content)), func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "data.jsonl")
+			if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+				t.Fatal(err)
+			}
+			source, err := NewFileSource(map[string]any{"path": path, "format": "json"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			reader, err := source.Open(context.Background(), nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			first, err := reader.Read(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err = reader.ReadBatch(context.Background(), 10); err != nil {
+				t.Fatal(err)
+			}
+			cp, err := reader.(core.RecordCheckpointer).CheckpointForRecord(context.Background(), first)
+			if err != nil {
+				t.Fatal(err)
+			}
+			reader.Close()
+			resumed, err := source.Open(context.Background(), &cp)
+			if err != nil {
+				t.Fatal(err)
+			}
+			next, err := resumed.Read(context.Background())
+			if err != nil || next.Data["id"] != float64(2) {
+				t.Fatalf("read-ahead checkpoint skipped id 2: %+v err=%v", next, err)
+			}
+			remaining, err := resumed.ReadBatch(context.Background(), 10)
+			if err != nil {
+				t.Fatal(err)
+			}
+			end, err := resumed.Snapshot(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			var position filePosition
+			if err = json.Unmarshal(end.Position, &position); err != nil {
+				t.Fatal(err)
+			}
+			if position.ByteOffset != int64(len(content)) {
+				t.Fatalf("end offset=%d input bytes=%d remaining=%d", position.ByteOffset, len(content), len(remaining))
+			}
+			resumed.Close()
+		})
 	}
 }

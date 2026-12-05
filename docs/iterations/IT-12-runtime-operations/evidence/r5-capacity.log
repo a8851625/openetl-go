@@ -1,0 +1,13 @@
+1 pipelines trial 1: 2031.6 rows/s, RSS p95 65.8 MiB
+1 pipelines trial 2: 2034.8 rows/s, RSS p95 66.3 MiB
+1 pipelines trial 3: 2051.9 rows/s, RSS p95 66.7 MiB
+2 pipelines trial 1: 3904.3 rows/s, RSS p95 75.5 MiB
+2 pipelines trial 2: 3991.1 rows/s, RSS p95 72.0 MiB
+2 pipelines trial 3: 3934.0 rows/s, RSS p95 73.8 MiB
+4 pipelines trial 1: 7379.3 rows/s, RSS p95 84.7 MiB
+4 pipelines trial 2: 7461.9 rows/s, RSS p95 84.1 MiB
+4 pipelines trial 3: 7242.5 rows/s, RSS p95 84.4 MiB
+8 pipelines trial 1: 10845.8 rows/s, RSS p95 108.3 MiB
+8 pipelines trial 2: 11155.0 rows/s, RSS p95 109.4 MiB
+8 pipelines trial 3: 11056.3 rows/s, RSS p95 107.7 MiB
+[exit code: 0]

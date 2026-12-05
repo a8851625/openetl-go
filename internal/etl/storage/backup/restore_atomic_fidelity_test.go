@@ -93,7 +93,8 @@ func TestRestoreFidelityPreservesIDsAndTimestamps(t *testing.T) {
 
 	fixed := time.Date(2026, 8, 7, 8, 30, 0, 123000000, time.UTC)
 	before := &storage.RunRecord{
-		ID: 901, JobName: "fidelity", Status: "failed", StartedAt: fixed,
+		RunError: storage.RunError{LastError: "target unavailable", LastErrorCode: "sink_write_failed", LastErrorRemediation: "Repair and replay."},
+		ID:       901, JobName: "fidelity", Status: "failed", StartedAt: fixed,
 		FinishedAt: &fixed, DurationMs: 4321, RecordsRead: 100,
 		RecordsFailed: 100, RecordsDLQ: 7,
 	}
@@ -112,6 +113,9 @@ func TestRestoreFidelityPreservesIDsAndTimestamps(t *testing.T) {
 		t.Fatalf("restored runs=%d err=%v", len(restored), err)
 	}
 	after := restored[0]
+	if after.RunError != before.RunError {
+		t.Fatalf("run error changed: %+v -> %+v", before.RunError, after.RunError)
+	}
 	if after.ID != before.ID {
 		t.Fatalf("run id changed: %d -> %d", before.ID, after.ID)
 	}

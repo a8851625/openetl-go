@@ -1,0 +1,3657 @@
+{
+  "format": "openetl-runtime-capacity/v1",
+  "source_commit": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "source_sha256": "98c29372968fdcd967ae61182c7d1ec73036b1bc45a60adbe3e27b6d20f9a5f5",
+  "binary_sha256": "732a8b7d62f5f3020e1cefe7cac7f4c11fc5ce3e46c7ca4a69a6cd1cf8df0870",
+  "image_digest": "c7e4a64cba1f62e7c6aeae6130424e2837ba3969460712e71e5a8dcfdd79e682",
+  "profile": {
+    "cpus": 2,
+    "memory_bytes": 1073741824,
+    "gomaxprocs": 2,
+    "mode": "standalone/production/sqlite/TLS/uid1001",
+    "architecture": "arm64"
+  },
+  "rows_per_pipeline": 25000,
+  "limits": {
+    "max_inflight_records": 256,
+    "max_inflight_bytes": 131072,
+    "max_batch_records": 64,
+    "max_batch_bytes": 65536,
+    "max_parallelism": 4
+  },
+  "policy": {
+    "rss_p95_max_bytes": 858993459,
+    "rationale": "20% headroom under the fixed 1 GiB container; warning by default, explicit enforce only"
+  },
+  "cases": [
+    {
+      "pipelines": 1,
+      "trial": 1,
+      "result": "passed",
+      "target_rows": 25000,
+      "target_facts": [
+        {
+          "table": "p1_1_0",
+          "rows": 25000,
+          "distinct_keys": 25000,
+          "invalid_values": 0
+        }
+      ],
+      "elapsed_seconds": 10.309430249966681,
+      "throughput_rows_s": 2424.9642699780425,
+      "rss_p95_bytes": 67813376,
+      "max_inflight_records": 171,
+      "max_inflight_bytes": 131070,
+      "max_queue_depth": 107,
+      "budget_wait_count": 395,
+      "samples": [
+        {
+          "elapsed_seconds": 0.19416641700081527,
+          "rss_bytes": 57380864,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 0,
+              "backpressure_depth": 107,
+              "resource_budget": {
+                "inflight_records": 171,
+                "inflight_bytes": 131030,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 1,
+                "backpressure_wait_ns": 0,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.4453192090149969,
+          "rss_bytes": 63623168,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 640,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130531,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 11,
+                "backpressure_wait_ns": 243880885,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.6836594589985907,
+          "rss_bytes": 63987712,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 1216,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130722,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 20,
+                "backpressure_wait_ns": 468532854,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.9265031249960884,
+          "rss_bytes": 65187840,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 1856,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130880,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 30,
+                "backpressure_wait_ns": 712296575,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.1712464169831946,
+          "rss_bytes": 64565248,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 2496,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130882,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 40,
+                "backpressure_wait_ns": 958027380,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.409773709019646,
+          "rss_bytes": 65613824,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 3073,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130876,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 50,
+                "backpressure_wait_ns": 1198168599,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.6479231249541044,
+          "rss_bytes": 67018752,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 3649,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130879,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 59,
+                "backpressure_wait_ns": 1417680774,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.8954586250474676,
+          "rss_bytes": 64438272,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 4289,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130882,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 69,
+                "backpressure_wait_ns": 1661882700,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.1420448749559,
+          "rss_bytes": 65241088,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 4929,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130886,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 79,
+                "backpressure_wait_ns": 1905782670,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.3825856250477955,
+          "rss_bytes": 66523136,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 5442,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130890,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 88,
+                "backpressure_wait_ns": 2125771013,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.6537173750111833,
+          "rss_bytes": 66359296,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 6082,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130884,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 98,
+                "backpressure_wait_ns": 2367923151,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.897870042012073,
+          "rss_bytes": 66969600,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 6786,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130878,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 109,
+                "backpressure_wait_ns": 2651728747,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.150541999959387,
+          "rss_bytes": 65540096,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 7362,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130882,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 118,
+                "backpressure_wait_ns": 2872578507,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.3943142499774694,
+          "rss_bytes": 67792896,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 8005,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130871,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 129,
+                "backpressure_wait_ns": 3138019520,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.637925292016007,
+          "rss_bytes": 67813376,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 8581,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130877,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 138,
+                "backpressure_wait_ns": 3357488070,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.8884365420090035,
+          "rss_bytes": 67170304,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 9221,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130881,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 148,
+                "backpressure_wait_ns": 3600649289,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.131505792029202,
+          "rss_bytes": 67182592,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 9861,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130923,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 158,
+                "backpressure_wait_ns": 3842460009,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.368522500037216,
+          "rss_bytes": 67678208,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 10438,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131052,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 168,
+                "backpressure_wait_ns": 4082388687,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.606262541958131,
+          "rss_bytes": 68182016,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 11078,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131053,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 178,
+                "backpressure_wait_ns": 4324617406,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.84944929194171,
+          "rss_bytes": 66293760,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 11718,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131056,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 188,
+                "backpressure_wait_ns": 4566317421,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.092703583999537,
+          "rss_bytes": 66379776,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 12294,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131046,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 197,
+                "backpressure_wait_ns": 4784798014,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.324669749941677,
+          "rss_bytes": 66883584,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 12871,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131038,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 207,
+                "backpressure_wait_ns": 5032471484,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.5642949170432985,
+          "rss_bytes": 64671744,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 13447,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131040,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 216,
+                "backpressure_wait_ns": 5251194329,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.806711334036663,
+          "rss_bytes": 66715648,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 14087,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131048,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 226,
+                "backpressure_wait_ns": 5495813509,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.03717595897615,
+          "rss_bytes": 64798720,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 14727,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131041,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 236,
+                "backpressure_wait_ns": 5738064187,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.271823375020176,
+          "rss_bytes": 66920448,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 15303,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131059,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 245,
+                "backpressure_wait_ns": 5960250573,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.49905945896171,
+          "rss_bytes": 64974848,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 15879,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131050,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 254,
+                "backpressure_wait_ns": 6176445292,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.752390209003352,
+          "rss_bytes": 65757184,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 16519,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131066,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 264,
+                "backpressure_wait_ns": 6421180345,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.9994550839765,
+          "rss_bytes": 65433600,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 17095,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131038,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 273,
+                "backpressure_wait_ns": 6650260066,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.24163604201749,
+          "rss_bytes": 65957888,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 17735,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131045,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 283,
+                "backpressure_wait_ns": 6891104287,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.4753657090477645,
+          "rss_bytes": 65998848,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 18375,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130417,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 293,
+                "backpressure_wait_ns": 7137899423,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.714027249952778,
+          "rss_bytes": 65302528,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 18951,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130460,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 302,
+                "backpressure_wait_ns": 7357658184,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.9502919589867815,
+          "rss_bytes": 66531328,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 19591,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130449,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 312,
+                "backpressure_wait_ns": 7601104780,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.170045458944514,
+          "rss_bytes": 66539520,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 20231,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130452,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 321,
+                "backpressure_wait_ns": 7815233290,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.406726000015624,
+          "rss_bytes": 67502080,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 20744,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130444,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 331,
+                "backpressure_wait_ns": 8053918551,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.65823854203336,
+          "rss_bytes": 67506176,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 21320,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130431,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 340,
+                "backpressure_wait_ns": 8271576770,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.883707750006579,
+          "rss_bytes": 67559424,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 22024,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130447,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 351,
+                "backpressure_wait_ns": 8539785574,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.112530749989673,
+          "rss_bytes": 68894720,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 22600,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130453,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 360,
+                "backpressure_wait_ns": 8757596001,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.342919458984397,
+          "rss_bytes": 65953792,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 23113,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130442,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 369,
+                "backpressure_wait_ns": 8970712762,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.581092874985188,
+          "rss_bytes": 65957888,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 23753,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130447,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 379,
+                "backpressure_wait_ns": 9209816439,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.820156250032596,
+          "rss_bytes": 66011136,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 24393,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130459,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 389,
+                "backpressure_wait_ns": 9447726741,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 10.059716499992646,
+          "rss_bytes": 63799296,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 24969,
+              "backpressure_depth": 0,
+              "resource_budget": {
+                "inflight_records": 31,
+                "inflight_bytes": 23932,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 395,
+                "backpressure_wait_ns": 9613944331,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 10.30934391694609,
+          "rss_bytes": 63799296,
+          "pipelines": [
+            {
+              "id": "40f3148c-8c70-4183-82f4-254924246bd4",
+              "records_written": 25000,
+              "backpressure_depth": 0,
+              "resource_budget": {
+                "inflight_records": 0,
+                "inflight_bytes": 0,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131070,
+                "backpressure_wait_count": 395,
+                "backpressure_wait_ns": 9613944331,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pipelines": 1,
+      "trial": 2,
+      "result": "passed",
+      "target_rows": 25000,
+      "target_facts": [
+        {
+          "table": "p1_2_0",
+          "rows": 25000,
+          "distinct_keys": 25000,
+          "invalid_values": 0
+        }
+      ],
+      "elapsed_seconds": 9.91007158299908,
+      "throughput_rows_s": 2522.686116908377,
+      "rss_p95_bytes": 67534848,
+      "max_inflight_records": 171,
+      "max_inflight_bytes": 131065,
+      "max_queue_depth": 107,
+      "budget_wait_count": 395,
+      "samples": [
+        {
+          "elapsed_seconds": 0.1570034169126302,
+          "rss_bytes": 57982976,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 0,
+              "backpressure_depth": 107,
+              "resource_budget": {
+                "inflight_records": 171,
+                "inflight_bytes": 131030,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 1,
+                "backpressure_wait_ns": 0,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.38173220795579255,
+          "rss_bytes": 61911040,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 576,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130540,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 10,
+                "backpressure_wait_ns": 214968136,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.6149826250039041,
+          "rss_bytes": 65515520,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 1152,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130713,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 19,
+                "backpressure_wait_ns": 430794562,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.8547204999485984,
+          "rss_bytes": 64880640,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 1792,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130828,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 29,
+                "backpressure_wait_ns": 669124950,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.096985041978769,
+          "rss_bytes": 63778816,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 2432,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130888,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 39,
+                "backpressure_wait_ns": 908655875,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.3409032919444144,
+          "rss_bytes": 66183168,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 2945,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130881,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 48,
+                "backpressure_wait_ns": 1125907721,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.5760212918976322,
+          "rss_bytes": 65617920,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 3649,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130881,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 59,
+                "backpressure_wait_ns": 1387479567,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.8233629579190165,
+          "rss_bytes": 65863680,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 4225,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130886,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 68,
+                "backpressure_wait_ns": 1601063660,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.0729439579881728,
+          "rss_bytes": 65486848,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 4865,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130872,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 78,
+                "backpressure_wait_ns": 1842987299,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.3118318329798058,
+          "rss_bytes": 67575808,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 5505,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130872,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 88,
+                "backpressure_wait_ns": 2085512062,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.549413917004131,
+          "rss_bytes": 66281472,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 6145,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130875,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 98,
+                "backpressure_wait_ns": 2323732157,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.794709541951306,
+          "rss_bytes": 67125248,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 6785,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130872,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 108,
+                "backpressure_wait_ns": 2562128002,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.030001291888766,
+          "rss_bytes": 67133440,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 7425,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130880,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 118,
+                "backpressure_wait_ns": 2808140182,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.279915582970716,
+          "rss_bytes": 66048000,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 8002,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130879,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 128,
+                "backpressure_wait_ns": 3045913445,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.5187195419566706,
+          "rss_bytes": 66015232,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 8642,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130881,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 138,
+                "backpressure_wait_ns": 3286970914,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.7624615419190377,
+          "rss_bytes": 64937984,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 9218,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130878,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 147,
+                "backpressure_wait_ns": 3501725258,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.0069195829564705,
+          "rss_bytes": 65294336,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 9922,
+              "backpressure_depth": 104,
+              "resource_budget": {
+                "inflight_records": 168,
+                "inflight_bytes": 129420,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 157,
+                "backpressure_wait_ns": 3763290313,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.242631957982667,
+          "rss_bytes": 65830912,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 10562,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131039,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131061,
+                "backpressure_wait_count": 168,
+                "backpressure_wait_ns": 4001432576,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.484151166980155,
+          "rss_bytes": 65912832,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 11138,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131037,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131061,
+                "backpressure_wait_count": 177,
+                "backpressure_wait_ns": 4216322961,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.716944124898873,
+          "rss_bytes": 66166784,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 11778,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131058,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 187,
+                "backpressure_wait_ns": 4458852513,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.963588666985743,
+          "rss_bytes": 64339968,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 12418,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131055,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 197,
+                "backpressure_wait_ns": 4697306191,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.197517291991971,
+          "rss_bytes": 64446464,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 12998,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131052,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 207,
+                "backpressure_wait_ns": 4935554371,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.438938832958229,
+          "rss_bytes": 65732608,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 13638,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131058,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 217,
+                "backpressure_wait_ns": 5170208216,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.660600291914307,
+          "rss_bytes": 66260992,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 14214,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131049,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 226,
+                "backpressure_wait_ns": 5386633351,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.900305041926913,
+          "rss_bytes": 64495616,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 14854,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131050,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 236,
+                "backpressure_wait_ns": 5626437820,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.133782499935478,
+          "rss_bytes": 65486848,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 15430,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131051,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 245,
+                "backpressure_wait_ns": 5838395413,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.364544291980565,
+          "rss_bytes": 66592768,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 16008,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131052,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 255,
+                "backpressure_wait_ns": 6081686133,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.632920000003651,
+          "rss_bytes": 67371008,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 16648,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131050,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 265,
+                "backpressure_wait_ns": 6323122229,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.859421041910537,
+          "rss_bytes": 67649536,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 17288,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131052,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 275,
+                "backpressure_wait_ns": 6562187991,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.093897666898556,
+          "rss_bytes": 65007616,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 17928,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131044,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 285,
+                "backpressure_wait_ns": 6800460501,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.320352499955334,
+          "rss_bytes": 65916928,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 18443,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130457,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 294,
+                "backpressure_wait_ns": 7018420388,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.547275916906074,
+          "rss_bytes": 64675840,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 19019,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130449,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 303,
+                "backpressure_wait_ns": 7234328066,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.784924499923363,
+          "rss_bytes": 65130496,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 19659,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130438,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 313,
+                "backpressure_wait_ns": 7474599578,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.01351199997589,
+          "rss_bytes": 65986560,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 20235,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130451,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 322,
+                "backpressure_wait_ns": 7695538255,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.252750832936727,
+          "rss_bytes": 66461696,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 20815,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130439,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 332,
+                "backpressure_wait_ns": 7931288433,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.48859437496867,
+          "rss_bytes": 67534848,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 21455,
+              "backpressure_depth": 95,
+              "resource_budget": {
+                "inflight_records": 105,
+                "inflight_bytes": 81047,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 341,
+                "backpressure_wait_ns": 8142916109,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.719003666890785,
+          "rss_bytes": 66945024,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 22031,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130455,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 351,
+                "backpressure_wait_ns": 8382691203,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.965689999982715,
+          "rss_bytes": 66764800,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 22671,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130456,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 361,
+                "backpressure_wait_ns": 8622137756,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.191908291890286,
+          "rss_bytes": 65019904,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 23251,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130446,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 371,
+                "backpressure_wait_ns": 8858238018,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.422058500000276,
+          "rss_bytes": 65564672,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 23827,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130450,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 380,
+                "backpressure_wait_ns": 9073151154,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.666532124974765,
+          "rss_bytes": 63598592,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 24467,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130446,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 390,
+                "backpressure_wait_ns": 9311466247,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.910034791915677,
+          "rss_bytes": 63680512,
+          "pipelines": [
+            {
+              "id": "872eca06-b16f-43ee-94be-92e272a4aa08",
+              "records_written": 25000,
+              "backpressure_depth": 0,
+              "resource_budget": {
+                "inflight_records": 0,
+                "inflight_bytes": 0,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 395,
+                "backpressure_wait_ns": 9459565712,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pipelines": 1,
+      "trial": 3,
+      "result": "passed",
+      "target_rows": 25000,
+      "target_facts": [
+        {
+          "table": "p1_3_0",
+          "rows": 25000,
+          "distinct_keys": 25000,
+          "invalid_values": 0
+        }
+      ],
+      "elapsed_seconds": 9.917557832901366,
+      "throughput_rows_s": 2520.781872031321,
+      "rss_p95_bytes": 67964928,
+      "max_inflight_records": 171,
+      "max_inflight_bytes": 131066,
+      "max_queue_depth": 107,
+      "budget_wait_count": 389,
+      "samples": [
+        {
+          "elapsed_seconds": 0.15990199998486787,
+          "rss_bytes": 58232832,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 0,
+              "backpressure_depth": 107,
+              "resource_budget": {
+                "inflight_records": 171,
+                "inflight_bytes": 131030,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 1,
+                "backpressure_wait_ns": 0,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.4085473329760134,
+          "rss_bytes": 62779392,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 576,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130540,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 10,
+                "backpressure_wait_ns": 215963053,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.6358074579620734,
+          "rss_bytes": 64393216,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 1216,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130705,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 20,
+                "backpressure_wait_ns": 461082024,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.871483749942854,
+          "rss_bytes": 64143360,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 1792,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130830,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 29,
+                "backpressure_wait_ns": 677846743,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.107952291960828,
+          "rss_bytes": 66514944,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 2432,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130875,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 39,
+                "backpressure_wait_ns": 923465589,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.3733779169851914,
+          "rss_bytes": 64364544,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 3008,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130881,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 48,
+                "backpressure_wait_ns": 1140214600,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.6111734169535339,
+          "rss_bytes": 65163264,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 3712,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130870,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 59,
+                "backpressure_wait_ns": 1406270531,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.8487007499206811,
+          "rss_bytes": 66641920,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 4352,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130880,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 69,
+                "backpressure_wait_ns": 1645592169,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.0772338329115883,
+          "rss_bytes": 67137536,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 4992,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130875,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 79,
+                "backpressure_wait_ns": 1887481391,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.3094768329756334,
+          "rss_bytes": 65970176,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 5568,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130888,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 88,
+                "backpressure_wait_ns": 2102550651,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.533578166970983,
+          "rss_bytes": 66146304,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 6144,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130894,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 97,
+                "backpressure_wait_ns": 2318038576,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.772971082944423,
+          "rss_bytes": 66228224,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 6720,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130886,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 106,
+                "backpressure_wait_ns": 2533809837,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.9997494579292834,
+          "rss_bytes": 66670592,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 7360,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130870,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 116,
+                "backpressure_wait_ns": 2775200766,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.2426499169087037,
+          "rss_bytes": 64688128,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 8000,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130885,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 126,
+                "backpressure_wait_ns": 3015573653,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.4806712499121204,
+          "rss_bytes": 67006464,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 8640,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130876,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 136,
+                "backpressure_wait_ns": 3255211371,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.7117070419481024,
+          "rss_bytes": 65380352,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 9216,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130868,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 145,
+                "backpressure_wait_ns": 3480772671,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.948278332944028,
+          "rss_bytes": 64962560,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 9792,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 130880,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131030,
+                "backpressure_wait_count": 154,
+                "backpressure_wait_ns": 3694543888,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.1793437079759315,
+          "rss_bytes": 65880064,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 10432,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131024,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 164,
+                "backpressure_wait_ns": 3935122566,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.41527529200539,
+          "rss_bytes": 67354624,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 11072,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131057,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 174,
+                "backpressure_wait_ns": 4172991536,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.6573046669363976,
+          "rss_bytes": 67358720,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 11648,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131058,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 183,
+                "backpressure_wait_ns": 4391175713,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 4.893164707929827,
+          "rss_bytes": 65142784,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 12288,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131043,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 193,
+                "backpressure_wait_ns": 4629753058,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.122904791962355,
+          "rss_bytes": 65433600,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 12928,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131065,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 203,
+                "backpressure_wait_ns": 4869028610,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.369002791936509,
+          "rss_bytes": 66326528,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 13444,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131060,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131065,
+                "backpressure_wait_count": 212,
+                "backpressure_wait_ns": 5084042162,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.6098017919575796,
+          "rss_bytes": 66830336,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 14084,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131066,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 222,
+                "backpressure_wait_ns": 5324926715,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.838305499986745,
+          "rss_bytes": 66289664,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 14724,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131060,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 232,
+                "backpressure_wait_ns": 5564960601,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.082644332898781,
+          "rss_bytes": 66293760,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 15364,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131054,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 241,
+                "backpressure_wait_ns": 5776326611,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.314073707908392,
+          "rss_bytes": 65617920,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 16004,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131048,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 251,
+                "backpressure_wait_ns": 6015762914,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.550913207931444,
+          "rss_bytes": 66121728,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 16580,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131054,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 261,
+                "backpressure_wait_ns": 6255316801,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.786560916923918,
+          "rss_bytes": 67964928,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 17220,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131041,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 271,
+                "backpressure_wait_ns": 6495692812,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.02690979198087,
+          "rss_bytes": 65609728,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 17860,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 170,
+                "inflight_bytes": 131053,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 281,
+                "backpressure_wait_ns": 6734782533,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.260257957968861,
+          "rss_bytes": 66248704,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 18436,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130440,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 290,
+                "backpressure_wait_ns": 6951842960,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.495871791965328,
+          "rss_bytes": 67014656,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 19076,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130453,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 300,
+                "backpressure_wait_ns": 7189836471,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.72834879194852,
+          "rss_bytes": 67358720,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 19652,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130452,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 309,
+                "backpressure_wait_ns": 7405771356,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 7.961694249999709,
+          "rss_bytes": 68075520,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 20292,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130456,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 319,
+                "backpressure_wait_ns": 7644733535,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.201262999908067,
+          "rss_bytes": 66088960,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 20932,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130459,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 329,
+                "backpressure_wait_ns": 7883342674,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.445463832933456,
+          "rss_bytes": 67026944,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 21572,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130456,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 339,
+                "backpressure_wait_ns": 8119065606,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.695489250007086,
+          "rss_bytes": 65990656,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 22212,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130460,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 349,
+                "backpressure_wait_ns": 8359659242,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.955971332965419,
+          "rss_bytes": 68009984,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 22852,
+              "backpressure_depth": 67,
+              "resource_budget": {
+                "inflight_records": 131,
+                "inflight_bytes": 101106,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 358,
+                "backpressure_wait_ns": 8604101797,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.18233824998606,
+          "rss_bytes": 66650112,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 23428,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130450,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 368,
+                "backpressure_wait_ns": 8842166891,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.425062541966327,
+          "rss_bytes": 65953792,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 24068,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130443,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 378,
+                "backpressure_wait_ns": 9079270944,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.66277245793026,
+          "rss_bytes": 66875392,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 24708,
+              "backpressure_depth": 105,
+              "resource_budget": {
+                "inflight_records": 169,
+                "inflight_bytes": 130460,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 388,
+                "backpressure_wait_ns": 9316301163,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 9.917491041938774,
+          "rss_bytes": 66891776,
+          "pipelines": [
+            {
+              "id": "bf777022-69bd-40d4-83e3-e6d7132216e3",
+              "records_written": 25000,
+              "backpressure_depth": 0,
+              "resource_budget": {
+                "inflight_records": 0,
+                "inflight_bytes": 0,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 131066,
+                "backpressure_wait_count": 389,
+                "backpressure_wait_ns": 9362976165,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "clickhouse_version": "24.3.18.7",
+    "clickhouse_image": "91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0"
+  }
+}

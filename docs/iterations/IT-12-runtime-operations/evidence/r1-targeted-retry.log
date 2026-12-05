@@ -1,0 +1,12 @@
+# github.com/a8851625/openetl-go/internal/etl/storage_test [github.com/a8851625/openetl-go/internal/etl/storage.test]
+internal/etl/storage/conformance_test.go:39:58: undefined: testRunHistoryLegacyMigration
+ok  	github.com/a8851625/openetl-go/internal/etl/server	2.685s
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	1.049s [no tests to run]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage [build failed]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.656s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.031s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.032s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	1.310s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	1.050s [no tests to run]
+FAIL

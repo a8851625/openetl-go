@@ -4,6 +4,22 @@
 
 ## [Unreleased]
 
+## [0.2.12-beta.24] - 2026-12-05
+
+- 新增 sink ack/checkpoint/retry/DLQ/replay 与 pause/resume 有界诊断时间线，提供安全关联 ID、游标 API、Prometheus、保留/采样、观测错误可见性和三 SQL backend 备份保真。
+
+- 显式配置 standalone 管道记录/批次预算、本地分片共享背压与并发启动准入；API/Prometheus 可查限额和使用量，DAG 交付硬界、固定画像容量曲线和故障恢复验收已纳入。
+- JSONL checkpoint 使用每条记录的冻结字节位置，避免 read-ahead 在重启时跳过未确认记录。
+
+- 运行历史保存错误、错误码和修复建议；调度页支持展开历史错误。
+- 启动前写入历史，结束失败在 API/health 可见并在下一次启动/退出前重试；三种 SQL 存储迁移与备份保真。
+
+### 升级与边界
+
+升级前备份元数据并保留原加密密钥。SQL 正向迁移新增运行错误字段和诊断事件表；逻辑备份格式 4 保留这些数据并兼容读取 1–3，旧二进制不能读取格式 4。
+
+数据交付仍为 at-least-once；诊断事件采样且 best-effort，强杀可能丢失队列事件或尚未落库的结束历史。资源预算约束 retained-record 计量，不隔离任意 connector/plugin 分配或 RSS。connector maturity 不变。
+
 ## [0.2.12-beta.23] - 2026-12-05
 
 ### 恢复修复

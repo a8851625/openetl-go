@@ -50,6 +50,25 @@ components:
       in: header
       name: X-API-Token
   schemas:
+    DiagnosticEvent:
+      type: object
+      additionalProperties: false
+      required: [id, pipeline_id, run_id, kind, outcome, records, created_at]
+      properties:
+        id: { type: integer, format: int64 }
+        pipeline_id: { type: string, format: uuid }
+        run_id: { type: string, format: uuid }
+        run_history_id: { type: integer, format: int64 }
+        batch_id: { type: string, format: uuid }
+        linked_id: { type: string, pattern: '^[0-9a-f]{64}$' }
+        kind: { type: string, enum: [start, end, pause, resume, stop, checkpoint, checkpoint_reset, sink_ack, sink_write, retry, dlq, replay] }
+        outcome: { type: string, enum: [success, failure] }
+        code: { type: string }
+        records: { type: integer, format: int64, minimum: 0 }
+        attempt: { type: integer, minimum: 0 }
+        position_sha256: { type: string, pattern: '^[0-9a-f]{64}$' }
+        target_sha256: { type: string, pattern: '^[0-9a-f]{64}$' }
+        created_at: { type: string, format: date-time }
     RecoveryEvent:
       type: object
       required: [id, pipeline_id, pipeline_name, endpoint, connection_known, state, opened_at, attempt_count, record_count, replayed_rows, abandoned_rows, dlq_open_rows, tracking_incomplete]
@@ -445,6 +464,33 @@ tags:
   - name: Workers
 
 paths:
+  /events:
+    get:
+      summary: Read the bounded best-effort diagnostic timeline
+      description: Insertion cursor, sampled successful batches, no business payload. Missing events do not prove an operation did not happen.
+      parameters:
+        - { name: pipeline_id, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: after, in: query, schema: { type: integer, format: int64, minimum: 0, default: 0 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 100 } }
+      responses:
+        '200':
+          description: Retained events plus observer completeness counters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/DiagnosticEvent' } }
+                  next_after: { type: integer, format: int64 }
+                  has_more: { type: boolean }
+                  best_effort: { type: boolean, enum: [true] }
+                  observer: { type: object }
+                  retention_seconds: { type: number }
+                  max_rows_per_pipeline: { type: integer }
+                  sample_every: { type: integer }
+        '400': { description: Invalid pipeline UUID or cursor/limit }
+        '401': { description: Authentication required }
+        '503': { description: Diagnostic storage unavailable }
   /pipelines:
     get:
       tags: [Pipelines]

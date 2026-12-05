@@ -1,0 +1,5 @@
+COMMAND: set -e; gofmt -w internal/etl/diagnostics/stream.go; go test -race -p 1 -count=1 -timeout=600s ./internal/etl/server ./internal/etl/diagnostics ./internal/etl/telemetry
+ok  	github.com/a8851625/openetl-go/internal/etl/server	195.808s
+ok  	github.com/a8851625/openetl-go/internal/etl/diagnostics	1.037s
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.022s
+[exit code: 0]

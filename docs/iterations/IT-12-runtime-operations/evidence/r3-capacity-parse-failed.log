@@ -1,0 +1,4 @@
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 91
+    facts=self.query(f'SELECT count(),uniqExact(id),countIf(value!=repeat('x',512)) FROM capacity.{table} FINAL').split('\t')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

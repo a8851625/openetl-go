@@ -8,6 +8,7 @@ import (
 
 	"github.com/a8851625/openetl-go/internal/etl/alert"
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 )
 
 // ShardDispatcher abstracts master-side shard task dispatch so ParallelRunner
@@ -51,6 +52,7 @@ type ShardDispatcher interface {
 // set, Start() does NOT run instances inline — it creates task_assignments and
 // waits for worker processes to execute them. See NewDistributedPipeline.
 type ParallelRunner struct {
+	resourcePool    *resourcebudget.Pool
 	spec            *Spec
 	cpStore         core.CheckpointStore
 	dlqWriter       DLQWriter
@@ -81,6 +83,9 @@ type ParallelRunner struct {
 // Count <= 1, a single-runner ParallelRunner is returned (works identically to
 // a regular Runner, but exposes aggregated stats).
 func NewParallelRunner(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *alert.Manager) (*ParallelRunner, error) {
+	if err := ValidateResourceBudget(spec); err != nil {
+		return nil, err
+	}
 	cfg := spec.Parallelism
 	if cfg == nil {
 		cfg = &ParallelismConfig{Count: 1}
@@ -178,6 +183,15 @@ func (pr *ParallelRunner) Start(ctx context.Context) error {
 	if pr.runActive {
 		pr.mu.Unlock()
 		return fmt.Errorf("pipeline %s: %w", pr.spec.Name, ErrRunnerStopping)
+	}
+	if pr.spec.ResourceBudget != nil {
+		pr.resourcePool = resourcebudget.New(*pr.spec.ResourceBudget)
+		for _, instance := range pr.instances {
+			instance.mu.Lock()
+			instance.resourcePool = pr.resourcePool
+			instance.sharedResourcePool = true
+			instance.mu.Unlock()
+		}
 	}
 	pr.status = StatusRunning
 	pr.frozenDuration = 0
@@ -486,3 +500,5 @@ func (s *shardCheckpointStore) List(ctx context.Context) ([]core.Checkpoint, err
 	}
 	return mine, nil
 }
+
+func (pr *ParallelRunner) ActiveRun() bool { pr.mu.RLock(); defer pr.mu.RUnlock(); return pr.runActive }

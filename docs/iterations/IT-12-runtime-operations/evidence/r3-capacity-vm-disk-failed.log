@@ -1,0 +1,14 @@
+1 pipelines trial 1: 2425.0 rows/s, RSS p95 64.7 MiB
+1 pipelines trial 2: 2522.7 rows/s, RSS p95 64.4 MiB
+1 pipelines trial 3: 2520.8 rows/s, RSS p95 64.8 MiB
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 130, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 128, in main
+    for trial in [1,2,3]:runner.trial(n,trial)
+                         ~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 97, in trial
+    if m['records_failed'] or m['records_dlq'] or m['status']=='failed':raise RuntimeError('capacity run encountered delivery failure')
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: capacity run encountered delivery failure

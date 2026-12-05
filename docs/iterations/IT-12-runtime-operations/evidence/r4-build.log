@@ -1,0 +1,2 @@
+COMMAND: CGO_ENABLED=0 go build -o /workspace/.test/it12/main-c6 .
+[exit code: 0]

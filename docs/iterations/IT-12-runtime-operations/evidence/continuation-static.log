@@ -1,0 +1,30 @@
+Container Go vet
+go version go1.24.13 linux/arm64
+[exit code: 0]
+Budget gate regression
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.539s
+
+OK
+[exit code: 0]
+Warning gate
+{
+  "valid": true,
+  "enforce": false,
+  "warnings": []
+}
+[exit code: 0]
+Enforce gate
+{
+  "valid": true,
+  "enforce": true,
+  "warnings": []
+}
+[exit code: 0]
+Diff whitespace
+[exit code: 0]
+Final documentation link verification: 27 local references passed
+Current runtime source hash still matches final R5 candidate
+Final git diff --check passed
+[exit code: 0]

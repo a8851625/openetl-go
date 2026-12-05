@@ -168,7 +168,16 @@ type PipelineVersion struct {
 }
 
 // RunRecord captures the history of a single pipeline execution.
+type RunError struct {
+	// CompletedAt preserves the original boundary when a completion save retries.
+	CompletedAt          *time.Time `json:"-"`
+	LastError            string     `json:"last_error,omitempty"`
+	LastErrorCode        string     `json:"last_error_code,omitempty"`
+	LastErrorRemediation string     `json:"last_error_remediation,omitempty"`
+}
+
 type RunRecord struct {
+	RunError
 	ID             int64      `json:"id"`
 	JobName        string     `json:"job_name"`
 	Status         string     `json:"status"`
@@ -315,7 +324,7 @@ type Storage interface {
 	// ── Run history ───────────────────────────────────────────────────
 
 	RecordRunStart(ctx context.Context, jobName string) (int64, error)
-	RecordRunEnd(ctx context.Context, runID int64, status string, read, written, failed, dlq, durationMs int64) error
+	RecordRunEnd(ctx context.Context, runID int64, status string, read, written, failed, dlq, durationMs int64, failure ...RunError) error
 	ListRunHistory(ctx context.Context, jobName string, limit int) ([]*RunRecord, error)
 
 	// ── Worker registry ───────────────────────────────────────────────
@@ -396,6 +405,7 @@ type PipelineLifecycleStore interface {
 // ObjectCounts is a point-in-time inventory of control-plane tables used by
 // backup/restore reconciliation and upgrade smoke checks (PR-1.3).
 type ObjectCounts struct {
+	DiagnosticEvents   int `json:"diagnostic_events"`
 	RecoveryEvents     int `json:"recovery_events"`
 	RecoveryOperations int `json:"recovery_operations"`
 	Pipelines          int `json:"pipelines"`

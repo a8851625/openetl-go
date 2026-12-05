@@ -1,0 +1,9 @@
+STEP 1/9: FROM alpine:3.19
+STEP 2/9: WORKDIR /app
+--> Using cache d3617552593024a479669c811fd2f952ef22d18de5072503d5368aef2577a37c
+--> d36175525930
+STEP 3/9: RUN apk add --no-cache ca-certificates tzdata && addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl && mkdir -p data pipes && chown -R etl:etl /app
+--> Using cache ffc3e90321087f3ebef09925f2ae391467227e45d77a612f5b44906a3e85d27f
+--> ffc3e9032108
+STEP 4/9: COPY .test/it12/main /app/main
+Error: committing container for step {Env:[PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin] Command:copy Args:[.test/it12/main /app/main] Flags:[] Attrs:map[] Message:COPY .test/it12/main /app/main Heredocs:[] Original:COPY .test/it12/main /app/main}: copying layers and metadata for container "eb40eda055f32fe1ea68bd8670a2f0b9987c6a474db408aa7a1a2c3992d8bfbd": writing blob: adding layer with blob "sha256:cb43d7db0d5b02bccbccf945ce9b2b91f27423e67625dcd804190a59bf909d15"/""/"sha256:cb43d7db0d5b02bccbccf945ce9b2b91f27423e67625dcd804190a59bf909d15": unpacking failed (error: exit status 1; output: write /app/main: no space left on device)
