@@ -1,7 +1,7 @@
 {
   "path_id": "ch_dedup_crash_window",
-  "commit": "bb3066dea37702fe91f224ec102e796652484b0a",
-  "run_started_at": "2026-12-05T20:40:55Z",
+  "commit": "f6c36b9ce43c6b5018b048a7ad931f4f416e43ac",
+  "run_started_at": "2026-12-05T22:01:08Z",
   "runner": "github-actions",
   "deps": {
     "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
@@ -35,9 +35,9 @@
     }
   ],
   "result": "passed",
-  "finished_at": "2026-12-05T20:41:07Z",
+  "finished_at": "2026-12-05T22:01:21Z",
   "asset": {
     "kind": "binary",
-    "binary_sha256": "8ccd1bb96cdf086360ca3e1ec1dc5778da0f92cc07deea30645db2e14028b0a3"
+    "binary_sha256": "a745a049a0413e7f0bd887923364ce4efd2b3a3e96d4fccee770e1c71aaa1704"
   }
 }

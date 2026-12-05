@@ -18,6 +18,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Persist run errors, error codes and recovery guidance; expand historical errors on the Schedules page.
 - Require run-start persistence, expose pending completion failures in API/health, and retry before restart/shutdown; preserve SQL migration and backup fidelity.
 
+### Verification
+
+Independent beta.26 [tag certification and promotion](https://github.com/a8851625/openetl-go/actions/runs/47572277722) passed38/38, including all25 preserved-candidate cases. Actual17 prerelease assets and both GHCR aliases were downloaded and verified against certified hashes; promotion did not rebuild. Containers are Linux/amd64; other platforms/arm64 use the supplied archives. Full receipts, inventory and limits are in the [release checklist](./docs/release-checklist.md#v0212-beta26-publication-handoff-2026-12-06-asiashanghai).
+
 ### Upgrade and limits
 
 Back up metadata and keep the existing encryption key before upgrading. SQL migrations add run-error fields and the diagnostic event table. Logical backup format 4 preserves these rows and reads formats 1–3; older binaries cannot read format 4.

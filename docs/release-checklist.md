@@ -465,3 +465,332 @@ Version `0.2.12-beta.25-SNAPSHOT-bb3066d` identifies preparation only. IT12-R1 r
 Round1/5. The next checks are full PR/main gates after this metadata rebind,
 independent beta.26 tag build/certification/promotion, and actual17-asset/both-registry
 verification. All25 mandatory cases and the exact descendant policy remain unchanged.
+
+## v0.2.12-beta.26 publication handoff (2026-12-06 Asia/Shanghai)
+
+[Published prerelease](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.26) at `2026-12-05T22:09:39Z`;
+immutable source `f6c36b9ce43c6b5018b048a7ad931f4f416e43ac` is the PR19 main merge.
+[PR17](https://github.com/a8851625/openetl-go/pull/17) delivered H1/C5/C6,
+[PR18](https://github.com/a8851625/openetl-go/pull/18) repaired parallel pause generations,
+and [PR19](https://github.com/a8851625/openetl-go/pull/19) required confirmed SQL fixture startup.
+All original failed runs and immutable beta.24/.25 tags are retained; those versions
+were not published. The latest result below supersedes the historical preparation states.
+
+| Acceptance criterion | Exact evidence | Result | Residual |
+| --- | --- | --- | --- |
+| Commit/PR and main pass both source and preserved-candidate gates | PR19 [47568728213](https://github.com/a8851625/openetl-go/actions/runs/47568728213), main [47570682115](https://github.com/a8851625/openetl-go/actions/runs/47570682115), each38/38 | passed | none |
+| Tag independently builds once, certifies all25 cases and promotes preserved bytes | [47572277722](https://github.com/a8851625/openetl-go/actions/runs/47572277722),38/38; certification/promotion receipts in the published bundle | passed | none |
+| Actual prerelease, all17 assets and both GHCR aliases match certified source/config/executable | independent download, GitHub digests, checksums, bundle verify and compressed/uncompressed layer hashes; verified `2026-12-05T22:22:11.564651+00:00` | passed | none |
+| SQL startup admits real authenticated TCP results and completed grants | four Go1.24.13 bootstrap tests ×100 race,23 verifier tests,6 delayed native-arm64 fixture cold starts, repaired paths in all25 tag cases | passed | no fixture failure remains in the final certified run |
+| Docs/API/persistence/metrics/backup/maturity claims agree | run-history/diagnostic/config/OpenAPI documents; source/race/three storage gates; history UI and four diagnostic timeline checks | passed | preserve the limits below |
+
+Independent command: `python3 .test/it12/verify_release.py v0.2.12-beta.26
+f6c36b9ce43c6b5018b048a7ad931f4f416e43ac .test/it12/beta26-published`.
+Actual output: `Candidate assets and mandatory results verified`;
+`Published prerelease verified: 17 assets, 25 candidate cases, both registry aliases
+[exit code: 0]`. The downloaded bundle verified with the unchanged repository validator.
+The actual tag connector manifest and seven tagged path records were then copied unchanged
+into their existing root evidence paths; no descendant-policy or case exemption was added.
+
+| Publication binding | SHA256 / value |
+| --- | --- |
+| candidate.json | `f240a74aa4c62b571181d8fb1601ab8f24fb541e301531ed5ba91c69fbb76224` |
+| certification.json | `264bce84ab80eef0000a7eba22e58f8fff8ebb0f0b05082a5a45b1c67e807649` |
+| connector-evidence.json | `93489c51aa591967f3e98183c154f512e79192fc7501b5eb6efa7a1898d60a6b` |
+| promotion.json | `4936b14226df70601e43bca0f6ff802035f00f625df5436338024b0f7a0a7cf2` |
+| Image configuration | `sha256:e014fcfc15df1ab7d6955b3de81a370fe7ee056f08b30c7c02e6632b88b00ea4` |
+| Linux/amd64 executable | `a745a049a0413e7f0bd887923364ce4efd2b3a3e96d4fccee770e1c71aaa1704` |
+| Both registry OCI index digests | `sha256:fdc57dc466a250e12ba145581948116d4b552522ea494b54318fc0f1aca9a9d5` |
+
+Both `ghcr.io/a8851625/openetl-go:0.2.12-beta.26` and
+`ghcr.io/a8851625/openetl-go:v0.2.12-beta.26` were independently resolved. Actual config
+bytes, every compressed layer digest and uncompressed rootfs diffID, and `/app/openetl-go`
+matched the certificate. The index has Linux/amd64 plus an attestation entry; no arm64
+container entry is published. Ten default/extism platform archives are provided separately.
+
+| Actual downloaded asset | SHA256 | Result |
+| --- | --- | --- |
+| `candidate-bundle.sha256` | `dc79ba45c0a2ef7819a662534002095a2bd19ec80b3db3c2fa89c6e336123245` | passed |
+| `candidate-bundle.tar.gz` | `df6138da031b95caffe12f9a1a432cebf8c7545db87b61b307d231ed5acca28b` | passed |
+| `candidate.json` | `f240a74aa4c62b571181d8fb1601ab8f24fb541e301531ed5ba91c69fbb76224` | passed |
+| `certification.json` | `264bce84ab80eef0000a7eba22e58f8fff8ebb0f0b05082a5a45b1c67e807649` | passed |
+| `checksums.txt` | `fde8082cab778f8d4f1a3fe7703e2e6fad5f36a87d70acd1acc1dc5823486b89` | passed |
+| `connector-evidence.json` | `93489c51aa591967f3e98183c154f512e79192fc7501b5eb6efa7a1898d60a6b` | passed |
+| `openetl-go-extism_0.2.12-beta.26_darwin_amd64.tar.gz` | `6caba5602a1cbc7a30fb89e11aa22bb32ad308cef0a6975b52c997a8795b8a08` | passed |
+| `openetl-go-extism_0.2.12-beta.26_darwin_arm64.tar.gz` | `9186200a6a4438f4ffb388206623e2f2b2453e4ec5e5dd45b5dfbaed9b6f6f1c` | passed |
+| `openetl-go-extism_0.2.12-beta.26_linux_amd64.tar.gz` | `da117058dee2188a5ba47f285a2a9dac9a7bab19583e60bd3f2a863ddd751742` | passed |
+| `openetl-go-extism_0.2.12-beta.26_linux_arm64.tar.gz` | `f35a9ccf77d1d410ddf385624655e91508da85214489f38418e4a11352f93f3d` | passed |
+| `openetl-go-extism_0.2.12-beta.26_windows_amd64.zip` | `04e0f4f087e40d96cd5b9d6ce5d976248c52ccc0fd7a8c2320576f476d7c2fa4` | passed |
+| `openetl-go_0.2.12-beta.26_darwin_amd64.tar.gz` | `09b1fd3f8b3a73233cbd1530028fa6def45a727290558dc1e47cc79ffd91f061` | passed |
+| `openetl-go_0.2.12-beta.26_darwin_arm64.tar.gz` | `3166aff1f2cf01c08fbf005804448e78ae7fbe3de831cdac7074eaccb3474b07` | passed |
+| `openetl-go_0.2.12-beta.26_linux_amd64.tar.gz` | `ea85e8891476cf5f8ff85b9227d5d821ec2fc1fd7d124fec56e3b69cda943fbe` | passed |
+| `openetl-go_0.2.12-beta.26_linux_arm64.tar.gz` | `c7a6bf74867d88ef9d3d0b72cc1e40943f0ca57cbc7326de5781a1cc8c544d62` | passed |
+| `openetl-go_0.2.12-beta.26_windows_amd64.zip` | `ea5dd930bebb221c4409863c0e78ae4b9b1bca92036e6b88ed8c653c732c5205` | passed |
+| `promotion.json` | `4936b14226df70601e43bca0f6ff802035f00f625df5436338024b0f7a0a7cf2` | passed |
+
+Regression surfaces checked: parent/child pause, completion and replacement generation;
+run-start/end persistence and restart; SQLite/MySQL/PostgreSQL migrations and backup fidelity;
+source positions, sink acknowledgement, crash/restart/checkpoint-reset/DLQ replay and duplicate
+absorption; observer sampling/retention/error visibility; and the real refreshed Schedules UI.
+The final tagged paths passed all four native/HTTP single/multi-table diagnostic assertions,
+and p1-health passed all five persisted history/UI assertions.
+
+Delivery remains at-least-once. Use business keys/source versions and idempotent sinks to
+absorb replay. Diagnostics are sampled/bounded/best-effort; crashes can lose queued events
+or unsaved terminal history. Resource budgets account retained-record JSON/raw charges,
+not arbitrary allocator/RSS isolation. Historical IT-12 capacity curves remain specific
+workload observations; the tag resource gate covers packaging/startup/restore size budgets.
+Connector maturity and distributed-profile claims are unchanged. Back up metadata and keep
+the original encryption key before upgrading; format4 reads1–3, older binaries cannot read4.
+
+```text
+Round: 1/5
+Roadmap item: IT12-R1
+Profile/path: standalone; three SQL metadata backends; CH native/HTTP single/multi-table; existing release matrix
+Objective: IT-12 is merged to main and the new beta's published bytes match complete certification.
+Scope: existing IT-12 implementation, bounded pause/SQL-fixture prerequisites, version pins and evidence.
+Non-goals: C7/C8, new connectors, distributed/maturity upgrades, changed delivery/observer semantics.
+Acceptance: 1) PR/main complete; 2) independent tag certification/promotion; 3) actual17-asset/registry byte verification.
+Evidence: exact PR/main/tag runs above, published receipts/checksums/bundle, independent command output, inventory below.
+Result: delivered
+Residual/follow-up: no mandatory gap; no next roadmap claim. Keep documented delivery, upgrade and platform limits.
+```
+
+<details>
+<summary>Complete change inventory: PR17 / PR18 / PR19 (229 unique paths)</summary>
+
+H1 = persisted run errors; C5 = resource budgets/backpressure; C6 = diagnostic events; R1 = beta publication. Inventory comes from the actual PR17 files API and PR18/PR19 merge diffs.
+
+| Path | Change set | Purpose |
+| --- | --- | --- |
+| `CHANGELOG.md` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `CHANGELOG.zh.md` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `README.md` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `README.zh.md` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `docs/ROADMAP.zh.md` | PR17, PR18, PR19 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/candidate-release.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/diagnostic-events.md` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `docs/etl-config-schema.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/evidence/ch_dedup_crash_window.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/ch_dedup_crash_window_multitable.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/kafka_envelope_roundtrip.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/mysql_cdc__mysql_upsert.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/mysql_snap_cdc__ch_rmt.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/mysql_snap_cdc__ch_rmt_composite_pk.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/evidence/schema_contract_enforcement.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `docs/iterations/IT-12-runtime-operations/evidence/.gitattributes` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-closeout.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-final-race.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-provenance.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-static.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-ui-artifact.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-ui-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-ui-invalid-profile.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/continuation-ui-startup.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-artifacts.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-backup-orchestrator-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-history-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-lifecycle-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-race-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-race-three-backends.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-targeted-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-targeted-retry.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-targeted.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-ui-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-ui-retry.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-ui.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-web-build.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1-web-tests.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r1.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-acceptance.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-race-all.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-recovery.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-source-recovery-fix.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-targeted-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2-targeted.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r2.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-debug.delivery.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-enforce.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-gate-tests.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-key-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-parse-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-partial-vm-disk.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-preflight-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-probe.error.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-probe.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-probe.startup.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-vm-disk-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity-warning.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-capacity.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-conformance-attempt1.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-conformance.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-conformance/ch_dedup_crash_window.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-conformance/ch_dedup_crash_window_multitable.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-curve.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-dag-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-dag-retry.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-dag.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-image-build.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-multitable-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-multitable-final/ch_dedup_crash_window_multitable_http.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-multitable-final/ch_dedup_crash_window_multitable_native.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-race.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-recovery-attempt1.error.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-recovery-attempt1.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-recovery-attempt1.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-recovery.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3-recovery.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r3.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-backup-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-build.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-compile.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-compile2.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-dag-acceptance.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-dag-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-openapi.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-race-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-server-acceptance.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-server-race-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-storage.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-storage.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-storage.mysql.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-storage.postgres.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4-targeted.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r4.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity-before-idle-cap.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity-before-idle-cap.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity-enforce.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity-gate-tests.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity-warning.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-capacity.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance-before-idle-cap.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance-before-idle-cap/ch_dedup_crash_window.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance-before-idle-cap/ch_dedup_crash_window_multitable_http.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance-before-idle-cap/ch_dedup_crash_window_multitable_native.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance/ch_dedup_crash_window.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance/ch_dedup_crash_window_multitable_http.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-conformance/ch_dedup_crash_window_multitable_native.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-curve.csv` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-curve.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-idle-cap-final.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-idle-cap-repro.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-before-idle-cap.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-host-tmp-permission-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-layer-copy-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-storage-peak-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-vm-disk-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build-vm-temp-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-image-build.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery-before-idle-cap.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery-before-idle-cap.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery-uid-fixture-failed.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery-uid-fixture-failed.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-recovery.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-storage.json` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-storage.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-storage.mysql.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5-storage.postgres.log` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/r5.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/evidence/release-beta24.md` | PR17 | IT-12: preserve original acceptance results, capacity/recovery observations and failure evidence. |
+| `docs/iterations/IT-12-runtime-operations/plan.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/iterations/IT-12-runtime-operations/spec.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/iterations/IT-12-runtime-operations/tasks.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/iterations/README.md` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/openapi.yaml` | PR17 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/release-checklist.md` | PR17, PR18, PR19 | H1/C5/C6/R1: define runtime/API/upgrade contracts and retain roadmap/release acceptance evidence. |
+| `docs/run-history.md` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `hack/check-resource-capacity.py` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `hack/cmd/resource-capacity-proxy/main.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `hack/diagnostics_storage_conformance.py` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `hack/doris-backend-ready.sh` | PR17 | R1: require real reported fixture disk capacity before Doris certification DDL. |
+| `hack/e2e-doris-source-order.sh` | PR17 | R1: require real reported fixture disk capacity before Doris certification DDL. |
+| `hack/e2e-doris.sh` | PR17 | R1: require real reported fixture disk capacity before Doris certification DDL. |
+| `hack/e2e-mysql-postgres.sh` | PR19 | R1: exclude the temporary PostgreSQL socket server through authenticated TCP SQL readiness and retain timeout diagnostics. |
+| `hack/health_ui_e2e.py` | PR17 | R1: preserve candidate validation and full browser/connector certification requirements. |
+| `hack/release_candidate.py` | PR17 | R1: preserve candidate validation and full browser/connector certification requirements. |
+| `hack/resource_capacity.py` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `hack/resource_recovery.py` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `hack/run_history_ui_e2e.py` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `hack/test_release_candidate.py` | PR17, PR19 | R1: reject incomplete/mutated release evidence and false SQL/Doris fixture readiness. |
+| `hack/test_resource_capacity.py` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/consts/consts.go` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `internal/etl/core/core.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/diagnostics/event.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/diagnostics/stream.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/diagnostics/stream_test.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/e2e/harness/containers.go` | PR17, PR19 | C6/R1: preserve fixture evidence and require actual MySQL TCP query/grant acknowledgement, with retry/cancellation/timeout regressions. |
+| `internal/etl/e2e/harness/mysql_readiness_test.go` | PR19 | C6/R1: preserve fixture evidence and require actual MySQL TCP query/grant acknowledgement, with retry/cancellation/timeout regressions. |
+| `internal/etl/e2e/path_ch_dedup_crash_test.go` | PR17 | C6/R1: exercise native/HTTP single/multi-table diagnostics on the preserved candidate. |
+| `internal/etl/e2e/path_ch_dedup_multitable_test.go` | PR17 | C6/R1: exercise native/HTTP single/multi-table diagnostics on the preserved candidate. |
+| `internal/etl/e2e/path_diagnostics_test.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/orchestrator/convert.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/orchestrator/dagrunner.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/orchestrator/diagnostics.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/orchestrator/diagnostics_test.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/orchestrator/executor.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/orchestrator/resource_budget.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/orchestrator/resource_budget_test.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/orchestrator/run_history.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/orchestrator/run_history_test.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/orchestrator/scheduler.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/pipeline/diagnostics.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/pipeline/metrics.go` | PR17 | C5/C6: expose budget and observer state through metrics. |
+| `internal/etl/pipeline/parallel.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/pipeline/parallel_test.go` | PR18 | R1: deterministic last-child, replacement-generation and failed-child pause regressions. |
+| `internal/etl/pipeline/pipeline.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/pipeline/resource_budget.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/pipeline/resource_budget_test.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/pipeline/runner_iface.go` | PR17, PR18 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/pipeline/spec.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/resourcebudget/admission.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/resourcebudget/budget.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/resourcebudget/budget_test.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/server/dag_validation.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/server/diagnostics.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/server/diagnostics_test.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/server/dlq_replay_identity.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/server/evidence/connector-evidence.json` | PR17, PR18, PR19 | R1: bind mandatory connector/path certification to the actual source and executable. |
+| `internal/etl/server/lifecycle.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/server/resources.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/server/resources_test.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/server/run_history.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/server/run_history_test.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/server/server.go` | PR17 | H1/C5/C6/R1: integrate lifecycle, budget accounting and diagnostic observations with the existing runner contract. |
+| `internal/etl/source/file.go` | PR17 | C5: freeze JSONL byte positions so read-ahead cannot skip unacknowledged records after restart. |
+| `internal/etl/source/file_test.go` | PR17 | C5: freeze JSONL byte positions so read-ahead cannot skip unacknowledged records after restart. |
+| `internal/etl/storage/backup/backup.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/backup/conformance_test.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/backup/export.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/backup/restore.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/backup/restore_atomic_fidelity_test.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/conformance_backends_test.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/conformance_test.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/diagnostics.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/storage/diagnostics_test.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/storage/mysql/mysql.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/postgres/postgres.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/run_error.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/storage/run_error_test.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/storage/run_history_migration_test.go` | PR17 | H1: persist run errors/remediation, migration fidelity and restart/UI verification. |
+| `internal/etl/storage/sqlstore/backup.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/sqlstore/backup_reader.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/sqlstore/diagnostics.go` | PR17 | C6: safe bounded lifecycle events, retention/backup/API visibility or their conformance tests. |
+| `internal/etl/storage/sqlstore/store.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/storage/storage.go` | PR17 | H1/C6: SQL persistence, three-backend migration/conformance and format4 backup/restore fidelity. |
+| `internal/etl/telemetry/resources.go` | PR17 | C5: budget/admission/backpressure contracts, visibility or controlled capacity/recovery verification. |
+| `internal/etl/telemetry/telemetry.go` | PR17 | C5/C6: expose budget and observer state through metrics. |
+| `internal/etl/telemetry/telemetry_test.go` | PR17 | C5/C6: expose budget and observer state through metrics. |
+| `resource/public/assets/index-BNxM4qzJ.css` | PR17 | H1: regenerate the production Schedules UI assets. |
+| `resource/public/assets/index-BgDikA4_.css` | PR17 | H1: regenerate the production Schedules UI assets. |
+| `resource/public/assets/index-Doye7LC1.js` | PR17 | H1: regenerate the production Schedules UI assets. |
+| `resource/public/index.html` | PR17 | H1: regenerate the production Schedules UI assets. |
+| `web/package-lock.json` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `web/package.json` | PR17, PR18, PR19 | R1: pin the beta version and document release/upgrade boundaries. |
+| `web/src/SchedulesPage.tsx` | PR17 | H1: expose persisted run errors and remediation in the Schedules UI and translations. |
+| `web/src/i18n.ts` | PR17 | H1: expose persisted run errors and remediation in the Schedules UI and translations. |
+
+</details>

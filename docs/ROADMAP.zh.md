@@ -22,30 +22,27 @@
 
 本文只维护尚未完成、可以验收的产品和工程工作。已经交付的功能、测试命令和版本说明进入 [CHANGELOG.zh.md](../CHANGELOG.zh.md)；本文末尾只保留必要的证据索引，不再重复完整实现日志。
 
-## 2026-12-06 IT-12 发布验收
+## 2026-12-06 IT-12 发布验收：delivered
 
-用户明确授权提交 IT-12、PR 到 main、合并并发布下一个 beta。唯一 active 为
-IT12-R1，目标 v0.2.12-beta.26；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
-优先级不变。Round: 1/5。领取、范围与证据见
-[发布工作记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)。
+IT12-R1 已 delivered，Round: 1/5 closed。运行历史错误持久化、CH-C5/CH-C6 与
+有界并行暂停／SQL夹具前置修正经 PR17/18/19 合入 main；新 beta
+[v0.2.12-beta.26](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.26)
+已发布。不可变 tag 位于 main f6c36b9ce43c6b5018b048a7ad931f4f416e43ac。
 
-验收：1) IT-12 与版本说明通过 PR/source/exact-candidate 聚合门禁后合入 main；
-2) tag 在 main 上独立完成完整认证和同字节晋升；3) 实际 prerelease、所有资产与
-registry config/executable 哈希与证书一致。不得用本地 pre-version-bump 证据替代
-发布候选；保留 at-least-once、best-effort 和 standalone/amd64 镜像边界。
+| 验收 | 证据 | 结果 | 残留 |
+| --- | --- | --- | --- |
+| PR/main 完整 source 与 exact-candidate 聚合 | PR19 47568728213、main 47570682115，各38/38 | passed | none |
+| 独立 tag 构建、25-case认证、同字节晋升 | [47572277722](https://github.com/a8851625/openetl-go/actions/runs/47572277722)，38/38 | passed | none |
+| 实际 prerelease/17资产/两个registry别名 | 独立下载，GitHub digest、归档、证书、config/全部layer及executable哈希一致，exit0 | passed | none |
 
-当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17) 已合入85e6aa1；
-PR [#18](https://github.com/a8851625/openetl-go/pull/18) 已合入2d1cf77，PR/main各38/38。
-不可变beta24源码门禁检出并行Pause竞态；beta25两attempt各35/38，分别在MySQL夹具
-授权socket不可用、PostgreSQL临时服务关闭时失败。均未发布，原tag/失败记录保留。
-同一R1补SQL夹具真实TCP查询/授权确认与诊断，发布顺延beta26，优先级不变。
-PR [#19](https://github.com/a8851625/openetl-go/pull/19) 的bb3066d在
-[47565811955](https://github.com/a8851625/openetl-go/actions/runs/47565811955)通过25候选场景、
-七路径、五项历史UI及四协议路径诊断；两SQL失败路径均通过。完整1.534GB归档本地
-verify exit0后，实际16-script manifest与七path文件原字节重绑。准备运行35/38，
-仅旧root manifest及两聚合失败。IT12-R1仍active，须新PR/main/tag完整门禁和实际资产对账。
-验收与SHA256见[release checklist](./release-checklist.md#beta26-certified-preparation-and-evidence-rebind)，
-原[领取/失败记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)保持历史内容。
+实际 tag manifest与七个路径文件原字节更新至既有root位置；完整资产SHA256、
+229文件用途清单、回归面和限制见
+[release checklist](./release-checklist.md#v0212-beta26-publication-handoff-2026-12-06-asiashanghai)。
+原[领取/失败记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)及
+beta.24/.25失败tag保留，均未发布，不回写历史证据。H1/C5/C6技术验收保持delivered；
+C7/C8与UI-E优先级不变，本轮不领取下一项。交付仍为at-least-once，诊断best-effort，
+资源计量不隔离任意RSS；容器认证范围Linux/amd64。升级前保留元数据备份和原密钥，
+旧二进制不能读format4。Connector maturity保持原声明。
 
 ## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
 

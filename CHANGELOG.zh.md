@@ -18,6 +18,10 @@
 - 运行历史保存错误、错误码和修复建议；调度页支持展开历史错误。
 - 启动前写入历史，结束失败在 API/health 可见并在下一次启动/退出前重试；三种 SQL 存储迁移与备份保真。
 
+### 验证
+
+独立 beta.26 [tag认证与晋升](https://github.com/a8851625/openetl-go/actions/runs/47572277722)38/38通过，包括全部25个保存候选场景。实际下载核对17个prerelease资产与两个GHCR别名的认证哈希；晋升后未重建。容器为Linux/amd64；其他平台/arm64通过归档提供。完整收据、文件清单和限制见[release checklist](./docs/release-checklist.md#v0212-beta26-publication-handoff-2026-12-06-asiashanghai)。
+
 ### 升级与边界
 
 升级前备份元数据并保留原加密密钥。SQL 正向迁移新增运行错误字段和诊断事件表；逻辑备份格式 4 保留这些数据并兼容读取 1–3，旧二进制不能读取格式 4。
