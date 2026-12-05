@@ -361,3 +361,34 @@ failed-child tests plus the existing pause/resume lifecycle test passed100 conse
 race iterations (68.523s). Full pipeline/orchestrator/server race packages passed
 63.844s/5.442s/204.777s. Frontend31/31, typecheck/build and candidate verifier20/20 passed;
 diff check passed. New beta.25 candidate, PR/main/tag and actual publication are still pending.
+
+### beta.25 certified preparation and evidence rebind
+
+[PR #18](https://github.com/a8851625/openetl-go/pull/18) source
+`4e37181c1bb3dbf36fd091894c3887cbeb903ef6` completed all25 mandatory cases in
+[47549246059 attempt2](https://github.com/a8851625/openetl-go/actions/runs/47549246059/attempts/2).
+Attempt1 was cancelled after the p1-references artifact download stalled for24 minutes;
+that scenario had not run. Its33 successful jobs and cancellation logs remain historical.
+The complete attempt2 is35/38: only the old root manifest and its two aggregate gates failed.
+Source/race/integration, three storage profiles, frontend, resource budgets and every
+candidate case passed. The five run-history/UI assertions and four native/HTTP single/multi-table
+diagnostic timeline assertions passed. No gate policy or exemption changed.
+
+The complete artifact15947385147 (1,533,717,948 bytes) was downloaded. The unchanged
+`python3 hack/release_candidate.py verify --dir <artifact>` printed
+`Candidate assets and mandatory results verified` with exit0, checking archives, image,
+raw logs/probes and all case bindings before copying its16-script connector manifest
+and seven stable path JSON files unchanged into their existing root locations.
+
+| Preserved preparation binding | SHA256 / value | Result |
+| --- | --- | --- |
+| candidate.json | `b7b8b57f43b3d275ad7f94ca48b8a51a014d86a8c720017ac8ea341cba2b7f06` | passed |
+| certification.json / 25 cases | `bb3062dd40ca2c8d98acebf69d5c36a4a756930a1e06e75e5eecd314e5b1059b` | passed |
+| connector-evidence.json | `0a4a0c460e8fe69c5f9365d25a6037481f5e78e26fef10533ad44034758e9ef4` | passed |
+| Image config | `sha256:8d94304449623494509b338d9f1258fd6835c34845d1d89a64ccd3a2fe7ed939` | passed |
+| Linux/amd64 executable | `67008765c79eba53b043b95ed33ce31299dbca2bd9a4e86bfde4ca6dda73034a` | passed |
+
+Version `0.2.12-beta.24-SNAPSHOT-4e37181` identifies this PR preparation artifact.
+IT12-R1 remains active, Round1/5. A new full PR gate after the evidence rebind,
+main gate, independent beta.25 tag build/certification/promotion and actual17-asset/
+registry verification remain required. This snapshot does not certify the tag image.

@@ -34,15 +34,17 @@ IT12-R1，目标 v0.2.12-beta.25；H1/C5/C6 技术验收保持 delivered，C7/C8
 registry config/executable 哈希与证书一致。不得用本地 pre-version-bump 证据替代
 发布候选；保留 at-least-once、best-effort 和 standalone/amd64 镜像边界。
 
-当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17)，1f294d4 的
-[47539063457](https://github.com/a8851625/openetl-go/actions/runs/47539063457) 已通过25候选场景/
-七路径/新增历史 UI 与四协议路径诊断断言；完整归档本地 verify exit0。旧 root path
-证据被正确拒绝，整体35/38 failure；现以实际运行元数据重绑16-script manifest与七个
-path文件，并重新要求PR/main/tag完整门禁。验收结果进入
-[release checklist](./release-checklist.md#v0212-beta24-preparation-2026-12-06-asiashanghai)，
-原领取/失败记录保持历史内容。IT12-R1 仍 active。PR17 已合入85e6aa1，PR/main各38/38；tag24的Source integration检出
-实际并行Pause完成竞态（成功Pause返回completed，还可能取消替换generation），9/13 success、
-整体failure且未发布。原tag保留；同一R1补确定性回归与runtime修复，经新PR/main/tag闭合beta.25。
+当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17) 已合入85e6aa1，
+PR/main各38/38；tag24的Source integration检出并行Pause完成与generation取消竞态，
+9/13 success、整体failure且未发布，原tag保留。PR [#18](https://github.com/a8851625/openetl-go/pull/18)
+的有界修复与100次race回归通过；4e37181 的
+[47549246059 attempt2](https://github.com/a8851625/openetl-go/actions/runs/47549246059/attempts/2)
+已通过25候选场景、七路径、五项历史UI与四协议路径诊断断言。完整1.53GB归档本地
+verify exit0后，实际16-script manifest与七个path文件原字节重绑。该准备运行35/38，
+仅旧root manifest及两聚合失败；attempt1下载停滞取消记录保留。
+IT12-R1仍active，下一步必须新PR/main/tag完整门禁与实际资产/registry对账。
+验收与SHA256进入[release checklist](./release-checklist.md#beta25-certified-preparation-and-evidence-rebind)，
+原[领取/失败记录](./iterations/IT-12-runtime-operations/evidence/release-beta24.md)保持历史内容。
 
 ## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
 
