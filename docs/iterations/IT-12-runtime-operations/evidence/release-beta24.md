@@ -46,3 +46,22 @@ Residual/follow-up: 尚未提交/创建 PR/发布；五轮技术窗口证据保�
 暂存全部原始证据后，`git diff --cached --check` 检出日志终端空白及 CSV CRLF。
 本目录 `.gitattributes` 仅为 raw `.log`/`.csv` 保留原字节并关闭 trailing-space 检查；
 不改写已有日志、JSON、源码或其它目录的检查规则。最终暂存差异检查仍必须通过。
+
+## PR #17 首次认证（4ca7f95）
+
+[run47534961273](https://github.com/a8851625/openetl-go/actions/runs/47534961273) 完成，
+33/38 success，整体 failure。旧 root CH path 证据因相关源文件改变被正确拒绝；
+另外 tagged 的全部 Go 场景通过（包括四个协议/单多表诊断时间线），但只生成
+`ch_dedup_crash_window_multitable_native/http.json`，原收集器要求的稳定总文件
+`ch_dedup_crash_window_multitable.json` 缺失，candidate 与 Delivery 聚合被拒绝。
+该文件名缺口属于同一发布验收，不改生产交付语义。
+
+有界修正：父级 recorder 继续使用稳定多表 path ID，覆盖 native/HTTP 两个子场景；
+每项 assertion 带 protocol 前缀，父级失败/skip 生命周期仍使总记录不能通过。
+候选收集显式要求两种协议的诊断断言；全部 25 cases 与七个稳定 path ID 保留。
+其它 source/storage/frontend/resource 和 P1 UI cases 已通过（p1-health 包含五项历史断言）。
+必须在新提交完整重跑，旧 passing cases 不替代新候选认证。
+
+修正后本地 `python3 -m unittest discover -s hack -p test_release_candidate.py` 18/18，
+容器 Go1.24.13 `go test -tags=e2e -p 1 -run '^$' ./internal/etl/e2e/...` 编译通过（无实际场景执行），
+`git diff --check` exit0；实际 path 收集验收由新候选完整运行提供。

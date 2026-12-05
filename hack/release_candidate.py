@@ -43,7 +43,7 @@ RUN_HISTORY_CHECKS = {
 }
 DIAGNOSTIC_PATH_CHECKS = {
     "ch_dedup_crash_window": {"native_diagnostic_timeline", "http_diagnostic_timeline"},
-    "ch_dedup_crash_window_multitable": {"multitable_diagnostic_timeline"},
+    "ch_dedup_crash_window_multitable": {"native_multitable_diagnostic_timeline", "http_multitable_diagnostic_timeline"},
 }
 MULTI_TABLE_CHECKS = (
     "three_real_tables_and_distinct_primary_keys", "one_normal_spec_per_table_target_metadata_keys",

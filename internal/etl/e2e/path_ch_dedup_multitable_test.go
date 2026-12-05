@@ -25,11 +25,15 @@ import (
 // CH-C5/C6 acceptance covers native and HTTP for the same multi-table token
 // mechanics and independent per-table confirmation boundaries.
 func TestPathClickHouseDedupCrashWindowMultiTable(t *testing.T) {
+	rec := harness.NewEvidenceRecorder(t, "ch_dedup_crash_window_multitable")
+	rec.AddDep("mysql", harness.MySQLImage)
+	rec.AddDep("clickhouse", harness.ClickHouseImage)
+	rec.AddDep("harness", "e2e")
 	for _, protocol := range []string{"native", "http"} {
-		t.Run(protocol, func(t *testing.T) { runClickHouseDedupMultitable(t, protocol) })
+		t.Run(protocol, func(t *testing.T) { runClickHouseDedupMultitable(t, protocol, rec) })
 	}
 }
-func runClickHouseDedupMultitable(t *testing.T, protocol string) {
+func runClickHouseDedupMultitable(t *testing.T, protocol string, rec *harness.Recorder) {
 	ctx := context.Background()
 	my, err := harness.MySQL(ctx)
 	if err != nil {
@@ -43,11 +47,6 @@ func runClickHouseDedupMultitable(t *testing.T, protocol string) {
 	srcDB, chDB := harness.DBName(ns, "src"), harness.DBName(ns, "ch")
 	orders, users := "mt_orders", "mt_users"
 	pipeline := "e2e-" + ns
-
-	rec := harness.NewEvidenceRecorder(t, "ch_dedup_crash_window_multitable_"+protocol)
-	rec.AddDep("mysql", harness.MySQLImage)
-	rec.AddDep("clickhouse", harness.ClickHouseImage)
-	rec.AddDep("harness", "e2e")
 
 	mustExec(t, my.Exec, fmt.Sprintf(`
 CREATE DATABASE IF NOT EXISTS %[1]s;
@@ -178,7 +177,7 @@ dlq:
 		t.Fatalf("checkpoint envelope missing dedup_token: %#v", envelope)
 	}
 	t.Logf("case ack_token_covers_tables OK: tables=%v", keysOf(tables))
-	rec.AddCheck("multitable_ack_token_in_checkpoint", "passed", "")
+	rec.AddCheck(protocol+"_multitable_ack_token_in_checkpoint", "passed", "")
 
 	// ---- Case 2: crash inside the window with writes to BOTH tables.
 	if _, err := srv.Post("/api/v2/pipelines/" + pipeline + "/start"); err != nil {
@@ -208,10 +207,10 @@ dlq:
 	waitCH(fmt.Sprintf("SELECT count() FROM %s.ods_%s FINAL WHERE id = 3 AND amount = 30.30", chDB, orders), "1")
 	waitCH(fmt.Sprintf("SELECT count() FROM %s.ods_%s FINAL WHERE id = 3 AND name = 'Carol'", chDB, users), "1")
 	t.Logf("case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed")
-	rec.AddCheck("multitable_crash_window_replay", "passed", "")
+	rec.AddCheck(protocol+"_multitable_crash_window_replay", "passed", "")
 	verifyPathDiagnosticTimeline(t, srv, pipeline)
 	if os.Getenv("E2E_DIAGNOSTICS") == "1" {
-		rec.AddCheck("multitable_diagnostic_timeline", "passed", "")
+		rec.AddCheck(protocol+"_multitable_diagnostic_timeline", "passed", "")
 	}
 }
 
