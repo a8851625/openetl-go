@@ -3,6 +3,7 @@ package telemetry
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"net/http"
 	"sync"
 	"sync/atomic"
@@ -58,13 +59,14 @@ func (r *MetricsRegistry) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 }
 
 type PipelineMetrics struct {
-	ID             string `json:"id,omitempty"`
-	Name           string `json:"name"`
-	Status         string `json:"status"`
-	RecordsRead    int64  `json:"records_read"`
-	RecordsWritten int64  `json:"records_written"`
-	RecordsFailed  int64  `json:"records_failed"`
-	RecordsDLQ     int64  `json:"records_dlq"`
+	ResourceBudget *resourcebudget.Snapshot `json:"resource_budget,omitempty"`
+	ID             string                   `json:"id,omitempty"`
+	Name           string                   `json:"name"`
+	Status         string                   `json:"status"`
+	RecordsRead    int64                    `json:"records_read"`
+	RecordsWritten int64                    `json:"records_written"`
+	RecordsFailed  int64                    `json:"records_failed"`
+	RecordsDLQ     int64                    `json:"records_dlq"`
 	// DLQFileCount is the current DLQ backlog. -1 means the count query failed
 	// and the value is unknown; it must not be rendered as an empty backlog.
 	DLQFileCount          int        `json:"dlq_file_count"`
@@ -156,9 +158,12 @@ func HealthHandler(getStatus func() map[string]string) http.HandlerFunc {
 	}
 }
 
-func PrometheusHandler(getMetrics func() []PipelineMetrics) http.HandlerFunc {
+func PrometheusHandler(getMetrics func() []PipelineMetrics, resources ...func() ResourceMetrics) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+		if len(resources) > 0 && resources[0] != nil {
+			writeResourceMetrics(w, resources[0]())
+		}
 		w.Write([]byte(`# HELP etl_records_read_total Total records read from sources.
 # TYPE etl_records_read_total counter
 # HELP etl_records_written_total Total records written to sinks.
@@ -224,6 +229,7 @@ func PrometheusHandler(getMetrics func() []PipelineMetrics) http.HandlerFunc {
 # HELP etl_pipeline_health Pipeline health (1=healthy, 0=not healthy display state).
 # TYPE etl_pipeline_health gauge
 `))
+		writePipelineResourceHeaders(w)
 		for _, m := range getMetrics() {
 			p := EscapePrometheusLabel(m.Name)
 			fmt.Fprintf(w, "etl_records_read_total{pipeline=\"%s\"} %d\n", p, m.RecordsRead)
@@ -239,6 +245,7 @@ func PrometheusHandler(getMetrics func() []PipelineMetrics) http.HandlerFunc {
 			fmt.Fprintf(w, "etl_checkpoint_fenced_total{pipeline=\"%s\"} %d\n", p, m.CheckpointFencedTotal)
 			fmt.Fprintf(w, "etl_source_read_latency_ms{pipeline=\"%s\"} %.2f\n", p, m.SourceReadLatencyMs)
 			fmt.Fprintf(w, "etl_sink_write_latency_ms{pipeline=\"%s\"} %.2f\n", p, m.SinkWriteLatencyMs)
+			writePipelineResourceMetrics(w, p, EscapePrometheusLabel(m.ID), m.ResourceBudget)
 			fmt.Fprintf(w, "etl_last_batch_size{pipeline=\"%s\"} %d\n", p, m.LastBatchSize)
 			fmt.Fprintf(w, "etl_avg_batch_size{pipeline=\"%s\"} %d\n", p, m.AvgBatchSize)
 			fmt.Fprintf(w, "etl_batch_count_total{pipeline=\"%s\"} %d\n", p, m.BatchCount)

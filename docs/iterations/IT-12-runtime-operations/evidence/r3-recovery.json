@@ -1,0 +1,97 @@
+{
+  "format": "openetl-resource-recovery/v1",
+  "source_commit": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "source_sha256": "98c29372968fdcd967ae61182c7d1ec73036b1bc45a60adbe3e27b6d20f9a5f5",
+  "binary_sha256": "732a8b7d62f5f3020e1cefe7cac7f4c11fc5ce3e46c7ca4a69a6cd1cf8df0870",
+  "image_digest": "c7e4a64cba1f62e7c6aeae6130424e2837ba3969460712e71e5a8dcfdd79e682",
+  "profile": {
+    "cpus": 2,
+    "memory_bytes": 1073741824,
+    "gomaxprocs": 2,
+    "mode": "standalone/production/sqlite/TLS/uid1001",
+    "architecture": "arm64"
+  },
+  "rows_per_pipeline": 1000,
+  "limits": {
+    "max_inflight_records": 256,
+    "max_inflight_bytes": 131072,
+    "max_batch_records": 64,
+    "max_batch_bytes": 65536,
+    "max_parallelism": 4
+  },
+  "policy": {
+    "rss_p95_max_bytes": 858993459,
+    "rationale": "20% headroom under the fixed 1 GiB container; warning by default, explicit enforce only"
+  },
+  "cases": [],
+  "dependencies": {
+    "clickhouse_version": "24.3.18.7",
+    "clickhouse_image": "91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0"
+  },
+  "checks": [
+    {
+      "name": "ack ahead of checkpoint",
+      "result": "passed",
+      "checkpoint": {
+        "version": 1,
+        "source": {
+          "offset": 2,
+          "byte_offset": 1092
+        },
+        "sink_commit": {
+          "acknowledged": true,
+          "last_batch_sha256": "d0afe92fee097947ca5b1031f083e6f9df0b631d2f1a9ec031bda0cdf3c4a2e3",
+          "last_record": {
+            "offset": 2,
+            "partition": 0,
+            "source": "600caf70-3064-40d4-88f3-a1e63522df6b",
+            "table": "input"
+          },
+          "native": {
+            "acked_at": "2026-12-05T04:18:28.154126398Z",
+            "batch_seq": 1,
+            "dedup_mode": "record_only",
+            "dedup_token": "aa180c03b2998a9dedf23076e3f430a8bdbe80c7a63a6980f92dea61558ec689",
+            "protocol": "http",
+            "row_count": 2,
+            "tables": {
+              "crash": 2
+            }
+          },
+          "record_count": 2,
+          "sink": "clickhouse"
+        },
+        "delivery_mode": "at_least_once"
+      },
+      "acknowledged_rows": 4,
+      "source_offset": 2
+    },
+    {
+      "name": "crash/restart retains all keys",
+      "result": "passed",
+      "rows": 11,
+      "keys": 8
+    },
+    {
+      "name": "reset exposes append duplicate boundary",
+      "result": "passed",
+      "rows": 19
+    },
+    {
+      "name": "live target outage persists DLQ",
+      "result": "passed",
+      "dlq": 6
+    },
+    {
+      "name": "outage rows accounted",
+      "result": "passed"
+    },
+    {
+      "name": "durable replay removes acknowledged DLQ",
+      "result": "passed",
+      "replay": {
+        "replayed": 6
+      }
+    }
+  ]
+}

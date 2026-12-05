@@ -4,6 +4,22 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12-beta.24] - 2026-12-05
+
+- Add a bounded diagnostic timeline for sink ack/checkpoint/retry/DLQ/replay and pause/resume, with safe correlation IDs, cursor API, Prometheus, retention/sampling, visible observer errors and complete SQL backup fidelity.
+
+- Explicit standalone pipeline record/batch budgets, shared shard backpressure and running-pipeline admission; expose resource limits/usage in API and Prometheus. DAG delivery bounds and fixed-profile capacity/recovery evidence are included.
+- Freeze JSONL record byte checkpoints to prevent read-ahead from skipping unacknowledged rows on restart.
+
+- Persist run errors, error codes and recovery guidance; expand historical errors on the Schedules page.
+- Require run-start persistence, expose pending completion failures in API/health, and retry before restart/shutdown; preserve SQL migration and backup fidelity.
+
+### Upgrade and limits
+
+Back up metadata and keep the existing encryption key before upgrading. SQL migrations add run-error fields and the diagnostic event table. Logical backup format 4 preserves these rows and reads formats 1–3; older binaries cannot read format 4.
+
+Delivery remains at-least-once. Diagnostics are sampled and best-effort; a crash can lose queued events or unsaved terminal history. Resource budgets bound retained-record charges, not arbitrary connector/plugin allocations or RSS. Connector maturity is unchanged.
+
 ## [0.2.12-beta.23] - 2026-12-05
 
 ### Recovery fixes

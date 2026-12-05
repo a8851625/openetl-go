@@ -1,0 +1,28 @@
+STEP 1/9: FROM alpine:3.19
+STEP 2/9: WORKDIR /app
+--> Using cache d3617552593024a479669c811fd2f952ef22d18de5072503d5368aef2577a37c
+--> d36175525930
+STEP 3/9: RUN apk add --no-cache ca-certificates tzdata && addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl && mkdir -p data pipes && chown -R etl:etl /app
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/main/aarch64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/community/aarch64/APKINDEX.tar.gz
+(1/2) Installing ca-certificates (20261020-r0)
+(2/2) Installing tzdata (2025b-r0)
+Executing busybox-1.36.1-r20.trigger
+Executing ca-certificates-20261020-r0.trigger
+OK: 11 MiB in 17 packages
+--> 1365b9c33bc1
+STEP 4/9: COPY .test/it12/main /app/main
+--> c5357a055802
+STEP 5/9: COPY resource /app/resource
+--> d889def56698
+STEP 6/9: COPY manifest /app/manifest
+--> 30f5c45cd608
+STEP 7/9: USER etl
+--> 711d219833b2
+STEP 8/9: EXPOSE 8000 8001
+--> 8500bc5f0258
+STEP 9/9: ENTRYPOINT ["/app/main"]
+COMMIT localhost/openetl-go:it12-c6
+--> 773aa9c4fc4d
+Successfully tagged localhost/openetl-go:it12-c6
+773aa9c4fc4d8d7e8aad55faf3aed5c8fb3ae84f895f22fd59005fcfa8ecfdfc

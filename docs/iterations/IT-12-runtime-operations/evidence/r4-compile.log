@@ -1,0 +1,183 @@
+COMMAND: gofmt -w internal/etl/diagnostics internal/etl/storage/diagnostics.go internal/etl/storage/sqlstore/diagnostics.go internal/etl/storage/sqlstore/backup_reader.go internal/etl/storage/sqlstore/backup.go internal/etl/storage/sqlstore/store.go internal/etl/storage/mysql/mysql.go internal/etl/storage/postgres/postgres.go internal/etl/storage/storage.go internal/etl/storage/backup/backup.go internal/etl/storage/backup/export.go internal/etl/storage/backup/restore.go internal/etl/server/diagnostics.go internal/etl/server/server.go internal/etl/server/lifecycle.go internal/etl/server/resources.go internal/etl/server/dlq_replay_identity.go internal/etl/telemetry/resources.go internal/etl/pipeline/diagnostics.go internal/etl/pipeline/pipeline.go internal/etl/orchestrator/diagnostics.go internal/etl/orchestrator/executor.go internal/etl/orchestrator/resource_budget.go; go test -p 1 -run "^$" ./internal/etl/diagnostics ./internal/etl/storage/... ./internal/etl/pipeline ./internal/etl/orchestrator ./internal/etl/server ./internal/etl/telemetry
+FAIL	github.com/a8851625/openetl-go/internal/etl/diagnostics [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage [setup failed]
+# github.com/a8851625/openetl-go/internal/etl/diagnostics
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/diagnostics
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/backup
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/backup
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/factory
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/factory
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/mysql
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/mysql
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/postgres
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/postgres
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/factory [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/mysql [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/postgres [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/sqlite [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore [setup failed]
+# github.com/a8851625/openetl-go/internal/etl/storage/sqlite
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/sqlite
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/sqlstore
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/storage/sqlstore
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline [setup failed]
+# github.com/a8851625/openetl-go/internal/etl/pipeline
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/pipeline
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+FAIL	github.com/a8851625/openetl-go/internal/etl/orchestrator [setup failed]
+# github.com/a8851625/openetl-go/internal/etl/orchestrator
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/orchestrator
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+FAIL	github.com/a8851625/openetl-go/internal/etl/server [setup failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/telemetry [setup failed]
+FAIL
+# github.com/a8851625/openetl-go/internal/etl/server
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/server
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/telemetry
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/storage from resources.go: import cycle not allowed
+# github.com/a8851625/openetl-go/internal/etl/telemetry
+package github.com/a8851625/openetl-go/internal/etl/diagnostics
+	imports github.com/a8851625/openetl-go/internal/etl/storage from stream.go
+	imports github.com/a8851625/openetl-go/internal/etl/pipeline from adapters.go
+	imports github.com/a8851625/openetl-go/internal/etl/alert from circuit_breaker.go
+	imports github.com/a8851625/openetl-go/internal/etl/telemetry from alert.go
+	imports github.com/a8851625/openetl-go/internal/etl/diagnostics from resources.go: import cycle not allowed
+[exit code: 1]

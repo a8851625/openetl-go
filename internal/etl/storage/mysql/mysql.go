@@ -270,6 +270,11 @@ func (s *Store) runVersionedMigrations() error {
  finished_at DATETIME(3) NULL, acknowledged_at DATETIME(3) NULL
 )`},
 		{32, "index recovery identities", "SELECT 1"},
+		{33, "persist run last_error", "ALTER TABLE run_history ADD COLUMN last_error TEXT NOT NULL DEFAULT ('')"},
+		{34, "persist run last_error_code", "ALTER TABLE run_history ADD COLUMN last_error_code TEXT NOT NULL DEFAULT ('')"},
+		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN last_error_remediation TEXT NOT NULL DEFAULT ('')"},
+		{36, "persist diagnostic events", sqlstore.DiagnosticTableDDL("BIGINT AUTO_INCREMENT PRIMARY KEY")},
+		{37, "index diagnostic events", "SELECT 1"},
 	}
 
 	for _, m := range migrations {
@@ -294,6 +299,11 @@ func (s *Store) runVersionedMigrations() error {
 			}
 			_, _ = s.db.Exec(`CREATE UNIQUE INDEX idx_pipelines_id ON pipelines(id)`)
 			_, _ = s.db.Exec(`CREATE INDEX idx_pipelines_name ON pipelines(name)`)
+		}
+		if m.version == 37 {
+			if err := sqlstore.New(s.db, sqlstore.MySQLDialect{}).EnsureDiagnosticIndexes(context.Background()); err != nil {
+				return err
+			}
 		}
 		if m.version == 32 {
 			if err := sqlstore.New(s.db, sqlstore.MySQLDialect{}).EnsureRecoveryIndexes(context.Background()); err != nil {

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 )
 
 type MetricsHooks struct {
@@ -70,15 +71,16 @@ func (m *MetricsHooks) Snapshot() MetricsSnapshot {
 }
 
 type MetricsSnapshot struct {
-	SourceReadLatencyMs   float64 `json:"source_read_latency_ms"`
-	SinkWriteLatencyMs    float64 `json:"sink_write_latency_ms"`
-	LastBatchSize         int     `json:"last_batch_size"`
-	AvgBatchSize          int64   `json:"avg_batch_size"`
-	BatchCount            int64   `json:"batch_count"`
-	CDCLagMs              int64   `json:"cdc_lag_ms,omitempty"`
-	CheckpointFencedTotal int64   `json:"checkpoint_fenced_total"`
-	BackpressureDepth     int     `json:"backpressure_depth"`
-	BackpressureCapacity  int     `json:"backpressure_capacity"`
+	ResourceBudget        *resourcebudget.Snapshot `json:"resource_budget,omitempty"`
+	SourceReadLatencyMs   float64                  `json:"source_read_latency_ms"`
+	SinkWriteLatencyMs    float64                  `json:"sink_write_latency_ms"`
+	LastBatchSize         int                      `json:"last_batch_size"`
+	AvgBatchSize          int64                    `json:"avg_batch_size"`
+	BatchCount            int64                    `json:"batch_count"`
+	CDCLagMs              int64                    `json:"cdc_lag_ms,omitempty"`
+	CheckpointFencedTotal int64                    `json:"checkpoint_fenced_total"`
+	BackpressureDepth     int                      `json:"backpressure_depth"`
+	BackpressureCapacity  int                      `json:"backpressure_capacity"`
 }
 
 type SinkWriteHook struct {

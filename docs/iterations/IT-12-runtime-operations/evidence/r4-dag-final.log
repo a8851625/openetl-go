@@ -1,0 +1,10 @@
+COMMAND: set -e; gofmt -w internal/etl/orchestrator/diagnostics_test.go; go test -race -p 1 -count=1 -timeout=90s -run Diagnostic -v ./internal/etl/orchestrator
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/timeline
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/observer_failure
+--- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure (0.49s)
+    --- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/timeline (0.25s)
+    --- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/observer_failure (0.24s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	1.587s
+[exit code: 0]

@@ -1,0 +1,12 @@
+COMMAND: set -e; gofmt -w internal/etl/diagnostics/stream.go internal/etl/server/server.go internal/etl/storage/backup/conformance_test.go; go test -race -p 1 -count=1 -timeout=180s -run "BackupRestoreConformance/sqlite/diagnostic" -v ./internal/etl/storage/backup; go test -race -p 1 -count=1 -timeout=180s ./internal/etl/diagnostics
+=== RUN   TestBackupRestoreConformance
+=== RUN   TestBackupRestoreConformance/sqlite
+=== RUN   TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore
+    conformance_test.go:127: backup: unsupported format_version 3
+--- FAIL: TestBackupRestoreConformance (0.28s)
+    --- FAIL: TestBackupRestoreConformance/sqlite (0.28s)
+        --- FAIL: TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore (0.09s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup	0.309s
+FAIL
+[exit code: 1]

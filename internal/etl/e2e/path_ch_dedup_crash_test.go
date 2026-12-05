@@ -117,6 +117,10 @@ dlq:
 				pipeline, my.Port, harness.MySQLSyncUser, harness.MySQLSyncPassword, srcDB, table, serverIDFor(ns),
 				port, protocol, harness.CHUser, harness.CHPassword, chDB, table)
 
+			if os.Getenv("E2E_RESOURCE_BUDGETS") == "1" {
+				spec += "\nresource_budget:\n  max_inflight_records: 10000\n  max_inflight_bytes: 67108864\n  max_batch_records: 1000\n  max_batch_bytes: 8388608\n  max_parallelism: 4\n"
+			}
+
 			srv, err := harness.NewServer(ns)
 			if err != nil {
 				t.Fatalf("new server: %v", err)
@@ -196,6 +200,10 @@ dlq:
 			// correctness contract is the FINAL state.
 			t.Logf("case crash_window_replay OK: protocol=%s FINAL=4 replay_duplicates_absorbed=true", protocol)
 			rec.AddCheck(protocol+"_crash_window_replay", "passed", "")
+			verifyPathDiagnosticTimeline(t, srv, pipeline)
+			if os.Getenv("E2E_DIAGNOSTICS") == "1" {
+				rec.AddCheck(protocol+"_diagnostic_timeline", "passed", "")
+			}
 		})
 	}
 

@@ -27,6 +27,10 @@ func validateDAGNodeConfigs(spec *orchestrator.PipelineSpec) []dagNodeValidation
 		return nil
 	}
 	var issues []dagNodeValidationIssue
+	if err := orchestrator.ValidateResourceBudget(spec); err != nil {
+		issues = append(issues, dagNodeValidationIssue{Level: "error", Field: "resource_budget", Check: "resource_budget_invalid", Message: err.Error(), Remediation: "Fit batch and graph stages within the declared resource budget."})
+	}
+
 	for _, node := range spec.DAG.Nodes {
 		if node == nil {
 			continue

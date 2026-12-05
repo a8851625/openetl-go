@@ -1,0 +1,41 @@
+{
+  "format": "openetl-run-history-e2e/v1",
+  "checks": [
+    {
+      "name": "POST /api/v2/pipelines status",
+      "result": "passed"
+    },
+    {
+      "name": "startup failure non-2xx",
+      "result": "passed"
+    },
+    {
+      "name": "startup error/code/remediation persisted",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/v2/pipelines/fd8aa752-de2b-4248-a553-a8a410592435/start status",
+      "result": "passed"
+    },
+    {
+      "name": "success preserves older failure",
+      "result": "passed"
+    },
+    {
+      "name": "restart error fidelity",
+      "result": "passed"
+    },
+    {
+      "name": "schedule navigation rendered",
+      "result": "failed"
+    }
+  ]
+}
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/run_history_ui_e2e.py", line 80, in <module>
+    check('schedule navigation rendered',nav.count()==1)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/run_history_ui_e2e.py", line 23, in check
+    if not condition: raise AssertionError(name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: schedule navigation rendered

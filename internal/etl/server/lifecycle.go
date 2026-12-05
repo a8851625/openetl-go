@@ -8,6 +8,7 @@ import (
 
 	"github.com/gogf/gf/v2/frame/g"
 
+	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
@@ -44,37 +45,110 @@ func (s *Server) startManagedPipelineLocked(ctx context.Context, id string, runn
 	if runner.Status() == pipeline.StatusRunning {
 		return fmt.Errorf("pipeline %s is already running", id)
 	}
+	if err := s.prepareRunHistory(ctx, id); err != nil {
+		return err
+	}
+	release, err := s.admissions.Acquire(id)
+	if err != nil {
+		return err
+	}
+	started := false
+	defer func() {
+		if !started {
+			release()
+		}
+	}()
 	generation, err := s.lifecycleStore.BeginPipelineGeneration(ctx, id)
 	if err != nil {
 		return fmt.Errorf("allocate pipeline generation: %w", err)
 	}
+
+	runID, err := s.store.RecordRunStart(ctx, id)
+	if err != nil {
+		state := &managedRunHistory{settled: make(chan struct{}), failed: true}
+		close(state.settled)
+		s.managedRunHistory.Store(id, state)
+		return fmt.Errorf("persist run-history start: %w", err)
+	}
+	state := &managedRunHistory{settled: make(chan struct{})}
+	s.managedRunHistory.Store(id, state)
+	secrets := s.runHistorySecrets(id)
+	binding := s.diagnostics.Bind(id, runID)
+	if binding != nil {
+		s.diagnosticRuns.Store(id, binding)
+	}
+	if observer, ok := runner.(interface{ SetDiagnostics(*diagnostics.Binding) }); ok {
+		observer.SetDiagnostics(binding)
+	}
+	resumed := runner.Status() == pipeline.StatusPaused
+	binding.Emit(ctx, "start", "success", "", 0, 0, "", "", "")
 	runCtx := storage.WithCheckpointFence(ctx, id, generation)
 	if err := runner.Start(runCtx); err != nil {
-		if persistErr := s.lifecycleStore.UpdatePipelineObservedState(context.Background(), id, generation, "failed"); persistErr != nil && !errors.Is(persistErr, storage.ErrPipelineGenerationFenced) {
-			g.Log().Errorf(context.Background(), "Pipeline %s generation %d start failed and observed-state persistence also failed: %v", id, generation, persistErr)
+
+		if active, ok := runner.(interface{ ActiveRun() bool }); ok && active.ActiveRun() && !errors.Is(err, pipeline.ErrRunnerStopping) {
+			started = true
+			go s.observeManagedPipeline(id, generation, runID, runner, runner.Done(), state, secrets, release, err)
+			return err
 		}
-		return err
+		binding.Emit(ctx, "end", "failure", "startup_failed", 0, 0, "", "", "")
+		stats := runner.Stats()
+		status := "failed"
+		if errors.Is(err, pipeline.ErrRunnerStopping) {
+			status = "skipped"
+		} else {
+			if stats.LastError == "" {
+				stats.LastError = err.Error()
+			}
+			if stats.LastErrorCode == "" {
+				stats.LastErrorCode = "startup_failed"
+			}
+			if stats.LastErrorRemediation == "" {
+				stats.LastErrorRemediation = "Correct the startup error, then retry."
+			}
+			if persistErr := s.lifecycleStore.UpdatePipelineObservedState(context.Background(), id, generation, "failed"); persistErr != nil && !errors.Is(persistErr, storage.ErrPipelineGenerationFenced) {
+				err = errors.Join(err, fmt.Errorf("persist failed observed state: %w", persistErr))
+			}
+		}
+		saveErr := s.settleRunHistory(id, state, runHistoryRecord(runID, status, stats, runner.Duration(), secrets))
+		close(state.settled)
+		return errors.Join(err, saveErr)
 	}
 	if err := s.lifecycleStore.UpdatePipelineObservedState(ctx, id, generation, "running"); err != nil {
-		_ = runner.Stop()
-		return fmt.Errorf("persist running observed state: %w", err)
+		stopErr := runner.Stop()
+		// Even a failed Stop may leave a live runner; retain the observer and
+		// settle only at Done rather than recording a premature completion.
+		started = true
+		go s.observeManagedPipeline(id, generation, runID, runner, runner.Done(), state, secrets, release)
+		return errors.Join(fmt.Errorf("persist running observed state: %w", err), stopErr)
 	}
-	runID, runErr := s.store.RecordRunStart(ctx, id)
-	if runErr != nil {
-		g.Log().Warningf(ctx, "Pipeline %s generation %d run-history start persistence failed: %v", id, generation, runErr)
+	if resumed {
+		binding.Emit(ctx, "resume", "success", "running", 0, 0, "", "", "")
 	}
-	done := runner.Done()
-	go s.observeManagedPipeline(id, generation, runID, runner, done)
+	started = true
+	go s.observeManagedPipeline(id, generation, runID, runner, runner.Done(), state, secrets, release)
 	return nil
 }
 
-func (s *Server) observeManagedPipeline(id string, generation, runID int64, runner pipeline.RunnerInterface, done <-chan struct{}) {
+func (s *Server) observeManagedPipeline(id string, generation, runID int64, runner pipeline.RunnerInterface, done <-chan struct{}, state *managedRunHistory, secrets []string, release func(), startupErr ...error) {
 	<-done
+	release()
 	stats := runner.Stats()
 	duration := runner.Duration()
 	observed := string(runner.Status())
 	if observed == "" || observed == "running" {
 		observed = "completed"
+	}
+	if len(startupErr) > 0 {
+		observed = "failed"
+		if stats.LastError == "" {
+			stats.LastError = startupErr[0].Error()
+		}
+		if stats.LastErrorCode == "" {
+			stats.LastErrorCode = "startup_failed"
+		}
+		if stats.LastErrorRemediation == "" {
+			stats.LastErrorRemediation = "Repair the shard startup failure and retry after cleanup finishes."
+		}
 	}
 	ctx := context.Background()
 	if err := s.lifecycleStore.UpdatePipelineObservedState(ctx, id, generation, observed); err != nil {
@@ -84,11 +158,21 @@ func (s *Server) observeManagedPipeline(id string, generation, runID int64, runn
 			g.Log().Errorf(ctx, "Pipeline %s generation %d terminal observed-state persistence failed: %v", id, generation, err)
 		}
 	}
-	if runID > 0 {
-		if err := s.store.RecordRunEnd(ctx, runID, observed, stats.RecordsRead, stats.RecordsWritten, stats.RecordsFailed, stats.RecordsDLQ, duration.Milliseconds()); err != nil {
-			g.Log().Warningf(ctx, "Pipeline %s generation %d run-history completion persistence failed: %v", id, generation, err)
-		}
+	if err := s.settleRunHistory(id, state, runHistoryRecord(runID, observed, stats, duration, secrets)); err != nil {
+		g.Log().Warningf(ctx, "Pipeline %s run-history completion persistence failed; pending snapshot retained", id)
 	}
+	outcome := "success"
+	code := observed
+	if observed == "failed" {
+		outcome = "failure"
+	}
+	switch code {
+	case "failed", "completed", "stopped", "paused":
+	default:
+		code = ""
+	}
+	s.diagnosticBinding(id).Emit(ctx, "end", outcome, code, stats.RecordsWritten, 0, "", "", "")
+	close(state.settled)
 	if s.scheduler != nil {
 		s.scheduler.NotifyDependents(id)
 	}
@@ -144,6 +228,11 @@ func (s *Server) requestPipelineQuiesce(ctx context.Context, id, desired string,
 	if err := s.lifecycleStore.UpdatePipelineObservedState(ctx, id, 0, desired); err != nil {
 		return fmt.Errorf("persist observed_state=%s: %w", desired, err)
 	}
+	kind := "stop"
+	if desired == storage.PipelineDesiredPaused {
+		kind = "pause"
+	}
+	s.diagnosticBinding(id).Emit(ctx, kind, "success", desired, 0, 0, "", "", "")
 	return nil
 }
 
@@ -154,7 +243,11 @@ func (s *Server) resetManagedCheckpoint(ctx context.Context, id string, runner p
 	if runner != nil && runner.Status() == pipeline.StatusRunning {
 		return 0, fmt.Errorf("%w: pipeline %s observed_state=running", storage.ErrPipelineNotQuiescent, id)
 	}
-	return s.lifecycleStore.ResetPipelineCheckpoint(ctx, id)
+	generation, err := s.lifecycleStore.ResetPipelineCheckpoint(ctx, id)
+	if err == nil {
+		s.diagnosticBinding(id).Emit(ctx, "checkpoint_reset", "success", "", 0, 0, "", "", "")
+	}
+	return generation, err
 }
 
 func (s *Server) setManagedCheckpoint(ctx context.Context, id string, runner pipeline.RunnerInterface, cp *storage.CheckpointRecord) (int64, error) {

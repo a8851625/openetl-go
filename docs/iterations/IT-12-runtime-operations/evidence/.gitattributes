@@ -1,0 +1,3 @@
+# Preserve original command evidence, including terminal whitespace/CRLF.
+*.log -text whitespace=-trailing-space
+*.csv -text whitespace=-trailing-space

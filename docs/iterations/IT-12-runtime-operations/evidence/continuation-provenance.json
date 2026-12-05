@@ -1,0 +1,195 @@
+{
+  "current_source_sha256": "de72d9918f3499a50ed72ef83bbfb581401821dacdb566eb340125239217e1da",
+  "reports": {
+    "r5-capacity.json": {
+      "format": "openetl-runtime-capacity/v1",
+      "source_sha256": "de72d9918f3499a50ed72ef83bbfb581401821dacdb566eb340125239217e1da",
+      "results": [],
+      "cases": 12,
+      "checks": null
+    },
+    "r5-recovery.json": {
+      "format": "openetl-diagnostic-recovery/v1",
+      "source_sha256": "de72d9918f3499a50ed72ef83bbfb581401821dacdb566eb340125239217e1da",
+      "results": [],
+      "cases": 0,
+      "checks": [
+        {
+          "name": "current artifact executes as production uid",
+          "result": "passed",
+          "binary_sha256": "ff2cd74c3dec220e500b5bcb26ab2a4dfc4869e1c8a02c0bf53582732b220218",
+          "uid": "1001"
+        },
+        {
+          "name": "ack ahead of checkpoint",
+          "result": "passed",
+          "checkpoint": {
+            "version": 1,
+            "source": {
+              "offset": 2,
+              "byte_offset": 1092
+            },
+            "sink_commit": {
+              "acknowledged": true,
+              "last_batch_sha256": "9cb6cdead95c1e6a26caf7d2ca62aff8b40ad85000379022d3bad1c983ca7ae4",
+              "last_record": {
+                "offset": 2,
+                "partition": 0,
+                "source": "2614a7a3-8589-4d0c-9253-ec1d8c902dac",
+                "table": "input"
+              },
+              "native": {
+                "acked_at": "2026-12-05T05:10:53.661589259Z",
+                "batch_seq": 1,
+                "dedup_mode": "record_only",
+                "dedup_token": "e5f3b0639d5a4b9003a642f9c46d395bdc283c9edc453ab2e30eb2ea0d8483bf",
+                "protocol": "http",
+                "row_count": 2,
+                "tables": {
+                  "crash": 2
+                }
+              },
+              "record_count": 2,
+              "sink": "clickhouse"
+            },
+            "delivery_mode": "at_least_once"
+          },
+          "acknowledged_rows": 4,
+          "source_offset": 2
+        },
+        {
+          "name": "retained ACK event without checkpoint for same batch",
+          "result": "passed",
+          "ack_batches": 2,
+          "checkpoint_batches": 1,
+          "run_id": "5f26efd7-9609-43ae-a49f-af1d49fde93d"
+        },
+        {
+          "name": "crash/restart retains all keys",
+          "result": "passed",
+          "rows": 12,
+          "keys": 8
+        },
+        {
+          "name": "restart retains old run and allocates new run",
+          "result": "passed"
+        },
+        {
+          "name": "reset exposes append duplicate boundary",
+          "result": "passed",
+          "rows": 20
+        },
+        {
+          "name": "pause/resume retains all business keys",
+          "result": "passed"
+        },
+        {
+          "name": "live target outage persists DLQ",
+          "result": "passed",
+          "dlq": 6
+        },
+        {
+          "name": "outage rows accounted",
+          "result": "passed"
+        },
+        {
+          "name": "outage emits unsampled retry and durable capture",
+          "result": "passed",
+          "linked_rows": 6
+        },
+        {
+          "name": "durable replay removes acknowledged DLQ",
+          "result": "passed",
+          "replay": {
+            "replayed": 6
+          }
+        },
+        {
+          "name": "replay links original capture and acknowledged cleanup",
+          "result": "passed",
+          "linked_rows": 6
+        },
+        {
+          "name": "event allowlist contains no secrets or complete business payload",
+          "result": "passed"
+        },
+        {
+          "name": "complete selected incident timeline has no observer drop/save failure",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        },
+        {
+          "name": "checkpoint is digest-only",
+          "result": "passed"
+        }
+      ]
+    },
+    "r5-storage.json": {
+      "format": "openetl-diagnostic-storage/v1",
+      "source_sha256": null,
+      "results": [
+        [
+          "mysql",
+          "passed"
+        ],
+        [
+          "postgres",
+          "passed"
+        ]
+      ],
+      "cases": 0,
+      "checks": null
+    }
+  }
+}

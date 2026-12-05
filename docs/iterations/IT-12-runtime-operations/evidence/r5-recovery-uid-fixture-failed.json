@@ -1,0 +1,37 @@
+{
+  "format": "openetl-diagnostic-recovery/v1",
+  "source_commit": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "source_sha256": "6e6756d6ab7732844351da854b78c4c3bc7eb07f1db41b8eb50263d0ebea3d8a",
+  "binary_sha256": "6ccbb650a8bcf44ed77669b40ca69b2fa69df76de4b780ab21d4cf849c5172ca",
+  "image_digest": "773aa9c4fc4d8d7e8aad55faf3aed5c8fb3ae84f895f22fd59005fcfa8ecfdfc",
+  "profile": {
+    "cpus": 2,
+    "memory_bytes": 1073741824,
+    "gomaxprocs": 2,
+    "mode": "standalone/production/sqlite/TLS/uid1001",
+    "architecture": "arm64"
+  },
+  "rows_per_pipeline": 1000,
+  "limits": {
+    "max_inflight_records": 256,
+    "max_inflight_bytes": 131072,
+    "max_batch_records": 64,
+    "max_batch_bytes": 65536,
+    "max_parallelism": 4
+  },
+  "policy": {
+    "rss_p95_max_bytes": 858993459,
+    "rationale": "20% headroom under the fixed 1 GiB container; warning by default, explicit enforce only"
+  },
+  "cases": [],
+  "dependencies": {
+    "clickhouse_version": "24.3.18.7",
+    "clickhouse_image": "91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0"
+  },
+  "checks": [
+    {
+      "name": "current artifact executes as production uid",
+      "result": "failed"
+    }
+  ]
+}

@@ -68,9 +68,10 @@ func ConvertLinearSpec(spec *pipeline.Spec) (*PipelineSpec, error) {
 	})
 
 	dagSpec := &PipelineSpec{
-		Name:        spec.Name,
-		AllowUnsafe: spec.AllowUnsafe,
-		DAG:         dag,
+		ResourceBudget: spec.ResourceBudget,
+		Name:           spec.Name,
+		AllowUnsafe:    spec.AllowUnsafe,
+		DAG:            dag,
 		Execution: &ExecutionConfig{
 			BatchSize:        spec.BatchSize,
 			BackpressureBuf:  spec.BackpressureBuffer,

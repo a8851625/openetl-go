@@ -1,0 +1,21 @@
+{
+  "format": "openetl-diagnostic-storage/v1",
+  "results": [
+    {
+      "backend": "mysql",
+      "image": "docker.io/library/mysql:8.0",
+      "digest": "b7e118f56c5963e079252e0d6e2978c9c010eb7fc7aaaec100e367796b5dd08f",
+      "result": "passed",
+      "command": "go test -race -p 1 -count=1 -timeout=300s -v -run \"TestMySQLConformance|TestBackupRestoreConformance/mysql\" ./internal/etl/storage ./internal/etl/storage/backup",
+      "log": "docs/iterations/IT-12-runtime-operations/evidence/r4-storage.mysql.log"
+    },
+    {
+      "backend": "postgres",
+      "image": "docker.io/library/postgres:16-alpine",
+      "digest": "c05eced0bdb41ea9b95a656472a6aa4d50cad0d8a2e33d14eb1c53fd6204f2ae",
+      "result": "passed",
+      "command": "go test -race -p 1 -count=1 -timeout=300s -v -run \"TestPostgresConformance|TestBackupRestoreConformance/postgres\" ./internal/etl/storage ./internal/etl/storage/backup",
+      "log": "docs/iterations/IT-12-runtime-operations/evidence/r4-storage.postgres.log"
+    }
+  ]
+}

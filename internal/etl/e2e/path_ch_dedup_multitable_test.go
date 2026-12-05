@@ -22,10 +22,18 @@ import (
 // absorption, no cross-table loss). The envelope's native metadata must carry
 // the per-table row map covering both tables.
 //
-// Deferred from IT-5/T5.2 as a bounded follow-up; native protocol only (the
-// single-table test already proves native/http equivalence of the token
-// mechanics; this test proves the multi-table boundary).
+// CH-C5/C6 acceptance covers native and HTTP for the same multi-table token
+// mechanics and independent per-table confirmation boundaries.
 func TestPathClickHouseDedupCrashWindowMultiTable(t *testing.T) {
+	rec := harness.NewEvidenceRecorder(t, "ch_dedup_crash_window_multitable")
+	rec.AddDep("mysql", harness.MySQLImage)
+	rec.AddDep("clickhouse", harness.ClickHouseImage)
+	rec.AddDep("harness", "e2e")
+	for _, protocol := range []string{"native", "http"} {
+		t.Run(protocol, func(t *testing.T) { runClickHouseDedupMultitable(t, protocol, rec) })
+	}
+}
+func runClickHouseDedupMultitable(t *testing.T, protocol string, rec *harness.Recorder) {
 	ctx := context.Background()
 	my, err := harness.MySQL(ctx)
 	if err != nil {
@@ -39,11 +47,6 @@ func TestPathClickHouseDedupCrashWindowMultiTable(t *testing.T) {
 	srcDB, chDB := harness.DBName(ns, "src"), harness.DBName(ns, "ch")
 	orders, users := "mt_orders", "mt_users"
 	pipeline := "e2e-" + ns
-
-	rec := harness.NewEvidenceRecorder(t, "ch_dedup_crash_window_multitable")
-	rec.AddDep("mysql", harness.MySQLImage)
-	rec.AddDep("clickhouse", harness.ClickHouseImage)
-	rec.AddDep("harness", "e2e")
 
 	mustExec(t, my.Exec, fmt.Sprintf(`
 CREATE DATABASE IF NOT EXISTS %[1]s;
@@ -86,7 +89,7 @@ sink:
   config:
     host: "127.0.0.1"
     port: %d
-    protocol: "native"
+    protocol: "%s"
     user: "%s"
     password: "%s"
     database: "%s"
@@ -111,7 +114,16 @@ dlq:
   enable: true
 `,
 		pipeline, my.Port, harness.MySQLSyncUser, harness.MySQLSyncPassword, srcDB, orders, users, serverIDFor(ns),
-		ch.NativePort, harness.CHUser, harness.CHPassword, chDB)
+		func() int {
+			if protocol == "http" {
+				return ch.HTTPPort
+			}
+			return ch.NativePort
+		}(), protocol, harness.CHUser, harness.CHPassword, chDB)
+
+	if os.Getenv("E2E_RESOURCE_BUDGETS") == "1" {
+		spec += "\nresource_budget:\n  max_inflight_records: 10000\n  max_inflight_bytes: 67108864\n  max_batch_records: 1000\n  max_batch_bytes: 8388608\n  max_parallelism: 4\n"
+	}
 
 	srv, err := harness.NewServer(ns)
 	if err != nil {
@@ -165,7 +177,7 @@ dlq:
 		t.Fatalf("checkpoint envelope missing dedup_token: %#v", envelope)
 	}
 	t.Logf("case ack_token_covers_tables OK: tables=%v", keysOf(tables))
-	rec.AddCheck("multitable_ack_token_in_checkpoint", "passed", "")
+	rec.AddCheck(protocol+"_multitable_ack_token_in_checkpoint", "passed", "")
 
 	// ---- Case 2: crash inside the window with writes to BOTH tables.
 	if _, err := srv.Post("/api/v2/pipelines/" + pipeline + "/start"); err != nil {
@@ -195,7 +207,11 @@ dlq:
 	waitCH(fmt.Sprintf("SELECT count() FROM %s.ods_%s FINAL WHERE id = 3 AND amount = 30.30", chDB, orders), "1")
 	waitCH(fmt.Sprintf("SELECT count() FROM %s.ods_%s FINAL WHERE id = 3 AND name = 'Carol'", chDB, users), "1")
 	t.Logf("case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed")
-	rec.AddCheck("multitable_crash_window_replay", "passed", "")
+	rec.AddCheck(protocol+"_multitable_crash_window_replay", "passed", "")
+	verifyPathDiagnosticTimeline(t, srv, pipeline)
+	if os.Getenv("E2E_DIAGNOSTICS") == "1" {
+		rec.AddCheck(protocol+"_multitable_diagnostic_timeline", "passed", "")
+	}
 }
 
 // checkpointNativeMetaTables is the multi-table variant of the envelope

@@ -156,11 +156,11 @@ func (w *DAGRunnerWrapper) Stats() pipeline.Stats {
 
 func (w *DAGRunnerWrapper) MetricsSnapshot() pipeline.MetricsSnapshot {
 	s := w.exec.Stats()
-	return pipeline.MetricsSnapshot{
-		LastBatchSize:         int(s.RecordsWritten),
-		BatchCount:            s.RecordsRead,
-		CheckpointFencedTotal: s.CheckpointFencedTotal,
-	}
+	metrics := w.exec.ResourceMetrics()
+	metrics.LastBatchSize = int(s.RecordsWritten)
+	metrics.BatchCount = s.RecordsRead
+	metrics.CheckpointFencedTotal = s.CheckpointFencedTotal
+	return metrics
 }
 
 func (w *DAGRunnerWrapper) LogBuffer() *pipeline.LogBuffer {

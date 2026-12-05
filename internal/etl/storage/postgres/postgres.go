@@ -292,6 +292,11 @@ func (s *Store) runVersionedMigrations(ctx context.Context) error {
  finished_at TIMESTAMPTZ NULL, acknowledged_at TIMESTAMPTZ NULL
 )`},
 		{32, "index recovery identities", "SELECT 1"},
+		{33, "persist run last_error", "ALTER TABLE run_history ADD COLUMN IF NOT EXISTS last_error TEXT NOT NULL DEFAULT ''"},
+		{34, "persist run last_error_code", "ALTER TABLE run_history ADD COLUMN IF NOT EXISTS last_error_code TEXT NOT NULL DEFAULT ''"},
+		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN IF NOT EXISTS last_error_remediation TEXT NOT NULL DEFAULT ''"},
+		{36, "persist diagnostic events", sqlstore.DiagnosticTableDDL("BIGSERIAL PRIMARY KEY")},
+		{37, "index diagnostic events", "SELECT 1"},
 	}
 
 	for _, m := range migrations {
@@ -314,6 +319,11 @@ func (s *Store) runVersionedMigrations(ctx context.Context) error {
 			}
 			_, _ = s.pool.Exec(ctx, `CREATE UNIQUE INDEX IF NOT EXISTS idx_pipelines_id ON pipelines(id)`)
 			_, _ = s.pool.Exec(ctx, `CREATE INDEX IF NOT EXISTS idx_pipelines_name ON pipelines(name)`)
+		}
+		if m.version == 37 {
+			if err := sqlstore.New(s.db, sqlstore.PostgresDialect{}).EnsureDiagnosticIndexes(ctx); err != nil {
+				return err
+			}
 		}
 		if m.version == 32 {
 			if err := sqlstore.New(s.db, sqlstore.PostgresDialect{}).EnsureRecoveryIndexes(ctx); err != nil {

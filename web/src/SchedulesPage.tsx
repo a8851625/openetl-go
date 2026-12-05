@@ -23,6 +23,9 @@ type Pipeline = { id?: string; name: string; status: string; stats?: Record<stri
 type Schedule = { type: string; cron?: string; interval_sec?: number; depends_on?: string[] };
 type ScheduleRow = Pipeline & { enabled: boolean; schedule?: Schedule };
 type RunHistory = {
+ last_error?: string;
+ last_error_code?: string;
+ last_error_remediation?: string;
   id: number;
   status: string;
   started_at?: string;
@@ -102,6 +105,7 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
   const [cronInput, setCronInput] = useState('');
   const [cronDesc, setCronDesc] = useState('');
   const [history, setHistory] = useState<RunHistory[]>([]);
+ const [historyError,setHistoryError]=useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -147,20 +151,26 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
   useEffect(() => {
     if (!selected) {
       setHistory([]);
+      setHistoryError('');
       return;
     }
     let cancelled = false;
-    api<{ history: RunHistory[] }>(`/api/v2/pipelines/${encodeURIComponent(selected)}/history`)
+    setHistory([]);
+    setHistoryError('');
+    api<{ history: RunHistory[]; history_persistence_failed?: boolean }>(`/api/v2/pipelines/${encodeURIComponent(selected)}/history`)
       .then((res) => {
-        if (!cancelled) setHistory(Array.isArray(res.history) ? res.history : []);
+        if (!cancelled) {
+          setHistory(Array.isArray(res.history) ? res.history : []);
+          setHistoryError(res.history_persistence_failed ? t('sched.historyPending') : '');
+        }
       })
       .catch(() => {
-        if (!cancelled) setHistory([]);
+        if (!cancelled) { setHistory([]); setHistoryError(t('sched.historyUnavailable')); }
       });
     return () => {
       cancelled = true;
     };
-  }, [selected, refreshKey]);
+  }, [selected, refreshKey, t]);
 
   const filtered =
     filter === 'all'
@@ -412,6 +422,7 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
               <CardTitle className="text-sm">{t('sched.history')}</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
+              {historyError && <p role="alert" data-testid="history-persistence-error" className="mb-3 text-sm text-destructive">{historyError}</p>}
               {history.length === 0 ? (
                 <div className="p-8 text-center text-sm text-muted-foreground">
                   {t('sched.noHistory')}
@@ -426,6 +437,7 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
                       <TableHead>{t('sched.finished')}</TableHead>
                       <TableHead>{t('pipe.written')}</TableHead>
                       <TableHead>DLQ</TableHead>
+                      <TableHead>{t('sched.runError')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -441,6 +453,13 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
                         </TableCell>
                         <TableCell>{run.records_written || 0}</TableCell>
                         <TableCell>{run.records_dlq || 0}</TableCell>
+                        <TableCell className="min-w-48 max-w-md whitespace-normal break-words" data-testid="run-history-error">
+                          {run.last_error || run.last_error_code || run.last_error_remediation ? <details>
+                            <summary className="cursor-pointer">{run.last_error_code || t('sched.runError')}</summary>
+                            <p className="mt-2 whitespace-pre-wrap">{run.last_error}</p>
+                            {run.last_error_remediation && <p className="mt-2">{run.last_error_remediation}</p>}
+                          </details> : '—'}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

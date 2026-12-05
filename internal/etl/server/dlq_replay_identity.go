@@ -166,6 +166,7 @@ func (s *Server) checkpointDLQReplay(ctx context.Context, item *storage.DeadLett
 	if item == nil || item.ID == 0 {
 		return nil
 	}
+	s.emitReplayDiagnostic(ctx, *item, "sink_ack", "success", "", 0)
 	candidate := *item
 	now := time.Now().UTC()
 	candidate.IdentityContext.ReplayState = core.DLQReplayStateSinkAcked

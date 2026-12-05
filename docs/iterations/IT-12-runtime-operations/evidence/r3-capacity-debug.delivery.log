@@ -1,0 +1,167 @@
+[
+  {
+    "resource_budget": {
+      "inflight_records": 170,
+      "inflight_bytes": 131052,
+      "inflight_records_high_water": 171,
+      "inflight_bytes_high_water": 131070,
+      "backpressure_wait_count": 251,
+      "backpressure_wait_ns": 6110274175,
+      "backpressure_waiters": 1,
+      "resource_rejected_total": 0,
+      "limits": {
+        "max_inflight_records": 256,
+        "max_inflight_bytes": 131072,
+        "max_batch_records": 64,
+        "max_batch_bytes": 65536,
+        "max_parallelism": 4
+      }
+    },
+    "id": "5ad1c1af-6c15-44f4-9920-485d519b2adb",
+    "name": "p2_1_0",
+    "status": "running",
+    "records_read": 15983,
+    "records_written": 15813,
+    "records_failed": 0,
+    "records_dlq": 0,
+    "dlq_file_count": 0,
+    "dlq_replay_count": 0,
+    "dlq_delete_count": 0,
+    "last_error": "ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))\n",
+    "last_checkpoint": "2026-12-05T04:11:44.736265632Z",
+    "checkpoint_age_seconds": 20,
+    "checkpoint_fenced_total": 0,
+    "source_read_latency_ms": 0.00415919507007007,
+    "sink_write_latency_ms": 23.847310547987618,
+    "last_batch_size": 1,
+    "avg_batch_size": 49,
+    "batch_count": 323,
+    "backpressure_depth": 106,
+    "backpressure_capacity": 512,
+    "started_at": "2026-12-05T04:11:38.724682927Z",
+    "uptime": "26s",
+    "circuit_breaker_state": 0,
+    "health": "healthy",
+    "health_thresholds": {
+      "checkpoint_stale_seconds": 300,
+      "cdc_lag_ms": 60000,
+      "worker_stale_seconds": 30,
+      "sink_stuck_ms": 120000
+    }
+  },
+  {
+    "resource_budget": {
+      "inflight_records": 170,
+      "inflight_bytes": 131047,
+      "inflight_records_high_water": 171,
+      "inflight_bytes_high_water": 131064,
+      "backpressure_wait_count": 249,
+      "backpressure_wait_ns": 26121225034,
+      "backpressure_waiters": 1,
+      "resource_rejected_total": 0,
+      "limits": {
+        "max_inflight_records": 256,
+        "max_inflight_bytes": 131072,
+        "max_batch_records": 64,
+        "max_batch_bytes": 65536,
+        "max_parallelism": 4
+      }
+    },
+    "id": "1e484d26-d769-45fe-a0f8-bce3ba6dc0e5",
+    "name": "p2_1_1",
+    "status": "running",
+    "records_read": 15918,
+    "records_written": 15744,
+    "records_failed": 4,
+    "records_dlq": 4,
+    "dlq_file_count": 4,
+    "dlq_replay_count": 0,
+    "dlq_delete_count": 0,
+    "last_error": "ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))\n",
+    "last_checkpoint": "2026-12-05T04:12:05.005062227Z",
+    "checkpoint_age_seconds": 0,
+    "checkpoint_fenced_total": 0,
+    "source_read_latency_ms": 0.004041433130221747,
+    "sink_write_latency_ms": 23.937565287925697,
+    "last_batch_size": 1,
+    "avg_batch_size": 49,
+    "batch_count": 323,
+    "backpressure_depth": 106,
+    "backpressure_capacity": 512,
+    "started_at": "2026-12-05T04:11:38.761994621Z",
+    "uptime": "26s",
+    "circuit_breaker_state": 0,
+    "health": "degraded",
+    "health_thresholds": {
+      "checkpoint_stale_seconds": 300,
+      "cdc_lag_ms": 60000,
+      "worker_stale_seconds": 30,
+      "sink_stuck_ms": 120000
+    }
+  }
+]
+2026-12-05T04:11:37.580Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} OpenETL-Go Version: 0.2.12-beta.23
+2026-12-05T04:11:37.581Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:/data/checkpoint dlq_dir:/data/dlq etl_address:0.0.0.0:8001 insecure_dev:false log_dir:/data/logs plugins_dir:/data/plugins profile:production restore_strict:true role:standalone server_address::8000 specs_dir:/data/pipes storage:sqlite tls_enabled:true worker_labels:]
+2026-12-05T04:11:37.656Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} Storage backend initialized: type=sqlite
+2026-12-05T04:11:37.671Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} ETL service started: role=standalone specs=/data/pipes api=0.0.0.0:8001
+2026-12-05T04:11:37.671Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} Scheduler started
+2026-12-05T04:11:37.671Z [INFO] Hot reload watching /data/pipes
+2026-12-05T04:11:37.671Z [INFO] ETL server listening on 0.0.0.0:8001
+2026-12-05T04:11:37.672Z [INFO] pid[1]: https server started listening on [:8000]
+2026-12-05T04:11:37.672Z [INFO] openapi specification is disabled
+2026-12-05T04:11:37.672Z [INFO] Standalone worker started: id=standalone-worker slots=4
+
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+| ADDRESS  | METHOD |   ROUTE   |                                      HANDLER                                      |    MIDDLEWARE     |
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+| tls:8000 | ALL    | /*        | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+| tls:8000 | ALL    | /*        | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+| tls:8000 | ALL    | /api/v2/* | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+| tls:8000 | ALL    | /metrics  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+-----------|--------|-----------|-----------------------------------------------------------------------------------|--------------------
+
+2026-12-05T04:11:37.672Z [INFO] TLS enabled: cert=/fixture/tls.crt key=/fixture/tls.key
+2026-12-05T04:11:37.673Z [INFO] Master node started, monitoring worker health
+2026-12-05T04:11:38.724Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} [5ad1c1af-6c15-44f4-9920-485d519b2adb] Opening sink...
+2026-12-05T04:11:38.730Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} [5ad1c1af-6c15-44f4-9920-485d519b2adb] Opening source...
+2026-12-05T04:11:38.731Z [INFO] [5ad1c1af-6c15-44f4-9920-485d519b2adb] Pipeline started (file → clickhouse)
+2026-12-05T04:11:38.733Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} Pipeline started via API: p2_1_0 (5ad1c1af-6c15-44f4-9920-485d519b2adb)
+2026-12-05T04:11:38.762Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} [1e484d26-d769-45fe-a0f8-bce3ba6dc0e5] Opening sink...
+2026-12-05T04:11:38.772Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} [1e484d26-d769-45fe-a0f8-bce3ba6dc0e5] Opening source...
+2026-12-05T04:11:38.773Z [INFO] [1e484d26-d769-45fe-a0f8-bce3ba6dc0e5] Pipeline started (file → clickhouse)
+2026-12-05T04:11:38.775Z [INFO] {94ba19f63440ee1830cd4964eac46ec8} Pipeline started via API: p2_1_1 (1e484d26-d769-45fe-a0f8-bce3ba6dc0e5)
+2026-12-05T04:11:48.547Z [ERRO] [1e484d26-d769-45fe-a0f8-bce3ba6dc0e5] Write error (batch=64): ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))
+ 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:448
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1500
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1210
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1265
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1014
+
+2026-12-05T04:11:48.631Z [ERRO] [5ad1c1af-6c15-44f4-9920-485d519b2adb] Write error (batch=64): ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))
+ 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:448
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1500
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1210
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1265
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1014
+
+2026-12-05T04:12:04.982Z [INFO] [1e484d26-d769-45fe-a0f8-bce3ba6dc0e5] Single-row isolation recovered 60/64 records
+[ALERT] {"level":"error","title":"Pipeline write error","message":"Batch write failed (64 records, 60 recovered individually, 4 to DLQ): ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))\n","job_name":"1e484d26-d769-45fe-a0f8-bce3ba6dc0e5","timestamp":"2026-12-05T04:12:04.999812437Z"}
+2026-12-05T04:12:05.079Z [INFO] [5ad1c1af-6c15-44f4-9920-485d519b2adb] Single-row isolation recovered 60/64 records
+[ALERT] {"level":"error","title":"Pipeline write error","message":"Batch write failed (64 records, 60 recovered individually, 4 to DLQ): ack unknown: clickhouse http insert 500: Code: 243. DB::Exception: Cannot reserve 1.00 MiB, not enough space. (NOT_ENOUGH_SPACE) (version 24.3.18.7 (official build))\n","job_name":"5ad1c1af-6c15-44f4-9920-485d519b2adb","timestamp":"2026-12-05T04:12:05.094727942Z"}

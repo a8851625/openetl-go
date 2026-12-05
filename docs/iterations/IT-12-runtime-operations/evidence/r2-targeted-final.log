@@ -1,0 +1,133 @@
+=== RUN   TestPoolBackpressureAndRelease
+--- PASS: TestPoolBackpressureAndRelease (0.00s)
+=== RUN   TestPoolCancelAndConcurrentBound
+--- PASS: TestPoolCancelAndConcurrentBound (0.00s)
+=== RUN   TestAdmissionLimitRejectRelease
+--- PASS: TestAdmissionLimitRejectRelease (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.021s
+=== RUN   TestResourceBudgetSlowSinkBackpressureAndRestart
+2026-12-05T02:35:49.269Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.270Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.270Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.273Z [INFO] [budget-file] Source exhausted (EOF). written=8 read=10
+2026-12-05T02:35:49.274Z [INFO] [budget-file] Pipeline finished. written=10 read=10 failed=0
+2026-12-05T02:35:49.275Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.276Z [INFO] [budget-file] Resuming from checkpoint
+2026-12-05T02:35:49.276Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.276Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.277Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=0
+2026-12-05T02:35:49.278Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetSlowSinkBackpressureAndRestart (0.03s)
+=== RUN   TestResourceBudgetOversizedInputLeavesCheckpoint
+2026-12-05T02:35:49.279Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.279Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.280Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.281Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:35:49.281Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetOversizedInputLeavesCheckpoint (0.00s)
+=== RUN   TestResourceBudgetRejectsTransformExpansionBeforeSink
+2026-12-05T02:35:49.282Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.282Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.282Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.283Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=1
+2026-12-05T02:35:49.283Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:35:49.283Z [INFO] [budget-file] Pipeline finished. written=0 read=1 failed=0
+--- PASS: TestResourceBudgetRejectsTransformExpansionBeforeSink (0.00s)
+=== RUN   TestResourceBudgetSpecRoundTripAndBounds
+--- PASS: TestResourceBudgetSpecRoundTripAndBounds (0.00s)
+=== RUN   TestResourceBudgetParallelSharesOnePool
+2026-12-05T02:35:49.285Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.286Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.286Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.286Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.286Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.287Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.287Z [INFO] [budget-file] Source exhausted (EOF). written=2 read=4
+==================
+WARNING: DATA RACE
+Write at 0x00c0006a4da8 by goroutine 53:
+  github.com/a8851625/openetl-go/internal/etl/source.(*jsonReader).Read()
+      /workspace/internal/etl/source/file.go:287 +0xe4
+  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).Read()
+      /workspace/internal/etl/core/sharding.go:123 +0x8c
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).readLoop()
+      /workspace/internal/etl/pipeline/pipeline.go:1086 +0x4f8
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2()
+      /workspace/internal/etl/pipeline/pipeline.go:999 +0x120
+
+Previous read at 0x00c0006a4da8 by goroutine 54:
+  github.com/a8851625/openetl-go/internal/etl/source.(*jsonReader).CheckpointForRecord()
+      /workspace/internal/etl/source/file.go:329 +0x7c
+  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).CheckpointForRecord()
+      /workspace/internal/etl/core/sharding.go:155 +0xb8
+  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).CheckpointForRecords()
+      /workspace/internal/etl/core/sharding.go:167 +0x1b0
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint()
+      /workspace/internal/etl/pipeline/pipeline.go:2174 +0x294
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint()
+      /workspace/internal/etl/pipeline/pipeline.go:1655 +0x20c
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary()
+      /workspace/internal/etl/pipeline/pipeline.go:1625 +0x78
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch()
+      /workspace/internal/etl/pipeline/pipeline.go:1617 +0x1458
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2()
+      /workspace/internal/etl/pipeline/pipeline.go:1210 +0x540
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop()
+      /workspace/internal/etl/pipeline/pipeline.go:1265 +0x528
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3()
+      /workspace/internal/etl/pipeline/pipeline.go:1014 +0xdc
+
+Goroutine 53 (running) created at:
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop()
+      /workspace/internal/etl/pipeline/pipeline.go:987 +0x254
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start.gowrap1()
+      /workspace/internal/etl/pipeline/pipeline.go:800 +0x58
+
+Goroutine 54 (running) created at:
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop()
+      /workspace/internal/etl/pipeline/pipeline.go:1003 +0x37c
+  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start.gowrap1()
+      /workspace/internal/etl/pipeline/pipeline.go:800 +0x58
+==================
+2026-12-05T02:35:49.289Z [INFO] [budget-file] Source exhausted (EOF). written=3 read=4
+2026-12-05T02:35:49.289Z [INFO] [budget-file] Pipeline finished. written=4 read=4 failed=0
+2026-12-05T02:35:49.291Z [INFO] [budget-file] Pipeline finished. written=4 read=4 failed=0
+    testing.go:1490: race detected during execution of test
+--- FAIL: TestResourceBudgetParallelSharesOnePool (0.01s)
+=== RUN   TestResourceBudgetCancelBlockedProducerNoLeaseLeak
+2026-12-05T02:35:49.291Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:35:49.292Z [INFO] [budget-file] Opening source...
+2026-12-05T02:35:49.292Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:35:49.294Z [INFO] [budget-file] Pipeline stopped. written=2 read=2
+2026-12-05T02:35:49.294Z [INFO] [budget-file] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestResourceBudgetCancelBlockedProducerNoLeaseLeak (0.00s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	0.137s
+=== RUN   TestResourceAdmissionAPIRejectAndRelease
+2026-12-05T02:35:59.704Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:36:00.012Z [INFO] Pipeline started via API: admission-first (admission-first)
+2026-12-05T02:36:00.318Z [INFO] Pipeline started via API: admission-second (admission-second)
+--- PASS: TestResourceAdmissionAPIRejectAndRelease (1.00s)
+=== RUN   TestResourceAdmissionPartialStartupHoldsUntilCleanup
+2026-12-05T02:36:00.649Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResourceAdmissionPartialStartupHoldsUntilCleanup (0.63s)
+=== RUN   TestRunHistoryStartupFailureAndSuccessRemainSeparate
+2026-12-05T02:36:01.282Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:36:01.453Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunHistoryStartupFailureAndSuccessRemainSeparate (0.50s)
+=== RUN   TestRunHistoryPersistenceFailureVisibleAndRetry
+2026-12-05T02:36:01.787Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:36:01.806Z [WARN] Pipeline history-retry run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryPersistenceFailureVisibleAndRetry (0.67s)
+=== RUN   TestRunHistoryShutdownBarrierAndFailure
+2026-12-05T02:36:02.453Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:36:02.468Z [WARN] Pipeline history-shutdown run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryShutdownBarrierAndFailure (0.35s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	4.280s
+=== RUN   TestPrometheusResourceBudgetsAndAdmission
+--- PASS: TestPrometheusResourceBudgetsAndAdmission (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.019s
+FAIL

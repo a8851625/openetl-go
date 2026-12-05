@@ -11,6 +11,7 @@ import (
 	"github.com/robfig/cron/v3"
 
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
 
@@ -21,6 +22,7 @@ import (
 // pipeline.RunnerInterface (linear Runner, ParallelRunner, or DAGRunnerWrapper),
 // so both linear and DAG specs can be cron/periodic scheduled.
 type Scheduler struct {
+	fallbackHistory         sync.Map
 	store                   storage.Storage
 	cronLib                 *cron.Cron
 	mu                      sync.Mutex
@@ -60,6 +62,7 @@ type dependencyTrigger struct {
 func NewScheduler(store storage.Storage) *Scheduler {
 	return &Scheduler{
 		store:     store,
+		ctx:       context.Background(),
 		cronLib:   cron.New(cron.WithParser(scheduleCronParser)),
 		schedules: map[string]*pipelineSchedule{},
 		runners:   map[string]pipeline.RunnerInterface{},
@@ -400,7 +403,7 @@ func (s *Scheduler) startRunnerLocked(name string, runner pipeline.RunnerInterfa
 		}
 		return nil
 	}
-	if err := runner.Start(s.ctx); err != nil {
+	if err := s.startFallbackRunner(name, runner); err != nil {
 		return fmt.Errorf("start pipeline %s: %w", name, err)
 	}
 	g.Log().Infof(s.ctx, "Started pipeline %s (streaming/once)", name)
@@ -430,9 +433,13 @@ func (s *Scheduler) triggerPipeline(name string, runner pipeline.RunnerInterface
 	if starter != nil {
 		startErr = starter(s.ctx, name, runner)
 	} else {
-		startErr = runner.Start(s.ctx)
+		startErr = s.startFallbackRunner(name, runner)
 	}
 	if startErr != nil {
+		if errors.Is(startErr, resourcebudget.ErrAdmissionRejected) {
+			g.Log().Warningf(s.ctx, "Pipeline %s schedule waiting for resource admission", name)
+			return
+		}
 		if errors.Is(startErr, pipeline.ErrRunnerStopping) {
 			g.Log().Warningf(s.ctx, "Pipeline %s is still cleaning up its previous run; skipping trigger", name)
 			return
@@ -445,31 +452,7 @@ func (s *Scheduler) triggerPipeline(name string, runner pipeline.RunnerInterface
 		_ = s.store.UpdatePipelineStatus(s.ctx, name, "failed")
 		return
 	}
-	if starter != nil {
-		return
-	}
-	_ = s.store.UpdatePipelineStatus(s.ctx, name, "running")
 
-	// Record run start
-	runID, _ := s.store.RecordRunStart(s.ctx, name)
-
-	// Wait for completion in a goroutine
-	go func() {
-		runner.Wait()
-		stats := runner.Stats()
-		dur := runner.Duration()
-		status := string(runner.Status())
-		if status == "" || status == "running" {
-			status = "completed"
-		}
-		_ = s.store.UpdatePipelineStatus(s.ctx, name, status)
-		_ = s.store.RecordRunEnd(s.ctx, runID, status, stats.RecordsRead, stats.RecordsWritten, stats.RecordsFailed, stats.RecordsDLQ, dur.Milliseconds())
-		g.Log().Infof(s.ctx, "Pipeline %s completed: status=%s read=%d written=%d failed=%d",
-			name, status, stats.RecordsRead, stats.RecordsWritten, stats.RecordsFailed)
-
-		// Notify dependent pipelines
-		s.notifyDependents(name)
-	}()
 }
 
 // notifyDependents checks if any pipelines depend on the given name and triggers them.

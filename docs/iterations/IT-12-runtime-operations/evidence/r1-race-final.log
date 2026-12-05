@@ -1,0 +1,2073 @@
+=== RUN   TestAIContextPackUsesRuntimeFacts
+--- PASS: TestAIContextPackUsesRuntimeFacts (0.19s)
+=== RUN   TestCoreComponentDocsCoverAIContextComponents
+--- PASS: TestCoreComponentDocsCoverAIContextComponents (0.03s)
+=== RUN   TestReviewGeneratedSpecFlagsMissingFieldsAndRisks
+--- PASS: TestReviewGeneratedSpecFlagsMissingFieldsAndRisks (0.31s)
+=== RUN   TestPipelineAPIAndHealthExposeCheckpointRemediation
+2026-12-05T02:07:17.868Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineAPIAndHealthExposeCheckpointRemediation (0.40s)
+=== RUN   TestPipelineStartReturnsConflictWhilePreviousRunStops
+2026-12-05T02:07:18.217Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineStartReturnsConflictWhilePreviousRunStops (0.35s)
+=== RUN   TestPipelineStartReturnsNon2xxWithCheckpointRemediation
+2026-12-05T02:07:18.569Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineStartReturnsNon2xxWithCheckpointRemediation (0.35s)
+=== RUN   TestPipelineCheckpointSetKeepsRawPositionCompatibility
+2026-12-05T02:07:18.920Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCheckpointSetKeepsRawPositionCompatibility (0.35s)
+=== RUN   TestPipelineCheckpointSetKafkaReplayFromOffset
+2026-12-05T02:07:19.278Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCheckpointSetKafkaReplayFromOffset (0.36s)
+=== RUN   TestPipelineCheckpointSetKafkaOffsetsInferTopicFromSpec
+2026-12-05T02:07:19.647Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCheckpointSetKafkaOffsetsInferTopicFromSpec (0.37s)
+=== RUN   TestRunPreflightTreatsTargetContractFailureAsBlocking
+2026-12-05T02:07:19.986Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightTreatsTargetContractFailureAsBlocking (0.64s)
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/file
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/http
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/rest_source
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/redis
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/demo
+=== RUN   TestClickHousePreflightRejectsSourceOrderWithoutCapability/custom_source
+--- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/file (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/http (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/rest_source (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/redis (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/demo (0.00s)
+    --- PASS: TestClickHousePreflightRejectsSourceOrderWithoutCapability/custom_source (0.00s)
+=== RUN   TestClickHousePreflightRejectsDerivedWindowSourceOrder
+--- PASS: TestClickHousePreflightRejectsDerivedWindowSourceOrder (0.00s)
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly/mysql_cdc
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly/snapshot_cdc
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly/postgres_cdc
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly/kafka_envelope
+=== RUN   TestClickHousePreflightAppendIsExplicitlyInsertOnly/kafka_canal
+--- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly (0.00s)
+    --- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly/mysql_cdc (0.00s)
+    --- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly/snapshot_cdc (0.00s)
+    --- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly/postgres_cdc (0.00s)
+    --- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly/kafka_envelope (0.00s)
+    --- PASS: TestClickHousePreflightAppendIsExplicitlyInsertOnly/kafka_canal (0.00s)
+=== RUN   TestClickHousePreflightRejectsPostgresSnapshotWithoutOrder
+--- PASS: TestClickHousePreflightRejectsPostgresSnapshotWithoutOrder (0.00s)
+=== RUN   TestClickHousePreflightRejectsOrderedTextCursor
+--- PASS: TestClickHousePreflightRejectsOrderedTextCursor (0.00s)
+=== RUN   TestClickHousePreflightAcceptsSnapshotTextCursorWithBinlogHandoff
+--- PASS: TestClickHousePreflightAcceptsSnapshotTextCursorWithBinlogHandoff (0.00s)
+=== RUN   TestClickHousePreflightAcceptsIntegerCursor
+--- PASS: TestClickHousePreflightAcceptsIntegerCursor (0.00s)
+=== RUN   TestClickHouseDDLPreviewMatchesVersionMode
+--- PASS: TestClickHouseDDLPreviewMatchesVersionMode (0.00s)
+=== RUN   TestClickHouseDDLPreviewPreservesSourceNullability
+--- PASS: TestClickHouseDDLPreviewPreservesSourceNullability (0.00s)
+=== RUN   TestClickHousePreflightRejectsInvalidVersionColumns
+=== RUN   TestClickHousePreflightRejectsInvalidVersionColumns/mode
+=== RUN   TestClickHousePreflightRejectsInvalidVersionColumns/delete_empty
+=== RUN   TestClickHousePreflightRejectsInvalidVersionColumns/same_columns
+--- PASS: TestClickHousePreflightRejectsInvalidVersionColumns (0.00s)
+    --- PASS: TestClickHousePreflightRejectsInvalidVersionColumns/mode (0.00s)
+    --- PASS: TestClickHousePreflightRejectsInvalidVersionColumns/delete_empty (0.00s)
+    --- PASS: TestClickHousePreflightRejectsInvalidVersionColumns/same_columns (0.00s)
+=== RUN   TestConnectionCatalogCRUDAndHealth
+2026-12-05T02:07:20.626Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:20.777Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="identity" field="api_token"
+2026-12-05T02:07:20.777Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="identity" field="password"
+--- PASS: TestConnectionCatalogCRUDAndHealth (0.79s)
+=== RUN   TestPipelineUsesSavedConnections
+2026-12-05T02:07:21.420Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineUsesSavedConnections (1.56s)
+=== RUN   TestDAGValidateResolvesSavedConnections
+2026-12-05T02:07:22.979Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGValidateResolvesSavedConnections (1.53s)
+=== RUN   TestConnectionContextIncludesRecommendationsAndDescriptor
+2026-12-05T02:07:24.507Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIncludesRecommendationsAndDescriptor (0.93s)
+=== RUN   TestConnectionContextIntrospectsFileSource
+2026-12-05T02:07:25.451Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsFileSource (0.94s)
+=== RUN   TestConnectionContextIntrospectsFileSinkTarget
+2026-12-05T02:07:26.386Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsFileSinkTarget (0.94s)
+=== RUN   TestConnectionContextIntrospectsS3LocalFallback
+2026-12-05T02:07:27.329Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsS3LocalFallback (0.94s)
+=== RUN   TestConnectionContextIntrospectsElasticsearchSink
+2026-12-05T02:07:28.257Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsElasticsearchSink (0.93s)
+=== RUN   TestConnectionContextIntrospectsClickHouseHTTPSink
+2026-12-05T02:07:29.199Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsClickHouseHTTPSink (0.95s)
+=== RUN   TestConnectionContextIntrospectsKafkaSink
+2026-12-05T02:07:30.134Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionContextIntrospectsKafkaSink (0.93s)
+=== RUN   TestKafkaTargetTopicWarning
+--- PASS: TestKafkaTargetTopicWarning (0.00s)
+=== RUN   TestConnectionSavePreservesMaskedSecrets
+2026-12-05T02:07:31.076Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionSavePreservesMaskedSecrets (0.94s)
+=== RUN   TestPipelineUpdatePreservesMaskedSecrets
+2026-12-05T02:07:32.013Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:32.531Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="password"
+2026-12-05T02:07:32.690Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="file_sink" field="password"
+--- PASS: TestPipelineUpdatePreservesMaskedSecrets (1.63s)
+=== RUN   TestMySQLTablePickerGetsActualSchemaAndOrderedKeys
+--- PASS: TestMySQLTablePickerGetsActualSchemaAndOrderedKeys (0.00s)
+=== RUN   TestMySQLTablePickerDoesNotPublishPartialMetadataOnQueryFailure
+--- PASS: TestMySQLTablePickerDoesNotPublishPartialMetadataOnQueryFailure (0.00s)
+=== RUN   TestConnectionReferenceAPIUsesCurrentPersistedSpecs
+2026-12-05T02:07:33.670Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionReferenceAPIUsesCurrentPersistedSpecs (0.37s)
+=== RUN   TestConnectionBehaviorFieldDeprecation
+2026-12-05T02:07:34.027Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/05 02:07:37 packets.go:58 unexpected EOF
+--- PASS: TestConnectionBehaviorFieldDeprecation (4.19s)
+=== RUN   TestConnectionPureScopeNoDeprecation
+2026-12-05T02:07:38.232Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/05 02:07:41 packets.go:58 unexpected EOF
+--- PASS: TestConnectionPureScopeNoDeprecation (4.19s)
+=== RUN   TestConnectionBackwardCompatMergeStillWorks
+2026-12-05T02:07:42.409Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectionBackwardCompatMergeStillWorks (0.51s)
+=== RUN   TestFieldScopeAnnotationOnDescriptors
+--- PASS: TestFieldScopeAnnotationOnDescriptors (1.62s)
+=== RUN   TestMultiTableDescriptorAPIKeepsTaskFieldsOutOfConnectionScope
+2026-12-05T02:07:44.563Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestMultiTableDescriptorAPIKeepsTaskFieldsOutOfConnectionScope (0.40s)
+=== RUN   TestMultiTableLegacyConnectionBehaviorStillResolves
+2026-12-05T02:07:44.940Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestMultiTableLegacyConnectionBehaviorStillResolves (0.66s)
+=== RUN   TestConnectorCertificationKitProductionSet
+=== RUN   TestConnectorCertificationKitProductionSet/source/http
+=== RUN   TestConnectorCertificationKitProductionSet/source/mysql_batch
+=== RUN   TestConnectorCertificationKitProductionSet/source/mysql_cdc
+=== RUN   TestConnectorCertificationKitProductionSet/source/postgres_cdc
+=== RUN   TestConnectorCertificationKitProductionSet/source/mysql_snapshot_cdc
+=== RUN   TestConnectorCertificationKitProductionSet/sink/mysql
+=== RUN   TestConnectorCertificationKitProductionSet/sink/postgres
+=== RUN   TestConnectorCertificationKitProductionSet/sink/postgresql
+=== RUN   TestConnectorCertificationKitProductionSet/sink/doris
+=== RUN   TestConnectorCertificationKitProductionSet/sink/clickhouse
+=== RUN   TestConnectorCertificationKitProductionSet/source/kafka
+=== RUN   TestConnectorCertificationKitProductionSet/sink/kafka
+=== RUN   TestConnectorCertificationKitProductionSet/source/file
+=== RUN   TestConnectorCertificationKitProductionSet/sink/file_sink
+=== RUN   TestConnectorCertificationKitProductionSet/sink/s3
+--- PASS: TestConnectorCertificationKitProductionSet (0.17s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/http (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/mysql_batch (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/mysql_cdc (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/postgres_cdc (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/mysql_snapshot_cdc (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/mysql (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/postgres (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/postgresql (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/doris (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/clickhouse (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/kafka (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/kafka (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/source/file (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/file_sink (0.00s)
+    --- PASS: TestConnectorCertificationKitProductionSet/sink/s3 (0.00s)
+=== RUN   TestPluginABIV1CertificationDocs
+--- PASS: TestPluginABIV1CertificationDocs (0.00s)
+=== RUN   TestWASMPluginCertificationFixture
+--- PASS: TestWASMPluginCertificationFixture (0.00s)
+=== RUN   TestFeishuSheetSourcePluginSampleCertification
+--- PASS: TestFeishuSheetSourcePluginSampleCertification (0.00s)
+=== RUN   TestDAGValidationRejectsConnectorBuilderErrors
+2026-12-05T02:07:45.777Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGValidationRejectsConnectorBuilderErrors (0.65s)
+=== RUN   TestDAGCreateAndUpdateRejectConnectorBuilderErrorsWithNon2xx
+2026-12-05T02:07:46.427Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGCreateAndUpdateRejectConnectorBuilderErrorsWithNon2xx (0.35s)
+=== RUN   TestLoadSpecsDAGFile
+2026-12-05T02:07:46.779Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:46.784Z [INFO] Loaded DAG pipeline: dag-file-demo (c8cef1a5-76e9-492a-8255-727cdb24a884)
+--- PASS: TestLoadSpecsDAGFile (0.35s)
+=== RUN   TestDAGSpecYAMLDetectionUsesTopLevelKey
+--- PASS: TestDAGSpecYAMLDetectionUsesTopLevelKey (0.00s)
+=== RUN   TestRestoreFromDBLoadsDAGSpec
+2026-12-05T02:07:47.136Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:47.144Z [INFO] Restored DAG pipeline from DB: dag-file-demo (dag-db-id)
+--- PASS: TestRestoreFromDBLoadsDAGSpec (0.36s)
+=== RUN   TestLoadSpecsLinearFile
+2026-12-05T02:07:47.499Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:47.503Z [INFO] Loaded pipeline: linear-file-demo (ae37e72c-2aa9-448a-96f3-f659e2e9297b)
+--- PASS: TestLoadSpecsLinearFile (0.36s)
+=== RUN   TestLoadSpecsDAGAndLinearCoexist
+2026-12-05T02:07:47.849Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:47.854Z [INFO] Loaded DAG pipeline: dag-file-demo (ceae3aee-6078-42e0-be9c-d2f0af0f166a)
+2026-12-05T02:07:47.858Z [INFO] Loaded pipeline: linear-file-demo (1ceee8cd-590c-4cdd-88bf-98993b4464b8)
+--- PASS: TestLoadSpecsDAGAndLinearCoexist (0.35s)
+=== RUN   TestLoadSpecsDuplicateDAGSkipped
+2026-12-05T02:07:48.210Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:48.214Z [INFO] Loaded DAG pipeline: dag-file-demo (39df4ca5-f1db-4066-8924-1736771d7be3)
+2026-12-05T02:07:48.215Z [WARN] Skip duplicate pipeline dag-file-demo in dag2.yaml; first defined in dag1.yaml
+--- PASS: TestLoadSpecsDuplicateDAGSkipped (0.36s)
+=== RUN   TestReloadSpecsPicksUpNewDAGFile
+2026-12-05T02:07:48.553Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:07:48.557Z [INFO] Loaded DAG pipeline: dag-file-demo (4a0d249a-7715-49a5-be7f-89c657e5f3ae)
+2026-12-05T02:07:48.561Z [INFO] Loaded DAG pipeline: dag-file-3 (59713cd3-85e4-4d10-9db8-1d7e236ede79)
+--- PASS: TestReloadSpecsPicksUpNewDAGFile (0.35s)
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/clickhouse
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/doris
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/elasticsearch
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/es
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/jdbc
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/kafka
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/maxcompute
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/mysql
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/odps
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/postgres
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/postgresql
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/redis
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/s3
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/feishu_sheet
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/github
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/http
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/hubspot
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/kafka
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_batch
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_cdc
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_snapshot_cdc
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/notion
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/postgres_cdc
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/redis
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/rest_source
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/salesforce
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/stripe
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/dbt
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/enricher
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/lookup
+=== RUN   TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/tap
+=== NAME  TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved
+    descriptor_secret_api_test.go:94: encrypted, masked and preserved 78 descriptor secret fields
+--- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved (19.58s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/clickhouse (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/doris (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/elasticsearch (0.65s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/es (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/jdbc (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/kafka (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/maxcompute (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/mysql (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/odps (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/postgres (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/postgresql (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/redis (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/sink/s3 (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/feishu_sheet (0.63s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/github (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/http (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/hubspot (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/kafka (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_batch (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_cdc (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/mysql_snapshot_cdc (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/notion (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/postgres_cdc (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/redis (0.62s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/rest_source (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/salesforce (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/source/stripe (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/dbt (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/enricher (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/lookup (0.61s)
+    --- PASS: TestEveryDescriptorSecretIsEncryptedMaskedAndPreserved/transform/tap (0.61s)
+=== RUN   TestDescriptorDSNMaskedInLinearAndDAGSpecs
+--- PASS: TestDescriptorDSNMaskedInLinearAndDAGSpecs (1.20s)
+=== RUN   TestDirectMySQLNullabilityFailureIsAFieldIssue
+--- PASS: TestDirectMySQLNullabilityFailureIsAFieldIssue (0.00s)
+=== RUN   TestNullablePreflightDoesNotGuessTransformOrSampleOutput
+--- PASS: TestNullablePreflightDoesNotGuessTransformOrSampleOutput (0.00s)
+=== RUN   TestDLQReplayReconstructsFrozenCompositeIdentityAndPreservesAPIContext
+2026-12-05T02:08:09.676Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayReconstructsFrozenCompositeIdentityAndPreservesAPIContext (0.35s)
+=== RUN   TestDLQReplayUnknownContractIsQuarantinedWithStructuredConflict
+2026-12-05T02:08:10.027Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayUnknownContractIsQuarantinedWithStructuredConflict (0.34s)
+=== RUN   TestDLQLegacyIdentityRepairAPIRequiresExactFrozenDeclaration
+2026-12-05T02:08:10.371Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQLegacyIdentityRepairAPIRequiresExactFrozenDeclaration (0.35s)
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/confirmed_declaration_mismatch
+2026-12-05T02:08:10.721Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/static_target_mismatch
+2026-12-05T02:08:11.071Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/partial_composite_key
+2026-12-05T02:08:11.417Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/legacy_primary_key_change
+2026-12-05T02:08:11.759Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/missing_original_declaration
+2026-12-05T02:08:12.106Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange (1.73s)
+    --- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/confirmed_declaration_mismatch (0.35s)
+    --- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/static_target_mismatch (0.35s)
+    --- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/partial_composite_key (0.35s)
+    --- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/legacy_primary_key_change (0.34s)
+    --- PASS: TestDLQLegacyIdentityRepairRejectsMismatchPartialAndKeyChange/missing_original_declaration (0.35s)
+=== RUN   TestDLQReplayRechecksStaticSafetySetAfterLegacyRepair
+2026-12-05T02:08:12.450Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayRechecksStaticSafetySetAfterLegacyRepair (0.35s)
+=== RUN   TestDLQReplayRevalidatesIdentityAfterTransforms
+2026-12-05T02:08:12.794Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayRevalidatesIdentityAfterTransforms (0.34s)
+=== RUN   TestDLQReplayRestartAfterDeleteFailureDoesNotWriteSinkTwice
+2026-12-05T02:08:13.135Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:13.325Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayRestartAfterDeleteFailureDoesNotWriteSinkTwice (0.53s)
+=== RUN   TestDLQReplayCheckpointFailureRetainsRowAndAllowsAtLeastOnceRetry
+2026-12-05T02:08:13.669Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:13.856Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayCheckpointFailureRetainsRowAndAllowsAtLeastOnceRetry (0.53s)
+=== RUN   TestDLQDeleteAllReportsRealCount
+2026-12-05T02:08:14.209Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQDeleteAllReportsRealCount (0.36s)
+=== RUN   TestDLQListSupportsOffsetAndErrorClassFilter
+2026-12-05T02:08:14.556Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQListSupportsOffsetAndErrorClassFilter (0.38s)
+=== RUN   TestDLQListCountFailureRemainsUnknown
+2026-12-05T02:08:14.931Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQListCountFailureRemainsUnknown (0.34s)
+=== RUN   TestDLQReplaySerializesConcurrentRequests
+2026-12-05T02:08:15.270Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplaySerializesConcurrentRequests (0.33s)
+=== RUN   TestDLQReplayRefusesUnsafeDuplicateBoundary
+2026-12-05T02:08:15.602Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayRefusesUnsafeDuplicateBoundary (0.34s)
+=== RUN   TestDAGDLQReplayEnforcesMetadataIdentityGate
+2026-12-05T02:08:15.941Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGDLQReplayEnforcesMetadataIdentityGate (0.34s)
+=== RUN   TestDAGDLQIdentityRepairIsSupported
+2026-12-05T02:08:16.283Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGDLQIdentityRepairIsSupported (0.34s)
+=== RUN   TestPipelinesListExposesCurrentDLQBacklog
+2026-12-05T02:08:16.624Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelinesListExposesCurrentDLQBacklog (0.34s)
+=== RUN   TestDLQFilterParsesReplayAndListOptions
+--- PASS: TestDLQFilterParsesReplayAndListOptions (0.00s)
+=== RUN   TestDLQReplayDrainsOldestFirst
+2026-12-05T02:08:16.964Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayDrainsOldestFirst (0.35s)
+=== RUN   TestDLQReplayDryRunReportsIdentityGate
+2026-12-05T02:08:17.317Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayDryRunReportsIdentityGate (0.35s)
+=== RUN   TestDLQReplayAppliesTableMapping
+2026-12-05T02:08:17.667Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQReplayAppliesTableMapping (0.35s)
+=== RUN   TestDLQDeleteByStableID
+2026-12-05T02:08:18.013Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDLQDeleteByStableID (0.35s)
+=== RUN   TestDAGDLQReplayRoutesByNodeContext
+2026-12-05T02:08:18.360Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGDLQReplayRoutesByNodeContext (0.35s)
+=== RUN   TestDAGDLQReplayRequiresNodeContext
+2026-12-05T02:08:18.712Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGDLQReplayRequiresNodeContext (0.34s)
+=== RUN   TestPreflightDorisSourceOrderGate
+2026-12-05T02:08:19.067Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPreflightDorisSourceOrderGate/cdc_source_is_accepted
+=== RUN   TestPreflightDorisSourceOrderGate/source_without_durable_order_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/window_transform_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/insert_write_mode_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/insert_batch_mode_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/sequence_column_colliding_with_the_key_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/reserved_delete-sign_column_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/unsupported_version_mode_is_rejected
+=== RUN   TestPreflightDorisSourceOrderGate/clickhouse_gate_still_fires
+--- PASS: TestPreflightDorisSourceOrderGate (3.06s)
+    --- PASS: TestPreflightDorisSourceOrderGate/cdc_source_is_accepted (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/source_without_durable_order_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/window_transform_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/insert_write_mode_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/insert_batch_mode_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/sequence_column_colliding_with_the_key_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/reserved_delete-sign_column_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/unsupported_version_mode_is_rejected (0.30s)
+    --- PASS: TestPreflightDorisSourceOrderGate/clickhouse_gate_still_fires (0.31s)
+=== RUN   TestCandidateEvidenceRequiresActualSourceAndExecutable
+--- PASS: TestCandidateEvidenceRequiresActualSourceAndExecutable (0.00s)
+=== RUN   TestConnectorEvidenceManifestLoadsAndCoversProductionConnectors
+--- PASS: TestConnectorEvidenceManifestLoadsAndCoversProductionConnectors (0.30s)
+=== RUN   TestConnectorEvidenceManifestDocsAndCheckerArePresent
+--- PASS: TestConnectorEvidenceManifestDocsAndCheckerArePresent (0.00s)
+=== RUN   TestValidateConnectorEvidenceManifestRejectsStructuralDrift
+--- PASS: TestValidateConnectorEvidenceManifestRejectsStructuralDrift (0.00s)
+=== RUN   TestConnectorEvidenceFreshnessControlsReadinessGate
+--- PASS: TestConnectorEvidenceFreshnessControlsReadinessGate (0.00s)
+=== RUN   TestMetricsAndHealthExposeCurrentFailureSignals
+=== RUN   TestMetricsAndHealthExposeCurrentFailureSignals/open
+2026-12-05T02:08:22.431Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestMetricsAndHealthExposeCurrentFailureSignals/unknown
+2026-12-05T02:08:22.775Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:22.778Z [WARN] DLQ backlog count failed for pipeline unknown: injected DLQ count failure
+2026-12-05T02:08:22.781Z [WARN] DLQ backlog count failed for pipeline unknown: injected DLQ count failure
+=== RUN   TestMetricsAndHealthExposeCurrentFailureSignals/restore
+2026-12-05T02:08:23.113Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestMetricsAndHealthExposeCurrentFailureSignals (1.03s)
+    --- PASS: TestMetricsAndHealthExposeCurrentFailureSignals/open (0.35s)
+    --- PASS: TestMetricsAndHealthExposeCurrentFailureSignals/unknown (0.34s)
+    --- PASS: TestMetricsAndHealthExposeCurrentFailureSignals/restore (0.34s)
+=== RUN   TestHealthEndpointIncludesBusinessComponents
+2026-12-05T02:08:23.453Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestHealthEndpointIncludesBusinessComponents (0.34s)
+=== RUN   TestRetentionJanitorPurgesDLQAndAudit
+2026-12-05T02:08:23.648Z [INFO] DLQ janitor: purged 3 entries older than 2026-12-05T02:08:23Z
+2026-12-05T02:08:23.650Z [INFO] audit janitor: purged 1 entries older than 2026-12-05T02:08:23Z
+--- PASS: TestRetentionJanitorPurgesDLQAndAudit (0.20s)
+=== RUN   TestRetentionConfigHardCaps
+2026-12-05T02:08:23.654Z [WARN] ETL_JANITOR_BATCH_LIMIT=99999999 exceeds hard cap 100000; clamping
+2026-12-05T02:08:23.655Z [WARN] ETL_DLQ_MAX_COUNT=99999999 exceeds hard cap 1000000; clamping
+--- PASS: TestRetentionConfigHardCaps (0.00s)
+=== RUN   TestEmptyJobNameDLQPurge
+--- PASS: TestEmptyJobNameDLQPurge (0.19s)
+=== RUN   TestRetentionJanitorMaxCountEvictsOldest
+2026-12-05T02:08:24.043Z [WARN] DLQ janitor: evicted 2 oldest entries to enforce max_count=4
+--- PASS: TestRetentionJanitorMaxCountEvictsOldest (0.20s)
+=== RUN   TestDesiredStoppedAndPausedSurviveRestoreWithoutIO
+=== RUN   TestDesiredStoppedAndPausedSurviveRestoreWithoutIO/stopped
+2026-12-05T02:08:24.421Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:24.425Z [INFO] Restored pipeline from DB: restore-stopped (restore-stopped)
+2026-12-05T02:08:24.426Z [INFO] Pipeline restore-stopped (restore-stopped) not started because desired_state=stopped
+2026-12-05T02:08:24.427Z [INFO] Scheduler started
+2026-12-05T02:08:24.505Z [INFO] Scheduler stopped
+=== RUN   TestDesiredStoppedAndPausedSurviveRestoreWithoutIO/paused
+2026-12-05T02:08:24.872Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:24.876Z [INFO] Restored pipeline from DB: restore-paused (restore-paused)
+2026-12-05T02:08:24.878Z [INFO] Pipeline restore-paused (restore-paused) not started because desired_state=paused
+2026-12-05T02:08:24.878Z [INFO] Scheduler started
+2026-12-05T02:08:24.957Z [INFO] Scheduler stopped
+--- PASS: TestDesiredStoppedAndPausedSurviveRestoreWithoutIO (0.91s)
+    --- PASS: TestDesiredStoppedAndPausedSurviveRestoreWithoutIO/stopped (0.46s)
+    --- PASS: TestDesiredStoppedAndPausedSurviveRestoreWithoutIO/paused (0.45s)
+=== RUN   TestDesiredStatePersistenceFailureDoesNotChangeRuntime
+=== RUN   TestDesiredStatePersistenceFailureDoesNotChangeRuntime/start
+2026-12-05T02:08:25.291Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDesiredStatePersistenceFailureDoesNotChangeRuntime/stop
+2026-12-05T02:08:25.625Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDesiredStatePersistenceFailureDoesNotChangeRuntime/pause
+2026-12-05T02:08:25.960Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDesiredStatePersistenceFailureDoesNotChangeRuntime (1.01s)
+    --- PASS: TestDesiredStatePersistenceFailureDoesNotChangeRuntime/start (0.34s)
+    --- PASS: TestDesiredStatePersistenceFailureDoesNotChangeRuntime/stop (0.33s)
+    --- PASS: TestDesiredStatePersistenceFailureDoesNotChangeRuntime/pause (0.34s)
+=== RUN   TestRunningPipelineRejectsCheckpointResetAndSet
+2026-12-05T02:08:26.298Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestRunningPipelineRejectsCheckpointResetAndSet/reset
+=== RUN   TestRunningPipelineRejectsCheckpointResetAndSet/set
+--- PASS: TestRunningPipelineRejectsCheckpointResetAndSet (0.34s)
+    --- PASS: TestRunningPipelineRejectsCheckpointResetAndSet/reset (0.00s)
+    --- PASS: TestRunningPipelineRejectsCheckpointResetAndSet/set (0.00s)
+=== RUN   TestCheckpointResetResponseDocumentsSourceBoundary
+=== RUN   TestCheckpointResetResponseDocumentsSourceBoundary/kafka
+2026-12-05T02:08:26.639Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestCheckpointResetResponseDocumentsSourceBoundary/mysql_cdc
+2026-12-05T02:08:26.978Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestCheckpointResetResponseDocumentsSourceBoundary/mysql_snapshot_cdc
+2026-12-05T02:08:27.318Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestCheckpointResetResponseDocumentsSourceBoundary/postgres_cdc
+2026-12-05T02:08:27.660Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestCheckpointResetResponseDocumentsSourceBoundary (1.36s)
+    --- PASS: TestCheckpointResetResponseDocumentsSourceBoundary/kafka (0.34s)
+    --- PASS: TestCheckpointResetResponseDocumentsSourceBoundary/mysql_cdc (0.34s)
+    --- PASS: TestCheckpointResetResponseDocumentsSourceBoundary/mysql_snapshot_cdc (0.34s)
+    --- PASS: TestCheckpointResetResponseDocumentsSourceBoundary/postgres_cdc (0.34s)
+=== RUN   TestMetadataIdentityPreflightRejectsIncapableSourceWithFieldIssue
+2026-12-05T02:08:27.995Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestMetadataIdentityPreflightRejectsIncapableSourceWithFieldIssue (0.63s)
+=== RUN   TestMetadataIdentityPreflightAcceptsCanalCapability
+--- PASS: TestMetadataIdentityPreflightAcceptsCanalCapability (0.00s)
+=== RUN   TestSinkDerivesPKFromMetadataIncludesAdvertisedSinks
+--- PASS: TestSinkDerivesPKFromMetadataIncludesAdvertisedSinks (0.00s)
+=== RUN   TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate
+=== RUN   TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate/unknown_source_has_no_dynamic_table
+=== RUN   TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate/legacy_envelope_database_placeholder_is_not_provable
+--- PASS: TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate (0.00s)
+    --- PASS: TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate/unknown_source_has_no_dynamic_table (0.00s)
+    --- PASS: TestMetadataPKTargetPreflightRequiresResolvableTableAndDatabaseTemplate/legacy_envelope_database_placeholder_is_not_provable (0.00s)
+=== RUN   TestMetadataPKTargetPreflightAcceptsDynamicCDCAndFixedTarget
+--- PASS: TestMetadataPKTargetPreflightAcceptsDynamicCDCAndFixedTarget (0.00s)
+=== RUN   TestMutableSinkPreflightRequiresExplicitTargetKey
+=== RUN   TestMutableSinkPreflightRequiresExplicitTargetKey/mysql
+=== RUN   TestMutableSinkPreflightRequiresExplicitTargetKey/postgres
+=== RUN   TestMutableSinkPreflightRequiresExplicitTargetKey/doris
+=== RUN   TestMutableSinkPreflightRequiresExplicitTargetKey/clickhouse
+--- PASS: TestMutableSinkPreflightRequiresExplicitTargetKey (0.00s)
+    --- PASS: TestMutableSinkPreflightRequiresExplicitTargetKey/mysql (0.00s)
+    --- PASS: TestMutableSinkPreflightRequiresExplicitTargetKey/postgres (0.00s)
+    --- PASS: TestMutableSinkPreflightRequiresExplicitTargetKey/doris (0.00s)
+    --- PASS: TestMutableSinkPreflightRequiresExplicitTargetKey/clickhouse (0.00s)
+=== RUN   TestNewRunnerNotRecursive
+2026-12-05T02:08:28.500Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestNewRunnerNotRecursive (0.20s)
+=== RUN   TestNewRunnerDistributedPlacesSingleShard
+2026-12-05T02:08:28.682Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestNewRunnerDistributedPlacesSingleShard (0.18s)
+=== RUN   TestDispatchIfParallelSkipsDistributedRunnerStartPath
+2026-12-05T02:08:28.866Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDispatchIfParallelSkipsDistributedRunnerStartPath (0.19s)
+=== RUN   TestPipelineOutputCompactMergesDayObjects
+2026-12-05T02:08:29.200Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineOutputCompactMergesDayObjects (0.34s)
+=== RUN   TestPipelineOutputCompactRejectsNonManifestSink
+2026-12-05T02:08:29.542Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineOutputCompactRejectsNonManifestSink (0.34s)
+=== RUN   TestPipelineOutputCompactRejectsOtherSinks
+2026-12-05T02:08:29.876Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineOutputCompactRejectsOtherSinks (0.33s)
+=== RUN   TestProductionPathContractsForcedPrimary
+--- PASS: TestProductionPathContractsForcedPrimary (0.00s)
+=== RUN   TestPathContractDocsAndEvidenceExist
+--- PASS: TestPathContractDocsAndEvidenceExist (0.00s)
+=== RUN   TestHandlePathContracts
+--- PASS: TestHandlePathContracts (0.00s)
+=== RUN   TestPathContractByID
+--- PASS: TestPathContractByID (0.00s)
+=== RUN   TestApplyPathEvidenceLastCertified
+--- PASS: TestApplyPathEvidenceLastCertified (0.00s)
+=== RUN   TestDAGValidationContractRejectsUnknownConnector
+2026-12-05T02:08:30.216Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGValidationContractRejectsUnknownConnector (0.63s)
+=== RUN   TestDAGCreateAndUpdateContractDoNotPersistInvalidPipeline
+2026-12-05T02:08:30.849Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGCreateAndUpdateContractDoNotPersistInvalidPipeline (0.34s)
+=== RUN   TestLinearValidationContractProvidesFieldIssue
+2026-12-05T02:08:31.185Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestLinearValidationContractProvidesFieldIssue (0.63s)
+=== RUN   TestValidateContractRetainsPreflightFieldRemediation
+2026-12-05T02:08:31.818Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestValidateContractRetainsPreflightFieldRemediation (0.94s)
+=== RUN   TestRunPreflightChecksMySQLBatchTableAndColumns
+2026-12-05T02:08:32.756Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightChecksMySQLBatchTableAndColumns (0.64s)
+=== RUN   TestRunPreflightBlocksMySQLBatchQueryMissingCursorColumn
+2026-12-05T02:08:33.387Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksMySQLBatchQueryMissingCursorColumn (0.63s)
+=== RUN   TestRunPreflightChecksPostgresCDCPrerequisites
+2026-12-05T02:08:34.023Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightChecksPostgresCDCPrerequisites (0.63s)
+=== RUN   TestRunPreflightBlocksPostgresCDCNonLogicalWalLevel
+2026-12-05T02:08:34.657Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksPostgresCDCNonLogicalWalLevel (0.64s)
+=== RUN   TestRunPreflightBlocksInvalidPostgresCDCSourceConfig
+2026-12-05T02:08:35.297Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidPostgresCDCSourceConfig (0.64s)
+=== RUN   TestRunPreflightBlocksPostgresCDCSnapshotWithoutTables
+2026-12-05T02:08:35.933Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksPostgresCDCSnapshotWithoutTables (0.64s)
+=== RUN   TestRunPreflightBlocksInvalidMySQLCDCSourceConfig
+2026-12-05T02:08:36.567Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidMySQLCDCSourceConfig (0.63s)
+=== RUN   TestRunPreflightBlocksInvalidMySQLSnapshotCDCSourceConfig
+2026-12-05T02:08:37.200Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidMySQLSnapshotCDCSourceConfig (0.63s)
+=== RUN   TestMultiTableSchemaContractReturnsPartialWarningForDynamicSink
+--- PASS: TestMultiTableSchemaContractReturnsPartialWarningForDynamicSink (0.00s)
+=== RUN   TestMultiTableSchemaContractBlocksUnnormalizedFixedSink
+--- PASS: TestMultiTableSchemaContractBlocksUnnormalizedFixedSink (0.00s)
+=== RUN   TestMultiTableSchemaContractAllowsExplicitNormalizationWithWarning
+--- PASS: TestMultiTableSchemaContractAllowsExplicitNormalizationWithWarning (0.00s)
+=== RUN   TestMultiTableSchemaContractReturnsStructuredDescribeError
+--- PASS: TestMultiTableSchemaContractReturnsStructuredDescribeError (0.00s)
+=== RUN   TestMultiTableSchemaContractReportsSnapshotSkippedTables
+--- PASS: TestMultiTableSchemaContractReportsSnapshotSkippedTables (0.00s)
+=== RUN   TestReadMySQLMultiTableSchemasInspectsEveryHeterogeneousTable
+--- PASS: TestReadMySQLMultiTableSchemasInspectsEveryHeterogeneousTable (0.00s)
+=== RUN   TestReadMySQLMultiTableSchemasFailsWhenAnyConfiguredTableIsMissing
+--- PASS: TestReadMySQLMultiTableSchemasFailsWhenAnyConfiguredTableIsMissing (0.00s)
+=== RUN   TestReadMySQLMultiTableSchemasFailsExplicitSnapshotWithoutUsableKey
+--- PASS: TestReadMySQLMultiTableSchemasFailsExplicitSnapshotWithoutUsableKey (0.00s)
+=== RUN   TestReadMySQLMultiTableSchemasExpandsWildcardAndReportsCDCOnlyTable
+--- PASS: TestReadMySQLMultiTableSchemasExpandsWildcardAndReportsCDCOnlyTable (0.00s)
+=== RUN   TestMySQLSingleTableSourceKeepsFlatSchemaContract
+--- PASS: TestMySQLSingleTableSourceKeepsFlatSchemaContract (0.00s)
+=== RUN   TestMultiTableMySQLSourceAllowsDynamicRelationalSinkTable
+--- PASS: TestMultiTableMySQLSourceAllowsDynamicRelationalSinkTable (0.00s)
+=== RUN   TestRunPreflightBlocksMissingFileSourcePath
+2026-12-05T02:08:37.836Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksMissingFileSourcePath (0.63s)
+=== RUN   TestRunPreflightBlocksMalformedJSONFileSource
+2026-12-05T02:08:38.464Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksMalformedJSONFileSource (0.63s)
+=== RUN   TestRunPreflightChecksHTTPSourceSampleRequest
+2026-12-05T02:08:39.096Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightChecksHTTPSourceSampleRequest (0.63s)
+=== RUN   TestRunPreflightBlocksHTTPSourceNonJSONResponse
+2026-12-05T02:08:39.730Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksHTTPSourceNonJSONResponse (0.63s)
+=== RUN   TestRunPreflightChecksKafkaSourceTopic
+2026-12-05T02:08:40.363Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:40.366Z [DEBU] Kafka source preflight passed: brokers=[127.0.0.1:43969] topic=orders.events partitions=2 logical_shards=1
+--- PASS: TestRunPreflightChecksKafkaSourceTopic (0.64s)
+=== RUN   TestRunPreflightParsesJSONStringKafkaBrokers
+2026-12-05T02:08:40.995Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:40.998Z [DEBU] Kafka source preflight passed: brokers=[127.0.0.1:43935] topic=orders.events partitions=1 logical_shards=1
+--- PASS: TestRunPreflightParsesJSONStringKafkaBrokers (0.63s)
+=== RUN   TestStringSliceFieldPreservesBracketedScalarBroker
+--- PASS: TestStringSliceFieldPreservesBracketedScalarBroker (0.00s)
+=== RUN   TestStringSliceFieldFlattensNestedJSON
+--- PASS: TestStringSliceFieldFlattensNestedJSON (0.00s)
+=== RUN   TestRunPreflightBlocksMissingKafkaSourceTopic
+2026-12-05T02:08:41.628Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksMissingKafkaSourceTopic (0.63s)
+=== RUN   TestRunPreflightReportsSinkReachabilityWarning
+2026-12-05T02:08:42.260Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightReportsSinkReachabilityWarning (0.63s)
+=== RUN   TestRunPreflightGuidesAppendOnlyReplayRisk
+2026-12-05T02:08:42.895Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightGuidesAppendOnlyReplayRisk (1.43s)
+=== RUN   TestRunPreflightRecommendsS3OutputPrefix
+2026-12-05T02:08:44.327Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRecommendsS3OutputPrefix (1.43s)
+=== RUN   TestRunPreflightBlocksS3WithoutEndpoint
+2026-12-05T02:08:45.757Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksS3WithoutEndpoint (0.63s)
+=== RUN   TestRunPreflightBlocksUnsupportedFileSinkFormat
+2026-12-05T02:08:46.385Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksUnsupportedFileSinkFormat (0.63s)
+=== RUN   TestRunPreflightRecommendsKafkaSinkReplayConfig
+2026-12-05T02:08:47.022Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRecommendsKafkaSinkReplayConfig (1.40s)
+=== RUN   TestRunPreflightChecksKafkaSinkTopic
+2026-12-05T02:08:48.438Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:08:48.441Z [DEBU] Kafka sink preflight passed: brokers=[127.0.0.1:33335] topic=ods.orders partitions=2
+--- PASS: TestRunPreflightChecksKafkaSinkTopic (0.68s)
+=== RUN   TestRunPreflightBlocksMissingKafkaSinkTopic
+2026-12-05T02:08:49.109Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksMissingKafkaSinkTopic (0.66s)
+=== RUN   TestRunPreflightBlocksInvalidKafkaSinkConfig
+2026-12-05T02:08:49.763Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidKafkaSinkConfig (0.65s)
+=== RUN   TestRunPreflightBlocksInvalidElasticsearchSinkConfig
+2026-12-05T02:08:50.421Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidElasticsearchSinkConfig (0.66s)
+=== RUN   TestRunPreflightBlocksInvalidMySQLSinkConfig
+2026-12-05T02:08:51.081Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidMySQLSinkConfig (0.66s)
+=== RUN   TestRunPreflightBlocksInvalidPostgresSinkConfig
+2026-12-05T02:08:51.745Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidPostgresSinkConfig (0.66s)
+=== RUN   TestRunPreflightBlocksInvalidClickHouseSinkConfig
+2026-12-05T02:08:52.388Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidClickHouseSinkConfig (0.65s)
+=== RUN   TestRunPreflightBlocksInvalidDorisSinkConfig
+2026-12-05T02:08:53.052Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidDorisSinkConfig (0.66s)
+=== RUN   TestRunPreflightDorisTableTemplateRelaxesStaticTableRequirement
+2026-12-05T02:08:53.716Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightDorisTableTemplateRelaxesStaticTableRequirement (0.66s)
+=== RUN   TestRunPreflightDorisCDCRequiresExplicitMetadataPKFlag
+2026-12-05T02:08:54.373Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightDorisCDCRequiresExplicitMetadataPKFlag (0.66s)
+=== RUN   TestRunPreflightBlocksInvalidMaxComputeSinkConfig
+2026-12-05T02:08:55.038Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidMaxComputeSinkConfig (0.66s)
+=== RUN   TestRunPreflightRecommendsRelationalReplaySafeSinkConfig
+2026-12-05T02:08:55.705Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRecommendsRelationalReplaySafeSinkConfig (0.71s)
+=== RUN   TestRunPreflightInfersSchemaFromKafkaSampleHint
+2026-12-05T02:08:56.407Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightInfersSchemaFromKafkaSampleHint (1.46s)
+=== RUN   TestRunPreflightRejectsInvalidExplicitSchemaHint
+2026-12-05T02:08:57.868Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRejectsInvalidExplicitSchemaHint (0.64s)
+=== RUN   TestRunPreflightInfersFileSchemaForDDLPreview
+2026-12-05T02:08:58.506Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightInfersFileSchemaForDDLPreview (0.65s)
+=== RUN   TestRunPreflightBlocksRuntimeStateWithoutRedis
+2026-12-05T02:08:59.159Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksRuntimeStateWithoutRedis (0.65s)
+=== RUN   TestRunPreflightBlocksInvalidLookupQueryConfig
+2026-12-05T02:08:59.807Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightBlocksInvalidLookupQueryConfig (0.64s)
+=== RUN   TestCreatePipelineReturnsPreflightWarningsWithoutBlocking
+2026-12-05T02:09:00.451Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestCreatePipelineReturnsPreflightWarningsWithoutBlocking (0.67s)
+=== RUN   TestCreatePipelineRejectsPreflightErrors
+2026-12-05T02:09:01.120Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestCreatePipelineRejectsPreflightErrors (0.65s)
+=== RUN   TestCreatePipelineRejectsSchemaPreflightErrors
+2026-12-05T02:09:01.770Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestCreatePipelineRejectsSchemaPreflightErrors (0.64s)
+=== RUN   TestRunPreflightSkipsSchemaCompatibilityWhenUnsupported
+2026-12-05T02:09:02.419Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightSkipsSchemaCompatibilityWhenUnsupported (0.65s)
+=== RUN   TestRunPreflightReturnsFieldIssuesForSchemaCompatibility
+2026-12-05T02:09:03.074Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightReturnsFieldIssuesForSchemaCompatibility (0.66s)
+=== RUN   TestSchemaFieldRecommendationsSuggestSchemaDriftForSupportedSinks
+--- PASS: TestSchemaFieldRecommendationsSuggestSchemaDriftForSupportedSinks (0.00s)
+=== RUN   TestRunPreflightReturnsElasticsearchMappingFieldIssues
+2026-12-05T02:09:03.744Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightReturnsElasticsearchMappingFieldIssues (1.48s)
+=== RUN   TestRunPreflightRejectsElasticsearchNonCoercibleMapping
+2026-12-05T02:09:05.223Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRejectsElasticsearchNonCoercibleMapping (1.45s)
+=== RUN   TestRunPreflightRejectsFailedMaxComputeRemotePreflight
+2026-12-05T02:09:06.671Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightRejectsFailedMaxComputeRemotePreflight (0.65s)
+=== RUN   TestRunPreflightReturnsMaxComputeDDLPreviewAndPartitionFieldIssue
+2026-12-05T02:09:07.319Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightReturnsMaxComputeDDLPreviewAndPartitionFieldIssue (0.64s)
+=== RUN   TestUpdatePipelineRejectsPreflightErrorsWithoutReplacingRunner
+2026-12-05T02:09:07.968Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestUpdatePipelineRejectsPreflightErrorsWithoutReplacingRunner (1.07s)
+=== RUN   TestRunPreflightSkipsTableAndPKForDebeziumCDC
+2026-12-05T02:09:09.044Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightSkipsTableAndPKForDebeziumCDC (0.67s)
+=== RUN   TestRunPreflightStillRequiresTableWithoutDebeziumCDC
+2026-12-05T02:09:09.711Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunPreflightStillRequiresTableWithoutDebeziumCDC (0.68s)
+=== RUN   TestPluginCompileRejectsSourceAndSinkKinds
+2026-12-05T02:09:10.397Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPluginCompileRejectsSourceAndSinkKinds/source
+=== RUN   TestPluginCompileRejectsSourceAndSinkKinds/sink
+--- PASS: TestPluginCompileRejectsSourceAndSinkKinds (0.36s)
+    --- PASS: TestPluginCompileRejectsSourceAndSinkKinds/source (0.00s)
+    --- PASS: TestPluginCompileRejectsSourceAndSinkKinds/sink (0.00s)
+=== RUN   TestPluginsEndpointExposesABIContract
+2026-12-05T02:09:10.749Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPluginsEndpointExposesABIContract (0.38s)
+=== RUN   TestPluginInstallRejectsInvalidManifestBeforeWASMLoad
+2026-12-05T02:09:11.119Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPluginInstallRejectsInvalidManifestBeforeWASMLoad (0.34s)
+=== RUN   TestValidPluginName
+=== RUN   TestValidPluginName/empty
+=== RUN   TestValidPluginName/simple
+=== RUN   TestValidPluginName/alnum_underscore_dot
+=== RUN   TestValidPluginName/traversal_slash
+=== RUN   TestValidPluginName/leading_dotdot
+=== RUN   TestValidPluginName/absolute_unix
+=== RUN   TestValidPluginName/absolute_windows
+=== RUN   TestValidPluginName/dotdot_literal
+=== RUN   TestValidPluginName/dotdot_mid
+=== RUN   TestValidPluginName/space
+=== RUN   TestValidPluginName/shell_meta
+=== RUN   TestValidPluginName/backtick
+=== RUN   TestValidPluginName/too_long
+--- PASS: TestValidPluginName (0.00s)
+    --- PASS: TestValidPluginName/empty (0.00s)
+    --- PASS: TestValidPluginName/simple (0.00s)
+    --- PASS: TestValidPluginName/alnum_underscore_dot (0.00s)
+    --- PASS: TestValidPluginName/traversal_slash (0.00s)
+    --- PASS: TestValidPluginName/leading_dotdot (0.00s)
+    --- PASS: TestValidPluginName/absolute_unix (0.00s)
+    --- PASS: TestValidPluginName/absolute_windows (0.00s)
+    --- PASS: TestValidPluginName/dotdot_literal (0.00s)
+    --- PASS: TestValidPluginName/dotdot_mid (0.00s)
+    --- PASS: TestValidPluginName/space (0.00s)
+    --- PASS: TestValidPluginName/shell_meta (0.00s)
+    --- PASS: TestValidPluginName/backtick (0.00s)
+    --- PASS: TestValidPluginName/too_long (0.00s)
+=== RUN   TestPreflightPreWriteDeleteRequiresCondition
+2026-12-05T02:09:11.470Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPreflightPreWriteDeleteRequiresCondition (0.65s)
+=== RUN   TestPreflightPreWriteTruncateBatchOK
+2026-12-05T02:09:12.127Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/05 02:09:15 packets.go:58 unexpected EOF
+--- PASS: TestPreflightPreWriteTruncateBatchOK (3.77s)
+=== RUN   TestPreflightPreWriteTruncateCDCStreamingError
+2026-12-05T02:09:15.893Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/05 02:09:18 packets.go:58 unexpected EOF
+--- PASS: TestPreflightPreWriteTruncateCDCStreamingError (3.73s)
+=== RUN   TestPreflightMySQLSchemaHasPreWrite
+--- PASS: TestPreflightMySQLSchemaHasPreWrite (0.00s)
+=== RUN   TestMultiTablePreflightConcreteTargetsKeysAndDDL
+--- PASS: TestMultiTablePreflightConcreteTargetsKeysAndDDL (0.00s)
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/collision
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/missing_key
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/sink_unreachable
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/incompatible
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/source_unreadable
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/advanced
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/row_hash
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/nullable_key
+=== RUN   TestMultiTablePreflightNegativeAndUnknownRemainPerTable/unknown_permissions
+--- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/collision (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/missing_key (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/sink_unreachable (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/incompatible (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/source_unreadable (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/advanced (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/row_hash (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/nullable_key (0.00s)
+    --- PASS: TestMultiTablePreflightNegativeAndUnknownRemainPerTable/unknown_permissions (0.00s)
+=== RUN   TestMultiTablePreflightReaderDoesNotMistakeMetadataForSelectGrants
+--- PASS: TestMultiTablePreflightReaderDoesNotMistakeMetadataForSelectGrants (0.00s)
+=== RUN   TestReconcileInvalidCountNeverMatches
+=== RUN   TestReconcileInvalidCountNeverMatches/[]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[garbage]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[0.5]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[-1]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[9223372036854775808]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[0]_[0]]
+=== RUN   TestReconcileInvalidCountNeverMatches/[[]]#01
+--- PASS: TestReconcileInvalidCountNeverMatches (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[garbage]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[0.5]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[-1]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[9223372036854775808]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[0]_[0]] (0.00s)
+    --- PASS: TestReconcileInvalidCountNeverMatches/[[]]#01 (0.00s)
+=== RUN   TestReconcileHTTPQueryRejectsMissingFields
+=== RUN   TestReconcileHTTPQueryRejectsMissingFields/{"data":[{}]}
+=== RUN   TestReconcileHTTPQueryRejectsMissingFields/{"data":[{"rows":null}]}
+--- PASS: TestReconcileHTTPQueryRejectsMissingFields (0.00s)
+    --- PASS: TestReconcileHTTPQueryRejectsMissingFields/{"data":[{}]} (0.00s)
+    --- PASS: TestReconcileHTTPQueryRejectsMissingFields/{"data":[{"rows":null}]} (0.00s)
+=== RUN   TestReconcileCrossDialectDigestsNeverCompared
+--- PASS: TestReconcileCrossDialectDigestsNeverCompared (0.00s)
+=== RUN   TestReconcileClickHouseCountReadsCurrentState
+--- PASS: TestReconcileClickHouseCountReadsCurrentState (0.00s)
+=== RUN   TestReconcileClickHouseAllReadsUseOneCurrentView
+--- PASS: TestReconcileClickHouseAllReadsUseOneCurrentView (0.00s)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/bigint_unsigned->UInt64
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/int->Nullable(Int32)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/varchar(100)->Nullable(String)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/text->LowCardinality(String)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/decimal(12,2)->Decimal(12,_2)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/date->Date
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/datetime(6)->DateTime64(6,'UTC')
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/datetime->DateTime64(3)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/datetime(6)->DateTime64(3,'UTC')
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/datetime->DateTime64(3,'Asia/Shanghai')
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/decimal(12,2)->Decimal(12,3)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/decimal(65,2)->Decimal(65,2)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/json->String
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/blob->String
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/double->Float64
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/timestamp->DateTime64(3)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/varchar(10)->FixedString(10)
+=== RUN   TestReconcileScalarSupportedRangeIsExplicit/->String
+--- PASS: TestReconcileScalarSupportedRangeIsExplicit (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/bigint_unsigned->UInt64 (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/int->Nullable(Int32) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/varchar(100)->Nullable(String) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/text->LowCardinality(String) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/decimal(12,2)->Decimal(12,_2) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/date->Date (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/datetime(6)->DateTime64(6,'UTC') (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/datetime->DateTime64(3) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/datetime(6)->DateTime64(3,'UTC') (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/datetime->DateTime64(3,'Asia/Shanghai') (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/decimal(12,2)->Decimal(12,3) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/decimal(65,2)->Decimal(65,2) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/json->String (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/blob->String (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/double->Float64 (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/timestamp->DateTime64(3) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/varchar(10)->FixedString(10) (0.00s)
+    --- PASS: TestReconcileScalarSupportedRangeIsExplicit/->String (0.00s)
+=== RUN   TestReconcileCapabilitiesBindExplicitTablesToPipelineAndRuntimeTargets
+--- PASS: TestReconcileCapabilitiesBindExplicitTablesToPipelineAndRuntimeTargets (0.00s)
+=== RUN   TestReconcileClickHouseRoutingMatchesProcessorThenTemplate
+--- PASS: TestReconcileClickHouseRoutingMatchesProcessorThenTemplate (0.00s)
+=== RUN   TestReconcileCapabilitiesExposeActualRunnerStatusForResync
+--- PASS: TestReconcileCapabilitiesExposeActualRunnerStatusForResync (0.00s)
+=== RUN   TestReconcileSQLGeneration
+=== RUN   TestReconcileSQLGeneration/mysql
+=== RUN   TestReconcileSQLGeneration/doris
+=== RUN   TestReconcileSQLGeneration/postgres
+=== RUN   TestReconcileSQLGeneration/clickhouse
+--- PASS: TestReconcileSQLGeneration (0.00s)
+    --- PASS: TestReconcileSQLGeneration/mysql (0.00s)
+    --- PASS: TestReconcileSQLGeneration/doris (0.00s)
+    --- PASS: TestReconcileSQLGeneration/postgres (0.00s)
+    --- PASS: TestReconcileSQLGeneration/clickhouse (0.00s)
+=== RUN   TestReconcileQuoteIdentEscapes
+--- PASS: TestReconcileQuoteIdentEscapes (0.00s)
+=== RUN   TestReconcileSourceTablesAndTargetMapping
+--- PASS: TestReconcileSourceTablesAndTargetMapping (0.00s)
+=== RUN   TestReconcileVerdictsAndBucketLocalisation
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/match
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/count_mismatch_localises_bucket
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/content_mismatch
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/deep=false_is_count_only
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/missing_target_columns_is_schema_mismatch
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/missing_target_table
+=== RUN   TestReconcileVerdictsAndBucketLocalisation/error_is_reported_per_table
+--- PASS: TestReconcileVerdictsAndBucketLocalisation (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/match (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/count_mismatch_localises_bucket (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/content_mismatch (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/deep=false_is_count_only (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/missing_target_columns_is_schema_mismatch (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/missing_target_table (0.00s)
+    --- PASS: TestReconcileVerdictsAndBucketLocalisation/error_is_reported_per_table (0.00s)
+=== RUN   TestReconcileRejectsUnsupportedShapes
+=== RUN   TestReconcileRejectsUnsupportedShapes/kafka_source
+=== RUN   TestReconcileRejectsUnsupportedShapes/file_sink
+=== RUN   TestReconcileRejectsUnsupportedShapes/transforms
+--- PASS: TestReconcileRejectsUnsupportedShapes (0.00s)
+    --- PASS: TestReconcileRejectsUnsupportedShapes/kafka_source (0.00s)
+    --- PASS: TestReconcileRejectsUnsupportedShapes/file_sink (0.00s)
+    --- PASS: TestReconcileRejectsUnsupportedShapes/transforms (0.00s)
+=== RUN   TestReconcileHTTPHandler
+2026-12-05T02:09:19.648Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestReconcileHTTPHandler (0.36s)
+=== RUN   TestReconcileHTTPMethodNotAllowed
+2026-12-05T02:09:20.002Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestReconcileHTTPMethodNotAllowed (0.35s)
+=== RUN   TestReconcileRowLevelDiffSamplesKeys
+--- PASS: TestReconcileRowLevelDiffSamplesKeys (0.00s)
+=== RUN   TestReconcileRowDiffDisabledByDefault
+--- PASS: TestReconcileRowDiffDisabledByDefault (0.00s)
+=== RUN   TestReconcileRowSQLShapes
+--- PASS: TestReconcileRowSQLShapes (0.00s)
+=== RUN   TestReconcileUnknownPipelineIs404
+2026-12-05T02:09:20.343Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestReconcileUnknownPipelineIs404 (0.34s)
+=== RUN   TestRecoveryAPIAndScopedDLQDeletion
+2026-12-05T02:09:20.690Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRecoveryAPIAndScopedDLQDeletion (0.40s)
+=== RUN   TestRecoveryReplayResultFailureRestartPreservesSinkAck
+=== RUN   TestRecoveryReplayResultFailureRestartPreservesSinkAck/all_results
+2026-12-05T02:09:21.096Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:21.307Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestRecoveryReplayResultFailureRestartPreservesSinkAck/ack_and_results
+2026-12-05T02:09:21.671Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:21.881Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestRecoveryReplayResultFailureRestartPreservesSinkAck/completed_result_only
+2026-12-05T02:09:22.293Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:22.600Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRecoveryReplayResultFailureRestartPreservesSinkAck (1.87s)
+    --- PASS: TestRecoveryReplayResultFailureRestartPreservesSinkAck/all_results (0.58s)
+    --- PASS: TestRecoveryReplayResultFailureRestartPreservesSinkAck/ack_and_results (0.57s)
+    --- PASS: TestRecoveryReplayResultFailureRestartPreservesSinkAck/completed_result_only (0.72s)
+=== RUN   TestRecoveryAPIRowIdentityIsExact
+2026-12-05T02:09:22.988Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRecoveryAPIRowIdentityIsExact (0.40s)
+=== RUN   TestRestoreFailuresPersistAndRemainVisible
+2026-12-05T02:09:23.374Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:23.389Z [WARN] Pipeline restore-dag-connection (restore-dag-connection) restore failed at dag_connection_resolve: node source1 connection: "missing-dag-source" not found
+2026-12-05T02:09:23.390Z [WARN] Pipeline restore-dag-yaml (restore-dag-yaml) restore failed at dag_yaml_parse: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `invalid` into orchestrator.DAG
+2026-12-05T02:09:23.393Z [WARN] Pipeline restore-linear-connection (restore-linear-connection) restore failed at linear_connection_resolve: source connection: "missing-linear-source" not found
+2026-12-05T02:09:23.394Z [WARN] Pipeline restore-linear-yaml (restore-linear-yaml) restore failed at linear_yaml_parse: yaml: line 2: did not find expected node content
+2026-12-05T02:09:23.396Z [WARN] Pipeline restore-runner-build (restore-runner-build) restore failed at runner_build: build sink: file_sink sink format "xml" is not supported; use json, jsonl, csv, or parquet
+2026-12-05T02:09:23.398Z [WARN] Pipeline restore-spec-validate (restore-spec-validate) restore failed at spec_validate: invalid pipeline "restore-spec-validate": unknown source.type "restore_unknown_source"
+2026-12-05T02:09:23.424Z [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-05T02:09:23.599Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:23.614Z [WARN] Pipeline restore-dag-connection (restore-dag-connection) restore failed at dag_connection_resolve: node source1 connection: "missing-dag-source" not found
+2026-12-05T02:09:23.616Z [WARN] Pipeline restore-dag-yaml (restore-dag-yaml) restore failed at dag_yaml_parse: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `invalid` into orchestrator.DAG
+2026-12-05T02:09:23.618Z [WARN] Pipeline restore-linear-connection (restore-linear-connection) restore failed at linear_connection_resolve: source connection: "missing-linear-source" not found
+2026-12-05T02:09:23.619Z [WARN] Pipeline restore-linear-yaml (restore-linear-yaml) restore failed at linear_yaml_parse: yaml: line 2: did not find expected node content
+2026-12-05T02:09:23.621Z [WARN] Pipeline restore-runner-build (restore-runner-build) restore failed at runner_build: build sink: file_sink sink format "xml" is not supported; use json, jsonl, csv, or parquet
+2026-12-05T02:09:23.623Z [WARN] Pipeline restore-spec-validate (restore-spec-validate) restore failed at spec_validate: invalid pipeline "restore-spec-validate": unknown source.type "restore_unknown_source"
+--- PASS: TestRestoreFailuresPersistAndRemainVisible (0.61s)
+=== RUN   TestRestoreFailureRepairPreservesCheckpointAndEncryptedSpec
+2026-12-05T02:09:23.985Z [WARN] Pipeline restore-repair (restore-repair-id) restore failed at linear_connection_resolve: source connection: "restore-repair-source" not found
+2026-12-05T02:09:24.306Z [INFO] Restored pipeline from DB: restore-repair (restore-repair-id)
+--- PASS: TestRestoreFailureRepairPreservesCheckpointAndEncryptedSpec (0.69s)
+=== RUN   TestResyncSnapshotTablesClearsOnlyRequestedCursors
+--- PASS: TestResyncSnapshotTablesClearsOnlyRequestedCursors (0.00s)
+=== RUN   TestResyncSnapshotTablesDropsEmptyCursorMaps
+--- PASS: TestResyncSnapshotTablesDropsEmptyCursorMaps (0.00s)
+=== RUN   TestResyncSnapshotTablesPreservesEnvelope
+--- PASS: TestResyncSnapshotTablesPreservesEnvelope (0.00s)
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions/empty_position
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions/not_json
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions/no_tables
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions/missing_anchor
+=== RUN   TestResyncSnapshotTablesRejectsUnusablePositions/not_a_snapshot_position
+--- PASS: TestResyncSnapshotTablesRejectsUnusablePositions (0.00s)
+    --- PASS: TestResyncSnapshotTablesRejectsUnusablePositions/empty_position (0.00s)
+    --- PASS: TestResyncSnapshotTablesRejectsUnusablePositions/not_json (0.00s)
+    --- PASS: TestResyncSnapshotTablesRejectsUnusablePositions/no_tables (0.00s)
+    --- PASS: TestResyncSnapshotTablesRejectsUnusablePositions/missing_anchor (0.00s)
+    --- PASS: TestResyncSnapshotTablesRejectsUnusablePositions/not_a_snapshot_position (0.00s)
+=== RUN   TestResyncConfiguredTables
+--- PASS: TestResyncConfiguredTables (0.00s)
+=== RUN   TestResyncHTTPSurface
+2026-12-05T02:09:24.674Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResyncHTTPSurface (0.37s)
+=== RUN   TestResyncRewritesPersistedCheckpoint
+2026-12-05T02:09:25.036Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResyncRewritesPersistedCheckpoint (0.37s)
+=== RUN   TestRunHistoryStartupFailureAndSuccessRemainSeparate
+2026-12-05T02:09:25.404Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:25.593Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunHistoryStartupFailureAndSuccessRemainSeparate (0.55s)
+=== RUN   TestRunHistoryPersistenceFailureVisibleAndRetry
+2026-12-05T02:09:25.948Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:25.964Z [WARN] Pipeline history-retry run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryPersistenceFailureVisibleAndRetry (0.69s)
+=== RUN   TestRunHistoryShutdownBarrierAndFailure
+2026-12-05T02:09:26.636Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:26.652Z [WARN] Pipeline history-shutdown run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryShutdownBarrierAndFailure (0.37s)
+=== RUN   TestDevelopmentProfileRemainsCompatibleWithoutProductionSecrets
+2026-12-05T02:09:27.008Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDevelopmentProfileRemainsCompatibleWithoutProductionSecrets (0.35s)
+=== RUN   TestProductionProfileFailsClosedWithoutRequiredSecrets
+--- PASS: TestProductionProfileFailsClosedWithoutRequiredSecrets (0.20s)
+=== RUN   TestProductionProfileExplicitInsecureDevelopmentBypassIsDiagnosable
+2026-12-05T02:09:27.395Z [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-05T02:09:27.396Z [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-05T02:09:27.554Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestProductionProfileExplicitInsecureDevelopmentBypassIsDiagnosable (0.35s)
+=== RUN   TestProductionProfileAcceptsCompletePinnedRuntimeSecrets
+--- PASS: TestProductionProfileAcceptsCompletePinnedRuntimeSecrets (0.91s)
+=== RUN   TestRestoreStrictProfileDefaultsAndOverrides
+=== RUN   TestRestoreStrictProfileDefaultsAndOverrides/development_default
+=== RUN   TestRestoreStrictProfileDefaultsAndOverrides/production_default
+2026-12-05T02:09:28.471Z [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+=== RUN   TestRestoreStrictProfileDefaultsAndOverrides/development_explicit_strict
+=== RUN   TestRestoreStrictProfileDefaultsAndOverrides/production_explicit_non-strict
+2026-12-05T02:09:28.471Z [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+--- PASS: TestRestoreStrictProfileDefaultsAndOverrides (0.00s)
+    --- PASS: TestRestoreStrictProfileDefaultsAndOverrides/development_default (0.00s)
+    --- PASS: TestRestoreStrictProfileDefaultsAndOverrides/production_default (0.00s)
+    --- PASS: TestRestoreStrictProfileDefaultsAndOverrides/development_explicit_strict (0.00s)
+    --- PASS: TestRestoreStrictProfileDefaultsAndOverrides/production_explicit_non-strict (0.00s)
+=== RUN   TestPipelineScheduleAPI
+2026-12-05T02:09:28.822Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineScheduleAPI (0.68s)
+=== RUN   TestPipelineScheduleAPIDependency
+2026-12-05T02:09:29.497Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineScheduleAPIDependency (0.66s)
+=== RUN   TestSpecValidateRejectsUnsupportedSourceSchedule
+2026-12-05T02:09:30.164Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidateRejectsUnsupportedSourceSchedule (0.65s)
+=== RUN   TestValidatePipelineScheduleDependency
+--- PASS: TestValidatePipelineScheduleDependency (0.00s)
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/cron
+2026-12-05T02:09:30.814Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/periodic
+2026-12-05T02:09:31.461Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/dependency
+2026-12-05T02:09:32.115Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/cron
+2026-12-05T02:09:32.772Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/periodic
+2026-12-05T02:09:33.127Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/dependency
+2026-12-05T02:09:33.470Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows (3.00s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/cron (0.65s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/periodic (0.65s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/dependency (0.65s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/cron (0.35s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/periodic (0.36s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/dependency (0.34s)
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:09:33.813Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:34.121Z [INFO] Pipeline baee50c6-6d75-4a2d-b637-48f755ed971e waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:34.124Z [INFO] Pipeline baee50c6-6d75-4a2d-b637-48f755ed971e waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:34.277Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="api_token"
+2026-12-05T02:09:34.736Z [INFO] Dependency trigger: scheduler-fault-upstream -> baee50c6-6d75-4a2d-b637-48f755ed971e
+2026-12-05T02:09:34.737Z [INFO] Triggering pipeline baee50c6-6d75-4a2d-b637-48f755ed971e
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:09:35.413Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:35.419Z [INFO] Pipeline 791f313a-5fbe-40df-9e0c-f58bbbc1e354 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:35.420Z [INFO] Pipeline 791f313a-5fbe-40df-9e0c-f58bbbc1e354 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:35.732Z [INFO] Dependency trigger: scheduler-fault-upstream -> 791f313a-5fbe-40df-9e0c-f58bbbc1e354
+2026-12-05T02:09:35.732Z [INFO] Triggering pipeline 791f313a-5fbe-40df-9e0c-f58bbbc1e354
+--- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary (2.60s)
+    --- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.60s)
+    --- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.00s)
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:09:36.415Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:36.722Z [INFO] Pipeline b953d757-bca4-4db7-9897-e34afe153308 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:36.725Z [INFO] Pipeline b953d757-bca4-4db7-9897-e34afe153308 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:37.034Z [INFO] Dependency trigger: scheduler-fault-upstream -> b953d757-bca4-4db7-9897-e34afe153308
+2026-12-05T02:09:37.034Z [INFO] Triggering pipeline b953d757-bca4-4db7-9897-e34afe153308
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:09:37.714Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:37.719Z [INFO] Pipeline cfc22910-921e-494c-8e7d-bccc85cf21d0 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:37.721Z [INFO] Pipeline cfc22910-921e-494c-8e7d-bccc85cf21d0 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:38.028Z [INFO] Dependency trigger: scheduler-fault-upstream -> cfc22910-921e-494c-8e7d-bccc85cf21d0
+2026-12-05T02:09:38.029Z [INFO] Triggering pipeline cfc22910-921e-494c-8e7d-bccc85cf21d0
+--- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary (2.31s)
+    --- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.30s)
+    --- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.00s)
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:09:38.729Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:39.043Z [INFO] Scheduled pipeline 95eafcbd-90c9-4ec1-ba45-416fb881f262 every 1m0s
+2026-12-05T02:09:39.671Z [INFO] Pipeline 95eafcbd-90c9-4ec1-ba45-416fb881f262 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:39.674Z [INFO] Pipeline 95eafcbd-90c9-4ec1-ba45-416fb881f262 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:39.681Z [INFO] Dependency trigger: scheduler-fault-upstream -> 95eafcbd-90c9-4ec1-ba45-416fb881f262
+2026-12-05T02:09:39.681Z [INFO] Triggering pipeline 95eafcbd-90c9-4ec1-ba45-416fb881f262
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:09:40.374Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:40.380Z [INFO] Scheduled pipeline 9a049335-f047-4fcf-a9aa-a18e8ce92c0d every 1m0s
+2026-12-05T02:09:40.694Z [INFO] Pipeline 9a049335-f047-4fcf-a9aa-a18e8ce92c0d waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:40.696Z [INFO] Pipeline 9a049335-f047-4fcf-a9aa-a18e8ce92c0d waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:40.702Z [INFO] Dependency trigger: scheduler-fault-upstream -> 9a049335-f047-4fcf-a9aa-a18e8ce92c0d
+2026-12-05T02:09:40.703Z [INFO] Triggering pipeline 9a049335-f047-4fcf-a9aa-a18e8ce92c0d
+--- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary (2.66s)
+    --- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.65s)
+    --- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.01s)
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/update
+2026-12-05T02:09:41.387Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:41.697Z [INFO] Pipeline 7335dae9-a7c7-48e7-94b6-6601ee883d73 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:41.700Z [INFO] Pipeline 7335dae9-a7c7-48e7-94b6-6601ee883d73 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:42.312Z [INFO] Dependency trigger: scheduler-fault-upstream -> 7335dae9-a7c7-48e7-94b6-6601ee883d73
+2026-12-05T02:09:42.313Z [INFO] Triggering pipeline 7335dae9-a7c7-48e7-94b6-6601ee883d73
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/import
+2026-12-05T02:09:42.992Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:43.303Z [INFO] Pipeline d1396a76-ae82-4964-a2e2-e0a6452d9675 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:43.306Z [INFO] Pipeline d1396a76-ae82-4964-a2e2-e0a6452d9675 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:43.621Z [INFO] Dependency trigger: scheduler-fault-upstream -> d1396a76-ae82-4964-a2e2-e0a6452d9675
+2026-12-05T02:09:43.622Z [INFO] Triggering pipeline d1396a76-ae82-4964-a2e2-e0a6452d9675
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/rollback
+2026-12-05T02:09:44.302Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:44.610Z [INFO] Scheduled pipeline 985e7e6c-9d68-421a-b486-e03db0ed48e6 every 1m0s
+2026-12-05T02:09:45.226Z [INFO] Pipeline 985e7e6c-9d68-421a-b486-e03db0ed48e6 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:45.228Z [INFO] Pipeline 985e7e6c-9d68-421a-b486-e03db0ed48e6 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:45.235Z [INFO] Dependency trigger: scheduler-fault-upstream -> 985e7e6c-9d68-421a-b486-e03db0ed48e6
+2026-12-05T02:09:45.235Z [INFO] Triggering pipeline 985e7e6c-9d68-421a-b486-e03db0ed48e6
+--- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration (4.53s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/update (1.61s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/import (1.31s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/rollback (1.61s)
+=== RUN   TestScheduleEnableStorageFailureRemovesStagedRegistration
+2026-12-05T02:09:45.925Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestScheduleEnableStorageFailureRemovesStagedRegistration (0.67s)
+=== RUN   TestScheduleDisableStorageFailureRestoresOldRegistration
+2026-12-05T02:09:46.582Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:46.892Z [INFO] Pipeline bcbf2948-4114-4182-a4c5-86aeb9ce53c1 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:46.895Z [INFO] Pipeline bcbf2948-4114-4182-a4c5-86aeb9ce53c1 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:09:46.899Z [INFO] Dependency trigger: scheduler-fault-upstream -> bcbf2948-4114-4182-a4c5-86aeb9ce53c1
+2026-12-05T02:09:46.900Z [INFO] Triggering pipeline bcbf2948-4114-4182-a4c5-86aeb9ce53c1
+--- PASS: TestScheduleDisableStorageFailureRestoresOldRegistration (1.00s)
+=== RUN   TestStartAllRegistersCronScheduleWithoutImmediateStart
+2026-12-05T02:09:47.582Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:47.585Z [INFO] Scheduled pipeline pipe-cron with cron "0 0 0 1 1 *" (entry 1)
+2026-12-05T02:09:47.586Z [INFO] Registered pipeline cron-batch (pipe-cron) with scheduler (type=cron)
+2026-12-05T02:09:47.586Z [INFO] Scheduler started
+2026-12-05T02:09:47.640Z [INFO] Scheduler stopped
+--- PASS: TestStartAllRegistersCronScheduleWithoutImmediateStart (0.40s)
+=== RUN   TestStartAllPeriodicScheduleTriggersRunner
+2026-12-05T02:09:47.984Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:47.987Z [INFO] Scheduled pipeline pipe-periodic every 1s
+2026-12-05T02:09:47.987Z [INFO] Registered pipeline periodic-batch (pipe-periodic) with scheduler (type=periodic)
+2026-12-05T02:09:47.988Z [INFO] Scheduler started
+2026-12-05T02:09:48.987Z [INFO] Triggering pipeline pipe-periodic
+2026-12-05T02:09:49.347Z [INFO] Scheduler stopped
+--- PASS: TestStartAllPeriodicScheduleTriggersRunner (1.70s)
+=== RUN   TestStartAllDependencyTriggerFiresDownstream
+2026-12-05T02:09:49.351Z [WARN] Pipeline pipe-periodic run-history completion persistence failed; pending snapshot retained
+2026-12-05T02:09:49.690Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:49.694Z [INFO] Pipeline pipe-downstream waiting for dependencies: [pipe-upstream]
+2026-12-05T02:09:49.695Z [INFO] Registered pipeline dep-downstream (pipe-downstream) with scheduler (type=dependency)
+2026-12-05T02:09:50.020Z [INFO] Started pipeline: dep-upstream (pipe-upstream)
+2026-12-05T02:09:50.021Z [INFO] Scheduler started
+2026-12-05T02:09:50.031Z [INFO] Dependency trigger: pipe-upstream -> pipe-downstream
+2026-12-05T02:09:50.031Z [INFO] Triggering pipeline pipe-downstream
+2026-12-05T02:09:50.359Z [INFO] Scheduler stopped
+--- PASS: TestStartAllDependencyTriggerFiresDownstream (1.01s)
+=== RUN   TestKafkaSourceSchemaRegistryCapability
+--- PASS: TestKafkaSourceSchemaRegistryCapability (0.15s)
+=== RUN   TestKafkaSchemaRegistryGuidanceWarnsNotConsumed
+--- PASS: TestKafkaSchemaRegistryGuidanceWarnsNotConsumed (0.00s)
+=== RUN   TestAllCredentialBearingFieldsAreMarkedSecret
+    schema_secret_conformance_test.go:113: credential-bearing fields verified secret: 65
+--- PASS: TestAllCredentialBearingFieldsAreMarkedSecret (0.00s)
+=== RUN   TestFourDSNPathsAreSecret
+--- PASS: TestFourDSNPathsAreSecret (0.00s)
+=== RUN   TestDescriptorResolverCoversAllDeclaredSecrets
+--- PASS: TestDescriptorResolverCoversAllDeclaredSecrets (0.31s)
+=== RUN   TestPluginSchemaIncludesImplementedConfigFields
+--- PASS: TestPluginSchemaIncludesImplementedConfigFields (0.00s)
+=== RUN   TestWindowSchemaOnlyExposesImplementedWindowTypes
+--- PASS: TestWindowSchemaOnlyExposesImplementedWindowTypes (0.00s)
+=== RUN   TestStatefulTransformSchemaOnlyExposesRedisStateBackend
+--- PASS: TestStatefulTransformSchemaOnlyExposesRedisStateBackend (0.00s)
+=== RUN   TestPluginMetadataUsesEvidenceDrivenMaturity
+--- PASS: TestPluginMetadataUsesEvidenceDrivenMaturity (0.00s)
+=== RUN   TestConnectorMaturityLevelsAreExplicit
+--- PASS: TestConnectorMaturityLevelsAreExplicit (0.00s)
+=== RUN   TestPublicDocsDoNotUseLegacyStableMaturity
+--- PASS: TestPublicDocsDoNotUseLegacyStableMaturity (0.00s)
+=== RUN   TestConnectorDescriptorsMergeRegistrySchemaAndMetadata
+--- PASS: TestConnectorDescriptorsMergeRegistrySchemaAndMetadata (0.15s)
+=== RUN   TestConnectorDescriptorConfigContractMatchesSchemaExactly
+--- PASS: TestConnectorDescriptorConfigContractMatchesSchemaExactly (0.16s)
+=== RUN   TestPluginMetadataRequiredFieldsAreDerivedFromSchema
+--- PASS: TestPluginMetadataRequiredFieldsAreDerivedFromSchema (0.00s)
+=== RUN   TestConnectorSchemaMarksSensitiveDSNAndClickHouseDefault
+--- PASS: TestConnectorSchemaMarksSensitiveDSNAndClickHouseDefault (0.00s)
+=== RUN   TestConnectorDescriptorsEndpointIncludesMaturityLevels
+2026-12-05T02:09:51.478Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestConnectorDescriptorsEndpointIncludesMaturityLevels (0.55s)
+=== RUN   TestCompileWithExtismJSDisablesNpxFallbackByDefault
+--- PASS: TestCompileWithExtismJSDisablesNpxFallbackByDefault (0.00s)
+=== RUN   TestCompileWithExtismJSRequiresExplicitNpxPackage
+--- PASS: TestCompileWithExtismJSRequiresExplicitNpxPackage (0.00s)
+=== RUN   TestCompileWithExtismJSUsesBundledJavaScriptAndCurrentCLI
+--- PASS: TestCompileWithExtismJSUsesBundledJavaScriptAndCurrentCLI (0.00s)
+=== RUN   TestKafkaSourceFormatContractIsUniqueAndComplete
+--- PASS: TestKafkaSourceFormatContractIsUniqueAndComplete (0.00s)
+=== RUN   TestConnectionAndSettingsSecretEnvelopeAPI
+2026-12-05T02:09:52.189Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="identity" field="password"
+--- PASS: TestConnectionAndSettingsSecretEnvelopeAPI (1.16s)
+=== RUN   TestSecretEnvelopeWrongKeyFailsClosed
+--- PASS: TestSecretEnvelopeWrongKeyFailsClosed (0.53s)
+=== RUN   TestHealthSurfacesPlaintextSecrets
+2026-12-05T02:09:53.729Z [WARN] Startup detected plaintext secrets: connections=1 settings=0; stop writers and run --remediate-secrets with the encryption key configured
+--- PASS: TestHealthSurfacesPlaintextSecrets (0.36s)
+=== RUN   TestPreserveSecretConfigKeepsMaskedPassword
+--- PASS: TestPreserveSecretConfigKeepsMaskedPassword (0.00s)
+=== RUN   TestPreserveSecretConfigAllowsExplicitChange
+--- PASS: TestPreserveSecretConfigAllowsExplicitChange (0.00s)
+=== RUN   TestPreserveSecretConfigDropsPlaceholderWithoutExisting
+--- PASS: TestPreserveSecretConfigDropsPlaceholderWithoutExisting (0.00s)
+=== RUN   TestPreserveLinearSpecSecrets
+--- PASS: TestPreserveLinearSpecSecrets (0.30s)
+=== RUN   TestPreserveDAGSpecSecretsByNodeID
+--- PASS: TestPreserveDAGSpecSecretsByNodeID (0.31s)
+=== RUN   TestIsSecretPlaceholder
+--- PASS: TestIsSecretPlaceholder (0.00s)
+=== RUN   TestMergeConnectionConfigPreservesMaskedSecrets
+--- PASS: TestMergeConnectionConfigPreservesMaskedSecrets (0.15s)
+=== RUN   TestMaskConfigSecretsNested
+--- PASS: TestMaskConfigSecretsNested (0.00s)
+=== RUN   TestParseCORSOriginsProfileDefaults
+--- PASS: TestParseCORSOriginsProfileDefaults (0.00s)
+=== RUN   TestCORSAllowListAndSecurityHeaders
+--- PASS: TestCORSAllowListAndSecurityHeaders (0.00s)
+=== RUN   TestCORSRejectsDisallowedPreflight
+--- PASS: TestCORSRejectsDisallowedPreflight (0.00s)
+=== RUN   TestSameHostOriginRemainsAllowedWithExplicitCrossOriginList
+--- PASS: TestSameHostOriginRemainsAllowedWithExplicitCrossOriginList (0.00s)
+=== RUN   TestClientIPOnlyTrustsForwardedHeadersFromConfiguredProxy
+--- PASS: TestClientIPOnlyTrustsForwardedHeadersFromConfiguredProxy (0.00s)
+=== RUN   TestAuthFailureHasChallengeAndSecurityHeaders
+--- PASS: TestAuthFailureHasChallengeAndSecurityHeaders (0.00s)
+=== RUN   TestRunPreflightSnapshotCoverageReportsCompositeCursor
+2026-12-05T02:09:54.854Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:54.856Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-05T02:09:54.857Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+--- PASS: TestRunPreflightSnapshotCoverageReportsCompositeCursor (0.66s)
+=== RUN   TestRunPreflightSnapshotCoverageWarnsOnNoPKTable
+2026-12-05T02:09:55.506Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:55.508Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-05T02:09:55.509Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 0 snapshotted, 1 skipped (no usable key)
+--- PASS: TestRunPreflightSnapshotCoverageWarnsOnNoPKTable (0.65s)
+=== RUN   TestRunPreflightSnapshotCoverageSingleColumnNumeric
+2026-12-05T02:09:56.158Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:56.161Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-05T02:09:56.162Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+--- PASS: TestRunPreflightSnapshotCoverageSingleColumnNumeric (0.65s)
+=== RUN   TestNewServerRejectsInvalidSpecEncryptionKey
+--- PASS: TestNewServerRejectsInvalidSpecEncryptionKey (0.19s)
+=== RUN   TestRestoreFromDBFailsClosedOnSpecCryptoErrors
+=== RUN   TestRestoreFromDBFailsClosedOnSpecCryptoErrors/missing_key
+2026-12-05T02:09:57.003Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestRestoreFromDBFailsClosedOnSpecCryptoErrors/wrong_key
+=== RUN   TestRestoreFromDBFailsClosedOnSpecCryptoErrors/corrupt_ciphertext
+=== RUN   TestRestoreFromDBFailsClosedOnSpecCryptoErrors/unsupported_envelope_version
+--- PASS: TestRestoreFromDBFailsClosedOnSpecCryptoErrors (1.39s)
+    --- PASS: TestRestoreFromDBFailsClosedOnSpecCryptoErrors/missing_key (0.35s)
+    --- PASS: TestRestoreFromDBFailsClosedOnSpecCryptoErrors/wrong_key (0.35s)
+    --- PASS: TestRestoreFromDBFailsClosedOnSpecCryptoErrors/corrupt_ciphertext (0.35s)
+    --- PASS: TestRestoreFromDBFailsClosedOnSpecCryptoErrors/unsupported_envelope_version (0.34s)
+=== RUN   TestSpecEncryptionRotationKeepsOldVersionsReadable
+2026-12-05T02:09:58.399Z [INFO] Restored pipeline from DB: linear-file-demo (rotate-id)
+--- PASS: TestSpecEncryptionRotationKeepsOldVersionsReadable (0.36s)
+=== RUN   TestLegacySpecCiphertextRemainsReadable
+2026-12-05T02:09:58.754Z [INFO] Restored pipeline from DB: linear-file-demo (legacy-id)
+--- PASS: TestLegacySpecCiphertextRemainsReadable (0.35s)
+=== RUN   TestLegacyPlaintextSpecRecoveryFlow
+2026-12-05T02:09:59.110Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:09:59.116Z [INFO] Restored pipeline from DB: linear-file-demo (legacy-plain-id)
+2026-12-05T02:10:00.047Z [INFO] Pipeline rolled back to version 1: legacy-plain-id
+2026-12-05T02:10:00.232Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:10:00.237Z [INFO] Restored pipeline from DB: linear-file-demo (legacy-plain-id)
+--- PASS: TestLegacyPlaintextSpecRecoveryFlow (1.48s)
+=== RUN   TestEncryptedSpecRecoveryFlowLinearAndDAG
+=== RUN   TestEncryptedSpecRecoveryFlowLinearAndDAG/linear
+2026-12-05T02:10:01.696Z [INFO] Restored pipeline from DB: crypto-linear (7bfe0df8-bc96-4e24-be03-5dadfe05fb36)
+2026-12-05T02:10:03.900Z [INFO] Pipeline rolled back to version 1: 7bfe0df8-bc96-4e24-be03-5dadfe05fb36
+2026-12-05T02:10:04.091Z [INFO] Restored pipeline from DB: crypto-linear (7bfe0df8-bc96-4e24-be03-5dadfe05fb36)
+=== RUN   TestEncryptedSpecRecoveryFlowLinearAndDAG/dag
+2026-12-05T02:10:04.961Z [INFO] Restored DAG pipeline from DB: crypto-dag (ce944b38-b112-4439-ac9c-9fa51c6129bc)
+2026-12-05T02:10:07.431Z [INFO] Pipeline rolled back to version 1: ce944b38-b112-4439-ac9c-9fa51c6129bc
+2026-12-05T02:10:07.621Z [INFO] Restored DAG pipeline from DB: crypto-dag (ce944b38-b112-4439-ac9c-9fa51c6129bc)
+--- PASS: TestEncryptedSpecRecoveryFlowLinearAndDAG (7.38s)
+    --- PASS: TestEncryptedSpecRecoveryFlowLinearAndDAG/linear (3.85s)
+    --- PASS: TestEncryptedSpecRecoveryFlowLinearAndDAG/dag (3.53s)
+=== RUN   TestBuildSpecSummaryLinearCDC
+--- PASS: TestBuildSpecSummaryLinearCDC (0.00s)
+=== RUN   TestBuildSpecSummaryBatchAndSchedule
+--- PASS: TestBuildSpecSummaryBatchAndSchedule (0.00s)
+=== RUN   TestBuildSpecSummaryDAG
+--- PASS: TestBuildSpecSummaryDAG (0.00s)
+=== RUN   TestBuildSpecSummaryNilAndUnsafe
+--- PASS: TestBuildSpecSummaryNilAndUnsafe (0.00s)
+=== RUN   TestBuildSpecSummaryNoConfigLeak
+--- PASS: TestBuildSpecSummaryNoConfigLeak (0.00s)
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/linear
+2026-12-05T02:10:07.966Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/dag
+2026-12-05T02:10:08.618Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows (1.00s)
+    --- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/linear (0.65s)
+    --- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/dag (0.35s)
+=== RUN   TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB
+=== RUN   TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB/linear
+2026-12-05T02:10:08.967Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB/dag
+2026-12-05T02:10:10.232Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB (1.93s)
+    --- PASS: TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB/linear (1.26s)
+    --- PASS: TestPipelineUpdateStorageFailureKeepsLastSuccessfulRuntimeAndDB/dag (0.66s)
+=== RUN   TestPipelineUpdateCheckpointFailureRollsBackSpecAndCheckpoint
+2026-12-05T02:10:10.901Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineUpdateCheckpointFailureRollsBackSpecAndCheckpoint (1.28s)
+=== RUN   TestPipelineRollbackStorageFailureKeepsCurrentVersion
+=== RUN   TestPipelineRollbackStorageFailureKeepsCurrentVersion/linear
+2026-12-05T02:10:12.176Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineRollbackStorageFailureKeepsCurrentVersion/dag
+2026-12-05T02:10:13.449Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineRollbackStorageFailureKeepsCurrentVersion (1.94s)
+    --- PASS: TestPipelineRollbackStorageFailureKeepsCurrentVersion/linear (1.27s)
+    --- PASS: TestPipelineRollbackStorageFailureKeepsCurrentVersion/dag (0.66s)
+=== RUN   TestPipelineDeleteStorageFailureKeepsRuntimeRowsVersionsAndCheckpoint
+2026-12-05T02:10:14.114Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineDeleteStorageFailureKeepsRuntimeRowsVersionsAndCheckpoint (0.66s)
+=== RUN   TestCheckpointResetFailureReturnsNon2xxAndKeepsCheckpoint
+2026-12-05T02:10:14.772Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestCheckpointResetFailureReturnsNon2xxAndKeepsCheckpoint (0.66s)
+=== RUN   TestSpecImportStorageFailureKeepsExistingRuntimeAndDB
+=== RUN   TestSpecImportStorageFailureKeepsExistingRuntimeAndDB/linear
+2026-12-05T02:10:15.425Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestSpecImportStorageFailureKeepsExistingRuntimeAndDB/dag
+2026-12-05T02:10:16.391Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecImportStorageFailureKeepsExistingRuntimeAndDB (1.62s)
+    --- PASS: TestSpecImportStorageFailureKeepsExistingRuntimeAndDB/linear (0.96s)
+    --- PASS: TestSpecImportStorageFailureKeepsExistingRuntimeAndDB/dag (0.66s)
+=== RUN   TestScheduleStorageFailureKeepsInMemoryScheduleUnchanged
+2026-12-05T02:10:17.045Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestScheduleStorageFailureKeepsInMemoryScheduleUnchanged (0.66s)
+=== RUN   TestTapSchemaMarksLegacyAlertFieldsUnimplemented
+--- PASS: TestTapSchemaMarksLegacyAlertFieldsUnimplemented (0.00s)
+=== RUN   TestTapDescriptorDoesNotAdvertiseUnimplementedAlertsOrMetrics
+--- PASS: TestTapDescriptorDoesNotAdvertiseUnimplementedAlertsOrMetrics (0.15s)
+=== RUN   TestSpecValidateWarnsForTapUnimplementedAlertFields
+2026-12-05T02:10:17.852Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidateWarnsForTapUnimplementedAlertFields (1.25s)
+=== RUN   TestSpecValidateWarnsForDAGTapUnimplementedAlertFields
+2026-12-05T02:10:19.112Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidateWarnsForDAGTapUnimplementedAlertFields (0.80s)
+=== RUN   TestTransformDryRunSupportsFlatMapOutputs
+2026-12-05T02:10:19.915Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestTransformDryRunSupportsFlatMapOutputs (0.35s)
+=== RUN   TestTransformDryRunReportsFlatMapPartialErrors
+2026-12-05T02:10:20.265Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestTransformDryRunReportsFlatMapPartialErrors (0.35s)
+=== RUN   TestTransformDryRunSupportsJavaScriptArrayOutputs
+2026-12-05T02:10:20.616Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestTransformDryRunSupportsJavaScriptArrayOutputs (0.35s)
+=== RUN   TestSpecValidationMasksSecretsOnSuccessAndFailure
+=== RUN   TestSpecValidationMasksSecretsOnSuccessAndFailure/invalid
+2026-12-05T02:10:20.974Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestSpecValidationMasksSecretsOnSuccessAndFailure/valid
+2026-12-05T02:10:21.633Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidationMasksSecretsOnSuccessAndFailure (1.62s)
+    --- PASS: TestSpecValidationMasksSecretsOnSuccessAndFailure/invalid (0.66s)
+    --- PASS: TestSpecValidationMasksSecretsOnSuccessAndFailure/valid (0.96s)
+=== RUN   TestSpecValidationDoesNotEchoResolvedConnectionCredential
+2026-12-05T02:10:22.642Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidationDoesNotEchoResolvedConnectionCredential (0.87s)
+=== RUN   TestDAGSpecValidationMasksSecretsOnSuccessAndFailure
+=== RUN   TestDAGSpecValidationMasksSecretsOnSuccessAndFailure/invalid
+2026-12-05T02:10:23.452Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:10:23.608Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="missing_validation_source" field="password"
+=== RUN   TestDAGSpecValidationMasksSecretsOnSuccessAndFailure/valid
+2026-12-05T02:10:24.107Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestDAGSpecValidationMasksSecretsOnSuccessAndFailure (1.30s)
+    --- PASS: TestDAGSpecValidationMasksSecretsOnSuccessAndFailure/invalid (0.65s)
+    --- PASS: TestDAGSpecValidationMasksSecretsOnSuccessAndFailure/valid (0.65s)
+=== RUN   TestReadWorkerLabels
+=== RUN   TestReadWorkerLabels/unset
+=== RUN   TestReadWorkerLabels/empty
+=== RUN   TestReadWorkerLabels/single_kv
+=== RUN   TestReadWorkerLabels/multi_kv
+=== RUN   TestReadWorkerLabels/json_object
+=== RUN   TestReadWorkerLabels/spaces_trimmed
+--- PASS: TestReadWorkerLabels (0.00s)
+    --- PASS: TestReadWorkerLabels/unset (0.00s)
+    --- PASS: TestReadWorkerLabels/empty (0.00s)
+    --- PASS: TestReadWorkerLabels/single_kv (0.00s)
+    --- PASS: TestReadWorkerLabels/multi_kv (0.00s)
+    --- PASS: TestReadWorkerLabels/json_object (0.00s)
+    --- PASS: TestReadWorkerLabels/spaces_trimmed (0.00s)
+=== RUN   TestReadWorkerLabelsInvalidJSONFallsBackToNil
+2026-12-05T02:10:24.415Z [WARN] invalid ETL_WORKER_LABELS JSON "{not-json": invalid character 'n' looking for beginning of object key string
+--- PASS: TestReadWorkerLabelsInvalidJSONFallsBackToNil (0.00s)
+=== RUN   TestReadWorkerLabelsIgnoresBadPairs
+2026-12-05T02:10:24.416Z [WARN] invalid ETL_WORKER_LABELS pair "badpair" (expected key=value)
+--- PASS: TestReadWorkerLabelsIgnoresBadPairs (0.00s)
+=== RUN   TestReadWorkerLabelsEmptyValueAllowed
+--- PASS: TestReadWorkerLabelsEmptyValueAllowed (0.00s)
+=== RUN   TestSpecValidateWarnsOnWorkerSelector
+2026-12-05T02:10:24.764Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSpecValidateWarnsOnWorkerSelector (0.96s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	189.573s
+=== RUN   TestDAGSourceCheckpointValidatorFailsBeforeOpenAndSurfacesStats
+2026-12-05T02:10:27.941Z [ERRO] source src startup failed: validate source checkpoint: DAG source cursor is invalid 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).failSourceStart
+    /workspace/internal/etl/orchestrator/executor.go:1078
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).readSource
+    /workspace/internal/etl/orchestrator/executor.go:468
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGSourceCheckpointValidatorFailsBeforeOpenAndSurfacesStats
+    /workspace/internal/etl/orchestrator/checkpoint_validator_test.go:70
+
+--- PASS: TestDAGSourceCheckpointValidatorFailsBeforeOpenAndSurfacesStats (0.22s)
+=== RUN   TestEvalCondition
+=== RUN   TestEvalCondition/eq_match
+=== RUN   TestEvalCondition/eq_no_match
+=== RUN   TestEvalCondition/eq_numeric
+=== RUN   TestEvalCondition/ne_match
+=== RUN   TestEvalCondition/ne_no_match
+=== RUN   TestEvalCondition/contains_match
+=== RUN   TestEvalCondition/contains_no_match
+=== RUN   TestEvalCondition/gt_match_float
+=== RUN   TestEvalCondition/gt_no_match_float
+=== RUN   TestEvalCondition/gt_match_int
+=== RUN   TestEvalCondition/gt_no_match_int
+=== RUN   TestEvalCondition/gt_match_int64
+=== RUN   TestEvalCondition/lt_match
+=== RUN   TestEvalCondition/lt_no_match
+=== RUN   TestEvalCondition/ge_equal
+=== RUN   TestEvalCondition/ge_greater
+=== RUN   TestEvalCondition/ge_no_match
+=== RUN   TestEvalCondition/le_equal
+=== RUN   TestEvalCondition/le_less
+=== RUN   TestEvalCondition/le_no_match
+=== RUN   TestEvalCondition/regex_match
+=== RUN   TestEvalCondition/regex_no_match
+=== RUN   TestEvalCondition/regex_numeric_field
+=== RUN   TestEvalCondition/missing_field
+=== RUN   TestEvalCondition/unknown_op
+2026-12-05T02:10:27.945Z [WARN] DAG: unknown condition operator "unknown" for field name
+--- PASS: TestEvalCondition (0.00s)
+    --- PASS: TestEvalCondition/eq_match (0.00s)
+    --- PASS: TestEvalCondition/eq_no_match (0.00s)
+    --- PASS: TestEvalCondition/eq_numeric (0.00s)
+    --- PASS: TestEvalCondition/ne_match (0.00s)
+    --- PASS: TestEvalCondition/ne_no_match (0.00s)
+    --- PASS: TestEvalCondition/contains_match (0.00s)
+    --- PASS: TestEvalCondition/contains_no_match (0.00s)
+    --- PASS: TestEvalCondition/gt_match_float (0.00s)
+    --- PASS: TestEvalCondition/gt_no_match_float (0.00s)
+    --- PASS: TestEvalCondition/gt_match_int (0.00s)
+    --- PASS: TestEvalCondition/gt_no_match_int (0.00s)
+    --- PASS: TestEvalCondition/gt_match_int64 (0.00s)
+    --- PASS: TestEvalCondition/lt_match (0.00s)
+    --- PASS: TestEvalCondition/lt_no_match (0.00s)
+    --- PASS: TestEvalCondition/ge_equal (0.00s)
+    --- PASS: TestEvalCondition/ge_greater (0.00s)
+    --- PASS: TestEvalCondition/ge_no_match (0.00s)
+    --- PASS: TestEvalCondition/le_equal (0.00s)
+    --- PASS: TestEvalCondition/le_less (0.00s)
+    --- PASS: TestEvalCondition/le_no_match (0.00s)
+    --- PASS: TestEvalCondition/regex_match (0.00s)
+    --- PASS: TestEvalCondition/regex_no_match (0.00s)
+    --- PASS: TestEvalCondition/regex_numeric_field (0.00s)
+    --- PASS: TestEvalCondition/missing_field (0.00s)
+    --- PASS: TestEvalCondition/unknown_op (0.00s)
+=== RUN   TestCompareNumeric
+=== RUN   TestCompareNumeric/float_lt
+=== RUN   TestCompareNumeric/float_gt
+=== RUN   TestCompareNumeric/float_eq
+=== RUN   TestCompareNumeric/int_vs_float
+=== RUN   TestCompareNumeric/int64_vs_int
+=== RUN   TestCompareNumeric/uint_vs_int
+=== RUN   TestCompareNumeric/string_fallback_lt
+=== RUN   TestCompareNumeric/string_fallback_gt
+=== RUN   TestCompareNumeric/string_fallback_eq
+--- PASS: TestCompareNumeric (0.00s)
+    --- PASS: TestCompareNumeric/float_lt (0.00s)
+    --- PASS: TestCompareNumeric/float_gt (0.00s)
+    --- PASS: TestCompareNumeric/float_eq (0.00s)
+    --- PASS: TestCompareNumeric/int_vs_float (0.00s)
+    --- PASS: TestCompareNumeric/int64_vs_int (0.00s)
+    --- PASS: TestCompareNumeric/uint_vs_int (0.00s)
+    --- PASS: TestCompareNumeric/string_fallback_lt (0.00s)
+    --- PASS: TestCompareNumeric/string_fallback_gt (0.00s)
+    --- PASS: TestCompareNumeric/string_fallback_eq (0.00s)
+=== RUN   TestToFloat64
+--- PASS: TestToFloat64 (0.00s)
+=== RUN   TestMatchRegex
+2026-12-05T02:10:27.947Z [WARN] DAG: invalid regex pattern "[invalid": error parsing regexp: missing closing ]: `[invalid`
+--- PASS: TestMatchRegex (0.00s)
+=== RUN   TestDAGValidation
+--- PASS: TestDAGValidation (0.00s)
+=== RUN   TestTopoSort
+--- PASS: TestTopoSort (0.00s)
+=== RUN   TestConvertLinearSpec
+--- PASS: TestConvertLinearSpec (0.00s)
+=== RUN   TestDAGRunnerWrapperCanStartTwiceAfterCompletion
+--- PASS: TestDAGRunnerWrapperCanStartTwiceAfterCompletion (0.00s)
+=== RUN   TestDAGRunnerMetricsSafeAcrossRestarts
+--- PASS: TestDAGRunnerMetricsSafeAcrossRestarts (0.00s)
+=== RUN   TestMultiSinkDAG
+--- PASS: TestMultiSinkDAG (0.00s)
+=== RUN   TestDAGExecutorInjectsStateDefaultsBeforeBuildingTransforms
+--- PASS: TestDAGExecutorInjectsStateDefaultsBeforeBuildingTransforms (0.00s)
+=== RUN   TestDAGExecutorCheckpointIncludesStateSnapshotVersions
+--- PASS: TestDAGExecutorCheckpointIncludesStateSnapshotVersions (0.22s)
+=== RUN   TestDAGExecutorDoesNotCheckpointWhenStateSnapshotFails
+2026-12-05T02:10:28.360Z [ERRO] DAG pipeline dag-checkpoint-fail: state snapshot version collection failed: state snapshot failed — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleCheckpointBoundaryError
+    /workspace/internal/etl/orchestrator/executor.go:1195
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:945
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGExecutorDoesNotCheckpointWhenStateSnapshotFails
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:471
+
+--- PASS: TestDAGExecutorDoesNotCheckpointWhenStateSnapshotFails (0.19s)
+=== RUN   TestDAGExecutorDoesNotCheckpointWhenSinkCommitMetadataFails
+2026-12-05T02:10:28.550Z [ERRO] DAG pipeline dag-commit-metadata-fail: sink commit metadata collection failed: sink commit metadata: commit token unavailable — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleCheckpointBoundaryError
+    /workspace/internal/etl/orchestrator/executor.go:1195
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:953
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGExecutorDoesNotCheckpointWhenSinkCommitMetadataFails
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:508
+
+--- PASS: TestDAGExecutorDoesNotCheckpointWhenSinkCommitMetadataFails (0.19s)
+=== RUN   TestDAGExecutorDoesNotCheckpointPastFailedDLQPersistence
+2026-12-05T02:10:28.739Z [ERRO] DAG pipeline dag-dlq-boundary: DLQ write failed (potential data loss): source=dag-dlq-boundary dag_node=transform original_err=transform failed dlq_err=DLQ store unavailable 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleFailed
+    /workspace/internal/etl/orchestrator/executor.go:1267
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGExecutorDoesNotCheckpointPastFailedDLQPersistence
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:542
+
+2026-12-05T02:10:28.740Z [ERRO] DAG pipeline dag-dlq-boundary: checkpoint for source src blocked until restart: record failure could not be persisted to DLQ — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleCheckpointBoundaryError
+    /workspace/internal/etl/orchestrator/executor.go:1195
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:961
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGExecutorDoesNotCheckpointPastFailedDLQPersistence
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:546
+
+--- PASS: TestDAGExecutorDoesNotCheckpointPastFailedDLQPersistence (0.19s)
+=== RUN   TestDAGExecutorLoadSourceCheckpointUnwrapsEnvelope
+--- PASS: TestDAGExecutorLoadSourceCheckpointUnwrapsEnvelope (0.19s)
+=== RUN   TestDAGExecutorExecutionWorkersParallelizeRouting
+--- PASS: TestDAGExecutorExecutionWorkersParallelizeRouting (0.10s)
+=== RUN   TestDAGExecutorCheckpointRestoreFailsClosed
+--- PASS: TestDAGExecutorCheckpointRestoreFailsClosed (0.21s)
+=== RUN   TestDAGExecutorSourceStartupFailureStopsPipeline
+2026-12-05T02:10:29.245Z [ERRO] source src startup failed: open source: source credentials rejected 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).failSourceStart
+    /workspace/internal/etl/orchestrator/executor.go:1078
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).readSource
+    /workspace/internal/etl/orchestrator/executor.go:474
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGExecutorSourceStartupFailureStopsPipeline
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:700
+
+--- PASS: TestDAGExecutorSourceStartupFailureStopsPipeline (0.00s)
+=== RUN   TestDAGCheckpointUsesCompleteSourceBatch
+--- PASS: TestDAGCheckpointUsesCompleteSourceBatch (0.20s)
+=== RUN   TestDAGCheckpointGenerationErrorFailsClosed
+2026-12-05T02:10:29.633Z [ERRO] DAG pipeline dag-checkpoint-generation-failure: source src: source checkpoint generation failed: cursor encoding failed — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).handleCheckpointBoundaryError
+    /workspace/internal/etl/orchestrator/executor.go:1195
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*DAGExecutor).writeToSink
+    /workspace/internal/etl/orchestrator/executor.go:970
+3.  github.com/a8851625/openetl-go/internal/etl/orchestrator.TestDAGCheckpointGenerationErrorFailsClosed
+    /workspace/internal/etl/orchestrator/orchestrator_test.go:939
+
+--- PASS: TestDAGCheckpointGenerationErrorFailsClosed (0.19s)
+=== RUN   TestDAGCheckpointBoundaryOrdersDurableSaveBeforeExternalAck
+--- PASS: TestDAGCheckpointBoundaryOrdersDurableSaveBeforeExternalAck (0.21s)
+=== RUN   TestDAGRecoveryCaptureUsesActualFailedNode
+--- PASS: TestDAGRecoveryCaptureUsesActualFailedNode (0.00s)
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/cron
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/periodic
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/dependency
+--- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/cron (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/periodic (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/dependency (0.00s)
+=== RUN   TestValidateScheduleConfigAcceptsFiveAndSixFieldCron
+--- PASS: TestValidateScheduleConfigAcceptsFiveAndSixFieldCron (0.00s)
+=== RUN   TestImmediateRegisterFailureLeavesNoRunnerEntry
+--- PASS: TestImmediateRegisterFailureLeavesNoRunnerEntry (0.00s)
+=== RUN   TestTriggerPipelineSkipsRunnerStillStopping
+2026-12-05T02:10:29.847Z [INFO] Triggering pipeline still-stopping
+2026-12-05T02:10:29.848Z [WARN] Pipeline still-stopping is still cleaning up its previous run; skipping trigger
+--- PASS: TestTriggerPipelineSkipsRunnerStillStopping (0.00s)
+=== RUN   TestPrepareExecutorInjectedFailureLeavesPreviousExecutor
+=== RUN   TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/cron
+2026-12-05T02:10:29.848Z [INFO] Scheduled pipeline pipe with cron "0 0 * * *" (entry 1)
+=== RUN   TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/periodic
+2026-12-05T02:10:29.849Z [INFO] Scheduled pipeline pipe every 1m0s
+=== RUN   TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/dependency
+2026-12-05T02:10:29.849Z [INFO] Pipeline pipe waiting for dependencies: [upstream]
+--- PASS: TestPrepareExecutorInjectedFailureLeavesPreviousExecutor (0.00s)
+    --- PASS: TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/cron (0.00s)
+    --- PASS: TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/periodic (0.00s)
+    --- PASS: TestPrepareExecutorInjectedFailureLeavesPreviousExecutor/dependency (0.00s)
+=== RUN   TestPrepareExecutorKeepsOldExecutorLiveUntilCommit
+2026-12-05T02:10:29.850Z [INFO] Pipeline pipe waiting for dependencies: [old-upstream]
+2026-12-05T02:10:29.850Z [INFO] Scheduled pipeline pipe every 1m0s
+--- PASS: TestPrepareExecutorKeepsOldExecutorLiveUntilCommit (0.00s)
+=== RUN   TestExecutorReplacementRollbackRestoresDeferredExecutor
+2026-12-05T02:10:29.850Z [INFO] Scheduled pipeline pipe every 1m0s
+2026-12-05T02:10:29.850Z [INFO] Pipeline pipe waiting for dependencies: [upstream]
+2026-12-05T02:10:29.851Z [INFO] Scheduled pipeline pipe every 1m0s
+--- PASS: TestExecutorReplacementRollbackRestoresDeferredExecutor (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	3.175s
+=== RUN   TestSafeRunErrorCredentialsAndBound
+--- PASS: TestSafeRunErrorCredentialsAndBound (0.01s)
+=== RUN   TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure
+--- PASS: TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure (0.20s)
+=== RUN   TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether
+--- PASS: TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether (0.19s)
+=== RUN   TestPipelineSpecStoreAtomicCheckpointResetRollsBackSpecOnFailure
+--- PASS: TestPipelineSpecStoreAtomicCheckpointResetRollsBackSpecOnFailure (0.19s)
+=== RUN   TestBackupSQLStoreAndSecretScan
+--- PASS: TestBackupSQLStoreAndSecretScan (0.21s)
+=== RUN   TestApplyRetentionDeletesAgedRows
+--- PASS: TestApplyRetentionDeletesAgedRows (0.20s)
+=== RUN   TestLegacyJSONLBackupIncludesRecoveryFacts
+--- PASS: TestLegacyJSONLBackupIncludesRecoveryFacts (0.22s)
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/PipelineCRUD
+=== RUN   TestSQLiteConformance/PipelineDuplicateNamesUseID
+=== RUN   TestSQLiteConformance/PipelineStatus
+=== RUN   TestSQLiteConformance/PipelineRestoreState
+=== RUN   TestSQLiteConformance/PipelineLifecycleFence
+=== RUN   TestSQLiteConformance/PipelineVersions
+=== RUN   TestSQLiteConformance/PipelineAtomicLifecycle
+=== RUN   TestSQLiteConformance/CheckpointCRUD
+=== RUN   TestSQLiteConformance/CheckpointConcurrent
+=== RUN   TestSQLiteConformance/DLQ
+=== RUN   TestSQLiteConformance/DLQFilteredCount
+=== RUN   TestSQLiteConformance/DLQTTLPurge
+=== RUN   TestSQLiteConformance/Audit
+=== RUN   TestSQLiteConformance/RunHistory
+=== RUN   TestSQLiteConformance/RunHistoryLegacyMigration
+=== RUN   TestSQLiteConformance/WorkerRegistry
+=== RUN   TestSQLiteConformance/Tasks
+=== RUN   TestSQLiteConformance/Plugins
+=== RUN   TestSQLiteConformance/Connections
+=== RUN   TestSQLiteConformance/ConnectionReferences
+=== RUN   TestSQLiteConformance/Recovery
+2026/12/05 02:10:38 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestSQLiteConformance/RecoveryLegacyMigration
+=== RUN   TestSQLiteConformance/Settings
+=== RUN   TestSQLiteConformance/SecretFields
+2026-12-05T02:10:39.116Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="kafka" field="password"
+--- PASS: TestSQLiteConformance (5.52s)
+    --- PASS: TestSQLiteConformance/PipelineCRUD (0.20s)
+    --- PASS: TestSQLiteConformance/PipelineDuplicateNamesUseID (0.25s)
+    --- PASS: TestSQLiteConformance/PipelineStatus (0.19s)
+    --- PASS: TestSQLiteConformance/PipelineRestoreState (0.20s)
+    --- PASS: TestSQLiteConformance/PipelineLifecycleFence (0.20s)
+    --- PASS: TestSQLiteConformance/PipelineVersions (0.19s)
+    --- PASS: TestSQLiteConformance/PipelineAtomicLifecycle (0.21s)
+    --- PASS: TestSQLiteConformance/CheckpointCRUD (0.19s)
+    --- PASS: TestSQLiteConformance/CheckpointConcurrent (0.29s)
+    --- PASS: TestSQLiteConformance/DLQ (0.22s)
+    --- PASS: TestSQLiteConformance/DLQFilteredCount (0.39s)
+    --- PASS: TestSQLiteConformance/DLQTTLPurge (0.19s)
+    --- PASS: TestSQLiteConformance/Audit (0.18s)
+    --- PASS: TestSQLiteConformance/RunHistory (0.19s)
+    --- PASS: TestSQLiteConformance/RunHistoryLegacyMigration (0.36s)
+    --- PASS: TestSQLiteConformance/WorkerRegistry (0.19s)
+    --- PASS: TestSQLiteConformance/Tasks (0.21s)
+    --- PASS: TestSQLiteConformance/Plugins (0.19s)
+    --- PASS: TestSQLiteConformance/Connections (0.19s)
+    --- PASS: TestSQLiteConformance/ConnectionReferences (0.22s)
+    --- PASS: TestSQLiteConformance/Recovery (0.28s)
+    --- PASS: TestSQLiteConformance/RecoveryLegacyMigration (0.40s)
+    --- PASS: TestSQLiteConformance/Settings (0.19s)
+    --- PASS: TestSQLiteConformance/SecretFields (0.20s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/PipelineCRUD
+=== RUN   TestMySQLConformance/PipelineDuplicateNamesUseID
+=== RUN   TestMySQLConformance/PipelineStatus
+=== RUN   TestMySQLConformance/PipelineRestoreState
+=== RUN   TestMySQLConformance/PipelineLifecycleFence
+=== RUN   TestMySQLConformance/PipelineVersions
+=== RUN   TestMySQLConformance/PipelineAtomicLifecycle
+=== RUN   TestMySQLConformance/CheckpointCRUD
+=== RUN   TestMySQLConformance/CheckpointConcurrent
+=== RUN   TestMySQLConformance/DLQ
+=== RUN   TestMySQLConformance/DLQFilteredCount
+=== RUN   TestMySQLConformance/DLQTTLPurge
+=== RUN   TestMySQLConformance/Audit
+=== RUN   TestMySQLConformance/RunHistory
+=== RUN   TestMySQLConformance/RunHistoryLegacyMigration
+=== RUN   TestMySQLConformance/WorkerRegistry
+=== RUN   TestMySQLConformance/Tasks
+=== RUN   TestMySQLConformance/Plugins
+=== RUN   TestMySQLConformance/Connections
+=== RUN   TestMySQLConformance/ConnectionReferences
+=== RUN   TestMySQLConformance/Recovery
+2026/12/05 02:10:39 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestMySQLConformance/RecoveryLegacyMigration
+=== RUN   TestMySQLConformance/Settings
+=== RUN   TestMySQLConformance/SecretFields
+--- PASS: TestMySQLConformance (1.09s)
+    --- PASS: TestMySQLConformance/PipelineCRUD (0.03s)
+    --- PASS: TestMySQLConformance/PipelineDuplicateNamesUseID (0.02s)
+    --- PASS: TestMySQLConformance/PipelineStatus (0.02s)
+    --- PASS: TestMySQLConformance/PipelineRestoreState (0.02s)
+    --- PASS: TestMySQLConformance/PipelineLifecycleFence (0.03s)
+    --- PASS: TestMySQLConformance/PipelineVersions (0.02s)
+    --- PASS: TestMySQLConformance/PipelineAtomicLifecycle (0.02s)
+    --- PASS: TestMySQLConformance/CheckpointCRUD (0.02s)
+    --- PASS: TestMySQLConformance/CheckpointConcurrent (0.13s)
+    --- PASS: TestMySQLConformance/DLQ (0.04s)
+    --- PASS: TestMySQLConformance/DLQFilteredCount (0.13s)
+    --- PASS: TestMySQLConformance/DLQTTLPurge (0.03s)
+    --- PASS: TestMySQLConformance/Audit (0.02s)
+    --- PASS: TestMySQLConformance/RunHistory (0.03s)
+    --- PASS: TestMySQLConformance/RunHistoryLegacyMigration (0.11s)
+    --- PASS: TestMySQLConformance/WorkerRegistry (0.02s)
+    --- PASS: TestMySQLConformance/Tasks (0.02s)
+    --- PASS: TestMySQLConformance/Plugins (0.02s)
+    --- PASS: TestMySQLConformance/Connections (0.02s)
+    --- PASS: TestMySQLConformance/ConnectionReferences (0.05s)
+    --- PASS: TestMySQLConformance/Recovery (0.08s)
+    --- PASS: TestMySQLConformance/RecoveryLegacyMigration (0.16s)
+    --- PASS: TestMySQLConformance/Settings (0.02s)
+    --- PASS: TestMySQLConformance/SecretFields (0.02s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/PipelineCRUD
+=== RUN   TestPostgresConformance/PipelineDuplicateNamesUseID
+=== RUN   TestPostgresConformance/PipelineStatus
+=== RUN   TestPostgresConformance/PipelineRestoreState
+=== RUN   TestPostgresConformance/PipelineLifecycleFence
+=== RUN   TestPostgresConformance/PipelineVersions
+=== RUN   TestPostgresConformance/PipelineAtomicLifecycle
+=== RUN   TestPostgresConformance/CheckpointCRUD
+=== RUN   TestPostgresConformance/CheckpointConcurrent
+=== RUN   TestPostgresConformance/DLQ
+=== RUN   TestPostgresConformance/DLQFilteredCount
+=== RUN   TestPostgresConformance/DLQTTLPurge
+=== RUN   TestPostgresConformance/Audit
+=== RUN   TestPostgresConformance/RunHistory
+=== RUN   TestPostgresConformance/RunHistoryLegacyMigration
+=== RUN   TestPostgresConformance/WorkerRegistry
+=== RUN   TestPostgresConformance/Tasks
+=== RUN   TestPostgresConformance/Plugins
+=== RUN   TestPostgresConformance/Connections
+=== RUN   TestPostgresConformance/ConnectionReferences
+=== RUN   TestPostgresConformance/Recovery
+2026/12/05 02:10:41 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestPostgresConformance/RecoveryLegacyMigration
+=== RUN   TestPostgresConformance/Settings
+=== RUN   TestPostgresConformance/SecretFields
+--- PASS: TestPostgresConformance (2.09s)
+    --- PASS: TestPostgresConformance/PipelineCRUD (0.09s)
+    --- PASS: TestPostgresConformance/PipelineDuplicateNamesUseID (0.07s)
+    --- PASS: TestPostgresConformance/PipelineStatus (0.06s)
+    --- PASS: TestPostgresConformance/PipelineRestoreState (0.08s)
+    --- PASS: TestPostgresConformance/PipelineLifecycleFence (0.07s)
+    --- PASS: TestPostgresConformance/PipelineVersions (0.07s)
+    --- PASS: TestPostgresConformance/PipelineAtomicLifecycle (0.07s)
+    --- PASS: TestPostgresConformance/CheckpointCRUD (0.07s)
+    --- PASS: TestPostgresConformance/CheckpointConcurrent (0.13s)
+    --- PASS: TestPostgresConformance/DLQ (0.08s)
+    --- PASS: TestPostgresConformance/DLQFilteredCount (0.12s)
+    --- PASS: TestPostgresConformance/DLQTTLPurge (0.07s)
+    --- PASS: TestPostgresConformance/Audit (0.07s)
+    --- PASS: TestPostgresConformance/RunHistory (0.07s)
+    --- PASS: TestPostgresConformance/RunHistoryLegacyMigration (0.18s)
+    --- PASS: TestPostgresConformance/WorkerRegistry (0.06s)
+    --- PASS: TestPostgresConformance/Tasks (0.06s)
+    --- PASS: TestPostgresConformance/Plugins (0.06s)
+    --- PASS: TestPostgresConformance/Connections (0.07s)
+    --- PASS: TestPostgresConformance/ConnectionReferences (0.09s)
+    --- PASS: TestPostgresConformance/Recovery (0.12s)
+    --- PASS: TestPostgresConformance/RecoveryLegacyMigration (0.21s)
+    --- PASS: TestPostgresConformance/Settings (0.06s)
+    --- PASS: TestPostgresConformance/SecretFields (0.06s)
+=== RUN   TestMigrationParitySQLiteToMySQL
+--- PASS: TestMigrationParitySQLiteToMySQL (0.21s)
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/sqlite
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/mysql
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/postgres
+--- PASS: TestConnectionReferenceTransactionsAcrossBackends (0.68s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/sqlite (0.34s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/mysql (0.12s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/postgres (0.22s)
+=== RUN   TestSecretFieldStoreEncryptsConnectionAndSettings
+2026-12-05T02:10:43.373Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="password"
+2026-12-05T02:10:43.374Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="api_token"
+--- PASS: TestSecretFieldStoreEncryptsConnectionAndSettings (0.19s)
+=== RUN   TestSecretFieldStoreLegacyPlaintextReadableAndReencrypted
+2026-12-05T02:10:43.561Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql" field="password"
+--- PASS: TestSecretFieldStoreLegacyPlaintextReadableAndReencrypted (0.19s)
+=== RUN   TestSecretFieldStoreRotationAndWrongKey
+--- PASS: TestSecretFieldStoreRotationAndWrongKey (0.19s)
+=== RUN   TestSecretFieldStoreMalformedCiphertext
+--- PASS: TestSecretFieldStoreMalformedCiphertext (0.19s)
+=== RUN   TestEncryptConfigSecretsDisabledCipherKeepsPlaintext
+--- PASS: TestEncryptConfigSecretsDisabledCipherKeepsPlaintext (0.00s)
+=== RUN   TestConfigContainsPlaintextSecret
+--- PASS: TestConfigContainsPlaintextSecret (0.00s)
+=== RUN   TestPlaintextMigrationRequiresKeyAndResumes
+--- PASS: TestPlaintextMigrationRequiresKeyAndResumes (0.21s)
+=== RUN   TestSecretScanReportDoesNotEchoCredential
+--- PASS: TestSecretScanReportDoesNotEchoCredential (0.00s)
+=== RUN   TestDetectPlaintextSecretsIsReadOnly
+--- PASS: TestDetectPlaintextSecretsIsReadOnly (0.19s)
+=== RUN   TestDetectPlaintextSettings
+2026-12-05T02:10:44.545Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+--- PASS: TestDetectPlaintextSettings (0.20s)
+=== RUN   TestDescriptorResolverIsSecretSourceOfTruth
+2026-12-05T02:10:44.738Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+--- PASS: TestDescriptorResolverIsSecretSourceOfTruth (0.19s)
+=== RUN   TestResolverFalseNegativeIsNotReintroducedByPatterns
+--- PASS: TestResolverFalseNegativeIsNotReintroducedByPatterns (0.19s)
+=== RUN   TestFallbackSecretWritesCounterIsObservable
+2026-12-05T02:10:45.124Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="custom" field="api_token"
+--- PASS: TestFallbackSecretWritesCounterIsObservable (0.19s)
+=== RUN   TestSQLiteForwardUpgradeFromLegacySchema
+--- PASS: TestSQLiteForwardUpgradeFromLegacySchema (0.30s)
+=== RUN   TestSQLiteUpgradeFailureBlocksStartup
+--- PASS: TestSQLiteUpgradeFailureBlocksStartup (0.24s)
+=== RUN   TestBackupRestoreUpgradePath
+=== RUN   TestBackupRestoreUpgradePath/sqlite
+=== RUN   TestBackupRestoreUpgradePath/mysql
+=== RUN   TestBackupRestoreUpgradePath/postgres
+--- PASS: TestBackupRestoreUpgradePath (0.63s)
+    --- PASS: TestBackupRestoreUpgradePath/sqlite (0.41s)
+    --- PASS: TestBackupRestoreUpgradePath/mysql (0.06s)
+    --- PASS: TestBackupRestoreUpgradePath/postgres (0.16s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	14.974s
+=== RUN   TestInvalidArtifactsLeaveStateUntouched
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/nil_plugin
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/missing_destination
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/bad_base64
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/missing_bytes
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/empty_bytes
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/orphan_artifact
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/path_traversal
+=== RUN   TestInvalidArtifactsLeaveStateUntouched/duplicate_plugin
+--- PASS: TestInvalidArtifactsLeaveStateUntouched (1.95s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/nil_plugin (0.25s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/missing_destination (0.24s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/bad_base64 (0.24s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/missing_bytes (0.24s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/empty_bytes (0.24s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/orphan_artifact (0.25s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/path_traversal (0.25s)
+    --- PASS: TestInvalidArtifactsLeaveStateUntouched/duplicate_plugin (0.25s)
+=== RUN   TestRestoreRefusesNonAtomicBackendBeforeMutation
+--- PASS: TestRestoreRefusesNonAtomicBackendBeforeMutation (0.23s)
+=== RUN   TestBackupPagingBoundaryPagesExactly
+--- PASS: TestBackupPagingBoundaryPagesExactly (24.33s)
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/initial-count
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/final-count
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/read
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/truncated
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/cancelled
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/malformed-json
+=== RUN   TestStreamingExportDoesNotPublishPartialBackup/plaintext
+2026-12-05T02:11:16.878Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="api_key"
+--- PASS: TestStreamingExportDoesNotPublishPartialBackup (1.58s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/initial-count (0.21s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/final-count (0.23s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/read (0.22s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/truncated (0.24s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/cancelled (0.21s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/malformed-json (0.21s)
+    --- PASS: TestStreamingExportDoesNotPublishPartialBackup/plaintext (0.25s)
+=== RUN   TestStreamingExportPropagatesWriteFailure
+--- PASS: TestStreamingExportPropagatesWriteFailure (0.25s)
+=== RUN   TestBackupRestoreRoundTripSQLite
+--- PASS: TestBackupRestoreRoundTripSQLite (0.44s)
+=== RUN   TestBackupRestoreClearsPreviousState
+--- PASS: TestBackupRestoreClearsPreviousState (0.42s)
+=== RUN   TestRetentionPurgeAuditRunTasks
+--- PASS: TestRetentionPurgeAuditRunTasks (0.20s)
+=== RUN   TestSchemaVersionsPresent
+--- PASS: TestSchemaVersionsPresent (0.19s)
+=== RUN   TestWriteFilePermissions
+--- PASS: TestWriteFilePermissions (0.00s)
+=== RUN   TestBackupRestoreConformance
+=== RUN   TestBackupRestoreConformance/sqlite
+=== RUN   TestBackupRestoreConformance/sqlite/recovery_sql_null_and_json_shape_fidelity
+=== RUN   TestBackupRestoreConformance/sqlite/recovery_v3_streaming_fidelity_and_failure_atomicity
+=== RUN   TestBackupRestoreConformance/sqlite/encrypted_connection_references_after_restore
+=== RUN   TestBackupRestoreConformance/sqlite/id_keyed_and_legacy_history_export
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.wipe.pipelines
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.checkpoints
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.connections
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.wipe.pipelines
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.checkpoints
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.connections
+=== RUN   TestBackupRestoreConformance/sqlite/legacy_v1_and_unversioned
+=== RUN   TestBackupRestoreConformance/mysql
+    conformance_test.go:64: refusing nonempty backup test database: counts={RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:2 Checkpoints:1 DeadLetters:1 AuditLogs:1 RunHistory:2 Workers:1 Tasks:1 Plugins:1 Connections:1 Settings:2} err=<nil>
+=== RUN   TestBackupRestoreConformance/postgres
+    conformance_test.go:64: refusing nonempty backup test database: counts={RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:2 Checkpoints:1 DeadLetters:1 AuditLogs:1 RunHistory:2 Workers:1 Tasks:1 Plugins:1 Connections:1 Settings:2} err=<nil>
+--- FAIL: TestBackupRestoreConformance (1.07s)
+    --- PASS: TestBackupRestoreConformance/sqlite (0.99s)
+        --- PASS: TestBackupRestoreConformance/sqlite/recovery_sql_null_and_json_shape_fidelity (0.06s)
+        --- PASS: TestBackupRestoreConformance/sqlite/recovery_v3_streaming_fidelity_and_failure_atomicity (0.15s)
+        --- PASS: TestBackupRestoreConformance/sqlite/encrypted_connection_references_after_restore (0.05s)
+        --- PASS: TestBackupRestoreConformance/sqlite/id_keyed_and_legacy_history_export (0.05s)
+        --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false (0.21s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.wipe.pipelines (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.checkpoints (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.connections (0.03s)
+        --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true (0.21s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.wipe.pipelines (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.checkpoints (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.connections (0.03s)
+        --- PASS: TestBackupRestoreConformance/sqlite/legacy_v1_and_unversioned (0.06s)
+    --- FAIL: TestBackupRestoreConformance/mysql (0.02s)
+    --- FAIL: TestBackupRestoreConformance/postgres (0.06s)
+=== RUN   TestBackupProductContainsNoPlaintextDSN
+--- PASS: TestBackupProductContainsNoPlaintextDSN (0.41s)
+=== RUN   TestPluginArtifactRoundTrips
+--- PASS: TestPluginArtifactRoundTrips (0.40s)
+=== RUN   TestRestoreAtomicityLeavesNoHalfState
+--- PASS: TestRestoreAtomicityLeavesNoHalfState (0.22s)
+=== RUN   TestRestoreFidelityPreservesIDsAndTimestamps
+--- PASS: TestRestoreFidelityPreservesIDsAndTimestamps (0.38s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup	32.110s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+=== RUN   TestPipelineCRUD
+--- PASS: TestPipelineCRUD (0.03s)
+=== RUN   TestPipelineVersion
+--- PASS: TestPipelineVersion (0.02s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.02s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.04s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.02s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.02s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.02s)
+=== RUN   TestPluginCRUD
+--- PASS: TestPluginCRUD (0.02s)
+=== RUN   TestSettings
+--- PASS: TestSettings (0.02s)
+=== RUN   TestTasks
+--- PASS: TestTasks (0.02s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.260s
+=== RUN   TestPipelineCRUD
+--- PASS: TestPipelineCRUD (0.07s)
+=== RUN   TestPipelineVersion
+--- PASS: TestPipelineVersion (0.07s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.07s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.09s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.08s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.07s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.07s)
+=== RUN   TestPluginCRUD
+--- PASS: TestPluginCRUD (0.08s)
+=== RUN   TestSettings
+--- PASS: TestSettings (0.06s)
+=== RUN   TestTasks
+--- PASS: TestTasks (0.06s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.764s
+=== RUN   TestBenchmarkSQLiteCheckpointStoreContention
+    checkpoint_contention_bench_test.go:76: curve: concurrency=1 p50=0.48ms p95=0.67ms max=1.62ms ops_per_sec=1885
+    checkpoint_contention_bench_test.go:76: curve: concurrency=2 p50=1.00ms p95=1.16ms max=1.36ms ops_per_sec=1960
+    checkpoint_contention_bench_test.go:76: curve: concurrency=4 p50=1.68ms p95=5.18ms max=35.82ms ops_per_sec=1683
+    checkpoint_contention_bench_test.go:76: curve: concurrency=8 p50=3.10ms p95=10.73ms max=21.29ms ops_per_sec=1885
+    checkpoint_contention_bench_test.go:76: curve: concurrency=16 p50=5.91ms p95=22.35ms max=55.17ms ops_per_sec=1938
+    checkpoint_contention_bench_test.go:76: curve: concurrency=32 p50=11.08ms p95=48.88ms max=207.18ms ops_per_sec=1890
+--- PASS: TestBenchmarkSQLiteCheckpointStoreContention (8.19s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.19s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.20s)
+=== RUN   TestPipelineSpecPersistence
+--- PASS: TestPipelineSpecPersistence (0.19s)
+=== RUN   TestAuditLog
+--- PASS: TestAuditLog (0.19s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.19s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.20s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.387s
+=== RUN   TestStoreReadDBRoutesReads
+--- PASS: TestStoreReadDBRoutesReads (0.00s)
+=== RUN   TestStoreExecUsesWriteConn
+--- PASS: TestStoreExecUsesWriteConn (0.00s)
+=== RUN   TestSchemaContractStoreRoundTrip
+--- PASS: TestSchemaContractStoreRoundTrip (0.18s)
+=== RUN   TestSchemaContractStoreValidation
+--- PASS: TestSchemaContractStoreValidation (0.17s)
+=== RUN   TestMigrationDeduplicatesLegacyDeadLetters
+--- PASS: TestMigrationDeduplicatesLegacyDeadLetters (0.18s)
+=== RUN   TestDeletePipelineWithCheckpointPurgesDeadLetters
+--- PASS: TestDeletePipelineWithCheckpointPurgesDeadLetters (0.19s)
+=== RUN   TestListDeadLettersAscendingOrdersOldestFirst
+--- PASS: TestListDeadLettersAscendingOrdersOldestFirst (0.18s)
+=== RUN   TestPurgeOldestDeadLettersIsDeterministic
+--- PASS: TestPurgeOldestDeadLettersIsDeterministic (0.19s)
+=== RUN   TestSQLiteMigrationLockSerializesCallbacks
+--- PASS: TestSQLiteMigrationLockSerializesCallbacks (0.19s)
+=== RUN   TestSQLiteMigrationLockPropagatesFailure
+--- PASS: TestSQLiteMigrationLockPropagatesFailure (0.01s)
+=== RUN   TestSQLiteMigrationFailureDoesNotRecordSchemaVersion
+--- PASS: TestSQLiteMigrationFailureDoesNotRecordSchemaVersion (0.01s)
+=== RUN   TestConcurrentSQLiteStoreOpenMigratesOnce
+--- PASS: TestConcurrentSQLiteStoreOpenMigratesOnce (0.44s)
+=== RUN   TestClaimAndCASFence
+--- PASS: TestClaimAndCASFence (0.20s)
+=== RUN   TestReclaimAfterRequeueBumpsGeneration
+--- PASS: TestReclaimAfterRequeueBumpsGeneration (0.19s)
+=== RUN   TestTransactionReadsAndRollback
+--- PASS: TestTransactionReadsAndRollback (0.19s)
+=== RUN   TestTransactionContextIsScopedToStore
+--- PASS: TestTransactionContextIsScopedToStore (0.37s)
+=== RUN   TestTransactionPanicReleasesWriter
+--- PASS: TestTransactionPanicReleasesWriter (0.18s)
+=== RUN   TestConcurrentPipelineVersionAllocationIsUnique
+--- PASS: TestConcurrentPipelineVersionAllocationIsUnique (0.22s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.135s
+FAIL

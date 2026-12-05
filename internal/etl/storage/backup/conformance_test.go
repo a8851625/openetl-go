@@ -22,6 +22,7 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/storage/postgres"
 	"github.com/a8851625/openetl-go/internal/etl/storage/sqlite"
 	"github.com/a8851625/openetl-go/internal/etl/storage/sqlstore"
+	"github.com/google/uuid"
 )
 
 type restoreBackend interface {
@@ -70,6 +71,66 @@ func TestBackupRestoreConformance(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+
+			t.Run("diagnostic_fidelity_and_atomic_restore", func(t *testing.T) {
+				reset(t)
+				d := s.(storage.DiagnosticStore)
+				event := &storage.DiagnosticEvent{ID: 9001, PipelineID: uuid.NewString(), RunID: uuid.NewString(), RunHistoryID: 42, BatchID: uuid.NewString(), Kind: "checkpoint", Outcome: "success", PositionSHA256: strings.Repeat("a", 64), CreatedAt: time.Now().UTC().Truncate(time.Millisecond)}
+				if err := s.(interface {
+					WithTx(context.Context, func(context.Context) error) error
+				}).WithTx(ctx, func(txCtx context.Context) error { return d.WriteDiagnosticEventFidelity(txCtx, event) }); err != nil {
+					t.Fatal(err)
+				}
+				snap, err := backup.Export(ctx, s, backup.Options{})
+				if err != nil || snap.FormatVersion != 4 || snap.Counts.DiagnosticEvents != 1 {
+					t.Fatalf("export=%+v err=%v", snap, err)
+				}
+				var out strings.Builder
+				if err = backup.WriteJSON(&out, snap); err != nil {
+					t.Fatal(err)
+				}
+				decoded, err := backup.ReadJSON(strings.NewReader(out.String()))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err = backup.Restore(ctx, s, decoded, backup.Options{ClearBeforeRestore: true}); err != nil {
+					t.Fatal(err)
+				}
+				after, err := backup.Export(ctx, s, backup.Options{})
+				if err != nil || !reflect.DeepEqual(after.DiagnosticEvents, snap.DiagnosticEvents) {
+					t.Fatalf("fidelity=%+v err=%v", after.DiagnosticEvents, err)
+				}
+				for _, failAt := range []string{"backup.wipe.diagnostic_events", "backup.restore.diagnostic_events"} {
+					s.SetFailureInjector(func(op string) error {
+						if op == failAt {
+							return errors.New("injected diagnostic restore")
+						}
+						return nil
+					})
+					err = backup.Restore(ctx, s, decoded, backup.Options{ClearBeforeRestore: true})
+					s.SetFailureInjector(nil)
+					if err == nil {
+						t.Fatal("restore fault ignored")
+					}
+					after, err = backup.Export(ctx, s, backup.Options{})
+					if err != nil || !reflect.DeepEqual(after.DiagnosticEvents, snap.DiagnosticEvents) {
+						t.Fatal("failed restore changed diagnostic rows")
+					}
+				}
+				next := *event
+				next.ID = 0
+				next.BatchID = uuid.NewString()
+				if err = d.WriteDiagnosticEvent(ctx, &next, 24*time.Hour, 10000); err != nil || next.ID <= 9001 {
+					t.Fatalf("sequence=%d err=%v", next.ID, err)
+				}
+				if err = backup.Restore(ctx, s, &backup.Snapshot{FormatVersion: 3}, backup.Options{ClearBeforeRestore: true}); err != nil {
+					t.Fatal(err)
+				}
+				after, err = backup.Export(ctx, s, backup.Options{})
+				if err != nil || len(after.DiagnosticEvents) != 0 {
+					t.Fatal("legacy backup compatibility")
+				}
+			})
 
 			t.Run("recovery_sql_null_and_json_shape_fidelity", func(t *testing.T) {
 				reset(t)
@@ -380,7 +441,7 @@ func fidelityFixture() *backup.Snapshot {
 		DeadLetters: []*storage.DLQRecord{{ID: 71, JobName: "pipeline-42", Record: core.Record{Operation: core.OpUpdate, Data: map[string]any{"id": "order-23", "amount": 15}, Metadata: core.Metadata{Table: "orders", PrimaryKeyColumns: []string{"id"}}}, Error: "sink unavailable", ErrorClass: "sink", Attempt: 4, RecordHash: "retained-hash", PipelineVersion: 7, DAGNode: "write-orders", CreatedAt: start, IdentityContext: core.DLQIdentityContext{RawPayload: `{"id":"order-23","amount":15}`, PayloadEncoding: core.DLQPayloadEncodingSourceBytes, PrimaryKeyColumns: []string{"id"}, SourceTable: "orders", TargetTable: "ods_orders", ReplayProvenance: core.DLQReplayProvenanceNormalFlow, ReplayState: core.DLQReplayStateSinkAcked, ReplayAttempt: 2, SinkAcknowledgedAt: &end}}},
 		AuditLogs:   []*storage.AuditEntry{{ID: 83, Action: "pipeline.start", Method: "POST", Path: "/api/v2/pipelines/orders/start", Target: "pipeline-42", Remote: "127.0.0.1", CreatedAt: start}},
 		RunHistory: []*storage.RunRecord{
-			{ID: 91, JobName: "pipeline-42", Status: "failed", StartedAt: start, FinishedAt: &end, DurationMs: 4321, RecordsRead: 111, RecordsWritten: 105, RecordsFailed: 6, RecordsDLQ: 4},
+			{ID: 91, RunError: storage.RunError{LastError: "sink unavailable", LastErrorCode: "sink_write_failed", LastErrorRemediation: "Repair and replay."}, JobName: "pipeline-42", Status: "failed", StartedAt: start, FinishedAt: &end, DurationMs: 4321, RecordsRead: 111, RecordsWritten: 105, RecordsFailed: 6, RecordsDLQ: 4},
 			{ID: 96, JobName: "deleted-pipeline", Status: "running", StartedAt: end},
 		},
 		Workers:         []*storage.WorkerInfo{{ID: "worker-a", Host: "127.0.0.1", Port: 9000, Slots: 3, Status: "offline", Labels: map[string]string{"zone": "a"}, LastHeartbeat: start, RegisteredAt: start}},

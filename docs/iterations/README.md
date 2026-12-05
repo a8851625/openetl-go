@@ -1,3 +1,5 @@
+> 2026-12-05 当前执行结果：[IT-12 运行历史/资源预算/诊断事件](./IT-12-runtime-operations/spec.md) 的 P5-RH1、CH-C5、CH-C6 均 delivered，Round 5/5 closed；验收与限制见 [最终证据](./IT-12-runtime-operations/evidence/r5.md)。CH-C7/C8 未晋级，UI-E 外部研究仍 blocked_external。历史候选状态以下方原记录日期为准。
+
 # 迭代规划总览（SDD）
 
 > 规划基线：`2fc2ae3`（IT-9 交付后的规划，2026-11-28，非新增发布版本）；历史基线 `e28a740`（v0.2.12-beta.21）与 `c2ac396`（v0.2.12-beta.17）
@@ -6,7 +8,7 @@
 > 只把**已经进入当前执行 backlog、尚未实现**的条目组织成可领取、可验证的迭代，并补充
 > roadmap 条目层面没有的**技术方案**与**交付约束**。两者冲突时以 ROADMAP 的验收标准为准。
 >
-> ROADMAP 中标为“候选规划/待决策”的内容（当前包括 ClickHouse `CH-C5`–`CH-C8`）不属于
+> ROADMAP 中标为“候选规划/待决策”的内容（当前包括 ClickHouse `CH-C7`/`CH-C8`；`CH-C5`/`CH-C6` 已由 IT-12 交付）不属于
 > 本目录的覆盖范围，也不计入“未实现条目已覆盖”的承诺。候选项只有在用户确认范围与优先级、
 > 并新增或更新对应的 `spec.md`/`plan.md`/`tasks.md` 后，才可进入本目录和状态看板。
 
@@ -26,6 +28,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
+| [IT-12](./IT-12-runtime-operations/spec.md) | 运行历史错误持久化、资源预算与背压、诊断事件流 | P5-RH1、CH-C5、CH-C6 | H1 → C5 → C6；standalone 与三 SQL metadata backend | `delivered`（Round 5/5 closed；[验收矩阵](./IT-12-runtime-operations/evidence/r5.md)，保留 at-least-once 与 best-effort 事件边界） |
 | [PR-2-RR1](./PR-2-recovery-regression-20261201/spec.md) | 恢复边界回归与 beta.23 | PR-2/PR-2.4 有界后续 | IT-11 closeout、审查复现；用户授权 merge/release | `delivered`（2026-12-05，RR1.1–.5/A1–A7闭合；继续窗口Round1/5 closed；main/tag各38/38、实际prerelease/17资产/registry hash通过；[验收](../ROADMAP.zh.md#rr15-发布验收与当前剩余项)） |
 | [IT-11](./IT-11-multi-table-usability/spec.md) | 多表选择、逐表预检/核验与恢复 | IT-11；T11.1–T11.4 | IT-10 delivered；native MySQL/CH/完整 app | `delivered`（Round 4/5 closed；A1–A10、CI38/38及25 mandatory cases通过） |
 | [IT-10](./IT-10-core-task-usability/spec.md) | 首条数据库同步成功闭环：接入、配置、确认结果、故障续传 | IT-10；T10.1–T10.4 | P4/IT-5/IT-8/P1既有契约；native MySQL/CH/完整app；研究单独保留 | `delivered`（Round 4/5；A1–A9、同一候选24场景和CI46193699649全部37 jobs/Delivery通过） |

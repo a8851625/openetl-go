@@ -1,0 +1,45 @@
+{
+  "format": "openetl-run-history-e2e/v1",
+  "checks": [
+    {
+      "name": "POST /api/v2/pipelines status",
+      "result": "passed"
+    },
+    {
+      "name": "startup failure non-2xx",
+      "result": "passed"
+    },
+    {
+      "name": "startup error/code/remediation persisted",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/v2/pipelines/83c3ba21-63b3-4566-8e9b-b6e580f47ad5/start status",
+      "result": "passed"
+    },
+    {
+      "name": "success preserves older failure",
+      "result": "passed"
+    },
+    {
+      "name": "restart error fidelity",
+      "result": "passed"
+    },
+    {
+      "name": "schedule navigation rendered",
+      "result": "passed"
+    },
+    {
+      "name": "historical error visible after restart",
+      "result": "passed"
+    },
+    {
+      "name": "expanded full error and remediation",
+      "result": "passed"
+    },
+    {
+      "name": "page reload keeps history",
+      "result": "passed"
+    }
+  ]
+}

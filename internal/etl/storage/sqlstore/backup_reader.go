@@ -34,7 +34,7 @@ func (s *Store) ReadBackupPage(ctx context.Context, table string, afterKey *stri
 	case "audit_logs":
 		columns, key, numericKey = "id,action,method,path,target,remote,created_at", "id", true
 	case "run_history":
-		columns, key, numericKey = "id,job_name,status,started_at,finished_at,duration_ms,records_read,records_written,records_failed,records_dlq", "id", true
+		columns, key, numericKey = "id,job_name,status,started_at,finished_at,duration_ms,records_read,records_written,records_failed,records_dlq,last_error,last_error_code,last_error_remediation", "id", true
 	case "workers":
 		columns, key = "id,host,port,slots,status,labels,last_heartbeat,registered_at", "id"
 	case "task_assignments":
@@ -43,6 +43,8 @@ func (s *Store) ReadBackupPage(ctx context.Context, table string, afterKey *stri
 		columns, key = "name,kind,wasm_path,version,COALESCE(abi,''),COALESCE(min_runtime_version,''),COALESCE(manifest_json,''),manifest_validated,enabled,installed_at", "name"
 	case "connections":
 		columns, key = "name,kind,type,config_json,COALESCE(last_status,''),COALESCE(last_error,''),last_tested_at,created_at,updated_at", "name"
+	case "diagnostic_events":
+		columns, key, numericKey = diagnosticColumns, "id", true
 	case "recovery_events":
 		columns, key = recoveryEventColumns, "id"
 	case "recovery_operations":
@@ -134,6 +136,9 @@ func scanBackupRow(table string, rows *sql.Rows) (storage.BackupRow, error) {
 			r.BackupRecoveryContextNull = true
 		}
 		value, key = r, strconv.FormatInt(r.ID, 10)
+	case "diagnostic_events":
+		r, scanErr := scanDiagnosticEvent(rows)
+		value, key, err = r, strconv.FormatInt(r.ID, 10), scanErr
 	case "recovery_events":
 		r, scanErr := scanRecoveryEvent(rows)
 		value, key, err = r, r.ID, scanErr
@@ -146,7 +151,7 @@ func scanBackupRow(table string, rows *sql.Rows) (storage.BackupRow, error) {
 		value, key = r, strconv.FormatInt(r.ID, 10)
 	case "run_history":
 		r := new(storage.RunRecord)
-		err = rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &r.FinishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ)
+		err = rows.Scan(&r.ID, &r.JobName, &r.Status, &r.StartedAt, &r.FinishedAt, &r.DurationMs, &r.RecordsRead, &r.RecordsWritten, &r.RecordsFailed, &r.RecordsDLQ, &r.LastError, &r.LastErrorCode, &r.LastErrorRemediation)
 		value, key = r, strconv.FormatInt(r.ID, 10)
 	case "workers":
 		r := new(storage.WorkerInfo)

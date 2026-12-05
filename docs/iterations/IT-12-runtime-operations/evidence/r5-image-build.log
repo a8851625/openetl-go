@@ -1,0 +1,23 @@
+STEP 1/9: FROM alpine:3.19
+STEP 2/9: WORKDIR /app
+--> Using cache d3617552593024a479669c811fd2f952ef22d18de5072503d5368aef2577a37c
+--> d36175525930
+STEP 3/9: RUN apk add --no-cache ca-certificates tzdata && addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl && mkdir -p data pipes && chown -R etl:etl /app
+--> Using cache 1365b9c33bc176a3610241f0a2bd5e12296722ce4bb9998ddd31c1220a4f801f
+--> 1365b9c33bc1
+STEP 4/9: COPY .test/it12/main /app/main
+--> 5769de3275fa
+STEP 5/9: COPY resource /app/resource
+--> 58f534a94829
+STEP 6/9: COPY manifest /app/manifest
+--> c44fbb1decb9
+STEP 7/9: USER etl
+--> 2bfec9dd43bb
+STEP 8/9: EXPOSE 8000 8001
+--> bdb743d70021
+STEP 9/9: ENTRYPOINT ["/app/main"]
+COMMIT localhost/openetl-go:it12-c6
+--> 4c4c83156b43
+Successfully tagged localhost/openetl-go:it12-c6
+4c4c83156b4371481575966bc19d1eb835348b73ceb16bf4dc6f5bf3c5bb1bf1
+[exit code: 0]

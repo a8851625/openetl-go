@@ -1,0 +1,48 @@
+Current final candidate; standalone/development (default runtime profile); isolated SQLite; real app and Chromium
+{
+  "format": "openetl-run-history-e2e/v1",
+  "checks": [
+    {
+      "name": "POST /api/v2/pipelines status",
+      "result": "passed"
+    },
+    {
+      "name": "startup failure non-2xx",
+      "result": "passed"
+    },
+    {
+      "name": "startup error/code/remediation persisted",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/v2/pipelines/2170a889-8d6f-46be-9329-7ece7a8241a8/start status",
+      "result": "passed"
+    },
+    {
+      "name": "success preserves older failure",
+      "result": "passed"
+    },
+    {
+      "name": "restart error fidelity",
+      "result": "passed"
+    },
+    {
+      "name": "schedule navigation rendered",
+      "result": "passed"
+    },
+    {
+      "name": "historical error visible after restart",
+      "result": "passed"
+    },
+    {
+      "name": "expanded full error and remediation",
+      "result": "passed"
+    },
+    {
+      "name": "page reload keeps history",
+      "result": "passed"
+    }
+  ]
+}
+
+[exit code: 0]

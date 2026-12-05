@@ -41,6 +41,7 @@ func mysqlTableWiper(t *testing.T, s *mysql.Store) func() {
 	ctx := context.Background()
 	for _, q := range []string{
 		`DELETE FROM recovery_operations`,
+		`DELETE FROM diagnostic_events`,
 		`DELETE FROM recovery_events`,
 		`DELETE FROM dead_letters`,
 		`DELETE FROM audit_logs`,
@@ -87,6 +88,7 @@ func pgTableWiper(t *testing.T, s *postgres.Store) func() {
 	ctx := context.Background()
 	for _, q := range []string{
 		`DELETE FROM recovery_operations`,
+		`DELETE FROM diagnostic_events`,
 		`DELETE FROM recovery_events`,
 		`DELETE FROM dead_letters`,
 		`DELETE FROM audit_logs`,

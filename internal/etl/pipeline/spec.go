@@ -10,6 +10,7 @@ import (
 
 	"github.com/a8851625/openetl-go/internal/etl/core"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"github.com/a8851625/openetl-go/internal/etl/state"
 
 	"gopkg.in/yaml.v3"
@@ -55,26 +56,27 @@ type DLQSpec struct {
 }
 
 type Spec struct {
-	Name                  string             `yaml:"name" json:"name"`
-	AllowUnsafe           bool               `yaml:"allow_unsafe,omitempty" json:"allow_unsafe,omitempty"`
-	Source                SourceSpec         `yaml:"source" json:"source"`
-	Transforms            []TransformSpec    `yaml:"transforms,omitempty" json:"transforms,omitempty"`
-	Sink                  SinkSpec           `yaml:"sink" json:"sink"`
-	Schedule              *ScheduleConfig    `yaml:"schedule,omitempty" json:"schedule,omitempty"`
-	Retry                 *RetrySpec         `yaml:"retry,omitempty" json:"retry,omitempty"`
-	DLQ                   *DLQSpec           `yaml:"dlq,omitempty" json:"dlq,omitempty"`
-	BatchSize             int                `yaml:"batch_size" json:"batch_size"`
-	FlushIntervalMs       int                `yaml:"flush_interval_ms,omitempty" json:"flush_interval_ms,omitempty"`
-	CheckpointIntervalSec int                `yaml:"checkpoint_interval_sec" json:"checkpoint_interval_sec"`
-	BackpressureBuffer    int                `yaml:"backpressure_buffer" json:"backpressure_buffer"`
-	Tags                  []string           `yaml:"tags,omitempty" json:"tags,omitempty"`
-	WorkerSelector        *WorkerSelector    `yaml:"worker_selector,omitempty" json:"worker_selector,omitempty"`
-	TableMapping          *TableMapping      `yaml:"table_mapping,omitempty" json:"table_mapping,omitempty"`
-	Parallelism           *ParallelismConfig `yaml:"parallelism,omitempty" json:"parallelism,omitempty"`
-	Hooks                 *HooksSpec         `yaml:"hooks,omitempty" json:"hooks,omitempty"`
-	RestartPolicy         *RestartPolicy     `yaml:"restart_policy,omitempty" json:"restart_policy,omitempty"`
-	AlertRules            *AlertRules        `yaml:"alert_rules,omitempty" json:"alert_rules,omitempty"`
-	CircuitBreaker        *CircuitBreakerCfg `yaml:"circuit_breaker,omitempty" json:"circuit_breaker,omitempty"`
+	ResourceBudget        *resourcebudget.Limits `yaml:"resource_budget,omitempty" json:"resource_budget,omitempty"`
+	Name                  string                 `yaml:"name" json:"name"`
+	AllowUnsafe           bool                   `yaml:"allow_unsafe,omitempty" json:"allow_unsafe,omitempty"`
+	Source                SourceSpec             `yaml:"source" json:"source"`
+	Transforms            []TransformSpec        `yaml:"transforms,omitempty" json:"transforms,omitempty"`
+	Sink                  SinkSpec               `yaml:"sink" json:"sink"`
+	Schedule              *ScheduleConfig        `yaml:"schedule,omitempty" json:"schedule,omitempty"`
+	Retry                 *RetrySpec             `yaml:"retry,omitempty" json:"retry,omitempty"`
+	DLQ                   *DLQSpec               `yaml:"dlq,omitempty" json:"dlq,omitempty"`
+	BatchSize             int                    `yaml:"batch_size" json:"batch_size"`
+	FlushIntervalMs       int                    `yaml:"flush_interval_ms,omitempty" json:"flush_interval_ms,omitempty"`
+	CheckpointIntervalSec int                    `yaml:"checkpoint_interval_sec" json:"checkpoint_interval_sec"`
+	BackpressureBuffer    int                    `yaml:"backpressure_buffer" json:"backpressure_buffer"`
+	Tags                  []string               `yaml:"tags,omitempty" json:"tags,omitempty"`
+	WorkerSelector        *WorkerSelector        `yaml:"worker_selector,omitempty" json:"worker_selector,omitempty"`
+	TableMapping          *TableMapping          `yaml:"table_mapping,omitempty" json:"table_mapping,omitempty"`
+	Parallelism           *ParallelismConfig     `yaml:"parallelism,omitempty" json:"parallelism,omitempty"`
+	Hooks                 *HooksSpec             `yaml:"hooks,omitempty" json:"hooks,omitempty"`
+	RestartPolicy         *RestartPolicy         `yaml:"restart_policy,omitempty" json:"restart_policy,omitempty"`
+	AlertRules            *AlertRules            `yaml:"alert_rules,omitempty" json:"alert_rules,omitempty"`
+	CircuitBreaker        *CircuitBreakerCfg     `yaml:"circuit_breaker,omitempty" json:"circuit_breaker,omitempty"`
 }
 
 // HooksSpec defines lifecycle hooks for a pipeline.
@@ -529,6 +531,9 @@ func ValidateSpec(spec *Spec) error {
 		if tr.Config == nil {
 			tr.Config = map[string]any{}
 		}
+	}
+	if err := ValidateResourceBudget(spec); err != nil {
+		problems = append(problems, err.Error())
 	}
 	problems = append(problems, ValidateRuntimeStateRequirements(spec)...)
 	problems = append(problems, ValidateTransformConfigRequirements(spec)...)

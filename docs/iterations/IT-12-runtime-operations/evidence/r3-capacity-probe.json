@@ -1,0 +1,139 @@
+{
+  "format": "openetl-runtime-capacity/v1",
+  "source_commit": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "source_sha256": "5015e8c97913ceacebd941d30c23ed88a749cce408f99e12b321907e84f396ad",
+  "binary_sha256": "732a8b7d62f5f3020e1cefe7cac7f4c11fc5ce3e46c7ca4a69a6cd1cf8df0870",
+  "image_digest": "c7e4a64cba1f62e7c6aeae6130424e2837ba3969460712e71e5a8dcfdd79e682",
+  "profile": {
+    "cpus": 2,
+    "memory_bytes": 1073741824,
+    "gomaxprocs": 2,
+    "mode": "standalone/production/sqlite/TLS/uid1001",
+    "architecture": "arm64"
+  },
+  "rows_per_pipeline": 1000,
+  "limits": {
+    "max_inflight_records": 256,
+    "max_inflight_bytes": 131072,
+    "max_batch_records": 64,
+    "max_batch_bytes": 65536,
+    "max_parallelism": 4
+  },
+  "policy": {
+    "rss_p95_max_bytes": 858993459,
+    "rationale": "20% headroom under the fixed 1 GiB container; warning by default, explicit enforce only"
+  },
+  "cases": [
+    {
+      "pipelines": 1,
+      "trial": 1,
+      "result": "passed",
+      "target_rows": 1000,
+      "target_facts": [
+        {
+          "table": "p1_1_0",
+          "rows": 1000,
+          "distinct_keys": 1000,
+          "invalid_values": 0
+        }
+      ],
+      "elapsed_seconds": 0.6544071250827983,
+      "throughput_rows_s": 1528.100721509528,
+      "rss_p95_bytes": 63549440,
+      "max_inflight_records": 171,
+      "max_inflight_bytes": 130992,
+      "max_queue_depth": 107,
+      "budget_wait_count": 13,
+      "samples": [
+        {
+          "elapsed_seconds": 0.1687214170815423,
+          "rss_bytes": 57577472,
+          "pipelines": [
+            {
+              "id": "d2caa84b-2d54-4baf-9bd1-7f0dbc878ec0",
+              "records_written": 0,
+              "backpressure_depth": 107,
+              "resource_budget": {
+                "inflight_records": 171,
+                "inflight_bytes": 130992,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 130992,
+                "backpressure_wait_count": 1,
+                "backpressure_wait_ns": 0,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.4112033750861883,
+          "rss_bytes": 62947328,
+          "pipelines": [
+            {
+              "id": "d2caa84b-2d54-4baf-9bd1-7f0dbc878ec0",
+              "records_written": 640,
+              "backpressure_depth": 106,
+              "resource_budget": {
+                "inflight_records": 109,
+                "inflight_bytes": 83702,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 130992,
+                "backpressure_wait_count": 10,
+                "backpressure_wait_ns": 215003968,
+                "backpressure_waiters": 1,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 0.6543841250240803,
+          "rss_bytes": 63549440,
+          "pipelines": [
+            {
+              "id": "d2caa84b-2d54-4baf-9bd1-7f0dbc878ec0",
+              "records_written": 1000,
+              "backpressure_depth": 0,
+              "resource_budget": {
+                "inflight_records": 0,
+                "inflight_bytes": 0,
+                "inflight_records_high_water": 171,
+                "inflight_bytes_high_water": 130992,
+                "backpressure_wait_count": 13,
+                "backpressure_wait_ns": 315936097,
+                "backpressure_waiters": 0,
+                "resource_rejected_total": 0,
+                "limits": {
+                  "max_inflight_records": 256,
+                  "max_inflight_bytes": 131072,
+                  "max_batch_records": 64,
+                  "max_batch_bytes": 65536,
+                  "max_parallelism": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "clickhouse_version": "24.3.18.7",
+    "clickhouse_image": "91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0"
+  }
+}

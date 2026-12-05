@@ -1,0 +1,12 @@
+2026-12-05T03:58:09.869Z [INFO] {8a97d1e6783fee188a57845f8f30e495} OpenETL-Go Version: 0.2.12-beta.23
+2026-12-05T03:58:09.870Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:/data/checkpoint dlq_dir:/data/dlq etl_address:0.0.0.0:8001 insecure_dev:false log_dir:/data/logs plugins_dir:/data/plugins profile:production restore_strict:true role:standalone server_address::8000 specs_dir:/data/pipes storage:sqlite tls_enabled:true worker_labels:]
+2026-12-05T03:58:09.946Z [INFO] {8a97d1e6783fee188a57845f8f30e495} Storage backend initialized: type=sqlite
+2026-12-05T03:58:09.947Z [FATA] {8a97d1e6783fee188a57845f8f30e495} Runtime profile validation failed: production profile validation failed: ETL_SPEC_ENCRYPTION_KEY must be a base64-encoded 32-byte key; set ETL_INSECURE_DEV=true only for explicit development bypass 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/logic/app.(*sApp).StartETLAsync
+    /workspace/internal/logic/app/app.go:199
+2.  github.com/a8851625/openetl-go/internal/cmd.init.func2
+    /workspace/internal/cmd/cmd.go:52
+3.  main.main
+    /workspace/main.go:14
+

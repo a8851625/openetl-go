@@ -1,0 +1,27 @@
+{
+  "path_id": "ch_dedup_crash_window_multitable_http",
+  "commit": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "run_started_at": "2026-12-05T04:21:05Z",
+  "runner": "local",
+  "deps": {
+    "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
+    "harness": "e2e",
+    "mysql": "docker.io/library/mysql:8.0"
+  },
+  "checks": [
+    {
+      "name": "multitable_ack_token_in_checkpoint",
+      "result": "passed"
+    },
+    {
+      "name": "multitable_crash_window_replay",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "finished_at": "2026-12-05T04:21:10Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "732a8b7d62f5f3020e1cefe7cac7f4c11fc5ce3e46c7ca4a69a6cd1cf8df0870"
+  }
+}

@@ -1,0 +1,9 @@
+STEP 1/9: FROM alpine:3.19
+STEP 2/9: WORKDIR /app
+--> Using cache d3617552593024a479669c811fd2f952ef22d18de5072503d5368aef2577a37c
+--> d36175525930
+STEP 3/9: RUN apk add --no-cache ca-certificates tzdata && addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl && mkdir -p data pipes && chown -R etl:etl /app
+error running container: creating "/Users/Admin/Documents/workspace/sync-canal-go/.test/it12/build-tmp/buildah2896735887/mnt" owned by the container's root user: mkdir /Users/Admin/Documents/workspace/sync-canal-go/.test/it12/build-tmp/buildah2896735887/mnt: permission denied
+time="2026-12-05T12:53:58+08:00" level=error msg="did not get container create message from subprocess: EOF"
+time="2026-12-05T12:53:58+08:00" level=error msg="unlinkat /Users/Admin/Documents/workspace/sync-canal-go/.test/it12/build-tmp/buildah2896735887: directory not empty"
+Error: building at STEP "RUN apk add --no-cache ca-certificates tzdata && addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl && mkdir -p data pipes && chown -R etl:etl /app": while running runtime: exit status 1
