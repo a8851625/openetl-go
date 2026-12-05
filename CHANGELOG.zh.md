@@ -4,10 +4,11 @@
 
 ## [Unreleased]
 
-## [0.2.12-beta.25] - 2026-12-06
+## [0.2.12-beta.26] - 2026-12-06
+
+- 发布夹具以真实 TCP SQL 返回和 MySQL 授权完成为就绪条件；PostgreSQL 临时初始化服务不再被 socket 探针提前判定为可用。
 
 - 修复并行暂停与最后分片结束的竞态：提前声明父级 paused，仅取消捕获的当前 generation；分片失败仍可见。
-
 
 - 新增 sink ack/checkpoint/retry/DLQ/replay 与 pause/resume 有界诊断时间线，提供安全关联 ID、游标 API、Prometheus、保留/采样、观测错误可见性和三 SQL backend 备份保真。
 
@@ -23,9 +24,13 @@
 
 数据交付仍为 at-least-once；诊断事件采样且 best-effort，强杀可能丢失队列事件或尚未落库的结束历史。资源预算约束 retained-record 计量，不隔离任意 connector/plugin 分配或 RSS。connector maturity 不变。
 
+## [0.2.12-beta.25] - 未发布
+
+两次独立发布运行因相关场景在 ETL 启动前的 SQL 夹具初始化失败被阻止；原 tag 和失败记录保留。就绪修正与 IT-12 功能随 beta.26 发布。
+
 ## [0.2.12-beta.24] - 未发布
 
-tag 的源码门禁检出并行暂停生命周期竞态，未发布 beta.24 资产；原 tag 与失败运行保留。修复与 IT-12 功能随 beta.25 发布。
+tag 的源码门禁检出并行暂停生命周期竞态，未发布 beta.24 资产；原 tag 与失败运行保留。修复与 IT-12 功能随 beta.26 发布。
 
 ## [0.2.12-beta.23] - 2026-12-05
 

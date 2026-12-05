@@ -4,11 +4,13 @@ import datetime as dt
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import struct
 import subprocess
 import tarfile
 import tempfile
+import sys
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -32,6 +34,62 @@ class DorisBackendReadyTest(unittest.TestCase):
 
     def test_live_storage_report_is_ready_with_reordered_columns(self):
         self.assertTrue(self.ready("TotalCapacity\tBackendId\tAvailCapacity\tAlive\n2.000 GB\t1\t1.000 GB\ttrue\n"))
+
+
+class PostgresFixtureReadyTest(unittest.TestCase):
+    def probe(self, responses):
+        source = Path(__file__).with_name("e2e-mysql-postgres.sh").read_text()
+        start = source.index("wait_pg() {")
+        function = source[start:source.index("\n}\n", start) + 3]
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            (base / "responses.json").write_text(json.dumps(responses))
+            (base / "state").write_text("0")
+            responder = base / "responder.py"
+            responder.write_text('''import json, os, sys
+from pathlib import Path
+base = Path(os.environ["SQL_READY_TEST_DIR"])
+state = base / "state"
+index = int(state.read_text())
+state.write_text(str(index + 1))
+args = sys.argv[1:]
+tcp = ("-h" in args and args[args.index("-h") + 1] in ("127.0.0.1", "localhost"))
+if "psql" not in args or not tcp:
+    print("fixture requires an authenticated TCP SQL query", file=sys.stderr)
+    sys.exit(1)
+responses = json.loads((base / "responses.json").read_text())
+value = responses[min(index, len(responses) - 1)]
+sys.stdout.write(value.get("stdout", ""))
+sys.stderr.write(value.get("stderr", ""))
+sys.exit(value["exit"])
+''')
+            cli = base / "container-cli"
+            cli.write_text('#!/bin/sh\nexec "$SQL_READY_TEST_PYTHON" "$SQL_READY_TEST_DIR/responder.py" "$@"\n')
+            cli.chmod(0o755)
+            env = dict(os.environ, SQL_READY_TEST_DIR=str(base), SQL_READY_TEST_PYTHON=sys.executable,
+                       CONTAINER_CLI=str(cli), PG_CONTAINER="fixture")
+            # Keep the production retry bound; remove wall-clock delay in this
+            # failure/recovery test rather than changing the shipped function.
+            result = subprocess.run(["sh", "-c", "sleep() { :; }\n" + function + "\nwait_pg"],
+                                    env=env, text=True, capture_output=True, timeout=10)
+            return result, int((base / "state").read_text())
+
+    def test_empty_success_cannot_admit_postgres(self):
+        result, calls = self.probe([{"exit": 0}, {"exit": 0, "stdout": "1\n"}])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertGreater(calls, 1)
+
+    def test_failed_query_with_result_must_retry(self):
+        result, calls = self.probe([{"exit": 1, "stdout": "1\n", "stderr": "FATAL: shutting down"},
+                                    {"exit": 0, "stdout": "1\n"}])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertGreater(calls, 1)
+
+    def test_timeout_reports_the_actual_postgres_failure(self):
+        result, _ = self.probe([{"exit": 1, "stderr": "FATAL: the database system is shutting down"}])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TCP readiness timed out", result.stderr)
+        self.assertIn("database system is shutting down", result.stderr)
 
 
 def header(goos, arch):
