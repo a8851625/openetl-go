@@ -10,6 +10,7 @@ set -eu
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 . "$ROOT_DIR/hack/container-cli.sh"
+. "$ROOT_DIR/hack/doris-backend-ready.sh"
 
 IMAGE="${IMAGE:-openetl-go-etl:dev}"
 DORIS_VERSION="${DORIS_VERSION:-2.1.11}"
@@ -45,10 +46,10 @@ wait_doris_sql() {
 wait_backend() {
   i=0
   while [ "$i" -lt 120 ]; do
-    alive="$(doris_sql -N -e "SHOW BACKENDS;" 2>/dev/null | grep -c 'true' || true)"
-    [ "${alive:-0}" -ge 1 ] && return 0
+    if doris_sql -B -e "SHOW BACKENDS;" 2>/dev/null | doris_backend_ready; then return 0; fi
     i=$((i + 1)); sleep 2
   done
+  doris_sql -e "SHOW BACKENDS;" || true
   return 1
 }
 wait_http() {
@@ -94,7 +95,7 @@ echo "==> Start Doris FE/BE"
 "$CONTAINER_CLI" run -d --name "$BE" --network "$NETWORK" --ip 172.31.91.3 \
   -e FE_SERVERS="fe1:172.31.91.2:9010" -e BE_ADDR="172.31.91.3:9050" "$BE_IMAGE" >/dev/null
 wait_doris_sql || fail "Doris FE did not become ready"
-wait_backend || fail "Doris BE did not become alive"
+wait_backend || fail "Doris BE did not report live, writable storage"
 doris_sql -e "CREATE DATABASE IF NOT EXISTS $DB;"
 # The source_order table contract: UNIQUE KEY + merge-on-write + LARGEINT
 # sequence column declared through PROPERTIES.

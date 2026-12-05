@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
 . "$ROOT_DIR/hack/container-cli.sh"
+. "$ROOT_DIR/hack/doris-backend-ready.sh"
 
 IMAGE="${IMAGE:-openetl-go-etl:dev}"
 DORIS_FE_CONTAINER="etl-doris-fe"
@@ -81,8 +82,7 @@ wait_doris_sql() {
 wait_doris_backend_alive() {
   i=0
   while [ "$i" -lt 120 ]; do
-    alive="$(doris_sql -N -e "SHOW BACKENDS;" 2>/dev/null | grep -c 'true' || true)"
-    if [ "${alive:-0}" -ge 1 ]; then return 0; fi
+    if doris_sql -B -e "SHOW BACKENDS;" 2>/dev/null | doris_backend_ready; then return 0; fi
     i=$((i + 1)); sleep 2
   done
   doris_sql -e "SHOW BACKENDS;" || true

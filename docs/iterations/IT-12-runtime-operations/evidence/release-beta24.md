@@ -65,3 +65,19 @@ Residual/follow-up: 尚未提交/创建 PR/发布；五轮技术窗口证据保�
 修正后本地 `python3 -m unittest discover -s hack -p test_release_candidate.py` 18/18，
 容器 Go1.24.13 `go test -tags=e2e -p 1 -run '^$' ./internal/etl/e2e/...` 编译通过（无实际场景执行），
 `git diff --check` exit0；实际 path 收集验收由新候选完整运行提供。
+
+## 72207d5 的完整重跑
+
+[run47537124326](https://github.com/a8851625/openetl-go/actions/runs/47537124326) 完成，
+33/38 success、整体 failure：tagged 已通过并生成七个稳定 path（四个协议/单多表
+诊断断言都通过）；Doris source-order 在 ETL 启动前建表失败，FE 已把 BE 标为 Alive，
+但报错明确显示 hdd/ssd disk map 为空，无法分配一个 replica。原 command log SHA256
+`37bf66631a1f4f7362c7d1e7a02b651c5508e2818d273dea21341b6f4cf282a0` 保留在 Actions artifact。
+
+有界 fixture 前置修正：Doris 两个脚本共同等候命名列 Alive=true、AvailCapacity>0、
+TotalCapacity>0；空/零磁盘或缺少列不能成功，超时输出 SHOW BACKENDS。新增共享 shell
+helper 和候选验证器的两个 readiness regression tests，20/20 passed、shell syntax/diff
+check exit0。生产 sink/CDC/版本/交付边界未改；仍须新提交完整候选和发布认证。
+
+本文件保留发布前领取与失败原始记录；后续最新状态和实际发布证据以 ROADMAP 与
+docs/release-checklist.md 为准，避免在来源认证后修改未获许可的证据路径。

@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import struct
+import subprocess
 import tarfile
 import tempfile
 from types import SimpleNamespace
@@ -13,6 +14,24 @@ import unittest
 from unittest.mock import patch
 
 import release_candidate as rc
+
+
+class DorisBackendReadyTest(unittest.TestCase):
+    def ready(self, data):
+        helper = Path(__file__).with_name("doris-backend-ready.sh")
+        return subprocess.run(["sh", "-c", '. "$1"; doris_backend_ready', "doris-ready", str(helper)],
+                              input=data, text=True, capture_output=True).returncode == 0
+
+    def test_heartbeat_without_storage_is_not_ready(self):
+        header = "BackendId\tAlive\tAvailCapacity\tTotalCapacity\n"
+        for row in ["1\ttrue\t0.000 B\t0.000 B\n", "1\ttrue\t0.000 B\t1.000 GB\n",
+                    "1\tfalse\t1.000 GB\t2.000 GB\n", "1\ttrue\tN/A\t2.000 GB\n"]:
+            self.assertFalse(self.ready(header + row))
+        self.assertFalse(self.ready("BackendId\tAlive\n1\ttrue\n"))
+        self.assertFalse(self.ready(""))
+
+    def test_live_storage_report_is_ready_with_reordered_columns(self):
+        self.assertTrue(self.ready("TotalCapacity\tBackendId\tAvailCapacity\tAlive\n2.000 GB\t1\t1.000 GB\ttrue\n"))
 
 
 def header(goos, arch):
