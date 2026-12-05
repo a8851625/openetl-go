@@ -4,7 +4,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.12-beta.24] - 2026-12-05
+## [0.2.12-beta.24] - 2026-12-06
 
 - Add a bounded diagnostic timeline for sink ack/checkpoint/retry/DLQ/replay and pause/resume, with safe correlation IDs, cursor API, Prometheus, retention/sampling, visible observer errors and complete SQL backup fidelity.
 

@@ -1,6 +1,6 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-12-05，IT-12 工作区 base HEAD `848db32`；未提交源码另绑定 SHA256，见最终证据；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
+> 当前执行快照（2026-12-06，IT-12 工作区 base HEAD `848db32`；未提交源码另绑定 SHA256，见最终证据；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
 > P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；PR-2-RR1/RR1.5于2026-12-05 delivered（新窗口 Round 1/5 closed）：main83b4cf7的CI47385660580、原tag attempt2均38/38通过；25-case证书、实际prerelease、17资产/registry哈希和发布记录闭合。P5-RH1 已 delivered（Round 1/5）；CH-C5.1 delivered（Round 2/5），整体 CH-C5/CH-C6 delivered（Round 5/5 closed），见下方 IT-12。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
@@ -22,7 +22,7 @@
 
 本文只维护尚未完成、可以验收的产品和工程工作。已经交付的功能、测试命令和版本说明进入 [CHANGELOG.zh.md](../CHANGELOG.zh.md)；本文末尾只保留必要的证据索引，不再重复完整实现日志。
 
-## 2026-12-05 IT-12 发布验收
+## 2026-12-06 IT-12 发布验收
 
 用户明确授权提交 IT-12、PR 到 main、合并并发布下一个 beta。唯一 active 为
 IT12-R1，目标 v0.2.12-beta.24；H1/C5/C6 技术验收保持 delivered，C7/C8 与 UI-E
@@ -33,6 +33,14 @@ IT12-R1，目标 v0.2.12-beta.24；H1/C5/C6 技术验收保持 delivered，C7/C8
 2) tag 在 main 上独立完成完整认证和同字节晋升；3) 实际 prerelease、所有资产与
 registry config/executable 哈希与证书一致。不得用本地 pre-version-bump 证据替代
 发布候选；保留 at-least-once、best-effort 和 standalone/amd64 镜像边界。
+
+当前记录：PR [#17](https://github.com/a8851625/openetl-go/pull/17)，1f294d4 的
+[47539063457](https://github.com/a8851625/openetl-go/actions/runs/47539063457) 已通过25候选场景/
+七路径/新增历史 UI 与四协议路径诊断断言；完整归档本地 verify exit0。旧 root path
+证据被正确拒绝，整体35/38 failure；现以实际运行元数据重绑16-script manifest与七个
+path文件，并重新要求PR/main/tag完整门禁。验收结果进入
+[release checklist](./release-checklist.md#v0212-beta24-preparation-2026-12-06-asiashanghai)，
+原领取/失败记录保持历史内容。IT12-R1 仍 active，尚未合并/发布。
 
 ## 2026-12-05 当前执行：运行历史、CH-C5、CH-C6
 

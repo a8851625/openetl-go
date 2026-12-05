@@ -4,7 +4,7 @@
 
 ## [Unreleased]
 
-## [0.2.12-beta.24] - 2026-12-05
+## [0.2.12-beta.24] - 2026-12-06
 
 - 新增 sink ack/checkpoint/retry/DLQ/replay 与 pause/resume 有界诊断时间线，提供安全关联 ID、游标 API、Prometheus、保留/采样、观测错误可见性和三 SQL backend 备份保真。
 

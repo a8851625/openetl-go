@@ -3,22 +3,22 @@
   "policy": {
     "max_age_hours": 720
   },
-  "certified_commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-  "certified_image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+  "certified_commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+  "certified_image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
   "records": [
     {
       "kind": "source",
       "type": "file",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T16:59:18Z",
-      "expires_at": "2027-01-03T16:59:18Z",
+      "started_at": "2026-12-05T16:06:23Z",
+      "finished_at": "2026-12-05T16:06:53Z",
+      "expires_at": "2027-01-04T16:06:53Z",
       "scripts": [
         "hack/e2e.sh"
       ],
@@ -28,21 +28,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "http",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{}"
       },
-      "started_at": "2026-12-04T16:58:39Z",
-      "finished_at": "2026-12-04T16:58:50Z",
-      "expires_at": "2027-01-03T16:58:50Z",
+      "started_at": "2026-12-05T16:06:30Z",
+      "finished_at": "2026-12-05T16:06:41Z",
+      "expires_at": "2027-01-04T16:06:41Z",
       "scripts": [
         "hack/e2e-http-source.sh"
       ],
@@ -52,21 +52,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "kafka",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/redpandadata/redpanda:v24.1.1\": \"sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d\"}"
       },
-      "started_at": "2026-12-04T16:59:03Z",
-      "finished_at": "2026-12-04T17:00:47Z",
-      "expires_at": "2027-01-03T17:00:47Z",
+      "started_at": "2026-12-05T16:06:23Z",
+      "finished_at": "2026-12-05T16:08:11Z",
+      "expires_at": "2027-01-04T16:08:11Z",
       "scripts": [
         "hack/e2e-kafka.sh",
         "hack/e2e-kafka-raw-ods.sh"
@@ -79,21 +79,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "mysql_batch",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/library/postgres:16-alpine\": \"sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T16:59:26Z",
-      "expires_at": "2027-01-03T16:59:26Z",
+      "started_at": "2026-12-05T16:06:23Z",
+      "finished_at": "2026-12-05T16:07:31Z",
+      "expires_at": "2027-01-04T16:07:31Z",
       "scripts": [
         "hack/e2e.sh",
         "hack/e2e-mysql-postgres.sh"
@@ -105,21 +105,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "mysql_cdc",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/library/postgres:16-alpine\": \"sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d\"}"
       },
-      "started_at": "2026-12-04T16:58:56Z",
-      "finished_at": "2026-12-04T17:01:44Z",
-      "expires_at": "2027-01-03T17:01:44Z",
+      "started_at": "2026-12-05T16:06:18Z",
+      "finished_at": "2026-12-05T16:07:01Z",
+      "expires_at": "2027-01-04T16:07:01Z",
       "scripts": [
         "hack/e2e-cdc-mysql.sh",
         "hack/e2e-cdc-postgres.sh"
@@ -131,21 +131,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "mysql_snapshot_cdc",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/clickhouse/clickhouse-server:24.3-alpine\": \"sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1\", \"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}"
       },
-      "started_at": "2026-12-04T16:58:35Z",
-      "finished_at": "2026-12-04T16:59:47Z",
-      "expires_at": "2027-01-03T16:59:47Z",
+      "started_at": "2026-12-05T16:06:31Z",
+      "finished_at": "2026-12-05T16:07:33Z",
+      "expires_at": "2027-01-04T16:07:33Z",
       "scripts": [
         "hack/e2e-snapshot-cdc.sh",
         "hack/e2e-snapshot-cdc-clickhouse.sh"
@@ -158,21 +158,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "file_sink",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T16:59:18Z",
-      "expires_at": "2027-01-03T16:59:18Z",
+      "started_at": "2026-12-05T16:06:23Z",
+      "finished_at": "2026-12-05T16:06:53Z",
+      "expires_at": "2027-01-04T16:06:53Z",
       "scripts": [
         "hack/e2e.sh"
       ],
@@ -182,21 +182,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "s3",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
-        "fixture_images": "{\"quay.io/minio/minio:RELEASE.2024-07-16T23-46-41Z\": \"sha256:3ddafb9ed416bc201511b390bf0e3f8ec48a39ff2829405ed18781c78d589371\"}"
+        "fixture_images": "{\"quay.io/minio/minio:RELEASE.2024-07-16T23-46-41Z\": \"sha256:fba87ac67fb864355f6217413ee52cc868bf86dba0d628ef801e3fc1f37187c6\"}"
       },
-      "started_at": "2026-12-04T17:02:31Z",
-      "finished_at": "2026-12-04T17:03:19Z",
-      "expires_at": "2027-01-03T17:03:19Z",
+      "started_at": "2026-12-05T16:10:16Z",
+      "finished_at": "2026-12-05T16:11:00Z",
+      "expires_at": "2027-01-04T16:11:00Z",
       "scripts": [
         "hack/e2e-s3-minio.sh"
       ],
@@ -207,21 +207,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "kafka",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/redpandadata/redpanda:v24.1.1\": \"sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d\"}"
       },
-      "started_at": "2026-12-04T16:59:03Z",
-      "finished_at": "2026-12-04T17:00:47Z",
-      "expires_at": "2027-01-03T17:00:47Z",
+      "started_at": "2026-12-05T16:06:23Z",
+      "finished_at": "2026-12-05T16:08:11Z",
+      "expires_at": "2027-01-04T16:08:11Z",
       "scripts": [
         "hack/e2e-kafka.sh",
         "hack/e2e-kafka-raw-ods.sh"
@@ -233,21 +233,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "mysql",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/redpandadata/redpanda:v24.1.1\": \"sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d\"}"
       },
-      "started_at": "2026-12-04T16:58:56Z",
-      "finished_at": "2026-12-04T17:00:15Z",
-      "expires_at": "2027-01-03T17:00:15Z",
+      "started_at": "2026-12-05T16:06:18Z",
+      "finished_at": "2026-12-05T16:08:08Z",
+      "expires_at": "2027-01-04T16:08:08Z",
       "scripts": [
         "hack/e2e-cdc-mysql.sh",
         "hack/e2e-debezium-mysql.sh"
@@ -259,21 +259,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "postgres",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/library/postgres:16-alpine\": \"sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T17:01:44Z",
-      "expires_at": "2027-01-03T17:01:44Z",
+      "started_at": "2026-12-05T16:06:20Z",
+      "finished_at": "2026-12-05T16:07:31Z",
+      "expires_at": "2027-01-04T16:07:31Z",
       "scripts": [
         "hack/e2e-mysql-postgres.sh",
         "hack/e2e-cdc-postgres.sh"
@@ -285,21 +285,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "postgresql",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/library/postgres:16-alpine\": \"sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T17:01:44Z",
-      "expires_at": "2027-01-03T17:01:44Z",
+      "started_at": "2026-12-05T16:06:20Z",
+      "finished_at": "2026-12-05T16:07:31Z",
+      "expires_at": "2027-01-04T16:07:31Z",
       "scripts": [
         "hack/e2e-mysql-postgres.sh",
         "hack/e2e-cdc-postgres.sh"
@@ -311,21 +311,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "clickhouse",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/clickhouse/clickhouse-server:24.3-alpine\": \"sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1\", \"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}"
       },
-      "started_at": "2026-12-04T16:58:39Z",
-      "finished_at": "2026-12-04T16:59:47Z",
-      "expires_at": "2027-01-03T16:59:47Z",
+      "started_at": "2026-12-05T16:06:46Z",
+      "finished_at": "2026-12-05T16:09:36Z",
+      "expires_at": "2027-01-04T16:09:36Z",
       "scripts": [
         "hack/e2e-clickhouse.sh",
         "hack/e2e-snapshot-cdc-clickhouse.sh"
@@ -337,21 +337,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "doris",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/apache/doris:be-2.1.11\": \"sha256:835a4cc7bc26c682a2ea1641328f5decdc98f8e661f7b955cdf579afb86f50f5\", \"docker.io/apache/doris:fe-2.1.11\": \"sha256:f0d54ae0e7ca21e93cafcc0324c1b153fd15eb6a77e9bd5f3d239557940b9fb8\", \"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"}"
       },
-      "started_at": "2026-12-04T16:59:14Z",
-      "finished_at": "2026-12-04T17:03:04Z",
-      "expires_at": "2027-01-03T17:03:04Z",
+      "started_at": "2026-12-05T16:06:17Z",
+      "finished_at": "2026-12-05T16:09:18Z",
+      "expires_at": "2027-01-04T16:09:18Z",
       "scripts": [
         "hack/e2e-doris.sh",
         "hack/e2e-doris-source-order.sh"
@@ -364,21 +364,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "sink",
       "type": "clickhouse_multi_table",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/clickhouse/clickhouse-server:24.3-alpine\": \"sha256:c3f166f4a80098480463d897a63f6867d24e3a7661fc1fe72e889788115a25f1\", \"docker.io/redpandadata/redpanda:v24.1.1\": \"sha256:3387a7ac6b2307129032562bf957653de13373a2748f82de7ab588a39d50b88d\"}"
       },
-      "started_at": "2026-12-04T16:59:09Z",
-      "finished_at": "2026-12-04T17:00:04Z",
-      "expires_at": "2027-01-03T17:00:04Z",
+      "started_at": "2026-12-05T16:06:18Z",
+      "finished_at": "2026-12-05T16:07:12Z",
+      "expires_at": "2027-01-04T16:07:12Z",
       "scripts": [
         "hack/e2e-kafka-multitable-clickhouse.sh"
       ],
@@ -407,21 +407,21 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     },
     {
       "kind": "source",
       "type": "postgres_cdc",
-      "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-      "image": "sha256:7cc61688483024616233511372c8825c5a705d42fb12c2b6911b7986818855c7",
+      "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+      "image": "sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f",
       "dependencies": {
         "go": "go version go1.24.13 linux/amd64",
         "container_runtime": "Docker version 29.4.2, build 055a478",
         "fixture_images": "{\"docker.io/library/mysql:8.0\": \"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\", \"docker.io/library/postgres:16-alpine\": \"sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d\"}"
       },
-      "started_at": "2026-12-04T16:58:51Z",
-      "finished_at": "2026-12-04T17:01:05Z",
-      "expires_at": "2027-01-03T17:01:05Z",
+      "started_at": "2026-12-05T16:09:16Z",
+      "finished_at": "2026-12-05T16:10:17Z",
+      "expires_at": "2027-01-04T16:10:17Z",
       "scripts": [
         "hack/e2e-postgres-cdc.sh"
       ],
@@ -434,8 +434,8 @@
       ],
       "verified": true,
       "note": "Executed on this preserved candidate; raw per-script logs and image identities are retained in its certification bundle.",
-      "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+      "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
     }
   ],
-  "certified_binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+  "certified_binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
 }

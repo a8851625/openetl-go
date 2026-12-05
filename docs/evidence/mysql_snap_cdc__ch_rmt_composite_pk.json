@@ -1,7 +1,7 @@
 {
   "path_id": "mysql_snap_cdc__ch_rmt_composite_pk",
-  "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-  "run_started_at": "2026-12-04T17:00:30Z",
+  "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+  "run_started_at": "2026-12-05T16:07:48Z",
   "runner": "github-actions",
   "deps": {
     "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
@@ -31,9 +31,9 @@
     }
   ],
   "result": "passed",
-  "finished_at": "2026-12-04T17:00:33Z",
+  "finished_at": "2026-12-05T16:07:51Z",
   "asset": {
     "kind": "binary",
-    "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+    "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
   }
 }
