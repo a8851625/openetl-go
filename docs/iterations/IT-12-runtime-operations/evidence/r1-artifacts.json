@@ -1,0 +1,107 @@
+{
+  "profile": "standalone/default/linux-arm64",
+  "go": "1.24.13",
+  "base_head": "848db3213ade0f00e271f87c224e01946c3c7a20",
+  "dirty": true,
+  "base_runtime_image": "74c056236261df87fd5a681fb0875e394c4fe85ee88ac265359bb8a63762dba5",
+  "runtime_method": "current container-built binary and current resource directory bound into base runtime; no new release certification claimed",
+  "binary_sha256": "d0c7a75632878ad4fbf828b6833923e6a2b7008299645d80c72cd73031d47ec9",
+  "files": [
+    {
+      "path": "hack/run_history_ui_e2e.py",
+      "sha256": "2f3fcc55fd7482868aeb17d1b3e03536b7ea707a65cc86dfe7f3e858ef7edd06"
+    },
+    {
+      "path": "internal/etl/orchestrator/run_history.go",
+      "sha256": "9e570cd6378ec851c1461fbf889da1c5965206ad428660cb05e697a07d0b405f"
+    },
+    {
+      "path": "internal/etl/orchestrator/run_history_test.go",
+      "sha256": "a9b4104598c8b6358b98fff7d8e194c6988f3ccbe6c6cd6ea2a9d08900eb8f93"
+    },
+    {
+      "path": "internal/etl/orchestrator/scheduler.go",
+      "sha256": "ba501c3f2ba084b87d260498cfb481eb544644ee7ed84085d4e73424f2d2bcba"
+    },
+    {
+      "path": "internal/etl/server/lifecycle.go",
+      "sha256": "e6544faf2bf4a0421ccd49039a1833887e6890bce381484668ac10ffc544486a"
+    },
+    {
+      "path": "internal/etl/server/run_history.go",
+      "sha256": "c7b3bb6d9a38c1b8ef716c78aee31cdd16f63de5763867f82b11000b3e9972c0"
+    },
+    {
+      "path": "internal/etl/server/run_history_test.go",
+      "sha256": "22b3a178a82f69abaa857eade0a8c94d0f040d83ed85bd71fbef7623dac5b84c"
+    },
+    {
+      "path": "internal/etl/server/server.go",
+      "sha256": "1c32b7c8478eed720749fbc7e828d0e6e29a66a6c0b38c8d60b96887771890f9"
+    },
+    {
+      "path": "internal/etl/storage/backup/conformance_test.go",
+      "sha256": "285ef280d264d038002c002b73819a74a5704c333a54fd8159ad79a8abddd205"
+    },
+    {
+      "path": "internal/etl/storage/backup/restore_atomic_fidelity_test.go",
+      "sha256": "7a36f406776c55745737d4773144c678c61cb10cba57d5033e7d32593158b880"
+    },
+    {
+      "path": "internal/etl/storage/conformance_test.go",
+      "sha256": "33bf17f9237b6c3b823c76e2a4f7d8ec5662b6e4c618b3f41d14ea4ff45fff76"
+    },
+    {
+      "path": "internal/etl/storage/mysql/mysql.go",
+      "sha256": "b250bde970e213ffc113271feb7084d93e399be9737b933c2213617834c55819"
+    },
+    {
+      "path": "internal/etl/storage/postgres/postgres.go",
+      "sha256": "7c2a128197af9199f28adc7eaaf4c871860e47a73000080ea68683e9d4c38d8c"
+    },
+    {
+      "path": "internal/etl/storage/run_error.go",
+      "sha256": "91f179d4823f11499025c8d3293e3c1f2fb478f6a195f69f3e489daadc4f0b1f"
+    },
+    {
+      "path": "internal/etl/storage/run_error_test.go",
+      "sha256": "eac53d09238095b32ca80fbe680b77395e6ab2f0c82a581ebfdd3c36ad33e088"
+    },
+    {
+      "path": "internal/etl/storage/run_history_migration_test.go",
+      "sha256": "a75b32c0b20bf6faae746df6f825afe91797c0d2448289980a8169232cc99e51"
+    },
+    {
+      "path": "internal/etl/storage/sqlstore/backup_reader.go",
+      "sha256": "a0f25646a00476687ba4f74c53debad1bc6acccebaaf95e8682e88ab21abe3fa"
+    },
+    {
+      "path": "internal/etl/storage/sqlstore/store.go",
+      "sha256": "c1c5bb32da8fed6209d50d6e171190c9c6f9c6f00429fc506cd6e28507f5230e"
+    },
+    {
+      "path": "internal/etl/storage/storage.go",
+      "sha256": "8853dc79ce2fcf81383a83ef13e41c124aa5cfc984b8b0fc5544b6159997db48"
+    },
+    {
+      "path": "resource/public/assets/index-BgDikA4_.css",
+      "sha256": "52ba46598126e5c90641cf997d6b60791ded11c2e59b6f361a52173d59b06b88"
+    },
+    {
+      "path": "resource/public/assets/index-Doye7LC1.js",
+      "sha256": "fcbeb6b593365835e1870a28ac3b72fd87eb2f370e455ad1cd22efee15775314"
+    },
+    {
+      "path": "resource/public/index.html",
+      "sha256": "9ed79a988571cb45e036b33721494df12ac32f4c7e02f4acbbba4e3bcda40612"
+    },
+    {
+      "path": "web/src/SchedulesPage.tsx",
+      "sha256": "b9ad727533203a1ac8aea9b533bc11ea5450ac2d01368fd83a0af8bda62df6fe"
+    },
+    {
+      "path": "web/src/i18n.ts",
+      "sha256": "710babc79bdf7655773082e02014963c341754e2414685bdcda3f85129404547"
+    }
+  ]
+}

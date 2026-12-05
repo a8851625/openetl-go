@@ -37,7 +37,10 @@ type Metadata struct {
 	LSN                 string `json:"lsn,omitempty"`
 	Partition           int32  `json:"partition,omitempty"`
 	Offset              int64  `json:"offset,omitempty"`
-	DDL                 string `json:"ddl,omitempty"`
+	// FileByteOffset freezes the byte boundary consumed for this JSONL record.
+	// Checkpoints must not combine its record offset with a reader that has advanced.
+	FileByteOffset int64  `json:"file_byte_offset,omitempty"`
+	DDL            string `json:"ddl,omitempty"`
 	// SourceType is the canonical connector type, independent from Source,
 	// which may be a user-defined instance name. Ordering and identity
 	// contracts must never guess connector semantics from a custom name.

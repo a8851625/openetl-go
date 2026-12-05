@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_recovery.py", line 37, in <module>
+    check('current artifact executes as production uid',c.cli('exec',app,'sha256sum','/app/main').split()[0]==c.report['binary_sha256'] and c.cli('exec',app,'id','-u')=='1001')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_recovery.py", line 12, in check
+    if not condition:raise AssertionError(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: current artifact executes as production uid

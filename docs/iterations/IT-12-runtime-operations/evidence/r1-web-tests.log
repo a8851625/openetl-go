@@ -1,0 +1,43 @@
+
+> sync-canal-etl-ui@0.2.12-beta.23 test
+> node --test tests/*.test.cjs
+
+✔ remaining backlog comes from the complete filtered SQL count (0.462834ms)
+✔ partial HTTP failure retains completed rows and does not invent failed zero (0.076083ms)
+✔ dry-run counts eligibility independently of actual writes (0.0695ms)
+✔ missing, failed and invalid measurements remain unknown (0.103333ms)
+✔ count-only and older results cannot become verified content (0.508542ms)
+✔ a mixed or empty report cannot certify all table content (0.092125ms)
+✔ unknown read scope stays explicit for older or unsupported backends (0.065917ms)
+✔ deselecting all tables cannot silently request all pipeline tables (0.445833ms)
+✔ a partial, duplicate or different-table report cannot certify the selection (0.111708ms)
+✔ an open write circuit is actionable and recovers after it closes (0.709917ms)
+✔ failed restoration appears in issues and the failed health count (0.111666ms)
+✔ an unreadable DLQ backlog remains unknown and actionable (0.101625ms)
+✔ confirmed degradation remains visible when another signal is unknown (0.057458ms)
+✔ server health applies configured thresholds in both directions (0.073292ms)
+✔ legacy metrics retain default thresholds and cumulative errors stay diagnostic (0.072ms)
+✔ issue classification uses the same threshold snapshot as server health (0.444375ms)
+✔ missing or stale metrics cannot confirm healthy delivery (0.054084ms)
+✔ stable IDs keep metrics separate for pipelines with the same display name (0.092125ms)
+✔ task identity and filter context survives route serialization on existing pages (1.695125ms)
+✔ invalid, duplicate and sensitive identity parameters yield explicit safe state (0.312416ms)
+✔ a task cannot silently select a different pipeline in a detail route (0.105292ms)
+✔ legacy navigation stays usable without inventing recovery identity (0.153917ms)
+✔ row identity uses the exact server string and refuses rounded legacy numbers (0.091542ms)
+✔ known association comes from the stored record and mismatches are visible (0.100875ms)
+✔ wizard keeps unexposed spec fields while structured edits and removals remain authoritative (0.972709ms)
+✔ real table selection emits a per-table snapshot key map and synchronizes table selectors (0.133667ms)
+✔ connection refresh keeps advanced behavior fields while connection credentials stay in the catalog (0.095833ms)
+✔ multi-table snapshot preserves different real keys and does not spread a scalar cursor to other tables (0.20275ms)
+✔ multi-table routing defaults cannot replace an imported target or explicitly edited keys (0.162417ms)
+✔ source refresh preserves the chosen database and cannot invent a global cursor for multi-table data (0.134583ms)
+✔ retained spec drafts redact secrets and preserve catalog/environment references (0.319625ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.745875

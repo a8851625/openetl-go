@@ -1,0 +1,111 @@
+=== RUN   TestResourceBudgetSlowSinkBackpressureAndRestart
+2026-12-05T02:52:34.976Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.977Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.977Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.981Z [INFO] [budget-file] Source exhausted (EOF). written=8 read=10
+2026-12-05T02:52:34.982Z [INFO] [budget-file] Pipeline finished. written=10 read=10 failed=0
+2026-12-05T02:52:34.983Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.984Z [INFO] [budget-file] Resuming from checkpoint
+2026-12-05T02:52:34.984Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.985Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.985Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=0
+2026-12-05T02:52:34.986Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetSlowSinkBackpressureAndRestart (0.03s)
+=== RUN   TestResourceBudgetOversizedInputLeavesCheckpoint
+2026-12-05T02:52:34.987Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.987Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.987Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.988Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:52:34.988Z [INFO] [budget-file] Pipeline finished. written=0 read=0 failed=0
+--- PASS: TestResourceBudgetOversizedInputLeavesCheckpoint (0.00s)
+=== RUN   TestResourceBudgetRejectsTransformExpansionBeforeSink
+2026-12-05T02:52:34.989Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.989Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.989Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.990Z [INFO] [budget-file] Source exhausted (EOF). written=0 read=1
+2026-12-05T02:52:34.990Z [WARN] [budget-file] resource budget rejected an unacknowledged source range
+2026-12-05T02:52:34.990Z [INFO] [budget-file] Pipeline finished. written=0 read=1 failed=0
+--- PASS: TestResourceBudgetRejectsTransformExpansionBeforeSink (0.00s)
+=== RUN   TestResourceBudgetSpecRoundTripAndBounds
+--- PASS: TestResourceBudgetSpecRoundTripAndBounds (0.00s)
+=== RUN   TestResourceBudgetParallelSharesOnePool
+2026-12-05T02:52:34.992Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.992Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.993Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.994Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.995Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.995Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:34.996Z [INFO] [budget-file] Source exhausted (EOF). written=3 read=4
+2026-12-05T02:52:34.996Z [INFO] [budget-file] Source exhausted (EOF). written=3 read=4
+2026-12-05T02:52:34.998Z [INFO] [budget-file] Pipeline finished. written=4 read=4 failed=0
+2026-12-05T02:52:34.998Z [INFO] [budget-file] Pipeline finished. written=4 read=4 failed=0
+--- PASS: TestResourceBudgetParallelSharesOnePool (0.01s)
+=== RUN   TestResourceBudgetCancelBlockedProducerNoLeaseLeak
+2026-12-05T02:52:34.998Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:34.999Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:34.999Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:35.000Z [INFO] [budget-file] Pipeline finished. written=1 read=2 failed=0
+2026-12-05T02:52:35.000Z [INFO] [budget-file] Pipeline stopped. written=1 read=2
+2026-12-05T02:52:35.000Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:35.001Z [INFO] [budget-file] Resuming from checkpoint
+2026-12-05T02:52:35.001Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:35.002Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:35.003Z [INFO] [budget-file] Source exhausted (EOF). written=7 read=9
+2026-12-05T02:52:35.004Z [INFO] [budget-file] Pipeline finished. written=9 read=9 failed=0
+2026-12-05T02:52:35.004Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:35.004Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:35.005Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:35.007Z [INFO] [budget-file] Source exhausted (EOF). written=8 read=10
+2026-12-05T02:52:35.008Z [INFO] [budget-file] Pipeline finished. written=10 read=10 failed=0
+--- PASS: TestResourceBudgetCancelBlockedProducerNoLeaseLeak (0.01s)
+=== RUN   TestResourceBudgetSplitsInputBatchByBytes
+2026-12-05T02:52:35.009Z [INFO] [budget-file] Opening sink...
+2026-12-05T02:52:35.009Z [INFO] [budget-file] Opening source...
+2026-12-05T02:52:35.009Z [INFO] [budget-file] Pipeline started (file → file_sink)
+2026-12-05T02:52:35.010Z [INFO] [budget-file] Source exhausted (EOF). written=2 read=6
+2026-12-05T02:52:35.011Z [INFO] [budget-file] Pipeline finished. written=6 read=6 failed=0
+--- PASS: TestResourceBudgetSplitsInputBatchByBytes (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	1.189s
+=== RUN   TestResourceAdmissionAPIRejectAndRelease
+2026-12-05T02:52:43.592Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:52:43.898Z [INFO] Pipeline started via API: admission-first (admission-first)
+2026-12-05T02:52:44.199Z [INFO] Pipeline started via API: admission-second (admission-second)
+--- PASS: TestResourceAdmissionAPIRejectAndRelease (0.98s)
+=== RUN   TestResourceAdmissionPartialStartupHoldsUntilCleanup
+2026-12-05T02:52:44.521Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResourceAdmissionPartialStartupHoldsUntilCleanup (0.62s)
+=== RUN   TestResourceAdmissionConfiguration
+2026-12-05T02:52:45.142Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResourceAdmissionConfiguration (0.32s)
+=== RUN   TestResourceBudgetAPISpecRoundTrip
+2026-12-05T02:52:45.465Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestResourceBudgetAPISpecRoundTrip (1.21s)
+=== RUN   TestRunHistoryStartupFailureAndSuccessRemainSeparate
+2026-12-05T02:52:46.687Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:52:46.863Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunHistoryStartupFailureAndSuccessRemainSeparate (0.51s)
+=== RUN   TestRunHistoryPersistenceFailureVisibleAndRetry
+2026-12-05T02:52:47.189Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:52:47.207Z [WARN] Pipeline history-retry run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryPersistenceFailureVisibleAndRetry (0.65s)
+=== RUN   TestRunHistoryShutdownBarrierAndFailure
+2026-12-05T02:52:47.839Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:52:47.855Z [WARN] Pipeline history-shutdown run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryShutdownBarrierAndFailure (0.34s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	5.777s
+=== RUN   TestPrometheusResourceBudgetsAndAdmission
+--- PASS: TestPrometheusResourceBudgetsAndAdmission (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.023s
+=== RUN   TestPoolBackpressureAndRelease
+--- PASS: TestPoolBackpressureAndRelease (0.00s)
+=== RUN   TestPoolCancelAndConcurrentBound
+--- PASS: TestPoolCancelAndConcurrentBound (0.00s)
+=== RUN   TestAdmissionLimitRejectRelease
+--- PASS: TestAdmissionLimitRejectRelease (0.00s)
+=== RUN   TestEncodedSizeCountsRetainedRawPayload
+--- PASS: TestEncodedSizeCountsRetainedRawPayload (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.027s

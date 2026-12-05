@@ -25,11 +25,13 @@ import (
 
 	"github.com/a8851625/openetl-go/internal/etl/alert"
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
 	"github.com/a8851625/openetl-go/internal/etl/master"
 	"github.com/a8851625/openetl-go/internal/etl/orchestrator"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/plugin/pluginsystem"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"github.com/a8851625/openetl-go/internal/etl/retry"
 	"github.com/a8851625/openetl-go/internal/etl/state"
 	"github.com/a8851625/openetl-go/internal/etl/storage"
@@ -40,6 +42,7 @@ import (
 )
 
 type Server struct {
+	admissions       *resourcebudget.Admission
 	ctx              context.Context
 	store            storage.Storage
 	pipelines        map[string]pipeline.RunnerInterface
@@ -67,6 +70,9 @@ type Server struct {
 	// dlqReplayLocks serialises DLQ replay per pipeline instance so two
 	// concurrent replay requests cannot write the same row to the sink twice.
 	dlqReplayLocks    sync.Map
+	managedRunHistory sync.Map
+	diagnostics       *diagnostics.Stream
+	diagnosticRuns    sync.Map
 	specsDir          string
 	apiToken          string
 	runtimeProfile    RuntimeProfileConfig
@@ -199,6 +205,7 @@ func (s *Server) registerPipelineLocked(id, name string, runner pipeline.RunnerI
 }
 
 func (s *Server) unregisterPipelineLocked(id string) {
+	s.admissions.ForgetWaiting(id)
 	delete(s.pipelines, id)
 	delete(s.specs, id)
 	delete(s.dagSpecs, id)
@@ -268,6 +275,9 @@ func (s *Server) SetDistributed(b bool) { s.distributed = b }
 // single continuous shard for unsharded streaming CDC) execute on workers.
 // Standalone keeps NewPipeline (inline single or parallel runners).
 func (s *Server) newRunner(spec *pipeline.Spec) (pipeline.RunnerInterface, error) {
+	if s.distributed && spec.ResourceBudget != nil {
+		return nil, fmt.Errorf("resource_budget requires standalone resource ownership; distributed admission is not certified")
+	}
 	if s.distributed && s.masterNode != nil {
 		return pipeline.NewDistributedPipeline(spec, s.cpAdapter, s.dlqWriter, s.alertManager, s.masterNode.Dispatcher())
 	}
@@ -282,6 +292,10 @@ func (s *Server) newRunner(spec *pipeline.Spec) (pipeline.RunnerInterface, error
 // specsDir is still used for YAML file hot-reload (specs are persisted to storage on load).
 func NewServer(store storage.Storage, specsDir string) (*Server, error) {
 	ctx := context.Background()
+	maxRunning, err := strconv.Atoi(configString(ctx, "ETL_MAX_RUNNING_PIPELINES", "etl.resources.maxRunningPipelines", "0"))
+	if err != nil || maxRunning < 0 {
+		return nil, fmt.Errorf("etl.resources.maxRunningPipelines / ETL_MAX_RUNNING_PIPELINES must be a non-negative integer")
+	}
 	am := alert.NewManager()
 	am.Register(&alert.LogChannel{})
 	profile, err := ValidateRuntimeProfile(ctx, configString(ctx, "ETL_ROLE", "etl.role", "standalone"))
@@ -321,7 +335,18 @@ func NewServer(store storage.Storage, specsDir string) (*Server, error) {
 		return nil, fmt.Errorf("storage %T does not implement pipeline lifecycle fencing", store)
 	}
 
+	diagnosticCfg, err := diagnosticConfig(ctx)
+	if err != nil {
+		return nil, err
+	}
+	diagnosticStore, _ := storage.UnwrapStorage(store).(storage.DiagnosticStore)
+	diagnosticStream, err := diagnostics.New(diagnosticStore, diagnosticCfg)
+	if err != nil {
+		return nil, err
+	}
 	s := &Server{
+		diagnostics:       diagnosticStream,
+		admissions:        resourcebudget.NewAdmission(maxRunning),
 		store:             store,
 		pipelines:         make(map[string]pipeline.RunnerInterface),
 		specs:             make(map[string]*pipeline.Spec),
@@ -817,6 +842,7 @@ func (s *Server) loadSpecs(ctx context.Context, skipExisting bool) (specReloadRe
 }
 
 func (s *Server) StartAll(ctx context.Context) error {
+	s.diagnostics.Start()
 	s.ctx = ctx
 	s.scheduler.SetContext(ctx)
 	rows, err := s.store.ListPipelines(ctx)
@@ -1213,9 +1239,11 @@ func (s *Server) RegisterHTTPRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("/api/v2/audit", s.handleAudit)
 	mux.HandleFunc("/api/v2/checkpoints", s.handleCheckpoints)
 	mux.HandleFunc("/api/v2/checkpoints/", s.handleCheckpointAction)
+	mux.HandleFunc("/api/v2/events", s.handleDiagnosticEvents)
+	mux.HandleFunc("/api/v2/resources", s.handleResources)
 	mux.HandleFunc("/api/v2/metrics", telemetry.MetricsHandler(s.getPipelineMetrics))
 	mux.HandleFunc("/api/v2/health", telemetry.HealthHandler(s.getHealthStatus))
-	mux.HandleFunc("/metrics", telemetry.PrometheusHandler(s.getPipelineMetrics))
+	mux.HandleFunc("/metrics", telemetry.PrometheusHandler(s.getPipelineMetrics, s.resourceMetrics))
 	mux.HandleFunc("/api/v2/plugins", s.handlePlugins)
 	mux.HandleFunc("/api/v2/plugins/schema", s.handlePluginSchema)
 	mux.HandleFunc("/api/v2/connectors/descriptors", s.handleConnectorDescriptors)
@@ -3505,6 +3533,10 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	case "start":
 		if r.Method == http.MethodPost {
 			if err := s.requestPipelineStart(s.ctx, id, runner); err != nil {
+				if errors.Is(err, resourcebudget.ErrAdmissionRejected) {
+					writePipelineIssues(w, http.StatusTooManyRequests, "start", "Pipeline resource admission rejected", []PipelineIssue{{Code: "resource_admission_rejected", Scope: "pipeline", Message: "Running pipeline limit reached", Remediation: "Wait for a running pipeline to finish, or revise the process budget after checking capacity."}}, map[string]any{"code": "resource_admission_rejected", "admission": s.admissions.Snapshot()})
+					return
+				}
 				// A previous generation may still be flushing its durable boundary.
 				// This is retryable, not a failed pipeline startup.
 				if errors.Is(err, pipeline.ErrRunnerStopping) {
@@ -3628,6 +3660,10 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	case "resume":
 		if r.Method == http.MethodPost {
 			if err := s.requestPipelineStart(s.ctx, id, runner); err != nil {
+				if errors.Is(err, resourcebudget.ErrAdmissionRejected) {
+					writePipelineIssues(w, http.StatusTooManyRequests, "start", "Pipeline resource admission rejected", []PipelineIssue{{Code: "resource_admission_rejected", Scope: "pipeline", Message: "Running pipeline limit reached", Remediation: "Wait for a running pipeline to finish, or revise the process budget after checking capacity."}}, map[string]any{"code": "resource_admission_rejected", "admission": s.admissions.Snapshot()})
+					return
+				}
 				if errors.Is(err, pipeline.ErrRunnerStopping) {
 					w.WriteHeader(http.StatusConflict)
 					json.NewEncoder(w).Encode(map[string]any{
@@ -3742,10 +3778,11 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
 			runs, err := s.store.ListRunHistory(r.Context(), id, 20)
 			if err != nil {
+				w.WriteHeader(http.StatusInternalServerError)
 				json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 				return
 			}
-			json.NewEncoder(w).Encode(map[string]any{"history": runs})
+			json.NewEncoder(w).Encode(map[string]any{"history": runs, "history_persistence_failed": s.runHistoryPending(id)})
 		}
 
 	case "schedule":
@@ -5027,13 +5064,27 @@ func (s *Server) replayDLQByID(ctx context.Context, name string, id int64) (int,
 	return s.trackedReplayItems(replayCtx, name, []storage.DeadLetter{*item})
 }
 
-func (s *Server) replayDLQItems(ctx context.Context, name string, items []storage.DeadLetter) (int, error) {
+func (s *Server) replayDLQItems(ctx context.Context, name string, items []storage.DeadLetter) (replayedTotal int, diagnosticErr error) {
+	binding := s.replayDiagnosticBinding(ctx, name)
+	ctx = context.WithValue(ctx, replayDiagnosticKey{}, binding)
+	diagnosticDAG := false
+	var diagnosticItem storage.DeadLetter
+	if len(items) > 0 {
+		diagnosticItem = items[0]
+	}
+	defer func() {
+		if diagnosticErr != nil && !diagnosticDAG {
+			s.emitReplayDiagnostic(ctx, diagnosticItem, "replay", "failure", "replay_failed", 0)
+		}
+	}()
+
 	s.mu.RLock()
 	spec := s.specs[name]
 	dagSpec := s.dagSpecs[name]
 	s.mu.RUnlock()
 
 	if dagSpec != nil {
+		diagnosticDAG = true
 		return s.replayDAGDLQItems(ctx, name, dagSpec, items)
 	}
 
@@ -5054,6 +5105,10 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 	replayed := 0
 	pending := make([]storage.DeadLetter, 0, len(items))
 	for _, item := range items {
+		diagnosticItem = item
+		diagnosticBatch := binding.NewBatch()
+		diagnosticBatch.Sample = true
+		ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
 		if item.IdentityContext.ReplayState != core.DLQReplayStateSinkAcked {
 			pending = append(pending, item)
 			continue
@@ -5096,6 +5151,10 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 	}
 
 	for _, item := range pending {
+		diagnosticItem = item
+		diagnosticBatch := binding.NewBatch()
+		diagnosticBatch.Sample = true
+		ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
 		prepared, err := s.prepareDLQReplayIdentity(ctx, spec, item, true)
 		if err != nil {
 			return replayed, err
@@ -5117,7 +5176,18 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 		if err := s.validateDLQReplayIdentity(ctx, spec, prepared, rec, true); err != nil {
 			return replayed, err
 		}
-		if err := retry.Do(ctx, cfg, core.IsRetryableError, func() error { return sink.Write(ctx, []core.Record{rec}) }); err != nil {
+		attempt := 0
+		if err := retry.Do(ctx, cfg, core.IsRetryableError, func() error {
+			attempt++
+			if attempt > 1 {
+				s.emitReplayDiagnostic(ctx, prepared, "retry", "failure", "sink_write_failed", attempt)
+			}
+			err := sink.Write(ctx, []core.Record{rec})
+			if err != nil {
+				s.emitReplayDiagnostic(ctx, prepared, "sink_write", "failure", "sink_write_failed", attempt)
+			}
+			return err
+		}); err != nil {
 			return replayed, s.markDLQReplayFailure(ctx, prepared, err)
 		}
 		if err := s.checkpointDLQReplay(ctx, &prepared); err != nil {
@@ -5131,7 +5201,19 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 	return replayed, nil
 }
 
-func (s *Server) replayDAGDLQItems(ctx context.Context, name string, dagSpec *orchestrator.PipelineSpec, items []storage.DeadLetter) (int, error) {
+func (s *Server) replayDAGDLQItems(ctx context.Context, name string, dagSpec *orchestrator.PipelineSpec, items []storage.DeadLetter) (replayedTotal int, diagnosticErr error) {
+	binding := s.replayDiagnosticBinding(ctx, name)
+	ctx = context.WithValue(ctx, replayDiagnosticKey{}, binding)
+	var diagnosticItem storage.DeadLetter
+	if len(items) > 0 {
+		diagnosticItem = items[0]
+	}
+	defer func() {
+		if diagnosticErr != nil {
+			s.emitReplayDiagnostic(ctx, diagnosticItem, "replay", "failure", "replay_failed", 0)
+		}
+	}()
+
 	if dagSpec == nil {
 		return 0, fmt.Errorf("pipeline %s not found", name)
 	}
@@ -5142,6 +5224,10 @@ func (s *Server) replayDAGDLQItems(ctx context.Context, name string, dagSpec *or
 	replayed := 0
 	pending := make([]storage.DeadLetter, 0, len(items))
 	for _, item := range items {
+		diagnosticItem = item
+		diagnosticBatch := binding.NewBatch()
+		diagnosticBatch.Sample = true
+		ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
 		if item.IdentityContext.ReplayState != core.DLQReplayStateSinkAcked {
 			pending = append(pending, item)
 			continue
@@ -5166,6 +5252,10 @@ func (s *Server) replayDAGDLQItems(ctx context.Context, name string, dagSpec *or
 	defer replayer.Close()
 
 	for _, item := range pending {
+		diagnosticItem = item
+		diagnosticBatch := binding.NewBatch()
+		diagnosticBatch.Sample = true
+		ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
 		nodeID := strings.TrimSpace(item.DAGNode)
 		if nodeID == "" {
 			return replayed, fmt.Errorf("dag dlq record %s has no dag_node; replay requires node context", dlqItemRef(item))
@@ -5206,6 +5296,7 @@ func (s *Server) deleteReplayedDLQItem(ctx context.Context, name string, item st
 		if err := s.finalizeRecoveryRow(ctx, item); err != nil {
 			return fmt.Errorf("delete replayed dlq id %d: %w", item.ID, err)
 		}
+		s.emitReplayDiagnostic(ctx, item, "replay", "success", "", 0)
 		return nil
 	}
 	// Every row read from the SQL-backed DLQ has a primary key. Refuse the
@@ -5294,6 +5385,7 @@ func (s *Server) getPipelineMetrics() []telemetry.PipelineMetrics {
 			CheckpointFencedTotal: pipelineMetrics.CheckpointFencedTotal,
 			SourceReadLatencyMs:   pipelineMetrics.SourceReadLatencyMs,
 			SinkWriteLatencyMs:    pipelineMetrics.SinkWriteLatencyMs,
+			ResourceBudget:        pipelineMetrics.ResourceBudget,
 			LastBatchSize:         pipelineMetrics.LastBatchSize,
 			AvgBatchSize:          pipelineMetrics.AvgBatchSize,
 			BatchCount:            pipelineMetrics.BatchCount,
@@ -5380,7 +5472,7 @@ func (s *Server) getHealthStatus() map[string]string {
 	}
 
 	// Redis state backend — only required when configured; missing config is not unhealthy.
-	components = append(components, s.redisStateHealth())
+	components = append(components, s.redisStateHealth(), s.runHistoryHealth(), s.admissionHealth(), s.diagnosticHealth())
 
 	// Plaintext secret detection is read-only visibility (IT-3/T3.2): rows
 	// written before descriptor-based marking are reported so operators can
@@ -5916,6 +6008,8 @@ func (s *Server) Shutdown(ctx context.Context) error {
 		case <-ctx.Done():
 		}
 	}
+	historyErr := s.flushRunHistories(ctx)
+	historyErr = errors.Join(historyErr, s.diagnostics.Close(ctx))
 	if s.standaloneWorker != nil {
 		s.standaloneWorker.Stop()
 	}
@@ -5923,9 +6017,9 @@ func (s *Server) Shutdown(ctx context.Context) error {
 		s.pluginMgr.Close(ctx)
 	}
 	if s.httpServer != nil {
-		return s.httpServer.Shutdown(ctx)
+		return errors.Join(historyErr, s.httpServer.Shutdown(ctx))
 	}
-	return nil
+	return historyErr
 }
 
 func (s *Server) Storage() storage.Storage {

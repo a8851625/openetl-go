@@ -1,7 +1,7 @@
 {
   "path_id": "ch_dedup_crash_window",
-  "commit": "17824157b97317dbe6b10434356c96b919e7d43b",
-  "run_started_at": "2026-12-04T17:00:12Z",
+  "commit": "1f294d41aaef88b3ae0659d97ddd87134579313c",
+  "run_started_at": "2026-12-05T16:07:27Z",
   "runner": "github-actions",
   "deps": {
     "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
@@ -18,18 +18,26 @@
       "result": "passed"
     },
     {
+      "name": "native_diagnostic_timeline",
+      "result": "passed"
+    },
+    {
       "name": "http_ack_token_in_checkpoint",
       "result": "passed"
     },
     {
       "name": "http_crash_window_replay",
       "result": "passed"
+    },
+    {
+      "name": "http_diagnostic_timeline",
+      "result": "passed"
     }
   ],
   "result": "passed",
-  "finished_at": "2026-12-04T17:00:25Z",
+  "finished_at": "2026-12-05T16:07:39Z",
   "asset": {
     "kind": "binary",
-    "binary_sha256": "741d1af1e4f31fbebbdbf86cfb251798270e2c1e21faa85aec261d9c21662d42"
+    "binary_sha256": "29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d"
   }
 }

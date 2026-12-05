@@ -16,8 +16,10 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/alert"
 	"github.com/a8851625/openetl-go/internal/etl/checkpoint"
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"github.com/a8851625/openetl-go/internal/etl/retry"
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
@@ -58,6 +60,7 @@ type ScheduleConfig struct {
 
 // PipelineSpec is the full DAG-based pipeline definition.
 type PipelineSpec struct {
+	ResourceBudget *resourcebudget.Limits   `yaml:"resource_budget,omitempty" json:"resource_budget,omitempty"`
 	Name           string                   `yaml:"name" json:"name"`
 	AllowUnsafe    bool                     `yaml:"allow_unsafe,omitempty" json:"allow_unsafe,omitempty"`
 	DAG            DAG                      `yaml:"dag" json:"dag"`
@@ -78,18 +81,23 @@ type DLQConfig struct {
 
 // DAGExecutor executes a DAG-based pipeline.
 type DAGExecutor struct {
-	spec         *PipelineSpec
-	sources      map[string]core.Source
-	readers      map[string]core.RecordReader
-	transforms   map[string]core.Transform
-	sinks        map[string]core.Sink
-	cpAdapter    *storage.CheckpointStoreAdapter
-	dlqWriter    pipeline.DLQWriter
-	alertMgr     *alert.Manager
-	retryConfig  retry.Config
-	batchSize    int
-	backpressure int
-	workers      int
+	diagnosticBinding *diagnostics.Binding
+	resourcePool      *resourcebudget.Pool
+	recordsCh         chan recordMsg
+	budgetMu          sync.Mutex
+	budgetLeases      map[*resourcebudget.Lease]bool
+	spec              *PipelineSpec
+	sources           map[string]core.Source
+	readers           map[string]core.RecordReader
+	transforms        map[string]core.Transform
+	sinks             map[string]core.Sink
+	cpAdapter         *storage.CheckpointStoreAdapter
+	dlqWriter         pipeline.DLQWriter
+	alertMgr          *alert.Manager
+	retryConfig       retry.Config
+	batchSize         int
+	backpressure      int
+	workers           int
 
 	// Per-sink circuit breakers to prevent cascading failures
 	breakers map[string]*pipeline.CircuitBreaker
@@ -125,14 +133,21 @@ type ExecutorStats struct {
 
 // NewDAGExecutor builds all plugins from the spec and returns an executor.
 func NewDAGExecutor(spec *PipelineSpec, cpStore *storage.CheckpointStoreAdapter, dlqW *storage.DLQCompatWriter, am *alert.Manager) (*DAGExecutor, error) {
+	if err := ValidateResourceBudget(spec); err != nil {
+		return nil, err
+	}
 	if err := spec.DAG.ValidateProduction(spec.AllowUnsafe); err != nil {
 		return nil, fmt.Errorf("validate dag: %w", err)
 	}
 
+	var dlq pipeline.DLQWriter
+	if dlqW != nil {
+		dlq = dlqW
+	}
 	exec := &DAGExecutor{
 		spec:             spec,
 		cpAdapter:        cpStore,
-		dlqWriter:        dlqW,
+		dlqWriter:        dlq,
 		alertMgr:         am,
 		status:           "stopped",
 		done:             make(chan struct{}),
@@ -300,6 +315,10 @@ func (e *DAGExecutor) Start(ctx context.Context) error {
 	now := time.Now()
 	e.stats = ExecutorStats{StartedAt: &now}
 	e.checkpointBlocks = map[string]string{}
+	if e.spec.ResourceBudget != nil {
+		e.resourcePool = resourcebudget.New(*e.spec.ResourceBudget)
+		e.budgetLeases = map[*resourcebudget.Lease]bool{}
+	}
 	e.done = make(chan struct{})
 	e.runActive = true
 	done := e.done
@@ -396,6 +415,9 @@ func (e *DAGExecutor) runDAG(ctx context.Context, done chan struct{}) {
 	}()
 
 	records := make(chan recordMsg, e.backpressure)
+	e.mu.Lock()
+	e.recordsCh = records
+	e.mu.Unlock()
 	var wg sync.WaitGroup
 
 	// Snapshot the current generation before launching readers. Runtime maps are
@@ -453,7 +475,9 @@ func (e *DAGExecutor) runDAG(ctx context.Context, done chan struct{}) {
 	// source goroutine observes ctx.Done. Wait for them before closing readers
 	// and publishing Done, otherwise a new generation could overlap an old
 	// reader still touching executor state.
+	e.cancelExecution()
 	wg.Wait()
+	e.releaseBudget()
 }
 
 // readSource continuously reads from a source and sends records to the channel.
@@ -502,6 +526,7 @@ func (e *DAGExecutor) readSource(ctx context.Context, src core.Source, sourceID 
 				return
 			}
 			consecutiveErrors++
+			e.emitDiagnostic(ctx, "retry", "failure", "source_read_failed", 0, consecutiveErrors+1, "", diagnostics.Digest([]byte(sourceID)))
 			g.Log().Warningf(ctx, "source %s read error: %v", sourceID, err)
 			backoff := time.Duration(consecutiveErrors) * time.Second
 			if backoff > 30*time.Second {
@@ -518,7 +543,14 @@ func (e *DAGExecutor) readSource(ctx context.Context, src core.Source, sourceID 
 		rec.Metadata.Source = e.spec.Name
 		atomic.AddInt64(&e.stats.RecordsRead, 1)
 
-		msg := recordMsg{rec: rec, sourceID: sourceID, seq: seq}
+		lease, budgetErr := e.reserveInput(ctx, rec)
+		if budgetErr != nil {
+			if ctx.Err() == nil {
+				e.failBudget(sourceID, budgetErr)
+			}
+			return
+		}
+		msg := recordMsg{rec: rec, sourceID: sourceID, seq: seq, lease: lease}
 		seq++
 		select {
 		case records <- msg:
@@ -597,6 +629,10 @@ func (e *DAGExecutor) closeReaders() {
 // routeAndWrite processes records from sources, routes them through the DAG
 // edges (applying transforms and conditions), and writes to sinks.
 func (e *DAGExecutor) routeAndWrite(ctx context.Context, records <-chan recordMsg) {
+	if e.resourcePool != nil {
+		e.routeBudgeted(ctx, records)
+		return
+	}
 	if e.workers > 1 {
 		e.routeAndWriteParallel(ctx, records)
 		return
@@ -882,7 +918,7 @@ func (e *DAGExecutor) route(ctx context.Context, nodeID string, rec core.Record,
 // records to this batch. The per-source slices preserve the complete source
 // boundary represented by the sink batch; using only the last record can omit
 // another table's cursor when a snapshot spans multiple tables.
-func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []core.Record, recordsBySource map[string][]core.Record) {
+func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []core.Record, recordsBySource map[string][]core.Record, acknowledged ...func(map[string]any)) {
 	if len(batch) == 0 {
 		return
 	}
@@ -906,8 +942,21 @@ func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []co
 		}
 	}
 
+	if diagnostics.BatchFrom(ctx).ID == "" {
+		ctx = diagnostics.WithBatch(ctx, e.diagnosticsBinding().NewBatch())
+	}
+	target := diagnostics.Digest([]byte(sinkID))
+	attempt := 0
 	err := retry.Do(ctx, e.retryConfig, core.IsRetryableError, func() error {
-		return sink.Write(ctx, batch)
+		attempt++
+		if attempt > 1 {
+			e.emitDiagnostic(ctx, "retry", "failure", "sink_write_failed", int64(len(batch)), attempt, "", target)
+		}
+		err := sink.Write(ctx, batch)
+		if err != nil {
+			e.emitDiagnostic(ctx, "sink_write", "failure", "sink_write_failed", int64(len(batch)), attempt, "", target)
+		}
+		return err
 	})
 	if err != nil {
 		if breaker != nil {
@@ -933,11 +982,21 @@ func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []co
 		})
 		return
 	}
+	e.emitDiagnostic(ctx, "sink_ack", "success", "", int64(len(batch)), attempt, "", target)
 	if breaker != nil {
 		breaker.RecordSuccess()
 	}
 	atomic.AddInt64(&e.stats.RecordsWritten, int64(len(batch)))
 
+	if len(acknowledged) > 0 {
+		receipt, err := checkpoint.BuildSinkCommitMetadata(ctx, sink, batch, sinkID)
+		if err != nil {
+			e.failBudget("", fmt.Errorf("DAG target receipt failed: %w", err), "sink_commit_metadata_failed")
+			return
+		}
+		acknowledged[0](receipt)
+		return
+	}
 	// Save checkpoints for sources that contributed to this batch.
 	if e.cpAdapter != nil {
 		stateVersions, err := e.stateSnapshotVersions(ctx)
@@ -983,6 +1042,7 @@ func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []co
 				cp.Position = wrapped
 			}
 			if saveErr := e.cpAdapter.Save(ctx, cp); saveErr != nil {
+				e.emitDiagnostic(ctx, "checkpoint", "failure", "checkpoint_save_failed", int64(len(sourceRecords)), 0, diagnostics.Digest(cp.Position), diagnostics.Digest([]byte(sourceID)))
 				if errors.Is(saveErr, core.ErrCheckpointFenced) {
 					atomic.AddInt64(&e.stats.CheckpointFencedTotal, 1)
 					e.mu.Lock()
@@ -1011,7 +1071,9 @@ func (e *DAGExecutor) writeToSink(ctx context.Context, sinkID string, batch []co
 				e.cancelExecution()
 				return
 			}
+			e.emitDiagnostic(ctx, "checkpoint", "success", "", int64(len(sourceRecords)), 0, diagnostics.Digest(cp.Position), diagnostics.Digest([]byte(sourceID)))
 			if err := acknowledgeExternalCheckpoint(ctx, reader, cp); err != nil {
+				e.emitDiagnostic(ctx, "checkpoint", "failure", "checkpoint_ack_failed", int64(len(sourceRecords)), 0, diagnostics.Digest(cp.Position), diagnostics.Digest([]byte(sourceID)))
 				reason := fmt.Sprintf("external checkpoint acknowledgement failed: %v", err)
 				e.blockSourceCheckpoint(sourceID, reason)
 				e.setStatus("failed")
@@ -1250,6 +1312,7 @@ func (e *DAGExecutor) handleFailed(ctx context.Context, rec core.Record, err err
 		}
 	}
 	if dlqErr := e.dlqWriter.WriteDLQ(ctx, entry); dlqErr != nil {
+		e.diagnosticDLQ(ctx, rec, "failure")
 		// DLQ write itself failed — this is a potential data-loss event.
 		// Do NOT increment RecordsDLQ (the record was not durably captured),
 		// and escalate loudly so operators notice. Mirror the linear Runner
@@ -1273,6 +1336,7 @@ func (e *DAGExecutor) handleFailed(ctx context.Context, rec core.Record, err err
 		})
 		return false
 	}
+	e.diagnosticDLQ(ctx, rec, "success")
 	atomic.AddInt64(&e.stats.RecordsDLQ, 1)
 	return true
 }
@@ -1314,6 +1378,7 @@ func applyTransformSafely(ctx context.Context, t core.Transform, rec core.Record
 
 // recordMsg carries a record along with the ID of its source node.
 type recordMsg struct {
+	lease    *resourcebudget.Lease
 	rec      core.Record
 	sourceID string
 	seq      int64

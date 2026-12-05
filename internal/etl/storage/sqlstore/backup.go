@@ -159,7 +159,7 @@ func (s *Store) AdvanceBackupSequences(ctx context.Context) error {
 	if _, ok := s.dialect.(PostgresDialect); !ok {
 		return nil // SQLite/MySQL advance their counters on explicit ID inserts.
 	}
-	for _, table := range []string{"pipeline_versions", "dead_letters", "audit_logs", "run_history", "task_assignments"} {
+	for _, table := range []string{"pipeline_versions", "dead_letters", "audit_logs", "run_history", "task_assignments", "diagnostic_events"} {
 		sequence := "pg_get_serial_sequence('" + table + "', 'id')"
 		query := "SELECT setval(" + sequence + ", GREATEST(COALESCE((SELECT MAX(id) FROM " + table + "), 0), nextval(" + sequence + ")), true)"
 		var id int64

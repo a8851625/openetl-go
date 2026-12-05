@@ -1,0 +1,4 @@
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	4.131s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	188.699s
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	62.627s
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.023s

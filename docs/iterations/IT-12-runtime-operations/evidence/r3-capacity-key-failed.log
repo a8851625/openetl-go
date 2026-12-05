@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 116, in main
+    for trial in [1,2,3]:runner.trial(n,trial)
+                         ~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 63, in trial
+    self.wait(lambda:self.request('/api/v2/health'))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/resource_capacity.py", line 43, in wait
+    raise RuntimeError('owned service/scenario did not become ready')
+RuntimeError: owned service/scenario did not become ready

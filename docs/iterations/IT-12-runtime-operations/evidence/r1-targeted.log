@@ -1,0 +1,154 @@
+# github.com/buke/quickjs-go
+qjs_libregexp.c:2: fatal error: error writing to /tmp/cciClEmk.s: No space left on device
+compilation terminated.
+# github.com/goccy/go-json/internal/encoder
+vet: failed to export analysis facts: open $WORK/b639/vet.out: no space left on device
+github.com/goccy/go-json/internal/encoder/vm_color_indent: open /tmp/go-build1852123789/b643/vet.cfg: no space left on device
+github.com/goccy/go-json/internal/encoder/vm_color: open /tmp/go-build1852123789/b642/vet.cfg: no space left on device
+github.com/goccy/go-json/internal/encoder/vm_indent: open /tmp/go-build1852123789/b641/vet.cfg: no space left on device
+github.com/goccy/go-json/internal/encoder/vm: open /tmp/go-build1852123789/b640/vet.cfg: no space left on device
+github.com/goccy/go-json: open /tmp/go-build1852123789/b635/vet.cfg: no space left on device
+github.com/minio/md5-simd: open /tmp/go-build1852123789/b646/vet.cfg: no space left on device
+github.com/go-ini/ini: open /tmp/go-build1852123789/b648/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/s3utils: open /tmp/go-build1852123789/b650/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/signer: open /tmp/go-build1852123789/b649/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/credentials: open /tmp/go-build1852123789/b647/vet.cfg: no space left on device
+golang.org/x/crypto/blake2b: open /tmp/go-build1852123789/b653/vet.cfg: no space left on device
+golang.org/x/crypto/argon2: open /tmp/go-build1852123789/b652/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/encrypt: open /tmp/go-build1852123789/b651/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/lifecycle: open /tmp/go-build1852123789/b654/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/set: open /tmp/go-build1852123789/b656/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/notification: open /tmp/go-build1852123789/b655/vet.cfg: no space left on device
+github.com/rs/xid: open /tmp/go-build1852123789/b658/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/replication: open /tmp/go-build1852123789/b657/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/sse: open /tmp/go-build1852123789/b659/vet.cfg: no space left on device
+github.com/minio/minio-go/v7/pkg/tags: open /tmp/go-build1852123789/b660/vet.cfg: no space left on device
+golang.org/x/net/idna: open /tmp/go-build1852123789/b662/vet.cfg: no space left on device
+golang.org/x/net/http/httpguts: open /tmp/go-build1852123789/b661/vet.cfg: no space left on device
+golang.org/x/net/publicsuffix: open /tmp/go-build1852123789/b663/vet.cfg: no space left on device
+github.com/parquet-go/bitpack/unsafecast: open /tmp/go-build1852123789/b666/vet.cfg: no space left on device
+github.com/parquet-go/bitpack: open /tmp/go-build1852123789/b665/vet.cfg: no space left on device
+github.com/parquet-go/jsonlite: open /tmp/go-build1852123789/b667/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/bloom/xxhash: open /tmp/go-build1852123789/b669/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/internal/unsafecast: open /tmp/go-build1852123789/b671/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/internal/memory: open /tmp/go-build1852123789/b670/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/bloom: open /tmp/go-build1852123789/b668/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/deprecated: open /tmp/go-build1852123789/b674/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding/thrift: open /tmp/go-build1852123789/b675/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/format: open /tmp/go-build1852123789/b673/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress: open /tmp/go-build1852123789/b672/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/brotli: open /tmp/go-build1852123789/b676/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/gzip: open /tmp/go-build1852123789/b677/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/lz4: open /tmp/go-build1852123789/b678/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/uncompressed: open /tmp/go-build1852123789/b681/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/zstd: open /tmp/go-build1852123789/b682/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding: open /tmp/go-build1852123789/b683/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding/bitpacked: open /tmp/go-build1852123789/b684/vet.cfg: no space left on device
+# github.com/a8851625/openetl-go/internal/etl/sink
+compile: writing output: write $WORK/b505/_pkg_.a: no space left on device
+github.com/parquet-go/parquet-go/encoding/bytestreamsplit: open /tmp/go-build1852123789/b685/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding/delta: open /tmp/go-build1852123789/b686/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding/plain: open /tmp/go-build1852123789/b687/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/internal/bytealg: open /tmp/go-build1852123789/b689/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/sparse: open /tmp/go-build1852123789/b692/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/encoding/rle: open /tmp/go-build1852123789/b688/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/hashprobe/aeshash: open /tmp/go-build1852123789/b691/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/hashprobe/wyhash: open /tmp/go-build1852123789/b693/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/internal/debug: open /tmp/go-build1852123789/b694/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/hashprobe: open /tmp/go-build1852123789/b690/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/variant: open /tmp/go-build1852123789/b695/vet.cfg: no space left on device
+github.com/twpayne/go-geom: open /tmp/go-build1852123789/b696/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/pragma: open /tmp/go-build1852123789/b702/vet.cfg: no space left on device
+github.com/twpayne/go-geom/encoding/wkbcommon: open /tmp/go-build1852123789/b698/vet.cfg: no space left on device
+google.golang.org/protobuf/reflect/protoreflect: open /tmp/go-build1852123789/b701/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/messageset: open /tmp/go-build1852123789/b700/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/flags: open /tmp/go-build1852123789/b703/vet.cfg: no space left on device
+github.com/twpayne/go-geom/encoding/wkb: open /tmp/go-build1852123789/b697/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/order: open /tmp/go-build1852123789/b705/vet.cfg: no space left on device
+go/token: open /tmp/go-build1852123789/b105/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/genid: open /tmp/go-build1852123789/b704/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/strs: open /tmp/go-build1852123789/b706/vet.cfg: no space left on device
+google.golang.org/protobuf/reflect/protoregistry: open /tmp/go-build1852123789/b707/vet.cfg: no space left on device
+# github.com/klauspost/compress/s2
+vet: failed to export analysis facts: open $WORK/b644/vet.out: no space left on device
+google.golang.org/protobuf/internal/descfmt: open /tmp/go-build1852123789/b712/vet.cfg: no space left on device
+github.com/minio/minio-go/v7: open /tmp/go-build1852123789/b633/vet.cfg: no space left on device
+google.golang.org/protobuf/runtime/protoiface: open /tmp/go-build1852123789/b708/vet.cfg: no space left on device
+google.golang.org/protobuf/proto: open /tmp/go-build1852123789/b699/vet.cfg: no space left on device
+github.com/klauspost/compress/snappy: open /tmp/go-build1852123789/b680/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/descopts: open /tmp/go-build1852123789/b713/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/editiondefaults: open /tmp/go-build1852123789/b714/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go/compress/snappy: open /tmp/go-build1852123789/b679/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/version: open /tmp/go-build1852123789/b722/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/json: open /tmp/go-build1852123789/b726/vet.cfg: no space left on device
+github.com/Masterminds/semver: open /tmp/go-build1852123789/b733/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/text: open /tmp/go-build1852123789/b716/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/defval: open /tmp/go-build1852123789/b715/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/filedesc: open /tmp/go-build1852123789/b711/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/set: open /tmp/go-build1852123789/b720/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/utils: open /tmp/go-build1852123789/b734/vet.cfg: no space left on device
+google.golang.org/protobuf/encoding/prototext: open /tmp/go-build1852123789/b719/vet.cfg: no space left on device
+google.golang.org/protobuf/encoding/protojson: open /tmp/go-build1852123789/b725/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/encoding/tag: open /tmp/go-build1852123789/b721/vet.cfg: no space left on device
+github.com/siddontang/go-log/loggers: open /tmp/go-build1852123789/b736/vet.cfg: no space left on device
+github.com/siddontang/go/hack: open /tmp/go-build1852123789/b737/vet.cfg: no space left on device
+github.com/klauspost/compress/zlib: open /tmp/go-build1852123789/b740/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/compress: open /tmp/go-build1852123789/b739/vet.cfg: no space left on device
+github.com/jackc/pgio: open /tmp/go-build1852123789/b745/vet.cfg: no space left on device
+github.com/jackc/pglogrepl: open /tmp/go-build1852123789/b744/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/impl: open /tmp/go-build1852123789/b718/vet.cfg: no space left on device
+google.golang.org/protobuf/internal/filetype: open /tmp/go-build1852123789/b717/vet.cfg: no space left on device
+github.com/siddontang/go-log/log: open /tmp/go-build1852123789/b735/vet.cfg: no space left on device
+net/http/internal/testcert: open /tmp/go-build1852123789/b754/vet.cfg: no space left on device
+google.golang.org/protobuf/runtime/protoimpl: open /tmp/go-build1852123789/b710/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/mysql: open /tmp/go-build1852123789/b732/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/structpb: open /tmp/go-build1852123789/b724/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/timestamppb: open /tmp/go-build1852123789/b727/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/wrapperspb: open /tmp/go-build1852123789/b728/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/durationpb: open /tmp/go-build1852123789/b723/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/dump: open /tmp/go-build1852123789/b741/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/schema: open /tmp/go-build1852123789/b743/vet.cfg: no space left on device
+google.golang.org/protobuf/types/known/anypb: open /tmp/go-build1852123789/b709/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/packet: open /tmp/go-build1852123789/b738/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/client: open /tmp/go-build1852123789/b731/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/replication: open /tmp/go-build1852123789/b742/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/consts: open /tmp/go-build1852123789/b755/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/e2e/harness: open /tmp/go-build1852123789/b756/vet.cfg: no space left on device
+net/http/httptest: open /tmp/go-build1852123789/b753/vet.cfg: no space left on device
+github.com/parquet-go/parquet-go: open /tmp/go-build1852123789/b664/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage: mkdir /tmp/go-build1852123789/b762/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/mysql_test: mkdir /tmp/go-build1852123789/b779/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/orchestrator: mkdir /tmp/go-build1852123789/b759/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/backup: mkdir /tmp/go-build1852123789/b774/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/postgres_test: mkdir /tmp/go-build1852123789/b782/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/sqlite_test: mkdir /tmp/go-build1852123789/b785/: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/sqlstore: mkdir /tmp/go-build1852123789/b786/: no space left on device
+# github.com/pingcap/tidb/pkg/parser
+vet: failed to export analysis facts: open $WORK/b535/vet.out: no space left on device
+github.com/a8851625/openetl-go/internal/etl/sink/ddl: open /tmp/go-build1852123789/b533/vet.cfg: no space left on device
+github.com/go-mysql-org/go-mysql/canal: open /tmp/go-build1852123789/b730/vet.cfg: no space left on device
+# modernc.org/sqlite/lib
+vet: failed to export analysis facts: open $WORK/b497/vet.out: no space left on device
+modernc.org/sqlite: open /tmp/go-build1852123789/b488/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/state: open /tmp/go-build1852123789/b277/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/pipeline: open /tmp/go-build1852123789/b274/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage: open /tmp/go-build1852123789/b502/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/orchestrator: open /tmp/go-build1852123789/b273/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/worker: open /tmp/go-build1852123789/b758/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/plugin/pluginsystem: open /tmp/go-build1852123789/b504/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/sqlstore: open /tmp/go-build1852123789/b748/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/mysql: open /tmp/go-build1852123789/b747/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/sqlite: open /tmp/go-build1852123789/b750/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/postgres: open /tmp/go-build1852123789/b749/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/storage/factory: open /tmp/go-build1852123789/b746/vet.cfg: no space left on device
+github.com/a8851625/openetl-go/internal/etl/master: open /tmp/go-build1852123789/b757/vet.cfg: no space left on device
+FAIL	github.com/a8851625/openetl-go/internal/etl/server [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/orchestrator [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/factory [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/mysql [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/postgres [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/sqlite [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore [build failed]
+FAIL

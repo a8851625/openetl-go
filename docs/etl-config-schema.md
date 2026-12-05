@@ -1467,3 +1467,51 @@ Spec validation (`POST /api/v2/specs/validate`) returns warnings for potentially
 - CDC source + file/S3 sink: no deduplication, risk of duplicates on restart
 - `mysql_batch` + `mysql` sink with `batch_mode: insert`: duplicate key errors on re-run
 - CDC source + append-only sink: UPDATE/DELETE written as rows, not mutations
+
+## Pipeline resource budgets (CH-C5)
+
+An explicit `resource_budget` enables retained-record limits on a standalone linear pipeline
+or its local shards. Omitted budgets retain the existing queue behavior. Omitted or zero-valued
+fields in an explicit budget use these defaults; unknown budget keys and negative limits are rejected:
+
+```yaml
+resource_budget:
+  max_inflight_records: 10000
+  max_inflight_bytes: 67108864
+  max_batch_records: 1000
+  max_batch_bytes: 8388608
+  max_parallelism: 4
+```
+
+`batch_size` must fit `max_batch_records`; in-flight limits must fit a full batch per active
+shard. Local shards share one pipeline pool. Byte charges include a record's JSON encoded
+length and retained `Metadata.RawPayload` bytes; they are estimates of retained data, not
+heap/RSS isolation. Oversized input or complete transform output fails before sink write,
+fences checkpoint advancement, and remains replayable. Budgeted `mysql_batch` uses single-row
+reads to avoid unaccounted page buffers; measure this tradeoff with your workload.
+
+The API exposes per-pipeline `resource_budget` in `/api/v2/metrics`, and process admission/heap
+in `GET /api/v2/resources`. Prometheus exposes `etl_inflight_*`, `etl_max_*`,
+`etl_backpressure_wait_*`, `etl_resource_*`, and `etl_process_heap_*`; resource series include
+`pipeline_id` to distinguish equal display names. Heap metrics describe the whole process.
+
+Process admission is configured by `etl.resources.maxRunningPipelines` or
+`ETL_MAX_RUNNING_PIPELINES` (default `0`, no limit). At capacity, start/resume returns HTTP 429
+with `resource_admission_rejected`, creates no run-history row, and does not mark the pipeline
+failed. Retry after a run finishes. Startup cleanup holds its slot until `Done`.
+
+DAG budgets retain an input lease across routes and every target buffer, and only checkpoint
+a contiguous source prefix after all destinations finish. Graph stages count toward
+`max_parallelism`; oversized routed output fails without advancing its source cursor.
+Multi-sink DAGs retain the explicit `allow_unsafe` contract and at-least-once semantics.
+Distributed resource scheduling is outside this standalone profile. Fixed-profile capacity
+and recovery evidence is in `docs/iterations/IT-12-runtime-operations/evidence/r3.md`;
+final H1/C5/C6 candidate evidence is in `docs/iterations/IT-12-runtime-operations/evidence/r5.md`. Connector/plugin temporary allocations
+and state stores require separate sizing. No production maturity upgrade is implied.
+
+## Diagnostic timeline
+
+`etl.diagnostics` configures retention/maxRows/queueSize/sampleEvery (defaults24h/10000/256/10).
+`GET /api/v2/events` uses a stable pipeline UUID and ascending `after` cursor.
+See [diagnostic-events.md](./diagnostic-events.md) for event boundaries, sampling,
+observer failure, bounded persistence and backup/downgrade semantics.

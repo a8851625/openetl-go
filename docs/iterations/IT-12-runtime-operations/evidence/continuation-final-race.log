@@ -1,0 +1,34 @@
+Container Go; go test -race -p 1 -count=1 -timeout=600s ./internal/etl/...
+go version go1.24.13 linux/arm64
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.021s
+ok  	github.com/a8851625/openetl-go/internal/etl/checkpoint	1.022s
+ok  	github.com/a8851625/openetl-go/internal/etl/core	1.131s
+?   	github.com/a8851625/openetl-go/internal/etl/core/contracttest	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/diagnostics	1.038s
+?   	github.com/a8851625/openetl-go/internal/etl/e2e	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e/harness	1.046s
+ok  	github.com/a8851625/openetl-go/internal/etl/master	2.372s
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	5.197s
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	62.808s
+ok  	github.com/a8851625/openetl-go/internal/etl/plugin/pluginsystem	1.032s
+?   	github.com/a8851625/openetl-go/internal/etl/registry	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.030s
+ok  	github.com/a8851625/openetl-go/internal/etl/retry	1.022s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	201.588s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink	16.217s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/ddl	1.039s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/typing	1.023s
+ok  	github.com/a8851625/openetl-go/internal/etl/source	1.799s
+ok  	github.com/a8851625/openetl-go/internal/etl/state	1.071s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	11.982s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	33.576s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.050s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.040s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.487s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.316s
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.024s
+ok  	github.com/a8851625/openetl-go/internal/etl/transform	5.592s
+ok  	github.com/a8851625/openetl-go/internal/etl/worker	5.216s
+
+[exit code: 0]

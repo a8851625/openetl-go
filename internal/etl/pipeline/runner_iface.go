@@ -46,8 +46,16 @@ func (pr *ParallelRunner) MetricsSnapshot() MetricsSnapshot {
 	if len(pr.instances) == 0 {
 		return MetricsSnapshot{}
 	}
+	pr.mu.RLock()
+	pool := pr.resourcePool
+	pr.mu.RUnlock()
 	if len(pr.instances) == 1 {
-		return pr.instances[0].MetricsSnapshot()
+		snap := pr.instances[0].MetricsSnapshot()
+		if pool != nil {
+			resources := pool.Snapshot()
+			snap.ResourceBudget = &resources
+		}
+		return snap
 	}
 	// Aggregate latency/batch metrics across all shards
 	var totalRead, totalWrite float64
@@ -82,6 +90,10 @@ func (pr *ParallelRunner) MetricsSnapshot() MetricsSnapshot {
 	}
 	if batchCount > 0 {
 		snap.AvgBatchSize = totalBatch / int64(batchCount)
+	}
+	if pool != nil {
+		resources := pool.Snapshot()
+		snap.ResourceBudget = &resources
 	}
 	snap.CDCLagMs = maxCDCLag
 	return snap

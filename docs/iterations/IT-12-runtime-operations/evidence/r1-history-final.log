@@ -1,0 +1,152 @@
+=== RUN   TestRunHistoryStartupFailureAndSuccessRemainSeparate
+2026-12-05T02:11:20.171Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:20.347Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestRunHistoryStartupFailureAndSuccessRemainSeparate (0.57s)
+=== RUN   TestRunHistoryPersistenceFailureVisibleAndRetry
+2026-12-05T02:11:20.702Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:20.718Z [WARN] Pipeline history-retry run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryPersistenceFailureVisibleAndRetry (0.69s)
+=== RUN   TestRunHistoryShutdownBarrierAndFailure
+2026-12-05T02:11:21.400Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:21.416Z [WARN] Pipeline history-shutdown run-history completion persistence failed; pending snapshot retained
+--- PASS: TestRunHistoryShutdownBarrierAndFailure (0.37s)
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/cron
+2026-12-05T02:11:21.768Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/periodic
+2026-12-05T02:11:22.430Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/dependency
+2026-12-05T02:11:23.086Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/cron
+2026-12-05T02:11:23.774Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/periodic
+2026-12-05T02:11:24.155Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/dependency
+2026-12-05T02:11:24.518Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows (3.10s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/cron (0.66s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/periodic (0.65s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/linear/dependency (0.68s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/cron (0.36s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/periodic (0.38s)
+    --- PASS: TestPipelineCreateSchedulerFailureLeavesNoRuntimeOrRows/dag/dependency (0.36s)
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:11:24.868Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:25.190Z [INFO] Pipeline 715ab5d1-c363-4e7e-acd4-82086dbef0e1 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:25.194Z [INFO] Pipeline 715ab5d1-c363-4e7e-acd4-82086dbef0e1 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:25.352Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="api_token"
+2026-12-05T02:11:25.817Z [INFO] Dependency trigger: scheduler-fault-upstream -> 715ab5d1-c363-4e7e-acd4-82086dbef0e1
+2026-12-05T02:11:25.817Z [INFO] Triggering pipeline 715ab5d1-c363-4e7e-acd4-82086dbef0e1
+=== RUN   TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:11:26.550Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:26.556Z [INFO] Pipeline 8da2a749-0453-4eac-91b1-677102548bd5 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:26.558Z [INFO] Pipeline 8da2a749-0453-4eac-91b1-677102548bd5 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:26.897Z [INFO] Dependency trigger: scheduler-fault-upstream -> 8da2a749-0453-4eac-91b1-677102548bd5
+2026-12-05T02:11:26.898Z [INFO] Triggering pipeline 8da2a749-0453-4eac-91b1-677102548bd5
+--- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary (2.72s)
+    --- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.64s)
+    --- PASS: TestPipelineUpdateSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.08s)
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:11:27.638Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:27.968Z [INFO] Pipeline 28cda88f-2e54-4d71-bdcd-6557a3bdb06d waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:27.971Z [INFO] Pipeline 28cda88f-2e54-4d71-bdcd-6557a3bdb06d waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:28.284Z [INFO] Dependency trigger: scheduler-fault-upstream -> 28cda88f-2e54-4d71-bdcd-6557a3bdb06d
+2026-12-05T02:11:28.284Z [INFO] Triggering pipeline 28cda88f-2e54-4d71-bdcd-6557a3bdb06d
+=== RUN   TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:11:29.018Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:29.023Z [INFO] Pipeline 64c60a9a-4a65-4b3d-bafb-c5f6e5a95385 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:29.025Z [INFO] Pipeline 64c60a9a-4a65-4b3d-bafb-c5f6e5a95385 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:29.346Z [INFO] Dependency trigger: scheduler-fault-upstream -> 64c60a9a-4a65-4b3d-bafb-c5f6e5a95385
+2026-12-05T02:11:29.347Z [INFO] Triggering pipeline 64c60a9a-4a65-4b3d-bafb-c5f6e5a95385
+--- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary (2.45s)
+    --- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.38s)
+    --- PASS: TestSpecImportSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.07s)
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/linear
+2026-12-05T02:11:30.037Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:30.348Z [INFO] Scheduled pipeline fa7b8a66-8607-471d-8008-b2fd9d7ee5ec every 1m0s
+2026-12-05T02:11:30.967Z [INFO] Pipeline fa7b8a66-8607-471d-8008-b2fd9d7ee5ec waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:30.969Z [INFO] Pipeline fa7b8a66-8607-471d-8008-b2fd9d7ee5ec waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:30.975Z [INFO] Dependency trigger: scheduler-fault-upstream -> fa7b8a66-8607-471d-8008-b2fd9d7ee5ec
+2026-12-05T02:11:30.975Z [INFO] Triggering pipeline fa7b8a66-8607-471d-8008-b2fd9d7ee5ec
+=== RUN   TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/dag
+2026-12-05T02:11:31.655Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:31.660Z [INFO] Scheduled pipeline c9d2bc4d-4ce6-4276-b78d-51210ea1dc1f every 1m0s
+2026-12-05T02:11:31.968Z [INFO] Pipeline c9d2bc4d-4ce6-4276-b78d-51210ea1dc1f waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:31.970Z [INFO] Pipeline c9d2bc4d-4ce6-4276-b78d-51210ea1dc1f waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:31.977Z [INFO] Dependency trigger: scheduler-fault-upstream -> c9d2bc4d-4ce6-4276-b78d-51210ea1dc1f
+2026-12-05T02:11:31.977Z [INFO] Triggering pipeline c9d2bc4d-4ce6-4276-b78d-51210ea1dc1f
+--- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary (2.62s)
+    --- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/linear (1.62s)
+    --- PASS: TestPipelineRollbackSchedulerFailureKeepsLastSuccessfulBoundary/dag (1.00s)
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/update
+2026-12-05T02:11:32.663Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:32.978Z [INFO] Pipeline c6004894-b767-4859-b3e5-c299bdd3cba4 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:32.981Z [INFO] Pipeline c6004894-b767-4859-b3e5-c299bdd3cba4 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:33.606Z [INFO] Dependency trigger: scheduler-fault-upstream -> c6004894-b767-4859-b3e5-c299bdd3cba4
+2026-12-05T02:11:33.607Z [INFO] Triggering pipeline c6004894-b767-4859-b3e5-c299bdd3cba4
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/import
+2026-12-05T02:11:34.289Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:34.604Z [INFO] Pipeline 3bf723a7-46aa-4448-8e9c-638e112145ee waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:34.606Z [INFO] Pipeline 3bf723a7-46aa-4448-8e9c-638e112145ee waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:34.915Z [INFO] Dependency trigger: scheduler-fault-upstream -> 3bf723a7-46aa-4448-8e9c-638e112145ee
+2026-12-05T02:11:34.919Z [INFO] Triggering pipeline 3bf723a7-46aa-4448-8e9c-638e112145ee
+=== RUN   TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/rollback
+2026-12-05T02:11:35.594Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:35.902Z [INFO] Scheduled pipeline 9a119471-12b2-4d45-b2ed-8df513005040 every 1m0s
+2026-12-05T02:11:36.515Z [INFO] Pipeline 9a119471-12b2-4d45-b2ed-8df513005040 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:36.518Z [INFO] Pipeline 9a119471-12b2-4d45-b2ed-8df513005040 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-05T02:11:36.525Z [INFO] Dependency trigger: scheduler-fault-upstream -> 9a119471-12b2-4d45-b2ed-8df513005040
+2026-12-05T02:11:36.526Z [INFO] Triggering pipeline 9a119471-12b2-4d45-b2ed-8df513005040
+--- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration (4.55s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/update (1.63s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/import (1.31s)
+    --- PASS: TestStorageFailureAfterSchedulerStagingRestoresOldRegistration/rollback (1.61s)
+=== RUN   TestStartAllRegistersCronScheduleWithoutImmediateStart
+2026-12-05T02:11:37.209Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:37.213Z [INFO] Scheduled pipeline pipe-cron with cron "0 0 0 1 1 *" (entry 1)
+2026-12-05T02:11:37.213Z [INFO] Registered pipeline cron-batch (pipe-cron) with scheduler (type=cron)
+2026-12-05T02:11:37.214Z [INFO] Scheduler started
+2026-12-05T02:11:37.266Z [INFO] Scheduler stopped
+--- PASS: TestStartAllRegistersCronScheduleWithoutImmediateStart (0.41s)
+=== RUN   TestStartAllPeriodicScheduleTriggersRunner
+2026-12-05T02:11:37.606Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:37.609Z [INFO] Scheduled pipeline pipe-periodic every 1s
+2026-12-05T02:11:37.610Z [INFO] Registered pipeline periodic-batch (pipe-periodic) with scheduler (type=periodic)
+2026-12-05T02:11:37.611Z [INFO] Scheduler started
+2026-12-05T02:11:38.610Z [INFO] Triggering pipeline pipe-periodic
+2026-12-05T02:11:38.929Z [INFO] Scheduler stopped
+--- PASS: TestStartAllPeriodicScheduleTriggersRunner (1.66s)
+=== RUN   TestStartAllDependencyTriggerFiresDownstream
+2026-12-05T02:11:39.278Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T02:11:39.591Z [INFO] Started pipeline: dep-upstream (pipe-upstream)
+2026-12-05T02:11:39.591Z [INFO] Pipeline pipe-downstream waiting for dependencies: [pipe-upstream]
+2026-12-05T02:11:39.592Z [INFO] Registered pipeline dep-downstream (pipe-downstream) with scheduler (type=dependency)
+2026-12-05T02:11:39.593Z [INFO] Scheduler started
+2026-12-05T02:11:39.603Z [INFO] Dependency trigger: pipe-upstream -> pipe-downstream
+2026-12-05T02:11:39.603Z [INFO] Triggering pipeline pipe-downstream
+2026-12-05T02:11:39.920Z [INFO] Scheduler stopped
+--- PASS: TestStartAllDependencyTriggerFiresDownstream (0.99s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	21.266s
+=== RUN   TestFallbackRunHistoryRetainsErrorsAndRetries
+--- PASS: TestFallbackRunHistoryRetainsErrorsAndRetries (0.20s)
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/cron
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/periodic
+=== RUN   TestRegisterExecutorFailureLeavesNoSchedulerState/dependency
+--- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/cron (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/periodic (0.00s)
+    --- PASS: TestRegisterExecutorFailureLeavesNoSchedulerState/dependency (0.00s)
+=== RUN   TestImmediateRegisterFailureLeavesNoRunnerEntry
+--- PASS: TestImmediateRegisterFailureLeavesNoRunnerEntry (0.00s)
+=== RUN   TestTriggerPipelineSkipsRunnerStillStopping
+2026-12-05T02:11:19.917Z [INFO] Triggering pipeline still-stopping
+2026-12-05T02:11:19.917Z [WARN] Pipeline still-stopping is still cleaning up its previous run; skipping trigger
+--- PASS: TestTriggerPipelineSkipsRunnerStillStopping (0.02s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	1.250s

@@ -1,0 +1,33 @@
+COMMAND: gofmt -w internal/etl/diagnostics internal/etl/storage/diagnostics_test.go internal/etl/storage/conformance_test.go internal/etl/storage/conformance_backends_test.go internal/etl/storage/backup/conformance_test.go; go test -race -p 1 -count=1 -timeout=240s -v ./internal/etl/diagnostics; go test -race -p 1 -count=1 -timeout=240s -run "Conformance/(Diagnostics|diagnostic_fidelity)" -v ./internal/etl/storage ./internal/etl/storage/backup
+=== RUN   TestSamplingCorrelatesWholeBatchAndNeverSamplesFailuresLifecycle
+--- PASS: TestSamplingCorrelatesWholeBatchAndNeverSamplesFailuresLifecycle (0.00s)
+=== RUN   TestBoundedExporterNonblockingFailureVisibleAndRecovery
+--- PASS: TestBoundedExporterNonblockingFailureVisibleAndRecovery (0.00s)
+=== RUN   TestTypedAllowlistRejectsSecretsAndUnboundedInput
+--- PASS: TestTypedAllowlistRejectsSecretsAndUnboundedInput (0.00s)
+=== RUN   TestShutdownTimeoutCancelsStorageAndReportsMissingEvents
+--- PASS: TestShutdownTimeoutCancelsStorageAndReportsMissingEvents (0.01s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/diagnostics	1.048s
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/Diagnostics
+--- PASS: TestSQLiteConformance (0.36s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.35s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/Diagnostics
+    diagnostics_test.go:15: MYSQL_DSN not set; skipping MySQL conformance
+--- PASS: TestMySQLConformance (0.00s)
+    --- SKIP: TestMySQLConformance/Diagnostics (0.00s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/Diagnostics
+    diagnostics_test.go:15: POSTGRES_DSN not set; skipping Postgres conformance
+--- PASS: TestPostgresConformance (0.00s)
+    --- SKIP: TestPostgresConformance/Diagnostics (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	1.405s
+=== RUN   TestBackupRestoreConformance
+--- PASS: TestBackupRestoreConformance (0.00s)
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.035s [no tests to run]
+[exit code: 0]

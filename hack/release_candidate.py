@@ -36,6 +36,15 @@ P1 = {
     "first-sync": "hack/first_sync_ui_e2e.py",
     "multi-table": "hack/multi_table_ui_e2e.py",
 }
+RUN_HISTORY_CHECKS = {
+    "run_history_start_failure_persisted", "run_history_success_preserves_failure",
+    "run_history_restart_error_fidelity", "run_history_ui_expands_error_and_remediation",
+    "run_history_ui_refresh_keeps_error",
+}
+DIAGNOSTIC_PATH_CHECKS = {
+    "ch_dedup_crash_window": {"native_diagnostic_timeline", "http_diagnostic_timeline"},
+    "ch_dedup_crash_window_multitable": {"native_multitable_diagnostic_timeline", "http_multitable_diagnostic_timeline"},
+}
 MULTI_TABLE_CHECKS = (
     "three_real_tables_and_distinct_primary_keys", "one_normal_spec_per_table_target_metadata_keys",
     "three_concrete_preflight_targets_keys_snapshot_and_ddl", "actual_target_collision_blocks",
@@ -447,6 +456,22 @@ def case_artifact_hashes(folder, name):
     return {str(p.relative_to(folder)): sha(p) for p in sorted(paths)}
 
 
+def verify_runtime_operations(folder, name):
+    if name == "p1-health":
+        required = {Path(folder) / "probe/result.json": RUN_HISTORY_CHECKS}
+    elif name == "tagged":
+        required = {Path(folder) / "paths" / (path + ".json"): checks
+                    for path, checks in DIAGNOSTIC_PATH_CHECKS.items()}
+    else:
+        return
+    for path, names in required.items():
+        probe = json.loads(path.read_text())
+        checks = probe.get("checks", [])
+        if probe.get("result") != "passed" or not names.issubset({c.get("name") for c in checks}) \
+                or any(c.get("result") != "passed" for c in checks):
+            raise ValueError("runtime operations evidence is incomplete: " + name)
+
+
 def verify_first_sync_probe(folder, data, *, execution_image_id=None):
     folder = Path(folder) / "probe"
     probe = json.loads((folder / "result.json").read_text())
@@ -522,6 +547,7 @@ def run_case(base, name):
         if name in MATRIX + PRIMARY:
             args = ["bash", str(source / name)]
         elif name == "tagged":
+            env.update({"E2E_DIAGNOSTICS": "1", "ETL_DIAGNOSTICS_SAMPLE_EVERY": "1"})
             args = ["go", "test", "-tags=e2e", "-count=1", "-p=1", "-timeout=40m",
                     "./internal/etl/e2e/...", "-e2e.strict", "-v"]
         elif name in P1:
@@ -556,6 +582,7 @@ def run_case(base, name):
                 raise ValueError("browser/readiness evidence did not certify this image")
         if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=loaded["id"])
         if name == "multi-table": verify_multi_table_probe(folder, data, execution_image_id=loaded["id"])
+        verify_runtime_operations(folder, name)
         if config_of_image(loaded["id"])["id"] != data["image"]["id"]:
             raise ValueError("candidate image changed during certification")
         candidate(base)
@@ -605,6 +632,7 @@ def reports(base, names):
             raise ValueError("mandatory candidate evidence expired; rerun the case on the same bytes")
         if name == "first-sync": verify_first_sync_probe(folder, data, execution_image_id=value["execution_image_id"])
         if name == "multi-table": verify_multi_table_probe(folder, data, execution_image_id=value["execution_image_id"])
+        verify_runtime_operations(folder, name)
         out.append(value)
     return out
 

@@ -148,6 +148,67 @@ class Probe:
         self.browser("localstorage-set", "etl_lang", "en")
         self.browser("reload")
 
+    def verify_run_history(self):
+        source = self.data / "history-input.jsonl"
+        source.write_text('{"id":1}\n')
+        output = self.data / "history-output"
+        output.mkdir()
+        output.chmod(0o777)
+        spec = {"name": "p1-run-history-probe", "batch_size": 1,
+                "source": {"type": "file", "config": {"path": "/app/data/history-input.jsonl", "format": "json"}},
+                "sink": {"type": "file_sink", "config": {"output_dir": "/app/data/history-output", "format": "jsonl"}},
+                "schedule": {"type": "cron", "cron": "0 0 0 1 1 *"}}
+        identity = self.api("POST", "/api/v2/pipelines", {"spec": spec})["id"]
+        path = "/api/v2/pipelines/" + identity
+        source.unlink()
+        request = urllib.request.Request(self.api_url + path + "/start", data=b"{}", method="POST",
+                                         headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=20):
+                raise RuntimeError("missing source unexpectedly started")
+        except urllib.error.HTTPError as error:
+            if error.code < 400:
+                raise
+        def history():
+            return self.api("GET", path + "/history")["history"]
+        def failed_history():
+            rows = history()
+            return rows[0] if len(rows) == 1 and rows[0]["status"] == "failed" else None
+        failed = self.wait("failed run history", failed_history)
+        if not failed.get("last_error") or failed.get("last_error_code") != "startup_failed" or not failed.get("last_error_remediation"):
+            raise RuntimeError("startup history lost its error/code/remediation")
+        self.record("run_history_start_failure_persisted")
+        source.write_text('{"id":1}\n')
+        self.api("POST", path + "/start")
+        self.wait("successful run history", lambda: len(history()) == 2 and history()[0].get("finished_at"))
+        rows = history()
+        if rows[0].get("last_error") or rows[0].get("records_written") != 1 or rows[1] != failed:
+            raise RuntimeError("successful run overwrote or failed to preserve history")
+        self.record("run_history_success_preserves_failure")
+        self.container("restart", self.app)
+        self.wait("restarted history", lambda: history())
+        if not any(row == failed for row in history()):
+            raise RuntimeError("restart lost historical error fidelity")
+        self.record("run_history_restart_error_fidelity")
+        # Inspect the rendered options after navigation, then select this exact UUID.
+        script = "async (page) => {\n" \
+            + "await page.goto(" + json.dumps(self.base) + "); await page.waitForLoadState('networkidle');\n" \
+            + "await page.locator('[data-nav=\"schedules\"]:visible').click();\n" \
+            + "const select = page.getByRole('combobox').filter({has:page.locator('option[value=\"" + identity + "\"]')}).first();\n" \
+            + "await select.selectOption(" + json.dumps(identity) + ");\n" \
+            + "const error = page.locator('[data-testid=\"run-history-error\"] details').filter({hasText:'startup_failed'});\n" \
+            + "await error.waitFor(); await error.locator('summary').click();\n" \
+            + "const text = await error.innerText();\n" \
+            + "if (!text.includes(" + json.dumps(failed["last_error"]) + ") || !text.includes(" + json.dumps(failed["last_error_remediation"]) + ")) throw new Error('historical error/remediation missing');\n" \
+            + "await page.reload(); await page.waitForLoadState('networkidle'); await select.selectOption(" + json.dumps(identity) + ");\n" \
+            + "await error.waitFor(); return await error.count() === 1;\n}"
+        filename = self.out / "run-history.js"
+        filename.write_text(script)
+        if self.browser("run-code", "--filename", str(filename)) != "true":
+            raise RuntimeError("historical error UI did not survive refresh")
+        self.record("run_history_ui_expands_error_and_remediation")
+        self.record("run_history_ui_refresh_keeps_error")
+
     def verify(self):
         self.spec = {
             "name": "p1-health-probe", "batch_size": 1,
@@ -180,6 +241,7 @@ class Probe:
         self.record("healthy after DLQ count recovery")
 
         self.api("POST", "/api/v2/pipelines/" + self.pipeline_id + "/stop")
+        self.verify_run_history()
         self.container("stop", self.app)
         broken = dict(self.spec)
         broken["source"] = {**self.spec["source"], "connection": "deleted-health-fixture"}

@@ -1,0 +1,3 @@
+COMMAND: go run ./.test/it12/check-openapi.go
+OpenAPI YAML and /events: passed
+[exit code: 0]

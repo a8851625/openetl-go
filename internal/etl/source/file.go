@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/core"
@@ -176,14 +177,26 @@ func (s *FileSource) openJSON(ctx context.Context, cp *core.Checkpoint) (core.Re
 	scanner := bufio.NewScanner(f)
 	scanner.Buffer(make([]byte, 1<<20), 10<<20)
 
-	return &jsonReader{
-		f:              f,
-		scanner:        scanner,
-		tableName:      filepath.Base(s.path[:len(s.path)-len(filepath.Ext(s.path))]),
-		offset:         lastRecordOffset,
-		byteOffset:     0,
-		byteOffsetBase: startByteOffset,
-	}, nil
+	reader := &jsonReader{f: f, scanner: scanner, tableName: filepath.Base(s.path[:len(s.path)-len(filepath.Ext(s.path))]), offset: lastRecordOffset, byteOffsetBase: startByteOffset}
+	// ScanLines strips line endings; advance is the exact consumed byte count,
+	// including CRLF and a final record with no trailing newline.
+	scanner.Split(func(data []byte, atEOF bool) (int, []byte, error) {
+		advance, token, err := bufio.ScanLines(data, atEOF)
+		if token != nil {
+			reader.lineBytes = int64(advance)
+		}
+		return advance, token, err
+	})
+	if startByteOffset == 0 && lastRecordOffset > 0 {
+		for skipped := int64(0); skipped < lastRecordOffset; skipped++ {
+			if !scanner.Scan() {
+				f.Close()
+				return nil, fmt.Errorf("legacy JSON checkpoint record offset exceeds current input")
+			}
+			reader.byteOffset += reader.lineBytes
+		}
+	}
+	return reader, nil
 }
 
 type csvReader struct {
@@ -268,6 +281,8 @@ func (r *csvReader) CheckpointForRecord(ctx context.Context, rec core.Record) (c
 func (r *csvReader) Close() error { return r.f.Close() }
 
 type jsonReader struct {
+	cursorMu       sync.RWMutex
+	lineBytes      int64
 	f              *os.File
 	scanner        *bufio.Scanner
 	tableName      string
@@ -283,8 +298,11 @@ func (r *jsonReader) Read(ctx context.Context) (core.Record, error) {
 		}
 		return core.Record{}, io.EOF
 	}
+	r.cursorMu.Lock()
 	r.offset++
-	r.byteOffset += int64(len(r.scanner.Bytes())) + 1
+	r.byteOffset += r.lineBytes
+	offset, byteOffset := r.offset, r.byteOffsetBase+r.byteOffset
+	r.cursorMu.Unlock()
 
 	var data map[string]any
 	if err := json.Unmarshal(r.scanner.Bytes(), &data); err != nil {
@@ -295,11 +313,12 @@ func (r *jsonReader) Read(ctx context.Context) (core.Record, error) {
 		Operation: core.OpInsert,
 		Data:      data,
 		Metadata: core.Metadata{
-			Source:     core.SourceTypeFile,
-			SourceType: core.SourceTypeFile,
-			Table:      r.tableName,
-			Timestamp:  time.Now(),
-			Offset:     r.offset,
+			Source:         core.SourceTypeFile,
+			SourceType:     core.SourceTypeFile,
+			Table:          r.tableName,
+			Timestamp:      time.Now(),
+			Offset:         offset,
+			FileByteOffset: byteOffset,
 		},
 	}, nil
 }
@@ -320,13 +339,15 @@ func (r *jsonReader) ReadBatch(ctx context.Context, n int) ([]core.Record, error
 }
 
 func (r *jsonReader) Snapshot(ctx context.Context) (core.Checkpoint, error) {
+	r.cursorMu.RLock()
+	defer r.cursorMu.RUnlock()
 	pos := filePosition{Offset: r.offset, ByteOffset: r.byteOffsetBase + r.byteOffset}
 	data, _ := json.Marshal(pos)
 	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
 }
 
 func (r *jsonReader) CheckpointForRecord(ctx context.Context, rec core.Record) (core.Checkpoint, error) {
-	pos := filePosition{Offset: rec.Metadata.Offset, ByteOffset: r.byteOffsetBase + r.byteOffset}
+	pos := filePosition{Offset: rec.Metadata.Offset, ByteOffset: rec.Metadata.FileByteOffset}
 	data, _ := json.Marshal(pos)
 	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
 }

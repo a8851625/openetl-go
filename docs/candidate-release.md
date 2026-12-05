@@ -46,6 +46,13 @@ artifacts. Missing/failed/skipped/cancelled cases, expired evidence, changed
 archives/logs, mismatched source or wrong executable hashes block promotion.
 Both the existing source gate and exact-candidate gate must pass the PR aggregate.
 
+IT-12 keeps all 25 mandatory cases. The existing `p1-health` probe also checks
+persisted run errors, separate successful history, application restart and the
+Schedules error/remediation UI after refresh. The tagged native/HTTP single/multi-table
+ClickHouse paths enable diagnostic sampling1 and require retained timeline assertions.
+Collection rejects missing or failed history/diagnostic checks; default sampling10,
+retention and observer-failure semantics remain covered by source/storage tests.
+
 The publication job contains no Go/frontend/container build. It loads the saved
 Docker archive, tags and pushes that image, pulls the pushed reference and checks
 its config ID and executable SHA256. Its receipt records immutable registry

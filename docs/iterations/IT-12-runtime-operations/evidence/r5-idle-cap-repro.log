@@ -1,0 +1,10 @@
+COMMAND: set -e; gofmt -w internal/etl/storage/diagnostics_test.go; go test -race -p 1 -count=1 -timeout=90s -run TestSQLiteConformance/Diagnostics -v ./internal/etl/storage
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/Diagnostics
+    diagnostics_test.go:78: idle policy change retains 10 rows, want 5; err=<nil>
+--- FAIL: TestSQLiteConformance (0.33s)
+    --- FAIL: TestSQLiteConformance/Diagnostics (0.32s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage	0.362s
+FAIL
+[exit code: 1]

@@ -1,0 +1,44 @@
+COMMAND: go test -tags=e2e -p 1 -count=1 -timeout=300s -run TestPathClickHouseDedupCrashWindowMultiTable -v ./internal/etl/e2e
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/native
+2026/12/05 04:20:50 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 5.8.4
+  API Version: 1.44
+  Operating System: fedora
+  Total Memory: 15942 MB
+  Testcontainers for Go Version: v0.34.0
+  Resolved Docker Host: unix:///var/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: 77c3712b3194cc356ab60de2049976fb24e06a8fef5d051cebcfcd76bc542012
+  Test ProcessID: f2fa1e6b-d3f8-4ebb-b0ea-fec57f46f040
+2026/12/05 04:20:50 🐳 Creating container for image docker.io/library/mysql:8.0
+2026/12/05 04:20:50 ✅ Container created: d7a17e6721ca
+2026/12/05 04:20:50 🐳 Starting container: d7a17e6721ca
+2026/12/05 04:20:50 ✅ Container started: d7a17e6721ca
+2026/12/05 04:20:50 🔔 Container is ready: d7a17e6721ca
+2026/12/05 04:20:59 🐳 Creating container for image docker.io/clickhouse/clickhouse-server:24.3
+2026/12/05 04:20:59 ✅ Container created: a622bb6609eb
+2026/12/05 04:20:59 🐳 Starting container: a622bb6609eb
+2026/12/05 04:20:59 ✅ Container started: a622bb6609eb
+2026/12/05 04:20:59 🔔 Container is ready: a622bb6609eb
+    path_ch_dedup_multitable_test.go:180: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:210: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+    evidence.go:123: evidence written: /workspace/docs/iterations/IT-12-runtime-operations/evidence/r3-multitable-final/ch_dedup_crash_window_multitable_native.json
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/http
+    path_ch_dedup_multitable_test.go:180: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:210: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+    evidence.go:123: evidence written: /workspace/docs/iterations/IT-12-runtime-operations/evidence/r3-multitable-final/ch_dedup_crash_window_multitable_http.json
+--- PASS: TestPathClickHouseDedupCrashWindowMultiTable (20.02s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/native (15.11s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/http (4.91s)
+PASS
+2026/12/05 04:21:10 🐳 Stopping container: d7a17e6721ca
+2026/12/05 04:21:20 ✅ Container stopped: d7a17e6721ca
+2026/12/05 04:21:20 🐳 Terminating container: d7a17e6721ca
+2026/12/05 04:21:20 🚫 Container terminated: d7a17e6721ca
+2026/12/05 04:21:20 🐳 Stopping container: a622bb6609eb
+2026/12/05 04:21:22 ✅ Container stopped: a622bb6609eb
+2026/12/05 04:21:22 🐳 Terminating container: a622bb6609eb
+2026/12/05 04:21:22 🚫 Container terminated: a622bb6609eb
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e	31.883s
+[exit code: 0]

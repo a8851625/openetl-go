@@ -1,0 +1,13 @@
+=== RUN   TestDAGBudgetFanoutWaitsForAllTargetsBeforeCheckpoint
+    resource_budget_test.go:95: validate dag: dag has 2 sink nodes: cross-sink fanout is not atomic under at-least-once delivery; set allow_unsafe: true only after accepting partial multi-sink write on crash/replay, or use a single sink
+--- FAIL: TestDAGBudgetFanoutWaitsForAllTargetsBeforeCheckpoint (0.19s)
+=== RUN   TestDAGBudgetParallelSlowSinkAndRestart
+--- PASS: TestDAGBudgetParallelSlowSinkAndRestart (0.22s)
+=== RUN   TestDAGBudgetTargetFailureDoesNotAdvanceSource
+    resource_budget_test.go:151: validate dag: dag has 2 sink nodes: cross-sink fanout is not atomic under at-least-once delivery; set allow_unsafe: true only after accepting partial multi-sink write on crash/replay, or use a single sink
+--- FAIL: TestDAGBudgetTargetFailureDoesNotAdvanceSource (0.19s)
+=== RUN   TestDAGBudgetValidationAndByteCap
+--- PASS: TestDAGBudgetValidationAndByteCap (0.19s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/orchestrator	0.890s
+FAIL

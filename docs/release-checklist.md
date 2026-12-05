@@ -306,3 +306,37 @@ unchanged. No required acceptance check is skipped or blocked for RR1.5.
 Verdict: DELIVERABLE. Residual operating boundaries are at-least-once replay, stable keys/source
 versions, whole-pipeline resync pause, amd64-only published container, independent arm64 archives and
 external readiness binding. UI-E participants and CH-C5–C8 priority decisions remain outside this item.
+
+## v0.2.12-beta.24 preparation (2026-12-06 Asia/Shanghai)
+
+The user authorized committing IT-12, PR to main, merge and the next beta release.
+[PR #17](https://github.com/a8851625/openetl-go/pull/17) includes persisted run errors,
+explicit standalone resource budgets/backpressure and safe bounded diagnostics.
+Metadata migrations add error fields and diagnostic events; backup format4 reads v1/v2/v3.
+Keep the pre-upgrade backup and original encryption key; older binaries cannot read v4.
+
+The preserved snapshot at `1f294d41aaef88b3ae0659d97ddd87134579313c` completed all25 mandatory cases and seven paths in
+[run47539063457](https://github.com/a8851625/openetl-go/actions/runs/47539063457).
+The new history/UI checks and four native/HTTP single/multi-table diagnostic timelines passed.
+Doris fixture readiness now waits for reported available storage before DDL; the original
+missing multi-table total file and empty-disk failures remain in PR history.
+The complete certified artifact15941287320 was downloaded and the unchanged
+`release_candidate.py verify` returned `Candidate assets and mandatory results verified`, exit0.
+All raw log/probe/archive/image bindings were checked before copying its16-script manifest
+and seven path files to the root evidence locations. This run is35/38 overall: the old root
+path manifest failure propagated to source/Delivery aggregates. It is not a final PR CI pass.
+
+| Preserved snapshot binding | SHA256 / value | Result |
+| --- | --- | --- |
+| candidate.json | `fa030b2261c0d7324271f6717aeada4ef641a3b6ab20dfcfa45b97ea1e030a73` | passed |
+| certification.json / 25 cases | `c1c98f7e6818b634a1da6ac1a5d7a897acea9fa160118ca409b07fe1efad06cb` | passed |
+| connector-evidence.json | `b1e23e8ad55b5acb02192664007c75ae9c7f1803e9e62c5061217c92adba4be6` | passed |
+| Image config | `sha256:e319be1c0fb2b817a06313e0371513bbfcfa04e9ac44b87fab0d2f9d22cc552f` | passed |
+| Linux/amd64 executable | `29273d8b7f4ee0627544eb7b2ec01ca5304e2636f469caa18c979d33dd611f0d` | passed |
+
+The snapshot version `0.2.12-beta.23-SNAPSHOT-1f294d4` is a preparation artifact, not the beta.24
+publication asset. Final PR/main gates, independent beta.24 tag build/certification/promotion,
+actual prerelease downloads and both registry aliases remain mandatory. No gate allowlist
+or source-binding exemption was added. Post-certification records use the existing allowed
+ROADMAP/release-checklist bookkeeping paths. At-least-once, best-effort events and connector
+maturity remain unchanged; local IT-12 capacity curves are workload observations.

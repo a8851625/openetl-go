@@ -1,0 +1,49 @@
+COMMAND: set -e; gofmt -w internal/etl/diagnostics/event.go internal/etl/diagnostics/stream.go internal/etl/diagnostics/stream_test.go internal/etl/storage/sqlstore/diagnostics.go; go test -race -p 1 -count=1 -timeout=180s -run "TestSQLiteConformance/Diagnostics|TestDiagnostic|TestDAGDiagnostic|Test.*Exporter|TestSampling|TestTypedAllow|TestShutdown" -v ./internal/etl/storage ./internal/etl/diagnostics ./internal/etl/server ./internal/etl/orchestrator; CGO_ENABLED=0 go build -o /workspace/.test/it12/main-c6-final .
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/Diagnostics
+--- PASS: TestSQLiteConformance (0.40s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.40s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	1.439s
+=== RUN   TestSamplingCorrelatesWholeBatchAndNeverSamplesFailuresLifecycle
+--- PASS: TestSamplingCorrelatesWholeBatchAndNeverSamplesFailuresLifecycle (0.00s)
+=== RUN   TestBoundedExporterNonblockingFailureVisibleAndRecovery
+--- PASS: TestBoundedExporterNonblockingFailureVisibleAndRecovery (0.01s)
+=== RUN   TestTypedAllowlistRejectsSecretsAndUnboundedInput
+--- PASS: TestTypedAllowlistRejectsSecretsAndUnboundedInput (0.00s)
+=== RUN   TestShutdownTimeoutCancelsStorageAndReportsMissingEvents
+--- PASS: TestShutdownTimeoutCancelsStorageAndReportsMissingEvents (0.01s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/diagnostics	1.033s
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/false
+2026-12-05T05:06:45.826Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T05:06:46.540Z [INFO] [b5c42358-5fcb-4532-9b49-980f67b29160] Opening sink...
+2026-12-05T05:06:46.542Z [INFO] [b5c42358-5fcb-4532-9b49-980f67b29160] Opening source...
+2026-12-05T05:06:46.542Z [INFO] [b5c42358-5fcb-4532-9b49-980f67b29160] Pipeline started (file → file_sink)
+2026-12-05T05:06:46.543Z [INFO] [b5c42358-5fcb-4532-9b49-980f67b29160] Source exhausted (EOF). written=0 read=20
+2026-12-05T05:06:46.546Z [INFO] Pipeline started via API: diagnostic-real (b5c42358-5fcb-4532-9b49-980f67b29160)
+2026-12-05T05:06:46.556Z [INFO] [b5c42358-5fcb-4532-9b49-980f67b29160] Pipeline finished. written=20 read=20 failed=0
+2026-12-05T05:06:46.809Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/true
+2026-12-05T05:06:47.217Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-05T05:06:47.950Z [INFO] [228b8836-d701-416a-a393-e3cb6f38e3ee] Opening sink...
+2026-12-05T05:06:47.952Z [INFO] [228b8836-d701-416a-a393-e3cb6f38e3ee] Opening source...
+2026-12-05T05:06:47.952Z [INFO] [228b8836-d701-416a-a393-e3cb6f38e3ee] Pipeline started (file → file_sink)
+2026-12-05T05:06:47.953Z [INFO] [228b8836-d701-416a-a393-e3cb6f38e3ee] Source exhausted (EOF). written=0 read=20
+2026-12-05T05:06:47.954Z [INFO] Pipeline started via API: diagnostic-real (228b8836-d701-416a-a393-e3cb6f38e3ee)
+2026-12-05T05:06:47.962Z [INFO] [228b8836-d701-416a-a393-e3cb6f38e3ee] Pipeline finished. written=20 read=20 failed=0
+--- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence (2.57s)
+    --- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/false (1.41s)
+    --- PASS: TestDiagnosticAPIRealRunCorrelationAndObserverFailureDoesNotFence/true (1.15s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	3.745s
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/timeline
+=== RUN   TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/observer_failure
+--- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure (0.51s)
+    --- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/timeline (0.29s)
+    --- PASS: TestDAGDiagnosticAckAllTargetsCheckpointAndObserverFailure/observer_failure (0.22s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	1.608s
+[exit code: 0]

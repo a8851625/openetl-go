@@ -35,7 +35,9 @@ func runConformanceSuite(t *testing.T, newStore func(t *testing.T) (storage.Stor
 	t.Run("DLQFilteredCount", func(t *testing.T) { testDLQFilteredCount(t, newStore) })
 	t.Run("DLQTTLPurge", func(t *testing.T) { testDLQTTLPurge(t, newStore) })
 	t.Run("Audit", func(t *testing.T) { testAudit(t, newStore) })
+	t.Run("Diagnostics", func(t *testing.T) { testDiagnostics(t, newStore) })
 	t.Run("RunHistory", func(t *testing.T) { testRunHistory(t, newStore) })
+	t.Run("RunHistoryLegacyMigration", func(t *testing.T) { testRunHistoryLegacyMigration(t, newStore) })
 	t.Run("WorkerRegistry", func(t *testing.T) { testWorkerRegistry(t, newStore) })
 	t.Run("Tasks", func(t *testing.T) { testTasks(t, newStore) })
 	t.Run("Plugins", func(t *testing.T) { testPlugins(t, newStore) })
@@ -820,6 +822,37 @@ func testRunHistory(t *testing.T, newStore func(t *testing.T) (storage.Storage, 
 	if r.FinishedAt == nil {
 		t.Error("expected non-nil finished_at")
 	}
+	detail := storage.RunError{LastError: "target unavailable", LastErrorCode: "sink_write_failed", LastErrorRemediation: "Restore the target, then replay the DLQ."}
+	fixed := time.Date(2026, 12, 5, 2, 0, 0, 123000000, time.UTC)
+	detail.CompletedAt = &fixed
+	failedID, err := s.RecordRunStart(ctx, "test-pipe")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = s.RecordRunEnd(ctx, failedID, "failed", 5, 0, 5, 5, 125, detail); err != nil {
+		t.Fatal(err)
+	}
+	if err = s.RecordRunEnd(ctx, failedID, "failed", 5, 0, 5, 5, 125, detail); err != nil {
+		t.Fatalf("idempotent completion retry: %v", err)
+	}
+	nextID, err := s.RecordRunStart(ctx, "test-pipe")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = s.RecordRunEnd(ctx, nextID, "completed", 5, 5, 0, 0, 50); err != nil {
+		t.Fatal(err)
+	}
+	runs, err = s.ListRunHistory(ctx, "test-pipe", 10)
+	if err != nil || len(runs) != 3 {
+		t.Fatalf("runs=%+v err=%v", runs, err)
+	}
+	if runs[0].ID != nextID || runs[0].LastError != "" || runs[1].ID != failedID || runs[1].LastError != detail.LastError || runs[1].LastErrorCode != detail.LastErrorCode || runs[1].LastErrorRemediation != detail.LastErrorRemediation {
+		t.Fatalf("run identity/errors lost: %+v / %+v", runs[0], runs[1])
+	}
+	if err = s.RecordRunEnd(ctx, -1, "failed", 0, 0, 0, 0, 0, detail); err == nil {
+		t.Fatal("missing run completion silently accepted")
+	}
+
 }
 
 // ── Worker registry ──────────────────────────────────────────────────

@@ -14,7 +14,9 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/alert"
 	"github.com/a8851625/openetl-go/internal/etl/checkpoint"
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
+	"github.com/a8851625/openetl-go/internal/etl/resourcebudget"
 	"github.com/a8851625/openetl-go/internal/etl/retry"
 )
 
@@ -95,17 +97,21 @@ type Stats struct {
 }
 
 type Runner struct {
-	spec            *Spec
-	source          core.Source
-	transforms      core.TransformChain
-	processors      core.RecordProcessorChain
-	sink            core.Sink
-	checkpointStore core.CheckpointStore
-	dlqWriter       DLQWriter
-	alertManager    *alert.Manager
-	retryConfig     retry.Config
-	metricsHooks    *MetricsHooks
-	logBuf          *LogBuffer
+	diagnosticBinding      *diagnostics.Binding
+	pendingDiagnosticBatch diagnostics.Batch
+	resourcePool           *resourcebudget.Pool
+	sharedResourcePool     bool
+	spec                   *Spec
+	source                 core.Source
+	transforms             core.TransformChain
+	processors             core.RecordProcessorChain
+	sink                   core.Sink
+	checkpointStore        core.CheckpointStore
+	dlqWriter              DLQWriter
+	alertManager           *alert.Manager
+	retryConfig            retry.Config
+	metricsHooks           *MetricsHooks
+	logBuf                 *LogBuffer
 
 	status Status
 	stats  Stats
@@ -139,7 +145,7 @@ type Runner struct {
 	transformWorkers   int
 
 	// recordsCh holds a reference to the backpressure channel for metrics.
-	recordsCh chan core.Record
+	recordsCh chan queuedRecord
 
 	// lastCheckpointSave tracks when we last persisted a checkpoint.
 	// Checkpoints are saved at most once per checkpointInterval,
@@ -277,6 +283,9 @@ func (t *inflightBatchTracker) wait(timeout time.Duration) bool {
 }
 
 func NewRunner(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *alert.Manager) (*Runner, error) {
+	if err := ValidateResourceBudget(spec); err != nil {
+		return nil, err
+	}
 	cfg := retry.DefaultConfig()
 	if spec.Retry != nil {
 		cfg.MaxAttempts = spec.Retry.MaxAttempts
@@ -327,6 +336,9 @@ func NewRunner(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *ale
 		transformWorkers:   transformWorkers,
 		managedRuntime:     true,
 		inflightBatch:      newInflightBatchTracker(),
+	}
+	if spec.ResourceBudget != nil {
+		r.resourcePool = resourcebudget.New(*spec.ResourceBudget)
 	}
 	if err := r.buildRuntime(); err != nil {
 		return nil, err
@@ -450,16 +462,24 @@ func (r *Runner) logDebug(msg string) {
 }
 
 func (r *Runner) MetricsSnapshot() MetricsSnapshot {
-	if r.metricsHooks == nil {
-		return MetricsSnapshot{}
+	r.mu.RLock()
+	hooks, records, pool := r.metricsHooks, r.recordsCh, r.resourcePool
+	r.mu.RUnlock()
+	snap := MetricsSnapshot{}
+	if hooks != nil {
+		snap = hooks.Snapshot()
 	}
-	snap := r.metricsHooks.Snapshot()
-	if r.recordsCh != nil {
-		snap.BackpressureDepth = len(r.recordsCh)
-		snap.BackpressureCapacity = cap(r.recordsCh)
+	if records != nil {
+		snap.BackpressureDepth = len(records)
+		snap.BackpressureCapacity = cap(records)
+	}
+	if pool != nil {
+		resources := pool.Snapshot()
+		snap.ResourceBudget = &resources
 	}
 	return snap
 }
+func (r *Runner) ActiveRun() bool { r.mu.RLock(); defer r.mu.RUnlock(); return r.runActive }
 
 func (r *Runner) IncrementDLQReplay(n int64) {
 	r.mu.Lock()
@@ -610,6 +630,10 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.frozenDuration = 0
 	now := time.Now()
 	r.stats = Stats{StartedAt: &now}
+	if r.spec.ResourceBudget != nil && !r.sharedResourcePool {
+		r.resourcePool = resourcebudget.New(*r.spec.ResourceBudget)
+	}
+	r.recordsCh = nil
 	r.lastCheckpointSave = time.Time{}
 	r.uncheckpointedBatches = 0
 	r.shutdownCommitDeadline = time.Time{}
@@ -956,8 +980,10 @@ func (r *Runner) runLoop(ctx context.Context, done chan struct{}) {
 		close(done)
 	}()
 
-	records := make(chan core.Record, r.backpressureBuffer)
+	records := make(chan queuedRecord, r.backpressureBuffer)
+	r.mu.Lock()
 	r.recordsCh = records
+	r.mu.Unlock()
 	var rwg sync.WaitGroup
 
 	rwg.Add(1)
@@ -1016,6 +1042,10 @@ func (r *Runner) runLoop(ctx context.Context, done chan struct{}) {
 	}
 
 	rwg.Wait()
+	// Canceled writer paths leave queue entries for source replay; release their retained-memory leases.
+	for item := range records {
+		item.lease.Release()
+	}
 }
 
 func (r *Runner) Wait() {
@@ -1028,7 +1058,7 @@ func (r *Runner) Done() <-chan struct{} {
 	return r.done
 }
 
-func (r *Runner) readLoop(ctx context.Context, records chan<- core.Record) {
+func (r *Runner) readLoop(ctx context.Context, records chan<- queuedRecord) {
 	consecutiveErrors := 0
 	for {
 		start := time.Now()
@@ -1079,7 +1109,7 @@ func (r *Runner) useSourceBatchRead() bool {
 	// would force ReadBatch(ctx, 1), turning a configured page into one SQL
 	// query per row. Other readers keep the existing single-record behavior
 	// until their batch checkpoint semantics are audited.
-	return r.spec.Source.Type == "mysql_batch"
+	return r.resourcePool == nil && r.spec.Source.Type == "mysql_batch"
 }
 
 func (r *Runner) handleReadError(ctx context.Context, err error, consecutiveErrors *int) bool {
@@ -1091,6 +1121,7 @@ func (r *Runner) handleReadError(ctx context.Context, err error, consecutiveErro
 		return true
 	}
 	(*consecutiveErrors)++
+	r.emitDiagnostic(ctx, "retry", "failure", "source_read_failed", 0, *consecutiveErrors+1, "", "")
 	r.mu.Lock()
 	r.stats.LastError = err.Error()
 	r.mu.Unlock()
@@ -1124,7 +1155,7 @@ func (r *Runner) markSourceExhausted() {
 	r.logInfo(fmt.Sprintf("Source exhausted (EOF). written=%d read=%d", r.recordsWritten(), r.recordsRead()))
 }
 
-func (r *Runner) emitReadRecord(ctx context.Context, records chan<- core.Record, rec core.Record) bool {
+func (r *Runner) emitReadRecord(ctx context.Context, records chan<- queuedRecord, rec core.Record) bool {
 	rec.Metadata.Source = r.spec.Name
 
 	// Apply pipeline-level record processors (table mapping, enrichment, masking, etc.).
@@ -1137,8 +1168,15 @@ func (r *Runner) emitReadRecord(ctx context.Context, records chan<- core.Record,
 		}
 	}
 
+	item, err := r.budgetRecord(ctx, rec)
+	if err != nil {
+		if ctx.Err() == nil {
+			r.failResourceBudget(err)
+		}
+		return false
+	}
 	select {
-	case records <- rec:
+	case records <- item:
 		r.mu.Lock()
 		r.lastRecordAt = time.Now()
 		r.mu.Unlock()
@@ -1149,12 +1187,23 @@ func (r *Runner) emitReadRecord(ctx context.Context, records chan<- core.Record,
 		}
 		return true
 	case <-ctx.Done():
+		item.lease.Release()
 		return false
 	}
 }
 
-func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
+func (r *Runner) writeLoop(ctx context.Context, records <-chan queuedRecord) {
 	batch := make([]core.Record, 0, r.batchSize)
+	var leases []*resourcebudget.Lease
+	var batchBytes int64
+	releaseBatch := func() {
+		for _, lease := range leases {
+			lease.Release()
+		}
+		leases = nil
+		batchBytes = 0
+	}
+	defer releaseBatch()
 	ticker := time.NewTicker(r.flushInterval)
 	defer ticker.Stop()
 
@@ -1164,6 +1213,7 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 		}
 		r.writeBatch(ctx, batch)
 		batch = batch[:0]
+		releaseBatch()
 	}
 
 	// forceFlushAndCheckpoint writes the batch and forces a checkpoint save
@@ -1181,6 +1231,7 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 			r.writeBatch(flushCtx, batch)
 			cancel()
 			batch = batch[:0]
+			releaseBatch()
 		}
 		flushCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		r.flushPendingDLQ()
@@ -1190,7 +1241,7 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 
 	for {
 		select {
-		case rec, ok := <-records:
+		case item, ok := <-records:
 			if !ok {
 				forceFlushAndCheckpoint()
 				// Drain any buffered state in transforms (e.g. windows).
@@ -1206,7 +1257,14 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 				cancel()
 				return
 			}
-			batch = append(batch, rec)
+			if r.resourcePool != nil && len(batch) > 0 && batchBytes+item.bytes > r.resourcePool.Snapshot().Limits.MaxBatchBytes {
+				flush()
+			}
+			batch = append(batch, item.record)
+			if item.lease != nil {
+				leases = append(leases, item.lease)
+			}
+			batchBytes += item.bytes
 			if len(batch) >= r.batchSize {
 				flush()
 			}
@@ -1232,6 +1290,7 @@ func (r *Runner) writeLoop(ctx context.Context, records <-chan core.Record) {
 			r.flushPendingCheckpoint(flushCtx, true)
 			flushCancel()
 			batch = batch[:0]
+			releaseBatch()
 			return
 		}
 	}
@@ -1251,10 +1310,15 @@ func (r *Runner) durableCommitContext(caller context.Context) (context.Context, 
 	if !shutdownDeadline.IsZero() && shutdownDeadline.Before(deadline) {
 		deadline = shutdownDeadline
 	}
-	return context.WithDeadline(context.Background(), deadline)
+	commitCtx, cancel := context.WithDeadline(context.Background(), deadline)
+	return diagnostics.CopyBatch(caller, commitCtx), cancel
 }
 
 func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
+	r.mu.RLock()
+	binding := r.diagnosticBinding
+	r.mu.RUnlock()
+	ctx = diagnostics.WithBatch(ctx, binding.NewBatch())
 	r.inflightBatch.add()
 	defer r.inflightBatch.done()
 
@@ -1384,17 +1448,17 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && checkpointBoundarySafe && !batchTransformZeroOutput {
 			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
 			defer checkpointCancel()
-			r.retainCheckpointBoundary(processed, nil)
+			r.retainCheckpointBoundary(ctx, processed, nil)
 			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
 		}
 		if (sourceFailureCount > 0 || identityFailureCount > 0) && transformFailureCount == 0 && !checkpointBoundarySafe && !batchTransformZeroOutput {
-			r.retainCheckpointBoundary(processed, nil)
+			r.retainCheckpointBoundary(ctx, processed, nil)
 		}
 		if !hasBatch && filteredCount == len(processed) && transformFailureCount == 0 {
 			checkpointCtx, checkpointCancel := r.durableCommitContext(runCtx)
 			defer checkpointCancel()
-			r.retainCheckpointBoundary(processed, nil)
+			r.retainCheckpointBoundary(ctx, processed, nil)
 			r.flushPendingCheckpoint(checkpointCtx, true)
 			return
 		}
@@ -1414,6 +1478,11 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		return
 	}
 
+	if err := r.checkOutputBudget(transformed); err != nil {
+		r.failResourceBudget(err)
+		return
+	}
+
 	// Fire OnPreBatch hook before writing to sink.
 	fireHook(ctx, r.hooks, core.HookOnPreBatch, core.HookContext{
 		PipelineName: r.spec.Name,
@@ -1421,7 +1490,12 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		Config:       r.spec.Hooks.getConfig(core.HookOnPreBatch),
 	})
 
+	attempt := 0
 	err := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
+		attempt++
+		if attempt > 1 {
+			r.emitDiagnostic(ctx, "retry", "failure", "sink_write_failed", int64(len(transformed)), attempt, "", "")
+		}
 		writeErr := r.writeSink(ctx, transformed)
 		if writeErr == nil {
 			r.captureSinkReceipt(runCtx, transformed)
@@ -1512,7 +1586,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		// If any DLQ write failed, checkpointBoundarySafe is false and the range
 		// replays exactly as before.
 		if !checkpointBoundarySafe {
-			r.retainCheckpointBoundary(processed, committed)
+			r.retainCheckpointBoundary(ctx, processed, committed)
 			r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 			return
 		}
@@ -1544,7 +1618,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		checkpointBoundarySafe = true
 	}
 	if !checkpointBoundarySafe {
-		r.retainCheckpointBoundary(processed, transformed)
+		r.retainCheckpointBoundary(ctx, processed, transformed)
 		r.handleCheckpointBoundaryError(ctx, "DLQ persistence failed; checkpoint not advanced so the source range will replay")
 		return
 	}
@@ -1561,16 +1635,18 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 // checkpoint (its records either reached the sink or are durably in the DLQ)
 // and persists it when the throttle allows.
 func (r *Runner) recordCheckpointBoundary(ctx context.Context, processed, committed []core.Record) {
-	if r.retainCheckpointBoundary(processed, committed) {
+	if r.retainCheckpointBoundary(ctx, processed, committed) {
 		r.flushPendingCheckpoint(ctx, true)
 	}
 }
 
 // Retain even a DLQ-blocked range: once its failures are durable, the original
 // source cursors and acknowledged writes must be part of the same checkpoint.
-func (r *Runner) retainCheckpointBoundary(processed, committed []core.Record) bool {
+func (r *Runner) retainCheckpointBoundary(ctx context.Context, processed, committed []core.Record) bool {
+	batch := diagnostics.BatchFrom(ctx)
 	r.mu.Lock()
 	r.uncheckpointedBatches++
+	r.pendingDiagnosticBatch = batch
 	r.pendingCheckpointProcessed = append(r.pendingCheckpointProcessed, processed...)
 	r.pendingCheckpointCommitted = append(r.pendingCheckpointCommitted, committed...)
 	shouldSave := time.Since(r.lastCheckpointSave) >= r.checkpointInterval || r.uncheckpointedBatches >= 10
@@ -1590,7 +1666,9 @@ func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
 	}
 	processed := append([]core.Record(nil), r.pendingCheckpointProcessed...)
 	committed := append([]core.Record(nil), r.pendingCheckpointCommitted...)
+	diagnosticBatch := r.pendingDiagnosticBatch
 	r.mu.RUnlock()
+	ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
 
 	if !r.saveCommittedCheckpoint(ctx, processed, committed) {
 		return false
@@ -1733,7 +1811,12 @@ func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Re
 	good := 0
 	var failures []failedIndexErr
 	for i, rec := range records {
+		attempt := 0
 		singleErr := retry.Do(ctx, r.retryConfig, core.IsRetryableError, func() error {
+			attempt++
+			if attempt > 1 {
+				r.emitDiagnostic(ctx, "retry", "failure", "sink_write_failed", 1, attempt, "", "")
+			}
 			writeErr := r.writeSink(ctx, []core.Record{rec})
 			if writeErr == nil {
 				r.captureSinkReceipt(receiptCaller, []core.Record{rec})
@@ -1749,7 +1832,12 @@ func (r *Runner) writeRecordsIndividually(ctx context.Context, records []core.Re
 	return good, failures
 }
 
-func (r *Runner) writeSink(ctx context.Context, records []core.Record) error {
+func (r *Runner) writeSink(ctx context.Context, records []core.Record) (err error) {
+	defer func() {
+		if err != nil {
+			r.emitDiagnostic(ctx, "sink_write", "failure", "sink_write_failed", int64(len(records)), 0, "", "")
+		}
+	}()
 	if r.sinkWriteLimiter == nil {
 		return r.sink.Write(ctx, records)
 	}
@@ -1763,6 +1851,7 @@ func (r *Runner) writeSink(ctx context.Context, records []core.Record) error {
 }
 
 func (r *Runner) captureSinkReceipt(caller context.Context, records []core.Record) {
+	r.emitDiagnostic(caller, "sink_ack", "success", "", int64(len(records)), 0, "", "")
 	ctx, cancelContext := r.durableCommitContext(caller)
 	defer cancelContext()
 	receipt, err := checkpoint.CaptureSinkWriteReceipt(ctx, r.sink, records)
@@ -1879,6 +1968,7 @@ func (r *Runner) handleFailedRecordAt(ctx context.Context, rec core.Record, err 
 		dlqCtx, dlqCancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer dlqCancel()
 		if dlqErr := r.dlqWriter.WriteDLQ(dlqCtx, entry); dlqErr != nil {
+			r.diagnosticDLQ(ctx, rec, "failure")
 			// DLQ write failed — this is a data-loss risk unless the record is
 			// eventually persisted. Queue it for retry and block the checkpoint
 			// so the source range replays if the queue can never be drained.
@@ -1900,6 +1990,7 @@ func (r *Runner) handleFailedRecordAt(ctx context.Context, rec core.Record, err 
 			r.blockCheckpointForDLQ("DLQ persistence failed: " + dlqErr.Error())
 			return false
 		}
+		r.diagnosticDLQ(ctx, rec, "success")
 		r.addRecordsDLQ(1)
 		return true
 	} else {
@@ -2008,7 +2099,17 @@ func (r *Runner) enqueuePendingDLQ(entry DLQEntry) {
 		return
 	}
 	r.pendingDLQ = append(r.pendingDLQ, entry)
+	budgeted := r.resourcePool != nil
+	cancel := r.cancel
+	if budgeted {
+		r.stats.LastErrorCode = "dlq_persistence_failed"
+		r.stats.LastErrorRemediation = "Restore DLQ storage, then restart from the durable checkpoint. Budgeted runs stop when delivery cannot reach sink or durable DLQ."
+		r.status = StatusFailed
+	}
 	r.mu.Unlock()
+	if budgeted && cancel != nil {
+		cancel()
+	}
 }
 
 // flushPendingDLQ retries queued DLQ entries. It returns whether the queue is
@@ -2047,6 +2148,7 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 			remaining = append(remaining, entry)
 			continue
 		}
+		r.diagnosticDLQ(ctx, entry.Record, "success")
 		succeeded++
 		r.addRecordsDLQ(1)
 	}
@@ -2146,6 +2248,7 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 	}
 
 	if saveErr := r.checkpointStore.Save(ctx, cp); saveErr != nil {
+		r.emitDiagnostic(ctx, "checkpoint", "failure", "checkpoint_save_failed", int64(len(processed)), 0, diagnostics.Digest(cp.Position), "")
 		errMsg := fmt.Sprintf("checkpoint save failed: %v", saveErr)
 		if errors.Is(saveErr, core.ErrCheckpointFenced) && r.metricsHooks != nil {
 			r.metricsHooks.RecordCheckpointFenced()
@@ -2183,7 +2286,9 @@ func (r *Runner) saveCommittedCheckpoint(ctx context.Context, processed, committ
 		return false
 	}
 
+	r.emitDiagnostic(ctx, "checkpoint", "success", "", int64(len(processed)), 0, diagnostics.Digest(cp.Position), "")
 	if err := acknowledgeExternalCheckpoint(ctx, r.reader, cp); err != nil {
+		r.emitDiagnostic(ctx, "checkpoint", "failure", "checkpoint_ack_failed", int64(len(processed)), 0, diagnostics.Digest(cp.Position), "")
 		errMsg := fmt.Sprintf("external checkpoint acknowledgement failed: %v", err)
 		r.blockCheckpoint(errMsg)
 		r.setStatus(StatusFailed)

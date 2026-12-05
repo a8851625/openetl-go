@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import struct
+import subprocess
 import tarfile
 import tempfile
 from types import SimpleNamespace
@@ -13,6 +14,24 @@ import unittest
 from unittest.mock import patch
 
 import release_candidate as rc
+
+
+class DorisBackendReadyTest(unittest.TestCase):
+    def ready(self, data):
+        helper = Path(__file__).with_name("doris-backend-ready.sh")
+        return subprocess.run(["sh", "-c", '. "$1"; doris_backend_ready', "doris-ready", str(helper)],
+                              input=data, text=True, capture_output=True).returncode == 0
+
+    def test_heartbeat_without_storage_is_not_ready(self):
+        header = "BackendId\tAlive\tAvailCapacity\tTotalCapacity\n"
+        for row in ["1\ttrue\t0.000 B\t0.000 B\n", "1\ttrue\t0.000 B\t1.000 GB\n",
+                    "1\tfalse\t1.000 GB\t2.000 GB\n", "1\ttrue\tN/A\t2.000 GB\n"]:
+            self.assertFalse(self.ready(header + row))
+        self.assertFalse(self.ready("BackendId\tAlive\n1\ttrue\n"))
+        self.assertFalse(self.ready(""))
+
+    def test_live_storage_report_is_ready_with_reordered_columns(self):
+        self.assertTrue(self.ready("TotalCapacity\tBackendId\tAvailCapacity\tAlive\n2.000 GB\t1\t1.000 GB\ttrue\n"))
 
 
 def header(goos, arch):
@@ -77,10 +96,14 @@ class CandidateGateTest(unittest.TestCase):
             if name == "tagged":
                 (folder / "paths").mkdir()
                 for path_id in rc.PATHS:
-                    (folder / "paths" / (path_id + ".json")).write_text("{}")
+                    rc.save(folder / "paths" / (path_id + ".json"), {"result": "passed",
+                            "checks": [{"name": n, "result": "passed"} for n in rc.DIAGNOSTIC_PATH_CHECKS.get(path_id, ())]})
             elif name in rc.P1 or name == "readiness":
                 (folder / "probe").mkdir()
                 (folder / "probe/result.json").write_text("{}")
+                if name == "p1-health":
+                    rc.save(folder / "probe/result.json", {"result": "passed",
+                            "checks": [{"name": n, "result": "passed"} for n in rc.RUN_HISTORY_CHECKS]})
                 if name == "first-sync":
                     (folder / "probe/core").mkdir()
                     core = {"result": "passed", "cleanup_passed": True, "image_id": self.data["image"]["engine_id"],
@@ -111,6 +134,21 @@ class CandidateGateTest(unittest.TestCase):
                        "connector_evidence_sha256": rc.sha(self.base / "connector-evidence.json"),
                        "finished_at": rc.utc(), "cases": values}
         rc.save(self.base / "certification.json", self.report)
+
+    def test_runtime_operations_missing_or_failed_checks_block(self):
+        for name, relative in (("p1-health", "probe/result.json"),
+                               ("tagged", "paths/ch_dedup_crash_window.json"),
+                               ("tagged", "paths/ch_dedup_crash_window_multitable.json")):
+            path = rc.case_dir(self.base, name) / relative
+            original = json.loads(path.read_text())
+            for mutation in ("missing", "failed"):
+                value = copy.deepcopy(original)
+                if mutation == "missing": value["checks"].pop()
+                else: value["checks"][0]["result"] = "failed"
+                rc.save(path, value)
+                with self.assertRaisesRegex(ValueError, "runtime operations evidence is incomplete"):
+                    rc.verify_runtime_operations(path.parents[1], name)
+            rc.save(path, original)
 
     def test_changed_archive_cannot_be_promoted(self):
         rc.verify(self.base)
