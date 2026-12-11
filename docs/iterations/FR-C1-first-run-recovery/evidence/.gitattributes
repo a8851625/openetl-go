@@ -1,0 +1,2 @@
+# Preserve original command evidence bytes and SHA256, including terminal whitespace.
+*.log -text -whitespace

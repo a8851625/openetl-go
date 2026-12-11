@@ -177,7 +177,7 @@ func (s *Store) WipeControlPlane(ctx context.Context) error {
 		return err
 	}
 	tables := []string{
-		"diagnostic_events", "recovery_operations", "recovery_events",
+		"verification_summaries", "submission_receipts", "diagnostic_events", "recovery_operations", "recovery_events",
 		"dead_letters", "audit_logs", "run_history", "task_assignments",
 		"checkpoints", "pipeline_versions", "pipelines", "workers",
 		"plugins", "connections", "settings",
@@ -446,6 +446,9 @@ func (s *Store) runVersionedMigrations() error {
 		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN last_error_remediation TEXT NOT NULL DEFAULT ''"},
 		{36, "persist diagnostic events", DiagnosticTableDDL("INTEGER PRIMARY KEY AUTOINCREMENT")},
 		{37, "index diagnostic events", "SELECT 1"},
+		{38, "persist submission receipts", SubmissionTableDDL()},
+		{39, "allow encrypted submission digests", "SELECT 1"},
+		{40, "persist latest verification summary", VerificationTableDDL()},
 	}
 
 	for _, m := range migrations {
@@ -832,6 +835,9 @@ func (s *Store) DeletePipelineWithCheckpoint(ctx context.Context, ref string) er
 		}
 		if _, err := s.exec(txCtx, `DELETE FROM pipeline_versions WHERE pipeline=? OR pipeline=?`, id, name); err != nil {
 			return fmt.Errorf("delete pipeline versions: %w", err)
+		}
+		if _, err := s.exec(txCtx, `DELETE FROM verification_summaries WHERE pipeline_id=?`, id); err != nil {
+			return fmt.Errorf("delete verification summary: %w", err)
 		}
 		if err := s.injectFailure("checkpoint.delete"); err != nil {
 			return fmt.Errorf("delete pipeline checkpoint: %w", err)
@@ -2525,6 +2531,8 @@ func (s *Store) CountObjects(ctx context.Context) (storage.ObjectCounts, error) 
 		{"task_assignments", &c.Tasks},
 		{"plugins", &c.Plugins},
 		{"connections", &c.Connections},
+		{"verification_summaries", &c.VerificationSummaries},
+		{"submission_receipts", &c.SubmissionReceipts},
 		{"diagnostic_events", &c.DiagnosticEvents},
 		{"recovery_events", &c.RecoveryEvents},
 		{"recovery_operations", &c.RecoveryOperations},

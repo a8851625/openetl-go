@@ -1,0 +1,20 @@
+go version go1.24.13 linux/arm64
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	2.313s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.021s [no tests to run]
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.018s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.020s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	1.024s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	1.022s [no tests to run]
+2026-12-09T14:08:42.828Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:08:43.472Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:08:43.818Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:08:44.595Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- FAIL: TestSubmissionAPI (1.12s)
+    submission_test.go:89: read specs dir: open /tmp/TestSubmissionAPI3099383663/001/pipes: no such file or directory
+2026-12-09T14:08:44.941Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/server	3.197s
+FAIL
+
+[exit code: 1]

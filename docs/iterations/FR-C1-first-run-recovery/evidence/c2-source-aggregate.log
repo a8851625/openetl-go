@@ -1,0 +1,4 @@
+{"lint": {"result": "success"}, "unit-test": {"result": "success"}, "frontend-test": {"result": "success"}, "production-gate": {"result": "success"}, "storage-mysql": {"result": "success"}, "storage-postgres": {"result": "success"}, "integration-test": {"result": "success"}, "connector-e2e": {"result": "success"}, "connector-evidence": {"result": "success"}, "bench-baseline": {"result": "success"}}
+Original source aggregate passed: 10/10 jobs; empty allowlist; local execution
+
+[exit code: 0]

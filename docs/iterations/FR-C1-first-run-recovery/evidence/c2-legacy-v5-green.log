@@ -1,0 +1,6 @@
+=== RUN   TestLegacyV5ReceiptRestoreSQLite
+--- PASS: TestLegacyV5ReceiptRestoreSQLite (0.53s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.576s
+
+[exit code: 0]

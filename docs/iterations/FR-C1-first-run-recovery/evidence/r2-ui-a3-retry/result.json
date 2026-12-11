@@ -1,0 +1,346 @@
+{
+  "format": "openetl-first-run-status-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http multi-table",
+  "project": "openetl-first-sync-9ad271ae5fc9",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_baseline",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "login_actual_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_current_generation_ack_is_not_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_100_rows_match",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "overview_explains_first_ack_and_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-empty",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-empty",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_source_missing_target_is_not_failure_or_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_missing_target_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_target_uses_real_preflight_ddl",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_existing_target_can_verify_zero_zero",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-slow",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-slow",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "snapshot_read_complete_is_not_slow_sink_ack",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "slow_sink_read_not_ack_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "delayed_real_sink_all_100_rows",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "retained_dlq_does_not_claim_success",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "real_dlq_replay_restores_all_rows",
+      "passed": true,
+      "rows": 101,
+      "source_sha256": "7b43d7bee8585792842712a6b2a5c545e99acba7da5eda46c528f6b26a4c705e",
+      "target_sha256": "7b43d7bee8585792842712a6b2a5c545e99acba7da5eda46c528f6b26a4c705e",
+      "result": "passed"
+    },
+    {
+      "name": "actual_token_login_and_existing_wizard",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_orders",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_order_items",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_table_users",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_multi_selection_does_not_require_raw_key_map",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "saved_sink_connection_and_empty_transforms",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_real_tables_and_distinct_primary_keys",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "one_normal_spec_per_table_target_metadata_keys",
+      "passed": true,
+      "sink_config": {
+        "pk_columns_from_metadata": true,
+        "version_mode": "source_order",
+        "version_column": "_version",
+        "delete_column": "_is_deleted",
+        "auto_create": true,
+        "schema_drift": "ignore",
+        "ddl_policy": "apply",
+        "optimize_interval_sec": 0,
+        "use_final": false,
+        "compression": "LZ4",
+        "async_insert": false,
+        "async_insert_wait": true,
+        "table_template": "{table}_synced"
+      },
+      "result": "passed"
+    },
+    {
+      "name": "multi_table_draft_survives_reload",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_can_remove_and_restore_one_table",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "selection_edit_keeps_each_primary_key",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_multitable_runtime_preflight",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "three_concrete_preflight_targets_keys_snapshot_and_ddl",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "create_and_start_without_json_yaml",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "e43670361f6423247009bf12c64f528c53c292727d0f7260c0c7032de5773da2",
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "0d7aff4679a1cfc247340e78804d6f499cf72755231bd611fc75ada7d44c3191",
+      "result": "passed"
+    },
+    {
+      "name": "initial_snapshot_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "deac6325fc6c735155e567633ab1f9ab29ae8eb033ef93ed813ce226c971c267",
+      "result": "passed"
+    },
+    {
+      "name": "unselected_table_not_created_or_synced",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_orders",
+      "passed": true,
+      "table": "orders",
+      "rows": 100,
+      "rows_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_order_items",
+      "passed": true,
+      "table": "order_items",
+      "rows": 50,
+      "rows_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "result": "passed"
+    },
+    {
+      "name": "insert_update_delete_users",
+      "passed": true,
+      "table": "users",
+      "rows": 20,
+      "rows_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "result": "passed"
+    },
+    {
+      "name": "created_pipeline_id_route",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "apply_existing_advanced_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "editing_selection_preserves_explicit_target_and_keys",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_fields_and_explicit_routing_survive_selection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "multi_table_progress_keeps_real_scope",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "three_table_states_in_same_detail",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "first-run",
+  "image": "localhost/openetl-go:fr-c1-r2-a3-20261209",
+  "started_at": "2026-12-09T15:48:34Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "7de3d34984e9effa3ad1d063fafd76d63db1d7d6547e3b29d3df5e8521d81967",
+  "image_config_digest": "sha256:7de3d34984e9effa3ad1d063fafd76d63db1d7d6547e3b29d3df5e8521d81967",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "fixture_admin_for_permission_negatives": true,
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "ddb30cc9eb010fb91bb007a19a669e4d614a619dd85959085c744209b3ba9f64",
+  "source_fixture_sha256": "bb250220c4b0693682decdd3a3608db52c5e12a6b761f4ff525f3f129b8bdeb8",
+  "pipeline_id": "c66f2c46-6b07-4896-8c08-3214c1890ecd",
+  "table_observations": {
+    "orders": {
+      "source_rows": 100,
+      "target_rows": 100,
+      "source_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9",
+      "target_sha256": "034bd9fa4831ad519a123c6bc0443341766e1ea5a7db4a294f743c525691e7a9"
+    },
+    "order_items": {
+      "source_rows": 50,
+      "target_rows": 50,
+      "source_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5",
+      "target_sha256": "01e316a1566cdd904b8e7736daf24e8b18a58e83f37b7a989554b17075d2c3a5"
+    },
+    "users": {
+      "source_rows": 20,
+      "target_rows": 20,
+      "source_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896",
+      "target_sha256": "fa7feba0f8ec7edeb4fc3cdaa99e6fe84e3b1b87ffac36f38709d8d013960896"
+    }
+  },
+  "result": "passed",
+  "finished_at": "2026-12-09T15:49:40Z",
+  "cleanup_passed": true
+}

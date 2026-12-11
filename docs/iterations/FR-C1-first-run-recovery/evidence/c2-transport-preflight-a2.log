@@ -1,0 +1,20 @@
+### Browser `fr-c1-transport-check` opened with pid 93474.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:8001/api/v2/health');
+```
+### Page
+- Page URL: http://127.0.0.1:8001/api/v2/health
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-09T17-58-05-190Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-09T17-58-05-138Z.log#L1
+  exit 0
+true
+  exit 0
+Browser 'fr-c1-transport-check' closed
+
+  exit 0
+
+[exit code: 0]

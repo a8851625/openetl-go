@@ -1,0 +1,5 @@
+2026-12-09T16:10:13.347Z [INFO] {417151e7bda1ef1848069617b3322f22} OpenETL-Go Version: 0.2.12-beta.26
+2026-12-09T16:10:13.348Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:./data/checkpoint dlq_dir:./data/dlq etl_address::8001 insecure_dev:false log_dir:./logs plugins_dir:./data/plugins profile:development restore_strict:true role:standalone server_address::8000 specs_dir:./pipes storage:sqlite tls_enabled:false worker_labels:]
+2026-12-09T16:10:14.249Z [INFO] {417151e7bda1ef1848069617b3322f22} Storage backend initialized: type=sqlite
+2026-12-09T16:10:14.308Z [INFO] {417151e7bda1ef1848069617b3322f22} Loaded pipeline: quickstart-orders-live (4cb4ec77-b181-4a56-99d8-b926c25a7d3f)
+2026-12-09T16:10:14.396Z [INFO] {417151e7bda1ef1848069617b3322f22} [4cb4ec77-b181-4a56-99d8-b926c25a7d3f] Opening sink...

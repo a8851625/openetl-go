@@ -1,0 +1,8 @@
+Building current source: default
+Building current source: extism
+Building current source: nolua
+Building current source: extism-nolua
+Baseline failed: [Errno 2] No such file or directory: 'openssl'
+Baseline measurements failed; size budgets not_evaluated: .bench-out/current/result.json
+
+[exit code: 1]

@@ -1,0 +1,3 @@
+go: downloading github.com/ncruces/go-strftime v0.1.9
+ok  	github.com/a8851625/openetl-go/internal/etl/core	0.112s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	0.510s [no tests to run]

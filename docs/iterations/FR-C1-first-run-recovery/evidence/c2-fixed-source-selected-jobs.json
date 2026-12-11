@@ -1,0 +1,65 @@
+[
+  {
+    "name": "lint",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-lint.log",
+    "log_sha256": "fce4d168f12144e4c38066cc41ed951174ced0ca4a0b59dbb87e8ebec337213f"
+  },
+  {
+    "name": "unit-test",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-unit-test.log",
+    "log_sha256": "7fdb6f82a2b2c60042a9e596f44af4c74bde5966dded10f1f135a55232743795"
+  },
+  {
+    "name": "frontend-test",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-frontend-test.log",
+    "log_sha256": "b5e53bf7bf260af495fce8642bce84da4e4e03a9654441c8e1f74650c05fab46"
+  },
+  {
+    "name": "production-gate",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-production-gate.log",
+    "log_sha256": "7b26796d1b34af46cebcaa13887169cb9aa1b3af63a6aab266cab3267907cc2a"
+  },
+  {
+    "name": "storage-mysql",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-storage-mysql.log",
+    "log_sha256": "01a5c7b2399464de4cd50e8b3df716b341df74d418a39ba38e099b1a3477d2e6"
+  },
+  {
+    "name": "storage-postgres",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-storage-postgres.log",
+    "log_sha256": "e2e3b5b79184214569fb6f8680951a96f1bed796fe8ffba1811832b4289d2740"
+  },
+  {
+    "name": "integration-test",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-integration-test.log",
+    "log_sha256": "853dec0fc835532772b2b23b5b4d68377fee3ff1c53789f0113da94a8460cb2d"
+  },
+  {
+    "name": "connector-e2e",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-connector-e2e.log",
+    "log_sha256": "24bc4c8410f04ca16725153ff8a593fe8ca5534c13a9f4bdfee61f71b146b7e5"
+  },
+  {
+    "name": "connector-evidence",
+    "result": "passed",
+    "exit_code": 0,
+    "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-connector-evidence.log",
+    "log_sha256": "4b79d61dc2b769630abeb48a4e0538364027a13e7cbfa88675325a875a3a8c00"
+  }
+]

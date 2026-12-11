@@ -1,0 +1,17 @@
+{
+  "format": "openetl-first-sync-smoke/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-38872e68ae06",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true
+    }
+  ],
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283",
+  "image_config_digest": "sha256:98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "cleanup_passed": true
+}

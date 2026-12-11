@@ -1,0 +1,82 @@
+{
+  "backend": "mysql",
+  "result": "passed",
+  "rows_per_history_table": 100037,
+  "small_rows_per_history_table": 10003,
+  "export_small": {
+    "operation": "--backup-file",
+    "elapsed_seconds": 0.374588,
+    "peak_rss_bytes": 53084160,
+    "measurement": "child process getrusage ru_maxrss (not Go heap)",
+    "exit_code": 0
+  },
+  "export_large": {
+    "operation": "--backup-file",
+    "elapsed_seconds": 2.473698,
+    "peak_rss_bytes": 53989376,
+    "measurement": "child process getrusage ru_maxrss (not Go heap)",
+    "exit_code": 0
+  },
+  "restore_large": {
+    "operation": "--restore-file",
+    "elapsed_seconds": 102.750455,
+    "peak_rss_bytes": 753704960,
+    "measurement": "child process getrusage ru_maxrss (not Go heap)",
+    "exit_code": 0
+  },
+  "backup_bytes": 159787994,
+  "content_verification": "every DLQ/audit/run field versus generated input; independent raw SQL hashes before/after restore; 2003 terminal/orphan tasks",
+  "sql_inventory": {
+    "audit_logs": {
+      "rows": 100037,
+      "sha256": "03330b0654429bb709d24e63fd7995e798126dd62dbcb058ea9c4ba08a2e8e0a"
+    },
+    "checkpoints": {
+      "rows": 1,
+      "sha256": "45a8a157ea8628ced7db131ef47ac6a56c0b4631648d3c0008c825f5d5422158"
+    },
+    "counts": {
+      "verification_summaries": 0,
+      "submission_receipts": 0,
+      "diagnostic_events": 0,
+      "recovery_events": 0,
+      "recovery_operations": 0,
+      "pipelines": 1,
+      "pipeline_versions": 1,
+      "checkpoints": 1,
+      "dead_letters": 100037,
+      "audit_logs": 100037,
+      "run_history": 100037,
+      "workers": 0,
+      "task_assignments": 2003,
+      "plugins": 0,
+      "connections": 0,
+      "settings": 1
+    },
+    "dead_letters": {
+      "rows": 100037,
+      "sha256": "cecee3b8a49a118abae4c5780fc5fefe833fb99ca39d84e8da66bceb88af63f2"
+    },
+    "pipeline_versions": {
+      "rows": 1,
+      "sha256": "1c8406349640439342d2182f3f06cefbeaedcc0ba9960b149a364bb5835526a9"
+    },
+    "pipelines": {
+      "rows": 1,
+      "sha256": "2c28f337286c9f644a50f728b2bed46a2be5eb0ef7742c8632e3479beeab58d2"
+    },
+    "run_history": {
+      "rows": 100037,
+      "sha256": "dca8cb5fa5fdf7d70a64e67e866a2eb73b4c181b321ee78f2c22394a1f6530c4"
+    },
+    "settings": {
+      "rows": 1,
+      "sha256": "0b00390463da88536900ae02ada8a1903f1463f9f9be87db1fc0d890c29e98a9"
+    },
+    "task_assignments": {
+      "rows": 2003,
+      "sha256": "2b4b7626814327ef1552ce8c1409c7a8ccda77e572be077c46ea24b8c3bba815"
+    }
+  },
+  "backup_sha256": "aa677b40a4a989f0a80a5bb80cc4259c108b50cde29e928b6ad15fbcdd0a1d1b"
+}

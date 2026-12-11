@@ -1,0 +1,22 @@
+["go", "test", "-race", "-count=1", "./internal/etl/telemetry/...", "./internal/etl/alert/..."]
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.016s
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.013s
+[exit code: 0]
+["bash", "hack/check-release-assets.sh"]
+==> production compose / deploy assets must pin image and require secrets
+NOTE: .goreleaser.yml still publishes :latest as a secondary tag (allowed); production consumers must pin version/digest.
+==> docs release checklist present
+release asset check passed
+[exit code: 0]
+["bash", "hack/e2e-production-profile.sh"]
+==> runtime profile unit gate
+ok  	github.com/a8851625/openetl-go/internal/etl/server	0.533s
+ok  	github.com/a8851625/openetl-go/internal/cmd	0.078s
+==> HTTP security boundary unit gate
+ok  	github.com/a8851625/openetl-go/internal/etl/server	0.049s
+==> TLS topology unit gate
+ok  	github.com/a8851625/openetl-go/internal/logic/app	0.080s
+==> compose must reject missing production secrets
+==> compose accepts complete pinned production inputs
+error while interpolating services.redis.command.[]: required variable REDIS_PASSWORD is missing a value: REDIS_PASSWORD must be set
+[exit code: 15]

@@ -1,0 +1,216 @@
+["bash", "hack/e2e-storage-mysql.sh"]
+==> Start throwaway MySQL 8 container (port 13398)
+==> Wait for MySQL to accept connections
+==> Run storage conformance suite (SQLite always + MySQL + migration parity)
+   (etl-go-dev container not found — running tests on host Go toolchain)
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/PipelineCRUD
+=== RUN   TestSQLiteConformance/PipelineDuplicateNamesUseID
+=== RUN   TestSQLiteConformance/PipelineStatus
+=== RUN   TestSQLiteConformance/PipelineRestoreState
+=== RUN   TestSQLiteConformance/PipelineLifecycleFence
+=== RUN   TestSQLiteConformance/PipelineVersions
+=== RUN   TestSQLiteConformance/PipelineAtomicLifecycle
+=== RUN   TestSQLiteConformance/CheckpointCRUD
+=== RUN   TestSQLiteConformance/CheckpointConcurrent
+=== RUN   TestSQLiteConformance/DLQ
+=== RUN   TestSQLiteConformance/DLQFilteredCount
+=== RUN   TestSQLiteConformance/DLQTTLPurge
+=== RUN   TestSQLiteConformance/Audit
+=== RUN   TestSQLiteConformance/Diagnostics
+=== RUN   TestSQLiteConformance/RunHistory
+=== RUN   TestSQLiteConformance/RunHistoryLegacyMigration
+=== RUN   TestSQLiteConformance/WorkerRegistry
+=== RUN   TestSQLiteConformance/Tasks
+=== RUN   TestSQLiteConformance/Plugins
+=== RUN   TestSQLiteConformance/Connections
+=== RUN   TestSQLiteConformance/ConnectionReferences
+=== RUN   TestSQLiteConformance/Recovery
+2026/12/09 19:55:00 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestSQLiteConformance/RecoveryLegacyMigration
+=== RUN   TestSQLiteConformance/Settings
+=== RUN   TestSQLiteConformance/SecretFields
+2026-12-09T19:55:01.452Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="kafka" field="password"
+--- PASS: TestSQLiteConformance (8.30s)
+    --- PASS: TestSQLiteConformance/PipelineCRUD (0.27s)
+    --- PASS: TestSQLiteConformance/PipelineDuplicateNamesUseID (0.26s)
+    --- PASS: TestSQLiteConformance/PipelineStatus (0.27s)
+    --- PASS: TestSQLiteConformance/PipelineRestoreState (0.29s)
+    --- PASS: TestSQLiteConformance/PipelineLifecycleFence (0.29s)
+    --- PASS: TestSQLiteConformance/PipelineVersions (0.30s)
+    --- PASS: TestSQLiteConformance/PipelineAtomicLifecycle (0.35s)
+    --- PASS: TestSQLiteConformance/CheckpointCRUD (0.27s)
+    --- PASS: TestSQLiteConformance/CheckpointConcurrent (0.41s)
+    --- PASS: TestSQLiteConformance/DLQ (0.32s)
+    --- PASS: TestSQLiteConformance/DLQFilteredCount (0.68s)
+    --- PASS: TestSQLiteConformance/DLQTTLPurge (0.26s)
+    --- PASS: TestSQLiteConformance/Audit (0.26s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.49s)
+    --- PASS: TestSQLiteConformance/RunHistory (0.27s)
+    --- PASS: TestSQLiteConformance/RunHistoryLegacyMigration (0.49s)
+    --- PASS: TestSQLiteConformance/WorkerRegistry (0.26s)
+    --- PASS: TestSQLiteConformance/Tasks (0.26s)
+    --- PASS: TestSQLiteConformance/Plugins (0.28s)
+    --- PASS: TestSQLiteConformance/Connections (0.28s)
+    --- PASS: TestSQLiteConformance/ConnectionReferences (0.30s)
+    --- PASS: TestSQLiteConformance/Recovery (0.37s)
+    --- PASS: TestSQLiteConformance/RecoveryLegacyMigration (0.53s)
+    --- PASS: TestSQLiteConformance/Settings (0.27s)
+    --- PASS: TestSQLiteConformance/SecretFields (0.27s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/PipelineCRUD
+=== RUN   TestMySQLConformance/PipelineDuplicateNamesUseID
+=== RUN   TestMySQLConformance/PipelineStatus
+=== RUN   TestMySQLConformance/PipelineRestoreState
+=== RUN   TestMySQLConformance/PipelineLifecycleFence
+=== RUN   TestMySQLConformance/PipelineVersions
+=== RUN   TestMySQLConformance/PipelineAtomicLifecycle
+=== RUN   TestMySQLConformance/CheckpointCRUD
+=== RUN   TestMySQLConformance/CheckpointConcurrent
+=== RUN   TestMySQLConformance/DLQ
+=== RUN   TestMySQLConformance/DLQFilteredCount
+=== RUN   TestMySQLConformance/DLQTTLPurge
+=== RUN   TestMySQLConformance/Audit
+=== RUN   TestMySQLConformance/Diagnostics
+=== RUN   TestMySQLConformance/RunHistory
+=== RUN   TestMySQLConformance/RunHistoryLegacyMigration
+=== RUN   TestMySQLConformance/WorkerRegistry
+=== RUN   TestMySQLConformance/Tasks
+=== RUN   TestMySQLConformance/Plugins
+=== RUN   TestMySQLConformance/Connections
+=== RUN   TestMySQLConformance/ConnectionReferences
+=== RUN   TestMySQLConformance/Recovery
+2026/12/09 19:55:04 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestMySQLConformance/RecoveryLegacyMigration
+=== RUN   TestMySQLConformance/Settings
+=== RUN   TestMySQLConformance/SecretFields
+--- PASS: TestMySQLConformance (3.73s)
+    --- PASS: TestMySQLConformance/PipelineCRUD (0.95s)
+    --- PASS: TestMySQLConformance/PipelineDuplicateNamesUseID (0.05s)
+    --- PASS: TestMySQLConformance/PipelineStatus (0.04s)
+    --- PASS: TestMySQLConformance/PipelineRestoreState (0.04s)
+    --- PASS: TestMySQLConformance/PipelineLifecycleFence (0.06s)
+    --- PASS: TestMySQLConformance/PipelineVersions (0.04s)
+    --- PASS: TestMySQLConformance/PipelineAtomicLifecycle (0.04s)
+    --- PASS: TestMySQLConformance/CheckpointCRUD (0.04s)
+    --- PASS: TestMySQLConformance/CheckpointConcurrent (0.40s)
+    --- PASS: TestMySQLConformance/DLQ (0.08s)
+    --- PASS: TestMySQLConformance/DLQFilteredCount (0.34s)
+    --- PASS: TestMySQLConformance/DLQTTLPurge (0.05s)
+    --- PASS: TestMySQLConformance/Audit (0.04s)
+    --- PASS: TestMySQLConformance/Diagnostics (0.35s)
+    --- PASS: TestMySQLConformance/RunHistory (0.05s)
+    --- PASS: TestMySQLConformance/RunHistoryLegacyMigration (0.26s)
+    --- PASS: TestMySQLConformance/WorkerRegistry (0.04s)
+    --- PASS: TestMySQLConformance/Tasks (0.05s)
+    --- PASS: TestMySQLConformance/Plugins (0.04s)
+    --- PASS: TestMySQLConformance/Connections (0.05s)
+    --- PASS: TestMySQLConformance/ConnectionReferences (0.10s)
+    --- PASS: TestMySQLConformance/Recovery (0.15s)
+    --- PASS: TestMySQLConformance/RecoveryLegacyMigration (0.36s)
+    --- PASS: TestMySQLConformance/Settings (0.04s)
+    --- PASS: TestMySQLConformance/SecretFields (0.05s)
+=== RUN   TestMigrationParitySQLiteToMySQL
+--- PASS: TestMigrationParitySQLiteToMySQL (0.30s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	13.368s
+==> Storage conformance against MySQL: PASS
+[exit code: 0]
+["bash", "hack/e2e-secret-artifacts.sh", "mysql"]
+==> mysql: plaintext detection and missing-key failure
+2026-12-09T19:55:23.318Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+LEGACY_SEEDED: four DSNs, nested password, settings; existing ciphertext old key; portable preflight rejected without mutation
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+EXPECTED_REJECTION: real legacy SQL dump contains plaintext
+EXPECTED_REJECTION: readonly secret check detects legacy rows
+EXPECTED_REJECTION: migration cannot succeed without a key
+2026-12-09T19:55:23.823Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+2026-12-09T19:55:23.823Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="enricher" field="password"
+2026-12-09T19:55:23.823Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+2026-12-09T19:55:23.823Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="lookup" field="password"
+2026-12-09T19:55:23.824Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+{"connections":[{"name":"fixture-dbt","field":"dsn"},{"name":"fixture-dbt","field":"nested.password"},{"name":"fixture-enricher","field":"dsn"},{"name":"fixture-enricher","field":"nested.password"},{"name":"fixture-jdbc","field":"dsn"},{"name":"fixture-jdbc","field":"nested.password"},{"name":"fixture-lookup","field":"nested.password"},{"name":"fixture-lookup","field":"dsn"}],"settings":[{"name":"alert.smtp_password"}]}
+{}
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+{}
+SEALED_STATE_UNCHANGED
+==> mysql: actual portable backup, JSONL export and vendor SQL dump
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:2}
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/portable.json
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean.sql
+REAL_JSONL_EXPORT_SCAN_PASS
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/audit_logs.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/checkpoints.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/connections.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/dead_letters.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/pipeline_versions.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/pipelines.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/plugins.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/recovery_events.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/recovery_operations.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/run_history.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/settings.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/submission_receipts.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/task_assignments.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/verification_summaries.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/clean-jsonl/openetl-backup-20261209T195524Z/workers.jsonl
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/dirty-portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:3}
+EXPECTED_REJECTION: real generated portable product with an injected value leak
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-mysql.KjfDFl/portable.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=0 got=0
+dead_letters: want=0 got=0
+audit_logs: want=0 got=0
+run_history: want=0 got=0
+workers: want=0 got=0
+task_assignments: want=0 got=0
+plugins: want=0 got=0
+connections: want=5 got=5
+settings: want=2 got=2
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+SEALED_STATE_UNCHANGED
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+RA-5 mysql real secret-artifact e2e PASS
+[exit code: 0]
+["bash", "hack/e2e-backup-volume.sh", "mysql"]
+==> mysql: small streaming export (10003 rows per history table)
+SEEDED: each of DLQ/audit/run=10003; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-mysql.CHObLl/small.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:10003 AuditLogs:10003 RunHistory:10003 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 0.374588, "peak_rss_bytes": 53084160, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 10003 DLQ + 10003 audit + 10003 run rows, counts and 2003 retained tasks
+==> mysql: full-content acceptance (100037 rows EACH DLQ/audit/run)
+SEEDED: each of DLQ/audit/run=100037; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-mysql.CHObLl/large.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:100037 AuditLogs:100037 RunHistory:100037 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 2.473698, "peak_rss_bytes": 53989376, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 100037 DLQ + 100037 audit + 100037 run rows, counts and 2003 retained tasks
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-mysql.CHObLl/large.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=1 got=1
+dead_letters: want=100037 got=100037
+audit_logs: want=100037 got=100037
+run_history: want=100037 got=100037
+workers: want=0 got=0
+task_assignments: want=2003 got=2003
+plugins: want=0 got=0
+connections: want=0 got=0
+settings: want=1 got=1
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+{"operation": "--restore-file", "elapsed_seconds": 102.750455, "peak_rss_bytes": 753704960, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+{"backend": "mysql", "result": "passed", "rows_per_history_table": 100037, "small_rows_per_history_table": 10003, "export_small": {"operation": "--backup-file", "elapsed_seconds": 0.374588, "peak_rss_bytes": 53084160, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "export_large": {"operation": "--backup-file", "elapsed_seconds": 2.473698, "peak_rss_bytes": 53989376, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "restore_large": {"operation": "--restore-file", "elapsed_seconds": 102.750455, "peak_rss_bytes": 753704960, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "backup_bytes": 159787994, "content_verification": "every DLQ/audit/run field versus generated input; independent raw SQL hashes before/after restore; 2003 terminal/orphan tasks", "sql_inventory": {"audit_logs": {"rows": 100037, "sha256": "03330b0654429bb709d24e63fd7995e798126dd62dbcb058ea9c4ba08a2e8e0a"}, "checkpoints": {"rows": 1, "sha256": "45a8a157ea8628ced7db131ef47ac6a56c0b4631648d3c0008c825f5d5422158"}, "counts": {"verification_summaries": 0, "submission_receipts": 0, "diagnostic_events": 0, "recovery_events": 0, "recovery_operations": 0, "pipelines": 1, "pipeline_versions": 1, "checkpoints": 1, "dead_letters": 100037, "audit_logs": 100037, "run_history": 100037, "workers": 0, "task_assignments": 2003, "plugins": 0, "connections": 0, "settings": 1}, "dead_letters": {"rows": 100037, "sha256": "cecee3b8a49a118abae4c5780fc5fefe833fb99ca39d84e8da66bceb88af63f2"}, "pipeline_versions": {"rows": 1, "sha256": "1c8406349640439342d2182f3f06cefbeaedcc0ba9960b149a364bb5835526a9"}, "pipelines": {"rows": 1, "sha256": "2c28f337286c9f644a50f728b2bed46a2be5eb0ef7742c8632e3479beeab58d2"}, "run_history": {"rows": 100037, "sha256": "dca8cb5fa5fdf7d70a64e67e866a2eb73b4c181b321ee78f2c22394a1f6530c4"}, "settings": {"rows": 1, "sha256": "0b00390463da88536900ae02ada8a1903f1463f9f9be87db1fc0d890c29e98a9"}, "task_assignments": {"rows": 2003, "sha256": "2b4b7626814327ef1552ce8c1409c7a8ccda77e572be077c46ea24b8c3bba815"}}, "backup_sha256": "aa677b40a4a989f0a80a5bb80cc4259c108b50cde29e928b6ad15fbcdd0a1d1b"}
+RA-6 mysql volume backup/restore e2e PASS
+[exit code: 0]

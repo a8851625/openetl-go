@@ -1,0 +1,8 @@
+=== RUN   TestLegacyV5ReceiptRestoreSQLite
+    backup_test.go:56: read legacy v5 receipt backup: backup: unsupported format_version 5 (want 6 or legacy 1)
+--- FAIL: TestLegacyV5ReceiptRestoreSQLite (0.28s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup	0.308s
+FAIL
+
+[exit code: 1]

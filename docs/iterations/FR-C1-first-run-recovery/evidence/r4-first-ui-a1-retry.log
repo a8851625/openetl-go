@@ -1,0 +1,18 @@
+PASS resolved_token_key_and_restore_policy
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/fr_c1_acceptance_e2e.py", line 38, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/fr_c1_acceptance_e2e.py", line 32, in main
+    try:probe.run()
+        ~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py", line 742, in run
+    core.run()
+    ~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py", line 418, in run
+    self.wait_ready()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py", line 318, in wait_ready
+    time.sleep(.5)
+    ~~~~~~~~~~^^^^
+KeyboardInterrupt

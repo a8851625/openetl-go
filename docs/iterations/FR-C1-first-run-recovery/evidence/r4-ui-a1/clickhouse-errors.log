@@ -1,0 +1,80 @@
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.440923 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.447475 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.450674 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.452186 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.453817 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))
+2026.12.09 16:07:55.458076 [ 55 ] {} <Error> ServerErrorHandler: Poco::Exception. Code: 1000, e.code() = 107, Net Exception: Socket is not connected, Stack trace (when copying this message, always include the lines below):
+
+0. Poco::Net::SocketImpl::error(int, String const&) @ 0x0000000012d32b28
+1. Poco::Net::SocketImpl::peerAddress() @ 0x0000000012d356f4
+2. DB::HTTPServerRequest::HTTPServerRequest(std::shared_ptr<DB::IHTTPContext>, DB::HTTPServerResponse&, Poco::Net::HTTPServerSession&, StrongTypedef<unsigned long, ProfileEvents::EventTag> const&) @ 0x00000000109afeb4
+3. DB::HTTPServerConnection::run() @ 0x00000000109ae75c
+4. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+5. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+6. Poco::PooledThread::run() @ 0x0000000012e58a74
+7. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+8. start_thread @ 0x0000000000007624
+9. ? @ 0x00000000000d162c
+ (version 24.3.18.7 (official build))

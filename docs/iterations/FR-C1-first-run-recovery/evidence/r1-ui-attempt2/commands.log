@@ -1,0 +1,7 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-skbyw9yz/.env -p openetl-first-sync-c5ad078c45bc -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman compose version -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:fr-c1-r1-20261209 -> exit 0
+podman save -o /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-skbyw9yz/complete-app-image.tar --format docker-archive localhost/openetl-go:fr-c1-r1-20261209 -> exit 0
+podman logs openetl-first-sync-c5ad078c45bc-mysql -> exit 0
+podman logs openetl-first-sync-c5ad078c45bc-clickhouse -> exit 0
+podman logs openetl-first-sync-c5ad078c45bc-etl -> exit 0

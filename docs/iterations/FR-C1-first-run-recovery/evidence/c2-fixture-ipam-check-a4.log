@@ -1,0 +1,63 @@
+["compose", "-p", "openetl-first-sync-ipam-check", "-f", "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/fixture-ipam-check.yaml", "up", "-d"]   Container fr-c1-ipam-fixture  Creating
+ Container fr-c1-ipam-fixture  Created
+ Container fr-c1-ipam-fixture  Starting
+ Container fr-c1-ipam-fixture  Started
+ exit 0
+["network", "inspect", "openetl-first-sync-ipam-check-default"] [
+    {
+        "Name": "openetl-first-sync-ipam-check-default",
+        "Id": "ac70694967971cc72709ec56b15e7cd835e9d480c2655368a43459bf827cec3a",
+        "Created": "2026-12-10T02:18:16.024493776+08:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.247.0/24"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "6c07076db1d2f2870dbe93169bc8a53447f076f882d1b2faaa92b62819494949": {
+                "Name": "fr-c1-ipam-fixture",
+                "EndpointID": "4a69eba164660f08df2e2c159be76f20509f1ec997bc63ab66ed25c800312096",
+                "MacAddress": "02:42:ac:1e:f7:02",
+                "IPv4Address": "172.30.247.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "openetl-first-sync-ipam-check",
+            "com.docker.compose.version": "2.32.4"
+        }
+    }
+]
+  exit 0
+["inspect", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", "fr-c1-ipam-fixture"] 172.30.247.2
+  exit 0
+["network", "disconnect", "openetl-first-sync-ipam-check-default", "fr-c1-ipam-fixture"]   exit 0
+["network", "connect", "--ip", "172.30.247.2", "--alias", "probe", "openetl-first-sync-ipam-check-default", "fr-c1-ipam-fixture"]   exit 0
+["inspect", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", "fr-c1-ipam-fixture"] 172.30.247.2
+  exit 0
+Actual explicit-IPAM Compose fixture reconnects at its original IP
+["compose", "-p", "openetl-first-sync-ipam-check", "-f", "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/fixture-ipam-check.yaml", "down", "-v"]   Container fr-c1-ipam-fixture  Stopping
+ Container fr-c1-ipam-fixture  Stopped
+ Container fr-c1-ipam-fixture  Removing
+ Container fr-c1-ipam-fixture  Removed
+ Network openetl-first-sync-ipam-check-default  Removing
+ Network openetl-first-sync-ipam-check-default  Removed
+ exit 0
+
+[exit code: 0]

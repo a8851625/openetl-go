@@ -1,0 +1,54 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/.env -p openetl-first-sync-38872e68ae06 -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman compose version -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:fr-c1-r4-a1-20261209 -> exit 0
+podman save -o /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/complete-app-image.tar --format docker-archive localhost/openetl-go:fr-c1-r4-a1-20261209 -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/compose.yaml -p openetl-first-sync-38872e68ae06 up -d mysql clickhouse -> exit 0
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-38872e68ae06-mysql -> exit 0
+podman healthcheck run openetl-first-sync-38872e68ae06-clickhouse -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/compose.yaml -p openetl-first-sync-38872e68ae06 up -d -> exit 0
+podman inspect --format {{.State.Status}} openetl-first-sync-38872e68ae06-etl -> exit 0
+podman logs openetl-first-sync-38872e68ae06-mysql -> exit 0
+podman logs openetl-first-sync-38872e68ae06-clickhouse -> exit 0
+podman logs openetl-first-sync-38872e68ae06-etl -> exit 0
+podman inspect --format {{json .State.Health}} openetl-first-sync-38872e68ae06-mysql -> exit 0
+podman inspect --format {{json .State.Health}} openetl-first-sync-38872e68ae06-clickhouse -> exit 0
+podman exec openetl-first-sync-38872e68ae06-clickhouse tail -n 80 /var/log/clickhouse-server/clickhouse-server.err.log -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ebp11_f6/compose.yaml -p openetl-first-sync-38872e68ae06 down -v --remove-orphans -> exit 0

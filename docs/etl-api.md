@@ -1,5 +1,36 @@
 # ETL API v2
 
+## Durable task submissions
+
+`POST /api/v2/pipelines` accepts an optional `submission_key` UUID v4 beside `spec`.
+The key is scoped to this metadata instance. JSON object key order is ignored and
+numeric representations are preserved. The same key and request returns the original
+task ID without another version; a different request returns 409 `submission_conflict`.
+Separate keys may create independent same-name tasks. Keyed creation atomically saves
+task, version and receipt as stopped; the separate start request establishes execution
+intent. Legacy clients without a key retain existing create behavior.
+
+With configuration encryption enabled, new comparison digests use the same cipher;
+keep previous encryption keys for comparison and backup recovery. The digest is not
+an authentication credential and is never returned by these endpoints.
+
+`POST /api/v2/submissions/lookup` takes `{ "submission_key": "<uuid-v4>" }` with the
+same API token authentication. It returns saved ID/name/observed status/generation,
+save time and expiry, without spec, credentials or comparison hashes. Keys stay in
+the body, never URLs. Receipts are valid for 7 days; expired keys or deleted tasks
+return 410 with the original identity. Mappings remain as tombstones so old retries
+cannot silently become new tasks. Missing committed receipts return 404
+`submission_not_found`; storage errors return 503, never a claim that no task exists.
+Custom stores lacking atomic receipts explicitly reject keyed requests.
+
+After an uncertain response, retain the key and look it up. Once saved, inspect the
+same ID/generation and retry only start when appropriate. The wizard retains only key
+and start intent in browser storage and blocks submission if it cannot retain them.
+An explicit new submission may create another task. Checkpointed at-least-once data
+delivery remains unchanged. Backup format 5 retains receipts and reads formats 1–4;
+stop writers for backup/restore and retain encryption keys. Older binaries are not
+promised to read format 5.
+
 ## Authentication
 - Set `ETL_API_TOKEN` to protect ETL API routes.
 - Clients may pass `X-API-Token: <token>` or `Authorization: Bearer <token>`.
@@ -637,3 +668,15 @@ Response:
   ]
 }
 ```
+
+### Current run and saved verification
+
+`GET /api/v2/pipelines/{id}/first-run` returns current generation, per-run read and actual sink acknowledgement counts, bounded table observations and nullable DLQ count. Read completion does not prove sink delivery. Empty snapshot targets may be missing, present but unverified, or unknown. After process restart, unretained observations are unknown.
+
+`POST /api/v2/pipelines/{id}/reconcile` atomically retains the latest bounded summary; a persistence failure returns 503 rather than claiming saved success. `GET /api/v2/pipelines/{id}/reconcile/latest` returns `{pipeline_id, report}` (null if no result). Existing API-token authentication applies.
+
+The summary retains table scope, counts and known flags, verdict, method, schema columns, query times and generation/spec/connection/run identities. It excludes endpoints, credentials, row samples, content digests and raw database errors. Each pipeline keeps one summary; deletion removes it. Older concurrent query completions cannot replace a newer summary.
+
+Freshness is at most one minute: observed reads/writes/failures/DLQ changes, a new generation, spec/connection changes or process restart make it historical. State/connection read failures make it unknown. A saved match remains a statement about the recorded query scope and time; external changes require a new check. Source and target queries are not a shared transaction snapshot. Retrieval probes reachability with a three-second overall limit, without rerunning the comparison.
+
+Migration 40 adds `verification_summaries`. Portable backup format 6 retains summaries and receipts and reads formats 1–5; stop metadata writers before backup/restore and keep encryption keys. Older binaries are not promised to read format 6.

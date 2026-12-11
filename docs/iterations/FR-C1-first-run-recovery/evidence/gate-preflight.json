@@ -1,0 +1,22 @@
+{
+  "docker_command": {
+    "exit_code": 0,
+    "output": "lrwxr-xr-x  1 Admin  staff  24 Jul 23 15:00 /Users/Admin/bin/docker -> /opt/homebrew/bin/podman\n"
+  },
+  "goreleaser": {
+    "exit_code": 1,
+    "output": ""
+  },
+  "source_gate": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "full_candidate": {
+    "result": "not_run",
+    "reason": "Requires the full unchanged 25-case certificate and ten release archives; local runtime images are scoped acceptance candidates, not a release certificate."
+  },
+  "two_engine_gate": {
+    "result": "blocked",
+    "reason": "docker command points to the Podman compatibility wrapper; no independent Docker daemon is configured. Actual Docker/Podman conformance cannot be replaced by two calls to the same engine."
+  }
+}

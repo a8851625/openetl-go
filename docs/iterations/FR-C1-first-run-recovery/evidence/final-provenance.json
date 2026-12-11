@@ -1,0 +1,19 @@
+{
+  "runtime_source_drift": [],
+  "post_candidate_non_runtime_changes": [
+    "docs/ROADMAP.zh.md",
+    "docs/iterations/FR-C1-first-run-recovery/evidence/source-full-race.log",
+    "docs/iterations/FR-C1-first-run-recovery/evidence/source-vet.log",
+    "docs/iterations/FR-C1-first-run-recovery/plan.md",
+    "docs/iterations/FR-C1-first-run-recovery/spec.md",
+    "docs/iterations/FR-C1-first-run-recovery/tasks.md",
+    "docs/iterations/README.md",
+    "docs/quickstart.zh.md",
+    "hack/first_sync_smoke.py",
+    "hack/first_sync_ui_e2e.py",
+    "hack/fr_c1_acceptance_e2e.py",
+    "hack/multi_table_ui_e2e.py"
+  ],
+  "scope": "Scoped local candidate only; no full source/exact-candidate/Delivery certification claim",
+  "artifact": "r4-a1-artifact.json"
+}

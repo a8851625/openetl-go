@@ -1,0 +1,22 @@
+Running source job lint
+lint exit 0
+Running source job unit-test
+unit-test exit 0
+Running source job frontend-test
+frontend-test exit 0
+Running source job production-gate
+production-gate exit 0
+Running source job storage-mysql
+storage-mysql exit 0
+Running source job storage-postgres
+storage-postgres exit 0
+Running source job integration-test
+integration-test exit 0
+Running source job connector-e2e
+connector-e2e exit 0
+Running source job connector-evidence
+connector-evidence exit 0
+Running source job bench-boundaries
+bench-boundaries exit 0
+
+[exit code: 0]

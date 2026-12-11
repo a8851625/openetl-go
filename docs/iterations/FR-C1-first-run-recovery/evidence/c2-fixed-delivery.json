@@ -1,0 +1,16 @@
+{
+  "scope": "local original test.yml Delivery aggregate; no GitHub CI run claimed",
+  "result": "passed",
+  "exit_code": 0,
+  "source_commit": "37b3254d5ea86ab83355836af0cb1cb7caf32023",
+  "needs": {
+    "gate": {
+      "result": "success"
+    },
+    "candidate": {
+      "result": "success"
+    }
+  },
+  "source_aggregate_sha256": "a3949c8a1ab1370c6214624ec0646ad7d492c239d4945c7bb5d2b7c9e1bac862",
+  "candidate_certification_sha256": "0f8df0e4b12a8e75ab2a86c05536d9cb1e532dba423eb14370fe27974648801f"
+}

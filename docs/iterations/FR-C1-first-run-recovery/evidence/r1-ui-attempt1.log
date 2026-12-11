@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py", line 13, in <module>
+    from first_sync_smoke import PIPELINE
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py", line 28, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+[exit code: 1]

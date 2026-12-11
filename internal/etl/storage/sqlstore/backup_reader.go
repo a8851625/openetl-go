@@ -9,6 +9,7 @@ import (
 	"io"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
@@ -43,6 +44,10 @@ func (s *Store) ReadBackupPage(ctx context.Context, table string, afterKey *stri
 		columns, key = "name,kind,wasm_path,version,COALESCE(abi,''),COALESCE(min_runtime_version,''),COALESCE(manifest_json,''),manifest_validated,enabled,installed_at", "name"
 	case "connections":
 		columns, key = "name,kind,type,config_json,COALESCE(last_status,''),COALESCE(last_error,''),last_tested_at,created_at,updated_at", "name"
+	case "verification_summaries":
+		columns, key = verificationColumns, "pipeline_id"
+	case "submission_receipts":
+		columns, key = submissionColumns, "key_hash"
 	case "diagnostic_events":
 		columns, key, numericKey = diagnosticColumns, "id", true
 	case "recovery_events":
@@ -136,6 +141,22 @@ func scanBackupRow(table string, rows *sql.Rows) (storage.BackupRow, error) {
 			r.BackupRecoveryContextNull = true
 		}
 		value, key = r, strconv.FormatInt(r.ID, 10)
+	case "verification_summaries":
+		r := new(storage.VerificationSummary)
+		var payload, finished string
+		err = rows.Scan(&r.PipelineID, &finished, &payload)
+		if err == nil {
+			r.FinishedAt, err = time.Parse(time.RFC3339Nano, finished)
+		}
+		if err == nil && (len(payload) > storage.MaxVerificationBytes || !json.Valid([]byte(payload))) {
+			err = fmt.Errorf("invalid verification summary")
+		}
+		r.Summary = json.RawMessage(payload)
+		value, key = r, r.PipelineID
+	case "submission_receipts":
+		r := new(storage.SubmissionReceipt)
+		err = rows.Scan(&r.KeyHash, &r.SpecHash, &r.PipelineID, &r.CreatedAt, &r.ExpiresAt)
+		value, key = r, r.KeyHash
 	case "diagnostic_events":
 		r, scanErr := scanDiagnosticEvent(rows)
 		value, key, err = r, strconv.FormatInt(r.ID, 10), scanErr

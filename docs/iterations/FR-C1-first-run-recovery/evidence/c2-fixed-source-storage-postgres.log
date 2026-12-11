@@ -1,0 +1,212 @@
+["bash", "hack/e2e-storage-postgres.sh"]
+==> Start throwaway PostgreSQL 16 container (port 15432)
+==> Wait for PostgreSQL to accept connections
+==> Run storage conformance suite (SQLite always + PostgreSQL)
+   (etl-go-dev container not found — running tests on host Go toolchain)
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/PipelineCRUD
+=== RUN   TestSQLiteConformance/PipelineDuplicateNamesUseID
+=== RUN   TestSQLiteConformance/PipelineStatus
+=== RUN   TestSQLiteConformance/PipelineRestoreState
+=== RUN   TestSQLiteConformance/PipelineLifecycleFence
+=== RUN   TestSQLiteConformance/PipelineVersions
+=== RUN   TestSQLiteConformance/PipelineAtomicLifecycle
+=== RUN   TestSQLiteConformance/CheckpointCRUD
+=== RUN   TestSQLiteConformance/CheckpointConcurrent
+=== RUN   TestSQLiteConformance/DLQ
+=== RUN   TestSQLiteConformance/DLQFilteredCount
+=== RUN   TestSQLiteConformance/DLQTTLPurge
+=== RUN   TestSQLiteConformance/Audit
+=== RUN   TestSQLiteConformance/Diagnostics
+=== RUN   TestSQLiteConformance/RunHistory
+=== RUN   TestSQLiteConformance/RunHistoryLegacyMigration
+=== RUN   TestSQLiteConformance/WorkerRegistry
+=== RUN   TestSQLiteConformance/Tasks
+=== RUN   TestSQLiteConformance/Plugins
+=== RUN   TestSQLiteConformance/Connections
+=== RUN   TestSQLiteConformance/ConnectionReferences
+=== RUN   TestSQLiteConformance/Recovery
+2026/12/09 19:58:07 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestSQLiteConformance/RecoveryLegacyMigration
+=== RUN   TestSQLiteConformance/Settings
+=== RUN   TestSQLiteConformance/SecretFields
+2026-12-09T19:58:08.550Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="kafka" field="password"
+--- PASS: TestSQLiteConformance (8.05s)
+    --- PASS: TestSQLiteConformance/PipelineCRUD (0.29s)
+    --- PASS: TestSQLiteConformance/PipelineDuplicateNamesUseID (0.26s)
+    --- PASS: TestSQLiteConformance/PipelineStatus (0.26s)
+    --- PASS: TestSQLiteConformance/PipelineRestoreState (0.27s)
+    --- PASS: TestSQLiteConformance/PipelineLifecycleFence (0.29s)
+    --- PASS: TestSQLiteConformance/PipelineVersions (0.25s)
+    --- PASS: TestSQLiteConformance/PipelineAtomicLifecycle (0.28s)
+    --- PASS: TestSQLiteConformance/CheckpointCRUD (0.26s)
+    --- PASS: TestSQLiteConformance/CheckpointConcurrent (0.40s)
+    --- PASS: TestSQLiteConformance/DLQ (0.31s)
+    --- PASS: TestSQLiteConformance/DLQFilteredCount (0.62s)
+    --- PASS: TestSQLiteConformance/DLQTTLPurge (0.27s)
+    --- PASS: TestSQLiteConformance/Audit (0.27s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.50s)
+    --- PASS: TestSQLiteConformance/RunHistory (0.27s)
+    --- PASS: TestSQLiteConformance/RunHistoryLegacyMigration (0.46s)
+    --- PASS: TestSQLiteConformance/WorkerRegistry (0.26s)
+    --- PASS: TestSQLiteConformance/Tasks (0.27s)
+    --- PASS: TestSQLiteConformance/Plugins (0.27s)
+    --- PASS: TestSQLiteConformance/Connections (0.28s)
+    --- PASS: TestSQLiteConformance/ConnectionReferences (0.28s)
+    --- PASS: TestSQLiteConformance/Recovery (0.38s)
+    --- PASS: TestSQLiteConformance/RecoveryLegacyMigration (0.54s)
+    --- PASS: TestSQLiteConformance/Settings (0.26s)
+    --- PASS: TestSQLiteConformance/SecretFields (0.27s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/PipelineCRUD
+=== RUN   TestPostgresConformance/PipelineDuplicateNamesUseID
+=== RUN   TestPostgresConformance/PipelineStatus
+=== RUN   TestPostgresConformance/PipelineRestoreState
+=== RUN   TestPostgresConformance/PipelineLifecycleFence
+=== RUN   TestPostgresConformance/PipelineVersions
+=== RUN   TestPostgresConformance/PipelineAtomicLifecycle
+=== RUN   TestPostgresConformance/CheckpointCRUD
+=== RUN   TestPostgresConformance/CheckpointConcurrent
+=== RUN   TestPostgresConformance/DLQ
+=== RUN   TestPostgresConformance/DLQFilteredCount
+=== RUN   TestPostgresConformance/DLQTTLPurge
+=== RUN   TestPostgresConformance/Audit
+=== RUN   TestPostgresConformance/Diagnostics
+=== RUN   TestPostgresConformance/RunHistory
+=== RUN   TestPostgresConformance/RunHistoryLegacyMigration
+=== RUN   TestPostgresConformance/WorkerRegistry
+=== RUN   TestPostgresConformance/Tasks
+=== RUN   TestPostgresConformance/Plugins
+=== RUN   TestPostgresConformance/Connections
+=== RUN   TestPostgresConformance/ConnectionReferences
+=== RUN   TestPostgresConformance/Recovery
+2026/12/09 19:58:11 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestPostgresConformance/RecoveryLegacyMigration
+=== RUN   TestPostgresConformance/Settings
+=== RUN   TestPostgresConformance/SecretFields
+--- PASS: TestPostgresConformance (2.93s)
+    --- PASS: TestPostgresConformance/PipelineCRUD (0.17s)
+    --- PASS: TestPostgresConformance/PipelineDuplicateNamesUseID (0.08s)
+    --- PASS: TestPostgresConformance/PipelineStatus (0.08s)
+    --- PASS: TestPostgresConformance/PipelineRestoreState (0.08s)
+    --- PASS: TestPostgresConformance/PipelineLifecycleFence (0.09s)
+    --- PASS: TestPostgresConformance/PipelineVersions (0.08s)
+    --- PASS: TestPostgresConformance/PipelineAtomicLifecycle (0.09s)
+    --- PASS: TestPostgresConformance/CheckpointCRUD (0.08s)
+    --- PASS: TestPostgresConformance/CheckpointConcurrent (0.15s)
+    --- PASS: TestPostgresConformance/DLQ (0.09s)
+    --- PASS: TestPostgresConformance/DLQFilteredCount (0.14s)
+    --- PASS: TestPostgresConformance/DLQTTLPurge (0.08s)
+    --- PASS: TestPostgresConformance/Audit (0.08s)
+    --- PASS: TestPostgresConformance/Diagnostics (0.42s)
+    --- PASS: TestPostgresConformance/RunHistory (0.08s)
+    --- PASS: TestPostgresConformance/RunHistoryLegacyMigration (0.21s)
+    --- PASS: TestPostgresConformance/WorkerRegistry (0.07s)
+    --- PASS: TestPostgresConformance/Tasks (0.08s)
+    --- PASS: TestPostgresConformance/Plugins (0.07s)
+    --- PASS: TestPostgresConformance/Connections (0.08s)
+    --- PASS: TestPostgresConformance/ConnectionReferences (0.11s)
+    --- PASS: TestPostgresConformance/Recovery (0.12s)
+    --- PASS: TestPostgresConformance/RecoveryLegacyMigration (0.25s)
+    --- PASS: TestPostgresConformance/Settings (0.07s)
+    --- PASS: TestPostgresConformance/SecretFields (0.08s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	12.035s
+==> Storage conformance against PostgreSQL: PASS
+[exit code: 0]
+["bash", "hack/e2e-secret-artifacts.sh", "postgres"]
+==> postgres: plaintext detection and missing-key failure
+2026-12-09T19:58:21.850Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+LEGACY_SEEDED: four DSNs, nested password, settings; existing ciphertext old key; portable preflight rejected without mutation
+EXPECTED_REJECTION: real legacy SQL dump contains plaintext
+EXPECTED_REJECTION: readonly secret check detects legacy rows
+EXPECTED_REJECTION: migration cannot succeed without a key
+2026-12-09T19:58:22.405Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+2026-12-09T19:58:22.406Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="enricher" field="password"
+2026-12-09T19:58:22.406Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+2026-12-09T19:58:22.406Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="lookup" field="password"
+2026-12-09T19:58:22.406Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+{"connections":[{"name":"fixture-dbt","field":"dsn"},{"name":"fixture-dbt","field":"nested.password"},{"name":"fixture-enricher","field":"dsn"},{"name":"fixture-enricher","field":"nested.password"},{"name":"fixture-jdbc","field":"dsn"},{"name":"fixture-jdbc","field":"nested.password"},{"name":"fixture-lookup","field":"dsn"},{"name":"fixture-lookup","field":"nested.password"}],"settings":[{"name":"alert.smtp_password"}]}
+{}
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+{}
+SEALED_STATE_UNCHANGED
+==> postgres: actual portable backup, JSONL export and vendor SQL dump
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:2}
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/portable.json
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean.sql
+REAL_JSONL_EXPORT_SCAN_PASS
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/audit_logs.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/checkpoints.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/connections.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/dead_letters.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/pipeline_versions.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/pipelines.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/plugins.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/recovery_events.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/recovery_operations.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/run_history.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/settings.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/submission_receipts.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/task_assignments.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/verification_summaries.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/clean-jsonl/openetl-backup-20261209T195823Z/workers.jsonl
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/dirty-portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:3}
+EXPECTED_REJECTION: real generated portable product with an injected value leak
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-postgres.pEjgBA/portable.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=0 got=0
+dead_letters: want=0 got=0
+audit_logs: want=0 got=0
+run_history: want=0 got=0
+workers: want=0 got=0
+task_assignments: want=0 got=0
+plugins: want=0 got=0
+connections: want=5 got=5
+settings: want=2 got=2
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+SEALED_STATE_UNCHANGED
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+RA-5 postgres real secret-artifact e2e PASS
+[exit code: 0]
+["bash", "hack/e2e-backup-volume.sh", "postgres"]
+==> postgres: small streaming export (10003 rows per history table)
+SEEDED: each of DLQ/audit/run=10003; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-postgres.CmOEog/small.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:10003 AuditLogs:10003 RunHistory:10003 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 0.366666, "peak_rss_bytes": 55607296, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 10003 DLQ + 10003 audit + 10003 run rows, counts and 2003 retained tasks
+==> postgres: full-content acceptance (100037 rows EACH DLQ/audit/run)
+SEEDED: each of DLQ/audit/run=100037; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-postgres.CmOEog/large.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:100037 AuditLogs:100037 RunHistory:100037 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 2.275374, "peak_rss_bytes": 56385536, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 100037 DLQ + 100037 audit + 100037 run rows, counts and 2003 retained tasks
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-postgres.CmOEog/large.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=1 got=1
+dead_letters: want=100037 got=100037
+audit_logs: want=100037 got=100037
+run_history: want=100037 got=100037
+workers: want=0 got=0
+task_assignments: want=2003 got=2003
+plugins: want=0 got=0
+connections: want=0 got=0
+settings: want=1 got=1
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+{"operation": "--restore-file", "elapsed_seconds": 54.269486, "peak_rss_bytes": 754372608, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+{"backend": "postgres", "result": "passed", "rows_per_history_table": 100037, "small_rows_per_history_table": 10003, "export_small": {"operation": "--backup-file", "elapsed_seconds": 0.366666, "peak_rss_bytes": 55607296, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "export_large": {"operation": "--backup-file", "elapsed_seconds": 2.275374, "peak_rss_bytes": 56385536, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "restore_large": {"operation": "--restore-file", "elapsed_seconds": 54.269486, "peak_rss_bytes": 754372608, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "backup_bytes": 159788279, "content_verification": "every DLQ/audit/run field versus generated input; independent raw SQL hashes before/after restore; 2003 terminal/orphan tasks", "sql_inventory": {"audit_logs": {"rows": 100037, "sha256": "03330b0654429bb709d24e63fd7995e798126dd62dbcb058ea9c4ba08a2e8e0a"}, "checkpoints": {"rows": 1, "sha256": "042862335544bc4bbddadc07473ba2bb1394d9e0f5d7de0947c184054a595aac"}, "counts": {"verification_summaries": 0, "submission_receipts": 0, "diagnostic_events": 0, "recovery_events": 0, "recovery_operations": 0, "pipelines": 1, "pipeline_versions": 1, "checkpoints": 1, "dead_letters": 100037, "audit_logs": 100037, "run_history": 100037, "workers": 0, "task_assignments": 2003, "plugins": 0, "connections": 0, "settings": 1}, "dead_letters": {"rows": 100037, "sha256": "cecee3b8a49a118abae4c5780fc5fefe833fb99ca39d84e8da66bceb88af63f2"}, "pipeline_versions": {"rows": 1, "sha256": "5ccd750dfde83febebdf867279a2f6614f24a7cd69024496460d28ddb0748797"}, "pipelines": {"rows": 1, "sha256": "69da3a1d771ce8b9f8e26af09edf29f22f71827ce8ce051e590857c357295d0d"}, "run_history": {"rows": 100037, "sha256": "dca8cb5fa5fdf7d70a64e67e866a2eb73b4c181b321ee78f2c22394a1f6530c4"}, "settings": {"rows": 1, "sha256": "0b00390463da88536900ae02ada8a1903f1463f9f9be87db1fc0d890c29e98a9"}, "task_assignments": {"rows": 2003, "sha256": "2b4b7626814327ef1552ce8c1409c7a8ccda77e572be077c46ea24b8c3bba815"}}, "backup_sha256": "d64afc0292ffea4ebb732a0985819e496b4ff1d9354c17ef376d83004ab3d491"}
+RA-6 postgres volume backup/restore e2e PASS
+[exit code: 0]

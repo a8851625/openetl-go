@@ -1,0 +1,1607 @@
+[
+  {
+    "path": "CHANGELOG.zh.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "c8e4af8bb0156bce6f6743226689a63e6f9240d5f497a27e7ec376782ba91b05"
+  },
+  {
+    "path": "docs/ROADMAP.zh.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "01f48fcec5a446afe535844cc944f3a2aad918fad298ad41cd596f387915d40d"
+  },
+  {
+    "path": "docs/etl-api.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "26f5a8b40abcb5d591787db6e853b4fd191e497301e4b21b499f06d3ae90679e"
+  },
+  {
+    "path": "docs/etl-api.zh.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "85bab984c4bb4fa2b307eccee43f9d67369cbac1a2ddfec4e28c2edceeeb3c41"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/acceptance.md",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "25986e24bee4fc4394d248be76d5d86a17d84f8c55b2edea96274ea0f24c2131"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/candidate-gate-contract-tests.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7e88651252334ced0bbd2a21440292b9a3d16dd140b7f0c7db7b6c77488b97e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/change-inventory.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": null
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/final-check.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "4d1e1ecdfdef6e23f68aef5a1211cdfad648d4e01c786a035b167f87dfb4733c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/final-provenance.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "82cec47552c10a28a8ab8273374d1ad3f1129933374d58590b2ef42201efd5e2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/first-sync-harness-tests-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f4fbc20d61c763809a81b9177f9f47d9ef2677ef4d792cf2ea9fbd2a5c5d60c9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/first-sync-harness-tests.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "970a359a6a99b3b91df8c248cc8a76b3ae0d2da798e5860c6d5b50bb9dd8f218"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/frontend-lint.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "bafb3dee7a56cae6295a5f7e284e59d1f4c4b8d4bce4d6e5e8b51d397f3231dd"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/full-candidate-verify.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "5c200db2b4a0ba9457fb3647ca7cd1a5b9ad56873f9000260d6c72ead258df9d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/gate-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ad61735eddb469b124f31f4068d24dce367c64a8679dc0428f7e6b9a271c12ec"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d29e5c8e94fc4b69edb15cca7fd3a7788ad91362c85b8436263c35f4490cf745"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-build-attempt2.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "3196937144287e94580a40242a37a86ec2f640c5c86eb3a98d764347a8c1b737"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "fe93d9f1cd5f5e453e604643788766b4dd118ee3aad39b94e24a4675e77b3b20"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-frontend.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "240f97b6f2f53204d7e001fb67e5cbdebfcfec274c3877a97de185ef1391aaa8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-race-attempt2.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "8eb57abcba8b17e5ecc092946ef6a9a4fb3c7a27fe2aabba9c71e357fcf59e35"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-race-attempt3.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f1c5a408cf0db4ac573d2e53235a9c6308d3f4e4e6250c7b4a08674badc6f11a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-server-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a8811501bcee5592bc7e2b1a961bdf4cccda057b2270530b6f761e84b6da7f43"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "372cee4f6cf2e23fe9239278205220af0e052189483ed25a8e144f31d59b7433"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "45c65d1025e62fda769ae22b1bce18c7abbd55c24fcdbb51f081024827d20b5c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-protected-digest-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "cde39acfd074067c9f930c082df3cf22e5bda5680d1e210f00a9c27312bf2a78"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "3498dee701ddc651bfae563f529bb9b1080f71369911fab6c97b1f7a1f7c9b04"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-full-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "828bcd7063d717cf5a41c94c01a491f708e0f9610cb5be3af64a98c2fe60f09e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "70afccccbcb9bb5bcc2480b9bf92a2b959785adc7bd5ed8b74f38772a5aa9a44"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "92551615a869d9e7f08bb6b8e118406d47e30310487763100e1366e6bfbc807f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "58ae75a66ce6610513eb850835ac57c5a0d9bea9d67837e03d1e0a5f8667e9fc"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "3f93ff685e542c2b746b159ef6689fd2f4051bf412b7d61edd5a6b0994080ff6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "504bf695110429aeeaaa409794437ec42c66269ba384cdd361b64993c32c1d05"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "99fe9f207467f942e4af5d071cab1bfb40936ecb0413e91c04076263890c2a64"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0a92036827d797c64553e1998f4120a8b63b95bb0c166c4c7d6a9606b28b25ab"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/same-task-result.png",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "74afebda57be720f6752e493f2d9177ca5f5c0aeb57946b4d61a35b917f8a8ca"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race-attempt2.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0007380ba261765d15ee2d7be7c2ab562d54df9b74416ed1927241ebbc605c1a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race-attempt3.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0821896a904005af5e7c241ea4c664c0419790ddf116d20bc582713eeb0e3a09"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b4d633e91c714bba828f96950e36aec4d8e0961aceb29aa6769a83ed3ffd0a9c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "667867472275e028af79f50bce7e91d7e57e34c1c62bd12bea3e23789b15d5f9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a53c0eee1d3d5ddf6b469389e20984174c8586ac0bcaf689209349e63a2493bf"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "9936966bafff11b5821b13a36ca16a4907f20f4b10c840daf40af52b63fc6549"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e6933fdf641d58fae34f4e2a607197a7840190a9a06063df8da301df5dcea898"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2daa1c3cbdeb673dfc8afe7ea8c1516b95eb685a85f1d468bd1ba180f3d2316c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2819569ba01c48bc55e4f1792095bd00977e363efddf317979ceb9f642bdc818"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "9291ed5a9154fa1645e05ddb97efd511afcbffad8f182427d471a4a085f28afa"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a35ce18a0ca621026ab87451712c423c47e3295449b1d8f335cb0b3e57f326a7"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "9291ed5a9154fa1645e05ddb97efd511afcbffad8f182427d471a4a085f28afa"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b7ad52e76946194d4888af132aa78b9ba6c7e377ffe4ca40b510125193cdba5f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "95ffbd49982a8d7d6af4255a4f2d73971ab2a4d226c56a9fd7fe7d3edbe372a9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1c4a7ea2a67552cae132b36807be4a2c54c84f4623f80702d3271bc749b37929"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "c52c21b9bec548558e1fa95ce63b5754de06f6221ceba60f7e9f929f8ca0bff4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f8c5ea4ba4126296726291a55dc772802bfff6ff89b4d2bd3220d7134a81f7e1"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "dc427e5c998b3508c0ad9192a39adbeb85dc1fc01f062bb188cc284ad0ee85e0"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d16ca91e9910075745d2136917774d6fa33dbe1444999990596b8b117fe612fa"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "5f01d1ab12b9bafadb9dba6713b74a0583399b351c1f67b47ff6de012047fefd"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "fccfae4d94f522d3c4e1483081a4cfd99a87267eefbfed29d8d23bda3dfce18a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d742b26b7a4d8a7d77cbee36eb2e8a9dac37f1f26fba075f9dd852ee77fcce9c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6428a7c419bfe29432a976a011ddb63a620cd1f9ad013a5728a6324788e940ec"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "08bdaceb51796d09d955c0f7b091b005af4c758a3067db05dec1dcafcd8fa334"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "069f41a09b9803b6367338d329f2265fbe21ce4b698b366a674edda48ba68c36"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "eb9754eba584508109ac4dcdaeca8c500df038ccc1059867fbfea899b3bac7ca"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "058633c6c9a2d7398493c89c57ad322300ca6099ac9f79ccbe663fb481ce3c69"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/same-task-result.png",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2d9592230e0c3c2c302304247d7f9f660a3b28c49687fdf3d680f469ac7afada"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1.md",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05a4437887cef9d723ec99d7d3cccb22a65a03ed6348d050b6de585373fcbc10"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "8c26f765fb8d0105065b7556026369b0682f3c55ef3847af22fd0aa3b91f7c5d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-frontend-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "3731f230f037e730ac5df67fccd95feb5779492d10baabb38880ed0fe9366b5c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "5abd011093e54c7e697cfcf71b3b886b82df531573f4440ad08f0227c76318b2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6e9f56b5b8138a6bf59939adc37b8cca68c1703b2a0f9c1ac74673e221c28c0e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-frontend-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0eead0b157f5724b49a0eb93c3e90adcd00313bf6c5765651cf70201f5430456"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "820cfed659e6c5e9fe9adc980b48ae57feff728d1e70fec6cd008ed280769d1b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "c396bd9982bc46c9197aa127645333064aa8d7c17e9db0dd84e645a6b4864f1c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-frontend-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "33de401420006276aabb93c8f02ffc570d9488c6c5a6eaf225e8b991b14633f6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d4302f5b0acaef35b86a804c8ed7ce3fa534423b8a14e12aa73e182760672d1e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-frontend.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d11449bcacbc5f0900c13686c696e3113145afce59d287f607a952d55fc34b79"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-pipeline-source-server-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "9f91b3913a326be15c9a9699401fc6efa66eff9e6310c063411099cd10e6fb4d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a2ddd17b4ceb8f0407abb93d416df2dd8eb8db08c67e33188e8793178603542a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "686f088538a8caf19f71f4125b8338e6235d6ac34b19b33df0b4aa0c7e4846f4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7c7d5f1b25209df7835437ef349d99b9bc622390770643951f1841c06b31041b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "8cfd913061f0d4aa4f86dd9cd826f26f41ccc7ebf20020cc88f8af055afd27b6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b95bb1c222b9bbc9729879c713530ca2b9edc575d9d955b5890803826bc8f8b2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "593d428df01d1de1e5f5de5deb63a4acfe37cbd250057f9c97551d41800b2207"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "299c5de7d1f1236ff502018b3ca43caeefd61a89c6842ec60b720c885df7e0a5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "779e6ff55efb722c36a66f26d8eb5780a64f45e681aff086a7e9dc484b928434"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "11252eec35d5ed44da52c066a7e1f2a3ca8209e44a3efaef82e933304925566d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a9aaf2a7dad7545437f7db80c12a43566da14a970e88fbc60b7486c3572bb261"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "623588265957022bae60619d84d7009eacccb6d9c5d7a073ec5e06477d009785"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e59de6525c294743516e552a4f9426c49c0462ae092f81eb31c5298812dd7256"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d06e100553f78f46fe9c3a1c58ed416c9b2875bae9ae5989507bf208d12d689c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "fcdec306a96e103a1fca6302773dbe3ca147fdfc65901f321b15b7c5e40e0598"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1dd654596d622f851b5a3f0562077d58ae130152cff9dcd120b347f8e0c0f3ac"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f77accd7de01b8a5cceed39e39642cf0ec7ec51309d8abea8f39eb5681408523"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1bb2294f9ee9ca72ce68c757b01a46685d4487a54f4396f76a9cdf9af7a3c37b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f43dfedaffb94cc3262df2ae03b33af5c07e9bff34a637ddb2ebac24c83201d8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e8320df7299495c3d93ec074239a1f2d5510f019f3d9aa434bccb7f2c379bb7f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e6b7eb4b57a99a88ce1913debba0e531370763b036a4c3384ef6a42ce078f75b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "91f6e33a74f47805b8768d1203258fdc628269607c4b724d2c4b3cd54d83b1fe"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b8958a892b3ccb162be2dadbbcecaf260cc32958ecb00169ece2e07a726191a5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2.md",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "07cedb241668e23adf08ed292e168cee413d62273a26a454403db3f0dee58d6a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6517ac49c5c3e50122278c21d8536a5128ff6c025feaa32695cfa682cf87a957"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-frontend-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "aa48cf8fdf5538482745867d2ee206476119237d476c6331b384e9ea2599d6cb"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e76f1875171589a7cdbf5e03635e705be4c2a79040b48e9da690ab77d84397eb"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-connection-revision-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "280524f0b2607009ae1ee24f068fabd361c09f7e86d811bbb0da1eb692852913"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-full-storage-server-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4773faa54947d558663cdfbd261a78e853c35a08f2845967da0a447d5999640f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-target-attempt1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "bb0d2932c59857e5ef5f762afdc66770e364e6264f9a730040717af91164d859"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-target-race-attempt1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "558b61ff7ec0e3ffc5858569d34adfbfe950ebfa5a442ad9a105aaf82631a708"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-three-backend-target.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0d2a0232a09336f84ab1d85600a8c5e0de696010d8bcc55539e755ecd9c54e17"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0e4d7475a42dee9c4d9b0e6328c018461b30bc9fed1726ef500841547f1366be"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "58ae75a66ce6610513eb850835ac57c5a0d9bea9d67837e03d1e0a5f8667e9fc"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2115470de45d37f372fa7fb4d9fadc7db7f15cd239380f120b58099446d159f0"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "24fa19ecaad2d15ecc908df6861aab418a28be688fbb393ac3302b40fe0550d8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "17e49079cf509229d1ae6cae015b5e7d00688adc8bf1e17af92ac5f91be8a4a5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a597b109d2428d8f8fa4dbcc5583c4085a53da9ce87897336e9ce012e0e9a9df"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6824ce40e9a4ec6cbcce84736eece20ffddc8590c0c0f811c1b203b957054efa"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1a843d16894a45928c9b6c9df7558700c3e52acb6b3079ada023450aa4222083"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a8b5f05d312c7a858d93cbc22c5d6181c3a3098e9ac3c4ef3e13bbbbddeae243"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "49e20d05135e2da54c081c6fdadf1f4f5ae0bbe28f98ad5214b113769365f7a1"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "58ae75a66ce6610513eb850835ac57c5a0d9bea9d67837e03d1e0a5f8667e9fc"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a4a64d5bf53d3453dfb3dbfe535206a3f6a2158fee43f297fa3c619c2dd35730"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "09bf5a7bbee07bac1c51f4fc475b2b4ebd277fe4e50864a7a8214d802d850aeb"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f0593a96080b8ab318a43b270ffa8528b1ee50e756739541b105418cc407549b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e9427bbde68ab2534d4e771616b1aea72e24536e92df42d054c7ffe47611c3b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ecca2c72cf3aa49f3a5cafbe287809d0afbe92e694076a711710fab63ea93cac"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b1cc5eaca73a720b59b4f3b7cb67cdbddd8febb6633d97d468a6817efb10cfa4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "343f739d869a8450d935b6c009c1504fd4d69a743478f551eadee6d46a73f833"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b8e5bb9f3299b18b27f021d6901c95273a5573e75341e4acd3d138e62a490aac"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "23b3dc628dc263296cd3791128f23f68e2893ca66226b6e68ffc569c89b01dd3"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "cba7f73dd08a94c59a5ca163613949d671a41c047a23d6934ad89796d5a6151a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "27cd66b7124941f66dbb8476f6867ef694035e049f58597a01d01888bfd790b1"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0ad26d7705ecf8728738e9e97be95b71f80547d4cfaeba6b648cbf504a496b71"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7692464d55a0840adcec6e3920ff2f9c55bc57c13e24926fc1bb1824bb6f6355"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "795000b064359d959e79cf1d9a28c6df3954bd7664b5d1ee8dcc015adc751cb0"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "25a1cb437282779cd26fa0100345ae0056e40cc29fbf21203a8729927d837210"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3.md",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ef691141c557b5f0457819bf5f3792c0e20b5e066c893aaa80d7cfcb85573bea"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-artifact.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a7ab80edfcc6bc40c9d670305b46d55dc15f2031a717af1629c718a18fbfe0e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-frontend-build.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f0969d76d820e467170a44b565d09dc8b327bfa9e4b7163bf7d35657599e41eb"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-image.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "67b62e7910b073a9ec602091e990de019d3877102e65a7975a2f3c303303817b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-pack.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "577921c9ec1a86f9b477fa3ea846818379ebb6ed117999060b80b4c6703d60f8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "258dd452805bc33a8f23677a64b411b69b5598c17289404f4bd139488ed45fe4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/clickhouse.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ee00c1d24aef4b1e9d94039fefbf13e0909d1981cfe520d2d9a5908cd23a3560"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "66c9a93c375c2d1ce2dbbac553ffe40cdf553d7396d1926e40f6c3a66ebb2697"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "5fe8724e7e1c1cd55b4c687e23284fe811b33189d952987fb7fb6dc185fb6518"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1c59cf20191926b9e54a295b023dac0885882e1c42a6c06db3482a6993e5ed16"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "249c8455797f5b17de8c605957f3ab4eb2ff7c39e3e33979cc5e8b80e262bf6a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/etl.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "8af45e6f0bb2418a8486843656f3559ed2c85bdfa28f9956720510e04b938251"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/mysql.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "08610cfc8afce3ec0f385a9a54ea2fca4136e3c908b620d4bf825cbe1b5dc53b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/named-key-from-introspection.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "63fbfbdace6deaa3a6357ecab88b70672b4d23c9af3b9a60ef29acb7f5f861c2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/result.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "4580f693f1d14ff9b8c374ab6a6cc14dc5642ade7c6445db9581bd0eadbf87b5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/wizard-default.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7e13d19f86f5d66ef0b0e13de4dfcd189b3d4f5001dcd37e6c3a7ddd9a9bd869"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/wizard-roundtrip.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a6ee3bcddddae0dbf01e1f663b0ba10b84a394c7f8abaa03af9d080f8e81b050"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "bcef4f8f246e59a6127efb464f6f8c7111dcb0790f8343048c6bff56db6aea4b"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f2f64af0733ce233589d94a9683763780fa449ce33a1f5f8ec0599e70783f037"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "3d67a2d6849548ead691283c1187b52aa1a7c42a78a9e0a1a659c81429bff3a4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "bf3e874dd77e5b30ad6cd33473a78fa4c6f686402437f76c249196bf36068d09"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "338b33db80ea5395e2772142f4d90b1091c42adb15706e43a7dd78f854aaa0c0"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a913c7785ce9103f66a68dd5e81441036c51394def1875d274e340ba49b5afd4"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0c5a2484abbd2baf3bdd05714589a70e4d7b8c06448c22d7045aa4ace9fc0122"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "34a7d61a51b86bae2c42eb06adcf827724eeda0651796623524acaa0ac1e3dad"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b25f1477acbe50bf8686e3dd889214c18162adbb7ec0f11c30d1287fa46a7fc6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1cc5d64dad64577616a51ecce1d201396b2d1a0dd9f4dc0c1c1d7d37f51ee386"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "033853348eb88c0733f670a270f18185417b55e8353c2ac7f29cf5d385f2971f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6e018a4a62f2e4e422b493412efda81f5f1405cfd0c3f9f9cbb9a2ab5e0e36bb"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "70d982652500aea2919ec02ece221671f613b64e15161964df2c5682791d7095"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "4a2e23ba453cb625d8aa5558c37407cc3c385726261ab6f5143a6b525dd684b9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e86fa401dbd4e4afc53ae15010801e9ae800123d3536c074581b694cb33e7d53"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "c18d619f6f3af41088251dbfc4ddc48194f4cf1434db5d6448c66fa964b79adf"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "792300c945d012ae117f7ab6a6ab5e9885825c9919195b49425e38b240e99278"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "c68e682b217424a0720d655946ccdb45c2a300ceb3bc0c0d7b6e11c0c157670e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "1d73a98740c43a819bcf28a6f2e522836017131a1c38340328d54efd4e473163"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "42a9a3e84f60ba4c2329b91abd200c4fd3963a76db9be7e75174375898d8f5ba"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a80133fc7310a3d49e11d0c52658a07cf3141167e4f6a80c18fcb01858a26789"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/named-key-from-introspection.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "63fbfbdace6deaa3a6357ecab88b70672b4d23c9af3b9a60ef29acb7f5f861c2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "11d9963ffd24f44f0e0edac9a2c1ca482c6e878b884cf935f27d9f975749a2a5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/wizard-default.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7e13d19f86f5d66ef0b0e13de4dfcd189b3d4f5001dcd37e6c3a7ddd9a9bd869"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/wizard-roundtrip.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a6ee3bcddddae0dbf01e1f663b0ba10b84a394c7f8abaa03af9d080f8e81b050"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-native-original.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6f74e921bf6a86e0838efbebe5427f641ffc4327cb4eab2f9a03c8de9ba238a2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "308e95309386fced0768ef8f5cea424cff00fe4b66eb536b3a2434705b4b0635"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash-retry.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "8af6e9af2ed9e75e8e8ab1fc8081fdefae2a98788ca19c848b7ae36d3c7a66af"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a98b35c861fb8d4a2479f544d44a8f96209acbf14cc8369340b50bae085b5fc7"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "d7f94d10c42d5fb5b4a73fefef9cb4fc2d049cea2e2c9d5ee82d3174ffbc6047"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "09dfa489efbbbf138ed5cdf67e18ed4d6f5d8e60411cb10aa58d39c1b762dfe6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7d6cc94dd5991e8a3f915cbed54790842e101ff6841622cfb7e94b2e3e396a6d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6db5996444eb61dab47e29ad2b7695ab2a46b19933ad99fe51cd940f044e096e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ae210e4d40ba093960a5c3c0c4b0a474721296b3d873651a5330abb3ede8b80e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/count_only_does_not_verify_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2b9d7ce098c564686dae4ba3d5918e330a07029b6db4e7337c4f10c407829309"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a7c66a0c5711a1972cdc95989bed34f9b438989bd11a382a7bde778f7ab673bc"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/mixed_supported_and_unsupported.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ec504186a77a291c27406f42459ef4da95f42e80fe1087e6f5ffc7e5e1dbbbc5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/multi_final_current_data_after_all_recovery.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "463500ffbedb46de04199cc3d5d2f4819a5e403aeadce281809c2e08973515ef"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "095c6ba0873fcff388cd41cbdadce32a60e35793cc29233b046562e5cf2103d5"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/only_users_content_mismatch.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "8aaafec7dab0c4e00ba081872b78bfc9ad8ab08205fc04bae0b7a2ad5d0e3e1f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/quiet_resumed_run_current_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a57e3dea4955e5438f68a5d5636b444969d138c816060d5c9f704bad0c5a8f0c"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/restored_three_table_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "43b64c26a295e015e66c933a557bca40d0299b11c8095d5fbb06a2b14ae0a993"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f0301595545b32887c8115467507bfc8d6c0250778b851f71d9f772ad826419d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "289f9dcf0d3dd78408c4a37bddee8ef81fc3890db7e150f5a8d019f4bc58cfb3"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/three_tables_current_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "40acbed7160899202a9021677a1f85cd157458d721eb4b903291e2cc61ba1674"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/waiting-fixture-position.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "0638a5d248cff2edeae3ad21ec92e0f21571c2b15b8572ed37e85d991febfcf8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "26db95d55bb15bd8393f37eb771cff40562d5733f13e7421c1882e34b0feaa55"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse-errors.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "40d1519cfd36ca8f011a6e085230871802cd6d08f1ab0c39c12209223a314584"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "9291ed5a9154fa1645e05ddb97efd511afcbffad8f182427d471a4a085f28afa"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6db5996444eb61dab47e29ad2b7695ab2a46b19933ad99fe51cd940f044e096e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/commands.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "c013780927950687a5e85359b2b4dd0a940942f4d0afdb880d7ed7ff1a1c1d76"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/count_only_does_not_verify_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ba2ea8a8369a51aa8d68c7293d3b5aa35b67671fe23a84e292319b1f4670ac42"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/etl.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "bbe0dd0225042f7f71305174cdf824a50aaad49eccc820781ed4887030f728d6"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mixed_supported_and_unsupported.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "d690126d2be30de6c64fdb432cb11639811f5f6ce80c29a6e0ab02631fbbaa9e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mysql-health.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "e7e548f6c8ab86b879270510fe02612487e0bd25e9c5e7d29b358562626424db"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mysql.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "574abf56b123f2aac89d0e300e014220edb7efec88c359d4805e2ec396a13675"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/only_users_content_mismatch.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ae89b220d5504eedc7d7e0a35b9b126f4bb20bd27cf27197d4d7da1946a0b5d8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/quiet_resumed_run_current_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a12b959c0c7cb90521831829e54ecdac311d83f34c89d79b148d2e0d3ec7ffb7"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/restored_three_table_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "7b1f848906eaa2efc7b4ad1359a25df3988d8cf2f70a55ee5df2ab4a12a49245"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/result.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "f6f2bb9343417877e26c84234662675ea03749ccec40b0ee82bbd75e9c7b6e4d"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/selected-three-table-spec.yaml",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "6a77db8feb8c5381e6108b4fafb6ecb8cfd15aca4005ac1740c9c0f54c0c3c3a"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/table-preflight.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "cb650ba1cb426d0c3446177b2f6082236e5cf9734299a6044ddfd440298ff926"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/three_tables_current_content.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "2f996c03ee9dbfde8638176f9065796f9e3a839a54bc0a180aaad445e4417de2"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/waiting-fixture-position.json",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b096639bf337d287af98d74c43acd7ff41991fd61d4239b45ad1bd786cd26063"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4.md",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "884b5ca3be1248c61d531a0cfa7527165529682062823e683555367a3299a71f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-frontend-lint.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "4b59c22b2139f15413b6f0aabb3139a39d15b3547aac17f7366552835b2dc932"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-harness-tests.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "5ad56073c4dc8880441e805d7f6a4dacd744f12da909c4ebe69271af6a057793"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-ch-crash.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "1b0ae3490f844ccda873f140e83c7e2e4fb211b98ed5c7576a6718148f051f02"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "d9cff056797385f6f91c92ee4743a4670a7e7331b57bed611bd0e16da39eabe8"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "69e2c452acdcacc473afdc8a67e9a5bcdca8ae1fed2c537118fa03ff89a5cead"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/release-assets.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "061048e4a1a845325d84765406187c41bb3d848740878e6a3118b7c6d8aeaf93"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/remaining-test-cleanup.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "5bb4be76a47c1929f11c3d08bb2d98d131f00c2716b3a00a62e47b63365a206e"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-evidence-structure.log",
+    "purpose": "FR-C1 final acceptance/provenance/gate/cleanup evidence; known remaining full-gate gaps retained",
+    "sha256": "0bdc1a772ce011dec92aba976d4027948928abbc23bbbfff12c15d7043608718"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-full-race.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "ed7fcb4ddce6024b1c93923e7c624840ddcb078d7fde0dce9c92c8d4f909196f"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-artifacts-final.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "b9fd6fe45d9d981c9aa8e376508318ddc86b8dd557f89d4fc02cc0f856b5d207"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-artifacts.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "a970d66838898f583d4cccef6bf1ad938d115ffac1634e469bb9f0d7787b13e7"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-scan.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "34b6866b42822d5d2b7464affa33697304d61de60463a63f56fae43e3ba44442"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-scanner-tests.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "476fb30d58835a583202c9479e1a025d8ca893898ef5ed7b7607dc2646ab8039"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-vet.log",
+    "purpose": "F1\u2013F6 command/data/provenance evidence; failed attempts retained and labelled in round notes",
+    "sha256": "05e5ad4d8eddafe868bfa276884b27eecaa2284f49c583c4a8022faef7bec2e9"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/plan.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "100883ae5e65d2ab0c9320a1070b512e00c646aedc799a8df63228974ac36949"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/spec.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "1f26d73d5bf25e053063a442ff2e3730bf9a3d4bd20db7d8747b7c3d7957e9b1"
+  },
+  {
+    "path": "docs/iterations/FR-C1-first-run-recovery/tasks.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "b3e5bd9b203bdd503962026e8a5d190fb560c0c695a1cbd10a32fbc467d5ebcf"
+  },
+  {
+    "path": "docs/iterations/README.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "9dc79e2f5c88fcb01cbee98e2af4805985dcb09d0f76bafe2befaaafa161519f"
+  },
+  {
+    "path": "docs/quickstart.zh.md",
+    "purpose": "Requirement/claim/evidence/runbook/API/changelog alignment; preserve pre-existing planning edits",
+    "sha256": "e8b94928b30eb818261d341733ddda230506c545110e56d06f2f1dcaad6e37b3"
+  },
+  {
+    "path": "hack/first_run_status_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "00a9d0328d1ab0d6d8a4cb0c491f8cd7a239f186ec47b86dafdbb5f011ea21bf"
+  },
+  {
+    "path": "hack/first_sync_smoke.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "bc3ce47626f343fe50e05eee8a5e8bf35047b21f5f94c0ef3a4d51b7d26c0a64"
+  },
+  {
+    "path": "hack/first_sync_ui_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "9cee2c88f475a9ccc460b85e75ca49037457e80ab831bae86aee58812c9d0610"
+  },
+  {
+    "path": "hack/fr_c1_acceptance_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "a9465549cdc9cf19c557aa4385c0729773ba1a5820f292347f111037bb25bfc6"
+  },
+  {
+    "path": "hack/multi_table_ui_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "fb839305376168a20af4090ac7263a5097ade8e177232ebf1842455bf26d38f5"
+  },
+  {
+    "path": "hack/submission_ui_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "258b0f539f8d5d7e659d5af7270c83dbb8b64db60ccec7d61e42baf508a0de26"
+  },
+  {
+    "path": "hack/verification_status_e2e.py",
+    "purpose": "F1\u2013F6 complete real-app fixtures and unchanged acceptance case set; deterministic faults/real health",
+    "sha256": "01e3af671eb3e0056b2507bc56a3a2cf775d11afdb4b0478447ec813a560d8ae"
+  },
+  {
+    "path": "internal/etl/core/read_progress.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "b255b9a26fbf6fe689bab494fbd00ad34da29a63112b45eae46ca56daf13533b"
+  },
+  {
+    "path": "internal/etl/pipeline/pipeline.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "6ae09869a5e96ed7128f0acee9034a24cc7487bc9fa95128000c4a3864bfdb3e"
+  },
+  {
+    "path": "internal/etl/pipeline/run_observation.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "8654a5b06f79ea40966960e427153f348924bc75c9ef9c72df40502c74c19617"
+  },
+  {
+    "path": "internal/etl/pipeline/run_observation_test.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "6f8b3669843d83419b84fecf42562dcdb2f8009025ab7fdcc859bcfa7873659f"
+  },
+  {
+    "path": "internal/etl/server/first_run.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "a51a5ce9ccf76e4b045131ef209f94ce520ecc75fdea3e34d036d32aeb303f36"
+  },
+  {
+    "path": "internal/etl/server/first_run_test.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "ce2075c5bfb8812f356e0311d835f96d727e20da319bc34b76c85cad8eb6e54f"
+  },
+  {
+    "path": "internal/etl/server/lifecycle.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "09a80ccd65efa983d34ecf4a87697d2b9fdaeab4797775af3c95fc3d03abbc92"
+  },
+  {
+    "path": "internal/etl/server/reconcile.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "da2ce6f8ee8d30f38a5e7443fc07306887b58c043dfcfcac646e69611516932b"
+  },
+  {
+    "path": "internal/etl/server/reconcile_test.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "960f9634a1cbd0887de055bdaff6437a4d261a8983681eb51e6ad450669529eb"
+  },
+  {
+    "path": "internal/etl/server/server.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "96832f11b42b2b3393f4dfc4b45c601f4548b2130ee6d237ece0d5025837fb34"
+  },
+  {
+    "path": "internal/etl/server/submission.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "3248e9e70014198c3343445eccc2d4e6e94bfa00010f4defd8ea553b821eea88"
+  },
+  {
+    "path": "internal/etl/server/submission_test.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "4785f43ef5269f865d11cd916377fb7a8b0dfb426efade76a9d900e283b34550"
+  },
+  {
+    "path": "internal/etl/server/verification.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "e78563b936c97558d42b702a739934917285a83e19cdfaf91d380f17c80e44ac"
+  },
+  {
+    "path": "internal/etl/server/verification_test.go",
+    "purpose": "F1/F2 submission API/lifecycle; F3 first-run observations; F4 saved verification identity/freshness",
+    "sha256": "466a00175fc50e2934a9894f6f5c24eb946eba363f4fc8ac6234a22f4867729b"
+  },
+  {
+    "path": "internal/etl/source/mysql_snapshot_cdc.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "1c855ef2c994badcc7df65bce29711e37c6c9f5ec4217d3c91cc1a00675cf7cf"
+  },
+  {
+    "path": "internal/etl/source/read_progress_test.go",
+    "purpose": "F3 current-generation read/ack observations without changing source/checkpoint semantics",
+    "sha256": "b238e58b037bcf21bb7b4b1bb432a2f1337cea0ba75c2f6e84e5f69983ae6abf"
+  },
+  {
+    "path": "internal/etl/storage/backup.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "501b120e2c49dac96d51640b0fccfff7013a4ee6cf38efb50038256478c160c6"
+  },
+  {
+    "path": "internal/etl/storage/backup/backup.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "ce67d10b6ef672036474be1722706ab50453c1c619753a5356d3840e129d3dcc"
+  },
+  {
+    "path": "internal/etl/storage/backup/conformance_test.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "14df87245e61a54aa0a36a1555f35bd182bfc756d920febad7c4eb07eecdd9d2"
+  },
+  {
+    "path": "internal/etl/storage/backup/export.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "cd2323ed436844887b866158916421143097393e854ce4e844e19ce7ca62ba4e"
+  },
+  {
+    "path": "internal/etl/storage/backup/restore.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "e12f71db70cedb6e1b717f3da516e52b2795a1e3e79ad2f4b754bfb1caa6f5fc"
+  },
+  {
+    "path": "internal/etl/storage/conformance_backends_test.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "ef93a784c10ed3294c9a68799e7fcba8137a5a8a66aa7d012485c0f6710bc753"
+  },
+  {
+    "path": "internal/etl/storage/mysql/mysql.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "951aa07f599f81d19992684dc2f77da0faf55f2867cc58a47ccd0771748bb1ab"
+  },
+  {
+    "path": "internal/etl/storage/postgres/postgres.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "a49dcbe301cb0fedb1823d4213aafac74c090db45693adb5ea5f688fec6b2cb0"
+  },
+  {
+    "path": "internal/etl/storage/sqlstore/backup_reader.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "67814ddb3332ff637695c19bc617844071bc13c25eb00afc54c7054fa7acce52"
+  },
+  {
+    "path": "internal/etl/storage/sqlstore/store.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "fd18c7542e7183f00d124bad64ad920accd6bce1275a16dc34807aaa24eb8ac7"
+  },
+  {
+    "path": "internal/etl/storage/sqlstore/submission.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "672ac19262c7eac694ab62f727a06cd20ab4651ebaad3b8bd93819e4eadb7f0f"
+  },
+  {
+    "path": "internal/etl/storage/sqlstore/verification.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "d5d9055997fb63aeadb789a5b06e36d4b62a6897efb1c8e9269131caa80a980e"
+  },
+  {
+    "path": "internal/etl/storage/storage.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "508629e30b4798a2c10e664425b7412add31ddc6965e8d0a3b9292803ffce9b2"
+  },
+  {
+    "path": "internal/etl/storage/submission.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "35536acd3a93123d5e42eb8ca9c478ce7babcc316bb9bd94f852fa29ca3484c5"
+  },
+  {
+    "path": "internal/etl/storage/submission_test.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "fb023cb49293e9af85238b1898272914056813d98857ffe4e51c76e6f9294655"
+  },
+  {
+    "path": "internal/etl/storage/upgrade_test.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "e8001a3b3705e956a11a27d516bd660ca6aa97e13a5712b48b2a2fdd0c531a6d"
+  },
+  {
+    "path": "internal/etl/storage/verification.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "0befea2db02a5cfe00c509ef143779b9e862d016147fb10ba287912c9be74b89"
+  },
+  {
+    "path": "internal/etl/storage/verification_test.go",
+    "purpose": "F1/F2 atomic receipts or F4 summaries, migration and complete backup/restore; tests cover three backends",
+    "sha256": "0ad9c593437349fd43f41ab9aa5327ad844f4834c124e9c2d5a37ff139c79e3c"
+  },
+  {
+    "path": "resource/public/assets/index-BgDikA4_.css",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": null
+  },
+  {
+    "path": "resource/public/assets/index-ByvisTDF.css",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "46e285bd296febcf9283335293d98485ecd88c2947143477f4dbf1695ffaf5ac"
+  },
+  {
+    "path": "resource/public/assets/index-CUzfoDXE.js",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "019d84a0d08efc6d98bab6f58755e3407d2d41c93da532c5ed6bf60f4a370bc0"
+  },
+  {
+    "path": "resource/public/assets/index-Doye7LC1.js",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": null
+  },
+  {
+    "path": "resource/public/index.html",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "cf5879a0b01a8d98336c85d75e0d83131a82d3e991dbe2998d2b6216f5353547"
+  },
+  {
+    "path": "web/src/i18n.ts",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "e0e183e7d3e126f0524a8faca4b4bdc0f5f34a8263b434f6c425d6abd2af7b7b"
+  },
+  {
+    "path": "web/src/lib/api.ts",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "33866465e19b6ddb9c9647d7ea27b60408614404b8e754b9af18c1eb93c64c9f"
+  },
+  {
+    "path": "web/src/lib/types.ts",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "db840916038cd3dc2b24fc15ca8db91c02b579530729179c41e2f60ee2025506"
+  },
+  {
+    "path": "web/src/pages/pipelines/PipelineDetailPage.tsx",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "72257388befab2a9e5196e8058b68dd2458fef3ec89521933fe39ee7584e8bbe"
+  },
+  {
+    "path": "web/src/pages/pipelines/first-run-status.tsx",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "a96da38310c92e5c4c0e36f7d9d1861fec8c6abc02538950ca55a8b3de85dde3"
+  },
+  {
+    "path": "web/src/pages/pipelines/first-task-wizard.tsx",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "a9f26ddb7b3d03f75ebe57ea2d2c0b85310523f8ec57c4bb27f6bf56a8a3c31c"
+  },
+  {
+    "path": "web/src/pages/pipelines/pipeline-integrity.tsx",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "924aac9774a79e92d2e17d7d1c22c326693c43b3236ae8b8737b8e2cd6f1445c"
+  },
+  {
+    "path": "web/src/pages/pipelines/submission-flow.ts",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "3e0948704697916f9a0b6d28fb7b5481ff09c63592208c3c234b76e5b6056e3c"
+  },
+  {
+    "path": "web/tests/submission-flow.test.cjs",
+    "purpose": "F1/F2 recoverable wizard; F3 milestones; F4 saved verification; source and generated UI assets",
+    "sha256": "5222883f74374619967d1a0cc7d566390aaa8f16f1312df26b2c78c551a665e6"
+  }
+]

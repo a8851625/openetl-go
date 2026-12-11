@@ -535,6 +535,10 @@ export async function fetchReconcileCapabilities(ref: string): Promise<Reconcile
   return api<ReconcileCapabilities>(`/api/v2/pipelines/${encodeURIComponent(ref)}/reconcile`);
 }
 
+export async function fetchLatestReconcile(ref: string): Promise<{pipeline_id: string; report: ReconcileReport | null}> {
+  return api(`/api/v2/pipelines/${encodeURIComponent(ref)}/reconcile/latest`);
+}
+
 export async function runReconcile(ref: string, options: ReconcileOptions = {}): Promise<ReconcileReport> {
   const body: ReconcileOptions = {};
   if (options.tables && options.tables.length > 0) body.tables = options.tables;

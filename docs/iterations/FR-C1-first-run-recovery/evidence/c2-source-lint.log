@@ -1,0 +1,4 @@
+["go", "vet", "./..."]
+go: downloading github.com/buke/quickjs-go v0.7.7
+go: downloading github.com/DATA-DOG/go-sqlmock v1.5.2
+[exit code: 0]

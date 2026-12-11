@@ -1,0 +1,39 @@
+{
+  "path_id": "mysql_snap_cdc__ch_rmt_composite_pk",
+  "commit": "37b3254d5ea86ab83355836af0cb1cb7caf32023",
+  "run_started_at": "2026-12-09T19:44:04Z",
+  "runner": "local",
+  "deps": {
+    "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
+    "harness": "e2e",
+    "mysql": "docker.io/library/mysql:8.0"
+  },
+  "checks": [
+    {
+      "name": "preflight_snapshot_coverage",
+      "result": "passed"
+    },
+    {
+      "name": "snapshot_composite_exhaustive",
+      "result": "passed"
+    },
+    {
+      "name": "cdc_composite_update_delete",
+      "result": "passed"
+    },
+    {
+      "name": "restart_recovery",
+      "result": "passed"
+    },
+    {
+      "name": "checkpoint_reset_composite_replay",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "finished_at": "2026-12-09T19:44:07Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "55409f0eb370965f0ecb996ff709d4c88ee041d72cb694b75e120ef03f8c9020"
+  }
+}

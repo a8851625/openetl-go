@@ -1,0 +1,46 @@
+{
+  "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+  "main_head": "7665e68fa84974fef72bae09b6b64cda6c9922e6",
+  "runtime_source_drift": [],
+  "allowed_document_drift": [
+    {
+      "path": "docs/ROADMAP.zh.md",
+      "expected_sha256": "43972bc7a3812bbfbaf1b50f0783121c6a90736f0d8bc5975cc0f20c8a867c0a",
+      "actual_sha256": "7a87c9ab988f9076e7507e58c2bdddd5b54c76823c5573c6c60298d8384a7f08"
+    },
+    {
+      "path": "docs/iterations/FR-C1-first-run-recovery/spec.md",
+      "expected_sha256": "f00871368730fd671f0b013f2c2e1440fef14a4a47f97c6bf2c71fd73ab79bc8",
+      "actual_sha256": "bad7a00cc976ff6c3e37c6e6512a3e27485f42446a1cecd8117b993dfff36c63"
+    },
+    {
+      "path": "docs/iterations/FR-C1-first-run-recovery/tasks.md",
+      "expected_sha256": "43bcc6cf6ddd8da29ca5813a4519cf4dc835646253af58d9ec0a7743364c6b79",
+      "actual_sha256": "e894faa6923209e030229259c010808c415c120f99da88078692ab9d071a4883"
+    }
+  ],
+  "public_assets_match": [
+    {
+      "path": "resource/public/index.html",
+      "sha256": "cf5879a0b01a8d98336c85d75e0d83131a82d3e991dbe2998d2b6216f5353547"
+    },
+    {
+      "path": "resource/public/assets/index-ByvisTDF.css",
+      "sha256": "46e285bd296febcf9283335293d98485ecd88c2947143477f4dbf1695ffaf5ac"
+    },
+    {
+      "path": "resource/public/assets/index-CUzfoDXE.js",
+      "sha256": "019d84a0d08efc6d98bab6f58755e3407d2d41c93da532c5ed6bf60f4a370bc0"
+    }
+  ],
+  "protected_gate_policy_unchanged": [
+    "hack/release_candidate.py",
+    "hack/bench_baseline.py",
+    "hack/bench-budgets.json",
+    ".github/workflows/_gate.yml",
+    ".github/workflows/_candidate.yml",
+    ".github/workflows/test.yml"
+  ],
+  "generated_packed_exception": "Original build hook; input_hash excludes generated internal/packed/packed.go by existing policy",
+  "main_commits_created": false
+}

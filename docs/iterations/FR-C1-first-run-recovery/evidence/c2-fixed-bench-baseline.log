@@ -1,0 +1,16 @@
+Building current source: default
+Building current source: extism
+Building current source: nolua
+Building current source: extism-nolua
+Measuring health-ready startup and idle RSS: 1/3
+Measuring health-ready startup and idle RSS: 2/3
+Measuring health-ready startup and idle RSS: 3/3
+Creating and reconciling the offline restore fixture through the API
+Measuring offline restore and restored startup: 1/3
+Measuring offline restore and restored startup: 2/3
+Measuring offline restore and restored startup: 3/3
+Size policy 2026-11-27.1 sha256:428718897d185407fb745dc9b58b85ec099373b5488acb8e853ba8cfae7ae7d0; mode=enforce; selected=2; status=passed
+Measurements valid; size budgets passed; observation warnings: 0
+Baseline measurements passed; size budgets passed: .bench-out/current/result.json
+
+[exit code: 0]

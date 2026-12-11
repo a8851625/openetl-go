@@ -1,0 +1,68 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/.env -p openetl-first-sync-24a4056f0c3b -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman compose version -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:fr-c1-r2-a2-20261209 -> exit 0
+podman save -o /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/complete-app-image.tar --format docker-archive localhost/openetl-go:fr-c1-r2-a2-20261209 -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/compose.yaml -p openetl-first-sync-24a4056f0c3b up -d mysql clickhouse -> exit 0
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-24a4056f0c3b-mysql -> exit 0
+podman healthcheck run openetl-first-sync-24a4056f0c3b-clickhouse -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/compose.yaml -p openetl-first-sync-24a4056f0c3b up -d -> exit 0
+podman inspect --format {{.State.Status}} openetl-first-sync-24a4056f0c3b-etl -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-24a4056f0c3b-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-24a4056f0c3b-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman cp openetl-first-sync-24a4056f0c3b-etl:/app/openetl-go /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/complete-app-executable -> exit 0
+podman exec openetl-first-sync-24a4056f0c3b-etl sha256sum /proc/1/exe -> exit 0
+GET /api/v2/pipelines -> 200
+POST /api/v2/pipelines/0f3f630e-d0a5-40d7-a8a5-91bfac679401/stop -> 200
+POST /api/v2/connections -> 200
+POST /api/v2/connections -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-24a4056f0c3b-mysql mysql -u root --batch --raw --skip-column-names -e CREATE TABLE dzh3136_go.orders_named_key LIKE dzh3136_go.orders; ALTER TABLE dzh3136_go.orders_named_key CHANGE COLUMN id order_no BIGINT NOT NULL; INSERT INTO dzh3136_go.orders_named_key SELECT * FROM dzh3136_go.orders; CREATE TABLE dzh3136_go.orders_without_key AS SELECT * FROM dzh3136_go.orders; -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-24a4056f0c3b-mysql mysql -u root --batch --raw --skip-column-names -e CREATE TABLE dzh3136_go.orders_empty LIKE dzh3136_go.orders; -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw open http://127.0.0.1:52111/#/settings -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw localstorage-set etl_lang en -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/login_actual_app.js -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw goto http://127.0.0.1:52111/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/choose_real_tables_fr-first-normal.js -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/start_selected_task_fr-first-normal.js -> exit 0
+GET /api/v2/pipelines -> 200
+GET /api/v2/pipelines/e123213b-6d9e-4ae2-bf4a-bc7f9dc8c508/first-run -> 200
+GET /api/v2/pipelines/e123213b-6d9e-4ae2-bf4a-bc7f9dc8c508/first-run -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-24a4056f0c3b-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-24a4056f0c3b-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_first_normal FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/overview_explains_first_ack_and_verification.js -> exit 1
+playwright-cli -s=openetl-first-sync-24a4056f0c3b-browser --raw close -> exit 0
+podman logs openetl-first-sync-24a4056f0c3b-mysql -> exit 0
+podman logs openetl-first-sync-24a4056f0c3b-clickhouse -> exit 0
+podman logs openetl-first-sync-24a4056f0c3b-etl -> exit 0
+podman inspect --format {{json .State.Health}} openetl-first-sync-24a4056f0c3b-mysql -> exit 0
+podman inspect --format {{json .State.Health}} openetl-first-sync-24a4056f0c3b-clickhouse -> exit 0
+podman exec openetl-first-sync-24a4056f0c3b-clickhouse tail -n 80 /var/log/clickhouse-server/clickhouse-server.err.log -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-ys90lrfm/compose.yaml -p openetl-first-sync-24a4056f0c3b down -v --remove-orphans -> exit 0

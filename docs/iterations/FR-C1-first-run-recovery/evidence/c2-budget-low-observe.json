@@ -1,0 +1,50 @@
+{
+  "baseline_sha256": "7199488864070ba73e7b24c0140c68e1e25a2211e319dfa8ceaeeea65ea51e07",
+  "data_valid": true,
+  "eligible_for_enforcement": true,
+  "errors": [],
+  "format": "openetl-budget-evaluation/v1",
+  "metrics": [
+    {
+      "architecture": "arm64",
+      "blocking": false,
+      "exceeded": false,
+      "id": "default-arm64-binary",
+      "max_bytes": 80740352,
+      "method": "file-bytes/v1",
+      "metric": "binary_bytes",
+      "os": "linux",
+      "unit": "bytes",
+      "value_bytes": 64422072,
+      "variant": "default"
+    },
+    {
+      "architecture": "arm64",
+      "blocking": false,
+      "exceeded": true,
+      "id": "default-arm64-image",
+      "max_bytes": 142063103,
+      "method": "uncompressed-layer-bytes/v1",
+      "metric": "image_uncompressed_layer_bytes",
+      "os": "linux",
+      "unit": "bytes",
+      "value_bytes": 142063104,
+      "variant": "default"
+    }
+  ],
+  "mode": "observation",
+  "policy_format": "openetl-resource-budgets/v1",
+  "policy_sha256": "3aaba2e0e1ef6b1bf563b070d692ef8df926b208a19421b658d0eb85b52aa663",
+  "policy_version": "2026-11-27.1-controlled-low",
+  "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+  "source_sha256": "71d811797cebbc83818b149dc3600891b3fa8ffaa9475d9448b40ce5b8a367fa",
+  "status": "warning",
+  "unbudgeted_variants": [
+    "extism",
+    "extism-nolua",
+    "nolua"
+  ],
+  "warnings": [
+    "default-arm64-image: 142063104 bytes exceeds budget 142063103 bytes"
+  ]
+}

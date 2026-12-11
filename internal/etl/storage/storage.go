@@ -405,20 +405,22 @@ type PipelineLifecycleStore interface {
 // ObjectCounts is a point-in-time inventory of control-plane tables used by
 // backup/restore reconciliation and upgrade smoke checks (PR-1.3).
 type ObjectCounts struct {
-	DiagnosticEvents   int `json:"diagnostic_events"`
-	RecoveryEvents     int `json:"recovery_events"`
-	RecoveryOperations int `json:"recovery_operations"`
-	Pipelines          int `json:"pipelines"`
-	PipelineVersions   int `json:"pipeline_versions"`
-	Checkpoints        int `json:"checkpoints"`
-	DeadLetters        int `json:"dead_letters"`
-	AuditLogs          int `json:"audit_logs"`
-	RunHistory         int `json:"run_history"`
-	Workers            int `json:"workers"`
-	Tasks              int `json:"task_assignments"`
-	Plugins            int `json:"plugins"`
-	Connections        int `json:"connections"`
-	Settings           int `json:"settings"`
+	VerificationSummaries int `json:"verification_summaries"`
+	SubmissionReceipts    int `json:"submission_receipts"`
+	DiagnosticEvents      int `json:"diagnostic_events"`
+	RecoveryEvents        int `json:"recovery_events"`
+	RecoveryOperations    int `json:"recovery_operations"`
+	Pipelines             int `json:"pipelines"`
+	PipelineVersions      int `json:"pipeline_versions"`
+	Checkpoints           int `json:"checkpoints"`
+	DeadLetters           int `json:"dead_letters"`
+	AuditLogs             int `json:"audit_logs"`
+	RunHistory            int `json:"run_history"`
+	Workers               int `json:"workers"`
+	Tasks                 int `json:"task_assignments"`
+	Plugins               int `json:"plugins"`
+	Connections           int `json:"connections"`
+	Settings              int `json:"settings"`
 }
 
 // RetentionPurger is an optional storage capability for janitor retention.

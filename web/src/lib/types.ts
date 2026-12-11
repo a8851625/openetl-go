@@ -330,6 +330,13 @@ export type ReconcileSideInfo = {
 };
 
 export type ReconcileReport = {
+	verification?: {
+		state: 'recent' | 'historical' | 'unknown';
+		reason: string;
+		persisted: boolean;
+		checked_at: string;
+		identity: { generation: number; spec_version: number; run_identity: string; spec_revision: string; connection_revisions: Record<string, string> };
+	};
   pipeline_id: string;
   pipeline_name?: string;
   pipeline_status?: string;

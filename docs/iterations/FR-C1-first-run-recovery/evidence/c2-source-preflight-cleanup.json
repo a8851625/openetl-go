@@ -1,0 +1,112 @@
+{
+  "removed": [
+    {
+      "id": "66956f416586",
+      "name": "fr-c1-apk-probe"
+    },
+    {
+      "id": "fbb81fe35f04",
+      "name": "silly_wiles"
+    },
+    {
+      "id": "2ed0e48cc88d",
+      "name": "blissful_vaughan"
+    },
+    {
+      "id": "fccf1c9dba63",
+      "name": "adoring_kowalevski"
+    },
+    {
+      "id": "d70cbc517003",
+      "name": "etl-mysql-source"
+    },
+    {
+      "id": "c3a68a09e665",
+      "name": "etl-clickhouse"
+    },
+    {
+      "id": "1ff8d94eddeb",
+      "name": "etl-doris-so-be"
+    },
+    {
+      "id": "920500dbc0e9",
+      "name": "etl-doris-so-fe"
+    },
+    {
+      "id": "0d768d6f927a",
+      "name": "etl-mysql-so"
+    },
+    {
+      "id": "d1155b562d8d",
+      "name": "etl-openetl-go-s3"
+    },
+    {
+      "id": "063b98ba10c6",
+      "name": "etl-minio"
+    },
+    {
+      "id": "01915026e86d",
+      "name": "etl-mysql-pg-cdc-sink"
+    },
+    {
+      "id": "f63e92ed03b4",
+      "name": "etl-pg-cdc-src"
+    },
+    {
+      "id": "ba618aec78de",
+      "name": "etl-openetl-go-debezium-ddl-reject"
+    },
+    {
+      "id": "b5bca8216817",
+      "name": "etl-openetl-go-debezium-mysql"
+    },
+    {
+      "id": "9e7584186777",
+      "name": "etl-openetl-go-kafka-raw-ods"
+    },
+    {
+      "id": "a9ffad07c3a1",
+      "name": "etl-openetl-go-kafka-source"
+    },
+    {
+      "id": "0cbc31d34b3a",
+      "name": "etl-openetl-go-kafka-sink"
+    },
+    {
+      "id": "f9c8093b2aa1",
+      "name": "etl-redpanda"
+    },
+    {
+      "id": "3a175bd98001",
+      "name": "etl-openetl-go-snapshot-cdc"
+    },
+    {
+      "id": "a8a8b7917e63",
+      "name": "etl-openetl-go-cdc-postgres"
+    },
+    {
+      "id": "4a24d838b786",
+      "name": "etl-postgres-cdc-target"
+    },
+    {
+      "id": "82da8084175e",
+      "name": "etl-openetl-go-cdc"
+    },
+    {
+      "id": "10f03393180d",
+      "name": "etl-openetl-go-http"
+    },
+    {
+      "id": "5a14312c6d94",
+      "name": "etl-http-fixture"
+    },
+    {
+      "id": "4aad9144cb9a",
+      "name": "etl-openetl-go"
+    }
+  ],
+  "remaining": [
+    "fr-c1-gate-runner"
+  ],
+  "images_preserved": true
+}

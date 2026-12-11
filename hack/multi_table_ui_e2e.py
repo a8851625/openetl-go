@@ -336,8 +336,13 @@ class MultiTableUI(FirstSyncUI):
         self.hold_checkpoint_writes()
         try:
             before_crash = self.checkpoint_position()
-            for table in TABLES:
-                last = self.insert_multi_row(table, 301, 'acked-before-checkpoint')
+            # Emit all three tables in one source transaction so this exercises
+            # one acknowledged batch before its checkpoint. Separate remote
+            # commands can let the checkpoint timer fail closed after table 1,
+            # correctly stopping the runner before table 3 is written.
+            status = self.source('SHOW MASTER STATUS').stdout.strip().split('\t')
+            last = {'phase': 'cdc', 'file': status[0], 'pos': int(status[1])}
+            self.source("START TRANSACTION; INSERT INTO it11_source.orders VALUES (301,30100,'acked-before-checkpoint-orders'); INSERT INTO it11_source.order_items VALUES (301,1,7); INSERT INTO it11_source.users VALUES (301,'acked-before-checkpoint-users'); COMMIT;")
             for table in TABLES:
                 self.match(table, 'sink_acked_before_checkpoint_' + table)
             self.check('multi_sink_ack_precedes_checkpoint_commit', self.checkpoint_position() == before_crash and last != before_crash)
@@ -461,7 +466,8 @@ class MultiTableUI(FirstSyncUI):
         self.ui('unreachable_target_clears_old_match_in_ui',
             "await page.getByTestId('integrity-run').click();\n"
             "await page.getByTestId('integrity-error').waitFor({timeout:45000});\n"
-            "if (await page.getByTestId('integrity-report').count()) throw new Error('old report survived failed check');")
+            "await page.getByTestId('integrity-freshness').filter({hasText:'Current result unknown'}).waitFor();\n"
+            "if (await page.getByTestId('integrity-verdict').getAttribute('data-verdict')!=='error') throw new Error('old match survived failed check');")
         self.compose('start', 'clickhouse')
         self.wait('verification target restart', lambda: self.target('SELECT 1', check=False).returncode == 0)
         self.ui('restore_all_table_selection', "await page.getByTestId('integrity-select-order_items').check();")
@@ -472,9 +478,10 @@ class MultiTableUI(FirstSyncUI):
         self.browser('reload')
         self.ui('refresh_preserves_id_and_requires_current_verification',
             "await page.getByTestId('integrity-table-selection').waitFor();\n"
-            "await page.getByTestId('integrity-not-verified').waitFor();\n"
+            "await page.getByTestId('integrity-freshness').waitFor();\n"
             "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('refresh changed ID');\n"
-            "if (await page.getByTestId('integrity-report').count()) throw new Error('stale result after refresh');\n"
+            "if (await page.getByTestId('integrity-table').count()!==3) throw new Error('saved scope lost after refresh');\n"
+            "if (!(await page.getByTestId('integrity-freshness').innerText()).includes('Queries on the two sides are not a shared transaction snapshot')) throw new Error('saved result hides query boundary');\n"
             "await page.getByTestId('detail-tab-overview').click(); await page.getByTestId('detail-verify-data').click();")
         self.browser('go-back')
         self.ui('back_preserves_same_pipeline_object', "await page.getByTestId('detail-verification-entry').waitFor(); if (!page.url().includes('/pipelines/" + self.pipeline_id + "/overview')) throw new Error('back changed ID');")
@@ -513,7 +520,8 @@ class MultiTableUI(FirstSyncUI):
         self.ui('waiting_for_this_run_never_claims_existing_content_verified',
             "await page.getByTestId('integrity-waiting-data').waitFor();\n"
             "await page.getByTestId('integrity-not-verified').waitFor();\n"
-            "if (await page.getByTestId('integrity-report').count()) throw new Error('old content claimed after restart');\n"
+            "await page.getByTestId('integrity-freshness').filter({hasText:'Historical result'}).waitFor();\n"
+            "if (await page.getByTestId('integrity-freshness').getAttribute('data-state')!=='historical') throw new Error('old content claimed current after restart');\n"
             "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key')!==" + json.dumps(self.pipeline_id) + ") throw new Error('resumed task changed ID');")
         quiet = self.reconcile_multi('quiet_resumed_run_current_content', list(TABLES))
         self.check('quiet_resumed_run_verifies_existing_content_with_zero_new_writes', all(row['verdict'] == 'match' and row['content_compared'] for row in quiet['tables']))

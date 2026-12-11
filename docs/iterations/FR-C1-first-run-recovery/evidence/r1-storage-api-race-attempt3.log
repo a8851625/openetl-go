@@ -1,0 +1,54 @@
+go version go1.24.13 linux/arm64
+=== RUN   TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure
+--- PASS: TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure (0.21s)
+=== RUN   TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether
+--- PASS: TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether (0.21s)
+=== RUN   TestSubmissionReceipts
+=== RUN   TestSubmissionReceipts/sqlite
+=== RUN   TestSubmissionReceipts/mysql
+=== RUN   TestSubmissionReceipts/postgres
+--- PASS: TestSubmissionReceipts (0.55s)
+    --- PASS: TestSubmissionReceipts/sqlite (0.27s)
+    --- PASS: TestSubmissionReceipts/mysql (0.11s)
+    --- PASS: TestSubmissionReceipts/postgres (0.16s)
+=== RUN   TestSubmissionMigrationAndReopen
+--- PASS: TestSubmissionMigrationAndReopen (0.29s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	2.285s
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.023s [no tests to run]
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.018s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.017s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	1.021s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	1.018s [no tests to run]
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/linear
+2026-12-09T14:14:58.286Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+=== RUN   TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/dag
+2026-12-09T14:14:58.936Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows (1.04s)
+    --- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/linear (0.69s)
+    --- PASS: TestPipelineCreateStorageFailureLeavesNoRuntimeOrRows/dag (0.35s)
+=== RUN   TestSubmissionAPI
+2026-12-09T14:14:59.288Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:15:00.077Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:15:00.084Z [INFO] Restored pipeline from DB: same-name (1a312e45-0092-49d4-8142-28e684748028)
+2026-12-09T14:15:00.086Z [INFO] Restored pipeline from DB: same-name (176b9751-aebc-4979-a693-af19136661e0)
+--- PASS: TestSubmissionAPI (1.15s)
+=== RUN   TestSubmissionAPISaveAndReadFailures
+2026-12-09T14:15:00.435Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSubmissionAPISaveAndReadFailures (0.97s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	4.241s
+
+[exit code: 0]

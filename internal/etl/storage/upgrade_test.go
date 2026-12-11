@@ -363,6 +363,8 @@ func TestBackupRestoreUpgradePath(t *testing.T) {
 func wipeAll(t *testing.T, db *sql.DB) {
 	t.Helper()
 	for _, q := range []string{
+		`DELETE FROM verification_summaries`,
+		`DELETE FROM submission_receipts`,
 		`DELETE FROM dead_letters`, `DELETE FROM audit_logs`, `DELETE FROM run_history`,
 		`DELETE FROM task_assignments`, `DELETE FROM checkpoints`, `DELETE FROM pipeline_versions`,
 		`DELETE FROM pipelines`, `DELETE FROM workers`, `DELETE FROM plugins`,

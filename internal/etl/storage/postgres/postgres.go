@@ -297,6 +297,9 @@ func (s *Store) runVersionedMigrations(ctx context.Context) error {
 		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN IF NOT EXISTS last_error_remediation TEXT NOT NULL DEFAULT ''"},
 		{36, "persist diagnostic events", sqlstore.DiagnosticTableDDL("BIGSERIAL PRIMARY KEY")},
 		{37, "index diagnostic events", "SELECT 1"},
+		{38, "persist submission receipts", sqlstore.SubmissionTableDDL()},
+		{39, "allow encrypted submission digests", "ALTER TABLE submission_receipts ALTER COLUMN spec_hash TYPE TEXT"},
+		{40, "persist latest verification summary", sqlstore.VerificationTableDDL()},
 	}
 
 	for _, m := range migrations {

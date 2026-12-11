@@ -1,0 +1,3 @@
+Candidate gate failed: [Errno 26] Text file busy: '/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/candidate-a2/runtime/linux_arm64/openetl-go'
+
+[exit code: 1]

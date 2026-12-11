@@ -27,6 +27,49 @@ func openTestStore(t *testing.T) storage.Storage {
 	return s
 }
 
+func TestLegacyV5ReceiptRestoreSQLite(t *testing.T) {
+	ctx := context.Background()
+	src := openTestStore(t)
+	receipts := src.(storage.SubmissionStore)
+	created := time.Now().UTC().Truncate(time.Second)
+	want := &storage.SubmissionReceipt{
+		KeyHash:    storage.SubmissionHash([]byte("legacy-v5-key")),
+		SpecHash:   storage.SubmissionHash([]byte("legacy-v5-spec")),
+		PipelineID: "legacy-v5-id", CreatedAt: created, ExpiresAt: created.Add(7 * 24 * time.Hour),
+	}
+	row := &storage.PipelineRow{ID: want.PipelineID, Name: "legacy-v5-pipe", SpecYAML: "name: legacy-v5-pipe\n",
+		Status: storage.PipelineDesiredStopped, DesiredState: storage.PipelineDesiredStopped, ObservedState: storage.PipelineDesiredStopped}
+	if _, replayed, err := receipts.SavePipelineWithSubmission(ctx, row, row.SpecYAML, want); err != nil || replayed {
+		t.Fatalf("seed legacy receipt: replayed=%v err=%v", replayed, err)
+	}
+	snap, err := backup.Export(ctx, src, backup.Options{Backend: "sqlite"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	snap.FormatVersion = 5
+	path := filepath.Join(t.TempDir(), "legacy-v5.json")
+	if err := backup.WriteFile(path, snap); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := backup.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read legacy v5 receipt backup: %v", err)
+	}
+	dst := openTestStore(t)
+	if err := backup.Restore(ctx, dst, loaded, backup.Options{ClearBeforeRestore: true}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := dst.(storage.SubmissionStore).GetSubmission(ctx, want.KeyHash)
+	if err != nil || got == nil || got.PipelineID != want.PipelineID || got.SpecHash != want.SpecHash ||
+		!got.CreatedAt.Equal(want.CreatedAt) || !got.ExpiresAt.Equal(want.ExpiresAt) {
+		t.Fatalf("legacy receipt identity/fidelity lost: got=%+v err=%v", got, err)
+	}
+	pipe, err := dst.GetPipeline(ctx, got.PipelineID)
+	if err != nil || pipe == nil || pipe.ID != want.PipelineID || pipe.SpecYAML != row.SpecYAML {
+		t.Fatalf("restored receipt must resolve the same saved task: pipe=%+v err=%v", pipe, err)
+	}
+}
+
 func seedControlPlane(t *testing.T, s storage.Storage) {
 	t.Helper()
 	ctx := context.Background()

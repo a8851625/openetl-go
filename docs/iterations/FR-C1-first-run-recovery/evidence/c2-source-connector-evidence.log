@@ -1,0 +1,8 @@
+["bash", "hack/check-connector-evidence.sh"]
+path evidence OK: 7 file(s) under docs/evidence, bound to f10559769bb3ecced2559e7c5c8ca6cf03cac323
+connector evidence manifest OK: 16 record(s), certified_commit=f6c36b9ce43c6b5018b048a7ad931f4f416e43ac, certified_image=sha256:e014fcfc15df1ab7d6955b3de81a370fe7ee056f08b30c7c02e6632b88b00ea4
+[exit code: 0]
+["bash", "hack/check-connector-evidence.sh", "-strict", "-manifest", "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/source-final/.test/candidate-certified/connector-evidence.json", "-path-evidence", "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/source-gate-tree/docs/evidence", "-commit", "f10559769bb3ecced2559e7c5c8ca6cf03cac323", "-image", "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086"]
+path evidence OK: 7 file(s) under /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/source-gate-tree/docs/evidence, bound to f10559769bb3ecced2559e7c5c8ca6cf03cac323
+connector evidence manifest OK: 16 record(s), certified_commit=f10559769bb3ecced2559e7c5c8ca6cf03cac323, certified_image=sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086
+[exit code: 0]

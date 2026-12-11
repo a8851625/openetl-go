@@ -1,0 +1,31 @@
+STEP 1/11: FROM alpine:3.19
+STEP 2/11: WORKDIR /app
+--> Using cache d579c11d03f8341388c68e0a97f41e3c7a81dc2cc35cd88293ecd6a418ff6659
+--> d579c11d03f8
+STEP 3/11: RUN apk add --no-cache ca-certificates tzdata wget     && addgroup -g 1001 etl     && adduser -D -u 1001 -G etl etl
+--> Using cache ed2da694a2a145dc4274513ada96dec0ca6862850e2f39252efbe57d290c8f59
+--> ed2da694a2a1
+STEP 4/11: COPY openetl-go ./openetl-go
+--> 08d9154a319f
+STEP 5/11: COPY manifest ./manifest
+--> dcc71df461eb
+STEP 6/11: RUN chmod +x ./openetl-go     && mkdir -p pipes data/checkpoint data/dlq data/output     && chown -R etl:etl /app
+--> 1e24d5d8f3b6
+STEP 7/11: USER etl
+--> 1e0038654023
+STEP 8/11: EXPOSE 8000 8001
+--> bc77044b13f6
+STEP 9/11: HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:8000/api/v2/health || exit 1
+time="2026-12-09T23:01:15+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 10c56f2b455e
+STEP 10/11: CMD ["./openetl-go"]
+time="2026-12-09T23:01:15+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 79e2104a9ad2
+STEP 11/11: LABEL "org.opencontainers.image.revision"="7d9fe2847dd75d0710b22b03e63b813052dd2cbd"
+COMMIT localhost/openetl-go:fr-c1-r1-safe-20261209
+time="2026-12-09T23:01:15+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 0f12a7b0aedb
+Successfully tagged localhost/openetl-go:fr-c1-r1-safe-20261209
+0f12a7b0aedbe62dcb935ca85fbb77a94465f7e83db28f2f742d2f15dfd3c689
+
+[exit code: 0]

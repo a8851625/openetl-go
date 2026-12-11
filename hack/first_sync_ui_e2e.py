@@ -321,14 +321,37 @@ class FirstSyncUI(FirstSync):
         self.validate("sink_outage_is_an_explicit_warning", unavailable, True, "connect")
         self.browser("goto", self.url + "/#/pipelines/new?step=safety")
         self.apply_yaml(unavailable, "configure_unavailable_sink")
-        self.ui("ui_reports_creation_and_start_failure_separately", "await page.getByTestId('wizard-validate').click();\n"
+        # A target outage is asynchronous in this runtime. Keep the real outage
+        # warning above, then gate the actual start request and change the owned
+        # source account password to exercise a deterministic HTTP start failure.
+        from submission_ui_e2e import SubmissionUI
+        repaired = copy.deepcopy(unavailable)
+        repaired["sink"]["connection"] = SINK
+        self.apply_yaml(repaired, "repair_target_in_same_start_failure_draft")
+        self.ui("prepare_real_start_failure", "await page.getByTestId('wizard-validate').click();\n"
                 "await page.getByTestId('wizard-preflight-result').waitFor();\n"
-                "await page.getByTestId('wizard-step-confirm').click();\n"
-                "await page.getByTestId('wizard-start-despite-warning').locator('input').check();\n"
-                "await page.getByTestId('wizard-create-start').click();\n"
-                "await page.getByText('Pipeline created, but start failed', {exact:false}).first().waitFor();")
-        failed = self.wait("created failed task", lambda: row if (row := self.pipeline_named("it10-start-failed")) and row.get("status") == "failed" else None)
-        self.check("start_failure_does_not_lose_created_pipeline", bool(failed.get("id")), status=failed.get("status"))
+                "await page.getByTestId('wizard-step-confirm').click();")
+        SubmissionUI.install_fault(self, "start-failure")
+        self.ui("submit_before_real_source_access_failure", "await page.getByTestId('wizard-create-start').click();")
+        SubmissionUI.gated_stage(self, "starting")
+        temporary_password = self.source_password + "-start-failure"
+        self.secrets.append(temporary_password)
+        try:
+            self.source("ALTER USER 'etl'@'%' IDENTIFIED BY '" + temporary_password + "';")
+            SubmissionUI.release(self)
+            SubmissionUI.wait_recovery(self)
+            observed = SubmissionUI.observation(self)
+            failed = self.pipeline_named("it10-start-failed")
+            self.check("ui_reports_creation_and_start_failure_separately", bool(failed) and observed['creates']==[failed['id']] and observed['starts']==[failed['id']] and observed['start_codes'][0]>=400)
+            self.check("start_failure_does_not_lose_created_pipeline", bool(failed.get("id")), status=failed.get("status"))
+        finally:
+            self.source("ALTER USER 'etl'@'%' IDENTIFIED BY '" + self.source_password + "';")
+        self.ui("retry_repaired_source_on_same_created_task", "page.__fr.mode='normal'; await page.getByTestId('wizard-resume-submission').click();")
+        recovered = self.wait("repaired same task running", lambda: row if (row := self.pipeline_named("it10-start-failed")) and row.get("status")=="running" else None)
+        self.check("start_repair_keeps_original_id_and_one_create", recovered['id']==failed['id'] and SubmissionUI.observation(self)['creates']==[failed['id']])
+        self.match_table("orders_start_failed", "repaired_start_delivers_real_rows")
+        self.http("POST", "pipelines/"+failed['id']+"/stop")
+        self.ui("clear_owned_response_routes", "await page.unrouteAll({behavior:'wait'});")
         self.browser("localstorage-set", "etl_lang", "zh")
         self.browser("reload")
         self.browser("goto", self.url + "/#/pipelines/new?step=source")
@@ -386,22 +409,23 @@ class FirstSyncUI(FirstSync):
                 "await page.getByTestId('integrity-method').locator('summary').click();\n"
                 "if (!(await page.getByTestId('integrity-method').innerText()).includes('sha256-prefix64-sum/v1')) throw new Error('method missing');")
         self.browser("reload")
-        self.ui("refresh_keeps_id_and_requires_current_verification", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+        self.ui("refresh_keeps_id_and_requires_current_verification", "await page.getByTestId('integrity-freshness').waitFor();\n"
                 "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key') !== '" + self.pipeline_id + "') throw new Error('refresh changed task');\n"
-                "if (await page.getByTestId('integrity-report').count()) throw new Error('old result survived refresh');\n"
+                "if (await page.getByTestId('integrity-table').count()!==1) throw new Error('saved scope lost');\n"
+                "if (!(await page.getByTestId('integrity-freshness').innerText()).includes('Queries on the two sides are not a shared transaction snapshot')) throw new Error('query scope boundary missing');\n"
                 "await page.getByTestId('detail-tab-overview').click();\n"
                 "await page.getByTestId('detail-verify-data').click();")
         self.browser("go-back")
         self.ui("browser_back_keeps_same_task", "await page.getByTestId('detail-verification-entry').waitFor();\n"
                 "if (!page.url().includes('/pipelines/" + self.pipeline_id + "/overview')) throw new Error('back lost task');")
         self.browser("go-forward")
-        self.ui("browser_forward_keeps_same_task", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+        self.ui("browser_forward_keeps_same_task", "await page.getByTestId('integrity-freshness').waitFor();\n"
                 "if (!page.url().includes('/pipelines/" + self.pipeline_id + "/integrity')) throw new Error('forward lost task');")
         self.browser("goto", self.url + "/#/pipelines/it10-unknown-pipeline/integrity")
         self.ui("unknown_route_does_not_select_another_task", "await page.getByTestId('pipeline-detail-not-found').waitFor();\n"
                 "if (await page.getByTestId('integrity-run').count()) throw new Error('unknown route exposes another task');")
         self.browser("goto", url + "/integrity")
-        self.ui("direct_integrity_link_resolves_same_id", "await page.getByTestId('integrity-not-verified').waitFor();\n"
+        self.ui("direct_integrity_link_resolves_same_id", "await page.getByTestId('integrity-freshness').waitFor();\n"
                 "if (await page.getByTestId('pipeline-detail-page').getAttribute('data-pipeline-key') !== '" + self.pipeline_id + "') throw new Error('direct link changed task');")
         self.source("INSERT INTO dzh3136_go.orders VALUES(101,1,9900,'new order','2026-11-28 00:10:00'); "
                     "UPDATE dzh3136_go.orders SET revision=2, amount_cents=12345, note='updated', updated_at='2026-11-28 00:11:00' WHERE id=1; "
@@ -472,15 +496,16 @@ class FirstSyncUI(FirstSync):
         try:
             self.ui("read_outage_clears_previous_success_and_shows_error", "await page.getByTestId('integrity-run').click();\n"
                     "await page.getByTestId('integrity-error').waitFor();\n"
-                    "if (await page.getByTestId('integrity-report').count()) throw new Error('old success shown during failed read');")
+                    "await page.getByTestId('integrity-freshness').filter({hasText:'Current result unknown'}).waitFor();\n"
+                    "if (await page.getByTestId('integrity-verdict').getAttribute('data-verdict')!=='error') throw new Error('old success shown during failed read');")
         finally:
             self.set_clickhouse_reachable(True)
         self.wait("ClickHouse returns after read outage", lambda: self.target("SELECT 1", check=False).returncode == 0)
         self.reconcile("after_read_outage_same_current_task_match", ui=True)
         self.browser("localstorage-set", "etl_lang", "zh")
         self.browser("reload")
-        self.ui("chinese_unverified_scope_and_action_are_readable", "await page.getByTestId('integrity-not-verified').waitFor();\n"
-                "if (!(await page.getByTestId('integrity-not-verified').innerText()).includes('尚未核验')) throw new Error('Chinese state missing');\n"
+        self.ui("chinese_unverified_scope_and_action_are_readable", "await page.getByTestId('integrity-freshness').waitFor();\n"
+                "if (!(await page.getByTestId('integrity-freshness').innerText()).includes('两端查询不是同一事务快照')) throw new Error('Chinese scope missing');\n"
                 "if (!(await page.getByTestId('integrity-run').innerText()).includes('开始对账')) throw new Error('Chinese action missing');")
         self.browser("localstorage-set", "etl_lang", "en")
         self.browser("reload")

@@ -1,0 +1,11 @@
+{
+  "format": "openetl-first-sync-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-6423bad0c986",
+  "checks": [],
+  "phase": "all",
+  "image": "localhost/openetl-go:fr-c1-r4-a1-20261209",
+  "started_at": "2026-12-09T16:09:39Z",
+  "finished_at": "2026-12-09T16:10:43Z",
+  "cleanup_passed": true
+}

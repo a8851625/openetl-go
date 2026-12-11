@@ -1,5 +1,29 @@
 # ETL API v2 参考
 
+## 可恢复提交
+
+`POST /api/v2/pipelines` 在 `spec` 旁接受可选 `submission_key`（UUID v4）。
+key 在当前 metadata 实例内唯一；JSON 对象键顺序不影响比对，数字表示保留。
+同 key 同请求返回原 ID，不新增版本；同 key 不同请求返回 409 `submission_conflict`。
+不同 key 仍可创建同名独立任务。有 key 的创建原子保存任务、版本与回执，状态为 stopped；
+另一次 start 请求才声明运行意图。无 key 的旧客户端行为保持兼容。
+
+启用配置加密时，新比对摘要也通过同一 SpecCipher 加密；比对与备份恢复保留原密钥。
+摘要不作为鉴权凭据，也不在这些端点返回。
+
+`POST /api/v2/submissions/lookup` body 为 `{ "submission_key": "<uuid-v4>" }`，
+沿用 API token 鉴权；返回原 ID、名称、observed 状态、generation、保存与过期时间，
+不返回 spec、凭据或内部比对 hash，key 不进入 URL。
+回执有效期 7 天；过期或原任务已删除返回 410，保留原身份映射，旧重试不能静默重建。
+未找到已提交回执返回 404 `submission_not_found`；存储读取失败返回 503，不当作未创建。
+缺少原子回执能力的自定义 store 对有 key 请求明确拒绝。
+
+响应未知时保留 key 并查询回执；已保存后只检查同 ID/generation 并按实际状态重试 start。
+向导只在浏览器保存 key 与启动意图，保存失败阻止提交；明确选择新提交才换 key。
+创建与启动分开，不改变 checkpointed at-least-once 数据语义。
+备份 format 5 保留回执并兼容读取 1–4；备份/恢复前停止写入并保留密钥。
+不承诺旧二进制读取 format 5。
+
 ## 认证
 - 设置 `ETL_API_TOKEN` 来保护 ETL API 路由。
 - 客户端通过 `X-API-Token: <token>` 或 `Authorization: Bearer <token>` 传递令牌。
@@ -522,3 +546,15 @@ curl -H "X-API-Token: $ETL_API_TOKEN" \
   ]
 }
 ```
+
+### 当前运行与已保存核验
+
+`GET /api/v2/pipelines/{id}/first-run` 返回当前 generation、该次运行读数/实际 sink 确认数、有界逐表观察和可为空的 DLQ 数。读完不等于交付；空快照分别显示目标未建、已建待核验或未知。进程重启后无法保留的观察返回未知。
+
+`POST /api/v2/pipelines/{id}/reconcile` 原子保留最近有界摘要，持久化失败返回 503。`GET /api/v2/pipelines/{id}/reconcile/latest` 返回 `{pipeline_id, report}`，无历史时 report 为 null；沿用 API token 鉴权。
+
+每个任务只保留最近一条，含表范围、计数/已知标记、判定、方法、schema 列、起止时间、generation/spec/connection/run 身份；不含 endpoint、凭据、业务样本、内容 digest 或数据库错误原文。并发旧结果不覆盖较新结果，删除任务同时删除摘要。
+
+最近状态最长一分钟；观察到新读写/失败/DLQ 变化、新 generation、spec/连接变更或应用重启后显示历史。状态或连接不可读显示未知；未知不会显示当前成功。保存的 match 只描述当时的范围和时间，外部数据变化需要重验；两端不是同一事务快照。读取摘要只在三秒总预算内探测连接，不自动重跑内容对账。
+
+Migration 40 增加 verification_summaries；portable backup format 6 保留摘要及回执并兼容 1–5。备份/恢复前停写并保留密钥，不承诺旧二进制读取 format 6。

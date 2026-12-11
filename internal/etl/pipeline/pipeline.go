@@ -97,6 +97,8 @@ type Stats struct {
 }
 
 type Runner struct {
+	nextRunGeneration      int64
+	runObservation         RunObservation
 	diagnosticBinding      *diagnostics.Binding
 	pendingDiagnosticBatch diagnostics.Batch
 	resourcePool           *resourcebudget.Pool
@@ -630,6 +632,8 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.frozenDuration = 0
 	now := time.Now()
 	r.stats = Stats{StartedAt: &now}
+	r.runObservation = RunObservation{Generation: r.nextRunGeneration, StartedAt: &now, Tables: make(map[string]TableDeliveryObservation)}
+	r.reader = nil
 	if r.spec.ResourceBudget != nil && !r.sharedResourcePool {
 		r.resourcePool = resourcebudget.New(*r.spec.ResourceBudget)
 	}
@@ -791,7 +795,9 @@ func (r *Runner) Start(ctx context.Context) error {
 			reader = core.NewShardedReader(reader, sc)
 		}
 	}
+	r.mu.Lock()
 	r.reader = reader
+	r.mu.Unlock()
 
 	// Fire OnInit hook after source+sink are opened.
 	fireHook(ctx, r.hooks, core.HookOnInit, core.HookContext{
@@ -935,6 +941,12 @@ func (r *Runner) closeRuntime() {
 		r.runtimeNeedsRebuild = true
 	}
 	r.mu.Unlock()
+	if provider, ok := reader.(core.ReadProgressProvider); ok {
+		progress := provider.ReadProgress()
+		r.mu.Lock()
+		r.runObservation.Source = &progress
+		r.mu.Unlock()
+	}
 
 	if reader != nil {
 		_ = reader.Close()
@@ -1181,6 +1193,7 @@ func (r *Runner) emitReadRecord(ctx context.Context, records chan<- queuedRecord
 		r.lastRecordAt = time.Now()
 		r.mu.Unlock()
 		read := r.addRecordsRead(1)
+		r.observeDelivery([]core.Record{rec}, false)
 		if read%1000 == 0 {
 			written := r.recordsWritten()
 			r.logDebug(fmt.Sprintf("read=%d written=%d", read, written))
@@ -1542,6 +1555,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 			}
 		}
 		committed := successfulRecords(transformed, failures)
+		r.observeDelivery(committed, true)
 		if usedPartialBatch && len(committed) > 0 {
 			// The partial-error contract, not a failed batch's cached token,
 			// proves exactly which records were acknowledged.
@@ -1596,6 +1610,7 @@ func (r *Runner) writeBatch(ctx context.Context, batch []core.Record) {
 		return
 	}
 
+	r.observeDelivery(transformed, true)
 	written := r.addRecordsWritten(int64(len(transformed)))
 	read := r.recordsRead()
 	if r.circuitBreaker != nil {

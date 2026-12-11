@@ -1,0 +1,239 @@
+[
+  {
+    "name": "first-sync",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "258dd452805bc33a8f23677a64b411b69b5598c17289404f4bd139488ed45fe4",
+    "checks": 119,
+    "cleanup": true
+  },
+  {
+    "name": "hack/e2e-cdc-mysql.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "cfdfdebe782349e3b6892a9a7982a4b30ee237170976fea5e80058806e371b3c"
+  },
+  {
+    "name": "hack/e2e-cdc-postgres.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "236192594781246598fd0029a79914bec409d99ea8633ed044b04332cb0c6c88"
+  },
+  {
+    "name": "hack/e2e-clickhouse-replay-ordering.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "e7bf6dd14248d8beb57459a36e18deaa565fc9a70521e092e5890bebd0d37e1d"
+  },
+  {
+    "name": "hack/e2e-clickhouse.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "9207737a390fe0a9e66ecfcfbf1406df11e979d9a3b0890c668891533f8aacd4"
+  },
+  {
+    "name": "hack/e2e-debezium-mysql.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "a11986d959979172b235955abdd8c00054aa065201cec541279721d0c4b4eb8b"
+  },
+  {
+    "name": "hack/e2e-doris-source-order.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "9a0ae60a48ceede5fcb1a5827bd5315ffa226134599ee1135a62611da0c6a301"
+  },
+  {
+    "name": "hack/e2e-doris.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "0c08348491401fb937b65437d92cdee1f4e05f6884e80dde5f9b9e1937dcb974"
+  },
+  {
+    "name": "hack/e2e-http-source.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "30264fbc879345a7b9c8667208b393720a29f6ba75de11439c9ee9efedf6efa0"
+  },
+  {
+    "name": "hack/e2e-kafka-multitable-clickhouse.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "aa28c0daf3ce4adaa871eb15cf672b7a856c588ae697273aeac0868c19ffd7b7"
+  },
+  {
+    "name": "hack/e2e-kafka-raw-ods.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "91dad37c932e2e0ac30f250b83cb7d426db1e9b70fb8044539c2d89d1a8d1922"
+  },
+  {
+    "name": "hack/e2e-kafka.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "2d70b7d9851a11837259ee52ef65c51e3051f00fc74264e4860803ae3a619668"
+  },
+  {
+    "name": "hack/e2e-mysql-postgres.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "19cf344e7316d1e7b5839cc0ecad1e2f17e322f62bcf1b8551aa195d8fe741e5"
+  },
+  {
+    "name": "hack/e2e-path-mysql-cdc-mysql.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "54b2ba86a95e2ec14dab429a2ce4bcdd63d3f45797e6e9077da8030d599b2ef2"
+  },
+  {
+    "name": "hack/e2e-postgres-cdc.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "5d3010aa8433141c07fb2532d71b08e0215b15c90ceb9585c1920d4e76bdf15d"
+  },
+  {
+    "name": "hack/e2e-s3-minio.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "546b7215a0757b0ffb4c5146bfa904592d2191cee6515c549ef45179af347126"
+  },
+  {
+    "name": "hack/e2e-snapshot-cdc-clickhouse.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "1aa32cf1cf680e180df70052d2f4b6d86b2b9b466d3bcae0bc8fbf4f3709bcf4"
+  },
+  {
+    "name": "hack/e2e-snapshot-cdc.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "ee6991446354d83ce8aa9548f639dcbf1049edb1bb2564a52211434927310abf"
+  },
+  {
+    "name": "hack/e2e.sh",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "26cbb419f43e202c23f089d399580604b09733c4dbe9d3c32d342058e33879b7"
+  },
+  {
+    "name": "multi-table",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "7d6cc94dd5991e8a3f915cbed54790842e101ff6841622cfb7e94b2e3e396a6d",
+    "checks": 136,
+    "cleanup": true
+  },
+  {
+    "name": "p1-health",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "ae958a826469a0c0f481cc894d1a6867a8d6cce9e175305df95d341d372e75d6",
+    "checks": 19,
+    "cleanup": null
+  },
+  {
+    "name": "p1-recovery",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "8cdd5e0ca069bc6234c65d6cd2e5787c2ad281886dbf8660d8335f42b7e3153c",
+    "checks": 21,
+    "cleanup": null
+  },
+  {
+    "name": "p1-references",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "545271d9c89545b180fb008d2b088e7757e4a609b55b5c9409ad1e4ec4f2c64d",
+    "checks": 9,
+    "cleanup": null
+  },
+  {
+    "name": "readiness",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "62c6ee22990a43b0c21a5374677c8c5ec61ed1665bb9bc7a44c6f0c3dd75d4ec",
+    "checks": 3,
+    "cleanup": null
+  },
+  {
+    "name": "tagged",
+    "result": "passed",
+    "exit_code": 0,
+    "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "image_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "log_sha256": "d4ebcf26b252b30fe79dfb420ff61086b0d0d0c85630362ebdab1c794826f733"
+  }
+]

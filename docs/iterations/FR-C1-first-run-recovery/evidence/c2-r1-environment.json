@@ -1,0 +1,44 @@
+{
+  "result": "passed",
+  "docker": {
+    "version": "27.5.1",
+    "driver": "overlay2",
+    "id": "9bf7eaf6-741d-411f-befc-cda38603a3cc",
+    "data_root": "/run/fr-c1-docker-data-20261210/data",
+    "socket": "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/docker.sock"
+  },
+  "podman": {
+    "version": "5.8.4",
+    "graphroot": "/tmp/fr-c1-storage-20261209",
+    "image_set_preserved": true
+  },
+  "probes": {
+    "Docker": {
+      "result": "passed",
+      "actual_container_health": "healthy",
+      "actual_api_status": "ok",
+      "host_port": 32770,
+      "image_id": "sha256:98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283"
+    },
+    "Podman": {
+      "result": "passed",
+      "actual_container_health": "healthy",
+      "actual_api_status": "ok",
+      "host_port": 38111,
+      "image_id": "98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283"
+    }
+  },
+  "storage": {
+    "backing_file": ".test/fr-c1-20261210/docker-disk.img",
+    "loop": "/dev/loop0",
+    "filesystem": "ext4",
+    "size_gib": 64
+  },
+  "tools": {
+    "docker": "2773d4f027680e4fb444a30b7f39b179908381fa99b619641031f36d10375306",
+    "docker-compose": "dc30b0276c0ba45857eef021b677d4fb2bbf13bcf809f99b691db9512bca47cc",
+    "goreleaser": "50d27acee4ee8f02fa4aa0b34f5259956e9adb51f8ac7327bd1f5426776c4834",
+    "docker-linux.tgz": "e6b53725a73763ab3f988c73f8772eaed429754c1a579db5ff11f21990fd1817"
+  },
+  "scope": "Task-owned engines and transport; no full source/candidate certificate claim"
+}

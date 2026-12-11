@@ -1,6 +1,21 @@
 # OpenETL-Go Roadmap
 
-> 当前执行快照（2026-12-06，IT-12 工作区 base HEAD `848db32`；未提交源码另绑定 SHA256，见最终证据；已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
+> 当前开发快照（2026-12-10）：用户授权按下述建议开发测试，**FR-C1 已 delivered（本地工程验收）**。
+> FR-C1.1 已 delivered（66 UI/数据检查、三 backend/full race、36 frontend tests）；
+> FR-C1.2 已 delivered（真实空表/慢 sink/DLQ/三表 CRUD、pipeline/source/server race）；
+> FR-C1.3 已 delivered（63 项真实 UI/数据，三 backend/full storage/server race）；
+> FR-C1.4 已 delivered（136 多表/119 单表 real-app checks、native原契约）；
+> 用户继续后的窗口 **Round: 5/5 closed**；旧 v5 备份解码兼容遗漏经真实 red/green 修正后，最终源码 `37b3254` 的原25case/7tagged/16条strict evidence/readiness/verify/bundle、原source10job、三backend secret/backup、真实Docker/Podman资源检查及本地原Delivery聚合全部通过。
+> F1–F6与安全收口见[最终验收矩阵](./iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md)。上窗口[PARTIAL交接](./iterations/FR-C1-first-run-recovery/evidence/acceptance.md)与旧f105597证书作为历史证据保留；不领取第六轮或其他条目，不改变优先级。
+> 本次未运行GitHub PR/main/tag CI，未发布或merge；main仍`7665e68`、发布基线仍beta.26。UI-E外部研究仍独立blocked_external；正式[spec/plan/tasks](./iterations/FR-C1-first-run-recovery/spec.md)已对账。
+
+> 历史执行快照（2026-12-07）：main `7665e68fa84974fef72bae09b6b64cda6c9922e6`；已发布基线
+> [v0.2.12-beta.26](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.26)，tag `f6c36b9`。
+> IT-12/H1/CH-C5/CH-C6 已 delivered；没有新的 active 实现主项。用户选择下一轮研究重点为
+> “从连接已有库表到首次成功运行”，[本次建议](#2026-12-07-下一轮建议从连接已有库表到首次成功运行)仅为候选，尚未领取或实施。
+> UI-E 外部研究仍 blocked_external，CH-C7/C8 未晋级，MaxCompute P0 deferred。
+>
+> 历史执行快照（2026-12-06，IT-12 工作区 base HEAD `848db32`；未提交源码另绑定 SHA256，见最终证据；当时已发布基线 v0.2.12-beta.23，原tag `3c02cbe`）：
 > P1技术窗口、IT-9/EV-3、IT-10均已delivered；IT-11于2026-11-30 delivered；PR-2-RR1/RR1.5于2026-12-05 delivered（新窗口 Round 1/5 closed）：main83b4cf7的CI47385660580、原tag attempt2均38/38通过；25-case证书、实际prerelease、17资产/registry哈希和发布记录闭合。P5-RH1 已 delivered（Round 1/5）；CH-C5.1 delivered（Round 2/5），整体 CH-C5/CH-C6 delivered（Round 5/5 closed），见下方 IT-12。
 > 最近交付 IT-9 / EV-3 可信资源度量与预算控制为 `delivered`（Round 5/5）。
 > IT-10/T10.1–T10.4为`delivered`；A1–A9、同一保存候选24 cases/108+17及当前HEAD CI46193699649的37/37和Delivery通过；Round: 4/5。
@@ -21,6 +36,136 @@
 > [contract-preflight.md](./iterations/UI-E-task-flow-recovery/contract-preflight.md)）。
 
 本文只维护尚未完成、可以验收的产品和工程工作。已经交付的功能、测试命令和版本说明进入 [CHANGELOG.zh.md](../CHANGELOG.zh.md)；本文末尾只保留必要的证据索引，不再重复完整实现日志。
+
+## 2026-12-07 下一轮建议：从连接已有库表到首次成功运行
+
+本次为用户指定方向的调研与候选规划，不领取新实现、不重开 IT-10/IT-11、不修改现有优先级。
+推荐唯一主项 **FR-C1：首次提交可恢复，首次运行结果可确认**；这是讨论编号，需确认范围与顺序、
+补齐 spec/plan/tasks 后才进入执行 backlog。首先推进 FR-C1.1，随后按其交付结果领取后续增量。
+
+### 既有能力与本次实测
+
+IT-10/IT-11 已交付真实连接/库表选择、主键与建表预检、无 YAML 的 snapshot+CDC、单/多表核验和恢复；
+本次不把这些重新列成待开发功能。工程验收见 [IT-10](./iterations/IT-10-core-task-usability/evidence/acceptance.md)
+与 [IT-11](./iterations/IT-11-multi-table-usability/spec.md)。
+
+2026-12-07 隔离走查使用已发布 Linux/arm64 executable（SHA256
+`a3922d0be53b8e88f94a090a5042e62cd27d785ef5a79e9d4ef9b750f87b6288`）、缓存 dev 容器、SQLite、
+MySQL 8.0.46/ClickHouse 24.3.18.7 及独立 Playwright session。只操作自建合成数据；
+这是行为复现，不代替 beta.26 的 Linux/amd64 容器认证，也不代表外部用户首次使用研究。
+
+| 边界 | 实测与实现证据 | 判定 / 用户影响 |
+| --- | --- | --- |
+| 提交中的重复点击 | `first-task-wizard.tsx` 的 create 调用 validate，内部 busy 被改为 validate/空；确认按钮仅判断 create。延迟真实创建响应后按钮仍 enabled；再次点击得到两个 ID、两个 start，两个任务各写入 2 行 | **已确认缺陷**：一次意图可能启动两个同步任务 |
+| 已创建但响应丢失 | 丢弃已成功保存的 POST 响应，页面显示 Failed to fetch；原任务留在 stopped，重试生成另一个 ID 并启动。server.go 每次 POST 分配新 ID；SQL 保存没有 submission receipt | **已确认缺口**：用户不能从同一次提交找回创建结果。相同名称的独立实例仍是合法行为，不能改成全局 name 唯一 |
+| 正常首次交付与核验 | 实际向导选择已保存 MySQL/CH 连接、orders 表和目标，无 JSON/YAML；2 行到达，reconcile 返回同一 ID 的 full_table_digest match；目标 FINAL live rows 逐字段一致 | **已有能力通过**；创建后进入 overview，用户还需点击核验入口、Run reconcile。多表默认选择已有真实 scope，不需要重新手填表名 |
+| 核验结果刷新 | `PipelineIntegrityPanel` 的 report 是组件 state；真实 match 后刷新，同一 ID 页面显示 No verification on this page yet | **明确的现有设计，候选改进**：缺少可恢复的最近核验摘要；不能将旧结果永久当作当前成功 |
+| 空表与首批等待 | 空源启动成功、written=0、checkpoint=null；目标未创建时逐表 missing_target_table/总 verdict error。按已预览 DDL 建立空目标后，当前内容核验为 0/0 match | **已确认边界**：0 行不等于失败；目标未建、空表已就绪、等待写入和未知必须分开，不能伪造 match |
+| 固定 server_id 风险 | 向导提交 server_id=12001；第二消费者 preflight 通过。先静置、再实际写入 CDC 事件的两次冲突断言均未成立，两个目标均收到 id=3 | **未复现假设**：不列为已确认缺陷，不据此推进 server-id 重构或宣称所有部署无冲突 |
+
+原始命令和产物保留在 ignored `.test/first-run-planning-20261207/`；不混入发布证书。
+核心可复核观察及结果 SHA256：
+
+| 命令 / 产物 | 结果 | SHA256 |
+| --- | --- | --- |
+| `python3 .test/first-run-planning-20261207/api-repeat.py` / api-repeat.json | exit 0；同 spec 两次 POST，两个不同 ID。仅证明 API 当前语义 | `8e819a28f8992dcbb67ac86e0bc1fbae73f327953f4f70dc272d818b74f8a7e6` |
+| `playwright-cli -s=first-run-audit-20261207 --raw run-code --filename=.test/first-run-planning-20261207/double-submit.js` / double-submit.json | exit 0；enabled、2 creates、2 starts | `0cf6f3df9dfb4aaa1b0c4822e289680e1676ac45d97afccfaf8221d4b9ee3075` |
+| 同 session 的 lost-response.js / lost-response.json | exit 0；2 creates、只启动重试生成的 ID | `39a554136442222d9a55ead7fbcb01e43a3047e2af2aa8b7ba1cf51b660daeba` |
+| 同 session 的 database-success.js / database-success.json | exit 0；真实 2 行、同 ID match、刷新清空结果 | `c8913ebd603d39208078d95ee3f5e9c56e2f7f2b0287187bcffdfce12f28a1fa` |
+| database-edges.py / database-edges.json | exit 1；空表观察已取得，server-id 冲突断言未复现，不计 passing case | `c2d80b1c3c535b6991bcaffa4b9718d9cd6ceedcbf46885cf8c4f14980f82aa9` |
+| server-id-data.py / server-id-data.json | exit 1；实际 CDC 后两目标均含 1/2/3，冲突/差异假设未复现 | `8051bb4001584d835a1357535b0e73aa9a69406a70c8710480f272093d980604` |
+| 当前空源/已建立空目标的真实 POST reconcile / empty-existing-target.json | exit 0；0/0、content_compared=true、match | `c8ba1a38778d25903d40fed232e780b98355c6027c1ff66c24f64b0a494e0978` |
+
+初次隔离启动遗漏归档随附 config、双网络 DNS alias 指向夹具外地址，均是复现环境准备失败；
+分别提取归档 config、改用 owned-container IP 后再执行上述检查。不将这些准备失败认定为产品缺陷。
+本地清理仅针对本次 session、三个容器和独立网络，保留 SQLite/JSON/截图供复核。
+
+### 优先比较：先关闭错误，再减少首次成功的判断负担
+
+按直接影响、证据可信度、相对投入和数据风险排序，不虚构触达人数、满意度或历史 velocity。
+以下 1–4 属于同一候选主项的有序增量；第 5 沿用已有研究 blocker。
+
+| 顺序 | 要解决的问题 / 建议 | 影响与可信度 | 相对投入 / 风险 / 取舍 |
+| --- | --- | --- | --- |
+| 1 | 提交全程互斥：validate→create→start 期间禁止重复提交，页面显示实际阶段 | 高；真实复现两任务被启动 | 小；单独修按钮不能覆盖响应丢失，与第 2 项同一个垂直切片交付 |
+| 2 | 持久化 submission receipt：响应丢失、刷新或重试找回同一 ID，再重试 start | 高；真实创建结果无法找回 | 中；涉及三 SQL backend、并发、迁移和兼容，优先于增加模板 |
+| 3 | 同一详情页显示首次运行里程碑和下一步，区分空表/未建目标/在途/已写入/待核验 | 高；路径和空表边界已核对，外部易用性收益待研究 | 中至大；必须依据当前 generation 的事实，不用 producer phase、累计写入量或 C6 采样事件冒充全量交付 |
+| 4 | 保存最近核验摘要：刷新/返回可查，明确时间、表范围、方法和是否已过期 | 中高；刷新丢结果已实测，是新增能力 | 中；只保留有界摘要，不持久化业务样本；读失败/新写入/版本变化不能继续显示当前成功 |
+| 5 | 沿用 UI-E 做 3–5 位目标用户首次运行走查，再决定连接/字段呈现的进一步简化 | 直接衡量“易用”，目前缺参与者 | 外部 blocked；不拿内部秒数代替 ≤30 分钟目标，不新建研究 backlog |
+
+CH-C7 原子 rollout、CH-C8 插件 ABI、更多 connector/模板、无主键通用同步与全局 UI 重设计不纳入。
+现有连接测试、字段级 remediation、逐表 preflight 已存在；本次没有证明应重做，先在同一草稿中回归其修复路径。
+
+### 候选 spec：可观察结果与验收
+
+主路径沿用 standalone/default、`mysql_snapshot_cdc -> clickhouse`、无 Transform、SQLite metadata、
+ClickHouse HTTP/24.3；多表取已支持的 orders/order_items/users（100/50/20 行），再加空表。
+submission/摘要存储的共享能力必须另验 SQLite/MySQL/PostgreSQL；本路径结果不升级其他 connector 或 distributed maturity。
+
+| ID | 候选必需验收 | 数据 / 失败与恢复 / 判定 |
+| --- | --- | --- |
+| F1 | 同一次提交只保存一个 pipeline，且所有回执与 start 使用该 ID | 延迟 validate/create/start、双击、两个并发请求、保存成功后断网、刷新、应用重启；同 key 同 spec 返回同 ID，同 key 不同 spec 明确冲突。不同 key 的同名实例仍允许 |
+| F2 | 创建成功、启动失败和响应未知可分别恢复 | save 失败不留下成功回执；start 失败保留已创建对象，修复后仅重试 start；start 响应丢失时先读取同 ID/generation 的真实状态。存储错误、key 过期或结果未知显式呈现，不能静默换 key 重建 |
+| F3 | 首次运行的阶段与当前交付事实一致，空表不被永久归为失败 | 正常首批、慢 sink、DLQ、schema/权限拒绝、多表不同推进速度、空源/已建空目标、空源/未建目标。已读完不等于 sink 已确认；目标不存在不输出 match；0/0 的已支持内容核验可明确为空表结果，不要求 written>0 |
+| F4 | 最近核验摘要能刷新/重启恢复且不串对象或过期误报 | 绑定 ID、generation、spec/connection revision、表 scope、方法/范围、起止时间；真实差异/unsupported/read error 保真；新写入、重启、spec/连接更新时标历史或需复核。持续变更时承认两端查询并非同一事务快照，不承诺全局一致 |
+| F5 | 完整 UI 路径可从连接已有库表到当前可解释结果，必要前置可修复 | 缺权限/错误地址/旧目标 schema 后回到同一字段、修复、重验并提交；不丢已选表、目标、运行参数，不进入另一 ID，不要求编辑 JSON/YAML；旧高级 spec 往返及连接 secret 保护回归 |
+| F6 | 当前候选代码、数据、安全与持久化证据闭合 | targeted unit/race、frontend、实际完整 app/UI/data、三 backend migration/backup、相关 crash/reset/DLQ/replay 和 native 原契约回归、现有 source/exact-candidate/Delivery gates；skip/block 不计 pass，不删旧 case/改 whitelist |
+
+工程成功是满足 F1–F6；用户成功目标仍是符合画像的新用户从已准备好的现有源/目标连接信息出发，
+到能说明当前核验范围与结果，中位耗时 ≤30 分钟，并记录失败/求助/YAML 使用。
+计时起点、环境准备耗时及放弃样本单列；UI-E 研究前不能宣布该指标改善。
+
+### 候选 plan：接口、数据语义与回滚
+
+- 延续现有向导/API/spec。请求 key 由草稿提交生成并跨刷新保留；只有明确的新提交生成新 key。
+  回执原子关联现有 pipeline/version 保存，不另存一份明文 spec；服务器内部比对规范化请求，
+  不把 secret、完整 DSN、业务 payload 或请求 fingerprint 写入 URL/日志/公开回执。
+  旧无 key 客户端保留既有 create 语义；key 作用域、有效期、查询/过期响应在正式 spec 冻结，
+  过期重试不得无提示新建。鉴权仍走既有 API token，不能靠 key 充当授权。
+- 创建与 start 保持各自真实结果，不做跨 HTTP 的假原子事务。回执保存失败不得发布创建成功；
+  若 runtime 注册在 SQL commit 后失败，回执仍能定位已保存对象，明确恢复状态。
+  不以名称查找替代 key，不让不同 key 共享 checkpoint 或 DLQ 身份。
+- 里程碑从 runner 的当前 generation、sink ack、checkpoint/DLQ 及实际核验推导；
+  snapshot reader phase 仅表示读侧，C6 是采样 best-effort，二者不能独自证明交付。
+  不引入精确百分比、通用 keyed state 或新执行模型；缺少零行/逐表确认事实时返回未知及下一步，
+  不注入虚构业务记录或提前推进 checkpoint 来制造进度。
+- 源位置、sink ack、durable DLQ 后 checkpoint 的既有 at-least-once 边界不变；
+  CH 业务键/source_order 吸收重放。回执/摘要错误必须可见，但不能据其失败丢弃业务批次、
+  清空 checkpoint、删除 DLQ 或自动重做全量。新增状态保存不得成为逐记录热路径。
+- 核验沿用当前查询和支持类型；只持久化有界摘要、方法、范围与时间，不保存 row diff 的业务值。
+  新写入或身份/版本变化使其成为历史结果，读侧不可达时显示未知；连接凭据继续使用现有加密路径。
+  有限次数/超时的查询由用户进入结果步骤时触发，持续变化/差异不通过无界轮询刷成成功。
+- SQL 变更通过现有 migration/conformance 与三 backend backup/restore 验证。
+  回滚前停止相关任务、备份 metadata 并保留原密钥；保留回执映射，旧 UI/API 退回显式手动操作，
+  不删除状态表/目标数据，不承诺旧二进制支持新 storage format。
+
+### 候选 tasks：一次只领取一个增量
+
+| 参考 Round | 增量 / 最小垂直结果 | 允许接口/文件域 | 本轮证据 / 非目标 |
+| --- | --- | --- | --- |
+| 1/5 | FR-C1.1：同一次提交在断网/刷新后找回同 ID，start 可重试；含全程互斥 | first-task-wizard.tsx、lib/api/types、i18n；server create/start/receipt；storage 接口/sqlstore/adapters/backup 及对应测试、既有运行说明 | F1/F2/F6 的定向/三 backend/真实 UI；不做结果进度、全局 name 唯一、跨请求 exactly-once |
+| 2/5 | FR-C1.2：同一任务可解释首次运行阶段、空表和待核验 | 现有 Runner/metrics 与必要 source 状态接口、server detail、PipelineDetailPage/Integrity、对应测试/说明 | F3；真实小型单/多表、空表、慢 sink/DLQ；不改 checkpoint 安全算法或扩 connector |
+| 3/5 | FR-C1.3：最近核验摘要可恢复并正确失效 | server reconcile/detail、storage 摘要/retention/backup、Integrity/types/i18n、对应测试/说明 | F4、三 backend/race/refresh/restart/secret；不保存业务样本、不做通用对账引擎 |
+| 4/5 | FR-C1.4：真实连接/表/前置修复到核验闭环收口 | 已有 first_sync/multi_table UI与数据测试、runbook、正式迭代证据 | F5/F6，100/50/20/0 行、CRUD、真实失败与恢复、最终候选回归；不借回归扩大功能 |
+| 5/5 | 仅在前项 mandatory 证据尚需收口时使用 | 已领取范围及验收证据 | 最终 source/storage/candidate/Delivery 和矩阵；不自动领取 CH-C7/C8 或第六轮 |
+
+这是参考拆分，不是已开始的 Round 计数。正式允许文件与接口签名在晋级时冻结；
+FR-C1.1 依赖已存在的三 SQL backend/完整 app 夹具，无已知外部输入缺失。
+后续涉及数据面时需要固定 MySQL/CH 镜像及可复位环境；缺失须写精确镜像/服务 blocker，不能借用本次小型复现作认证。
+UI-E 的独立解除条件仍为产品/研究 owner 安排 3–5 位合格用户及隔离环境，见
+[research protocol](./iterations/UI-E-task-flow-recovery/research-protocol.md)。
+
+### 本次规划验收与交接
+
+| 规划验收 | 证据 | 结果 | 残留 |
+| --- | --- | --- | --- |
+| 基线与用户方向吻合，不重复已交付项 | main/tag、IT-10/11/12 docs、真实连接/2 行核验 | passed | 新实现未领取 |
+| 优先问题有真实复现与边界，反例/失败未隐藏 | 上述 7 个 JSON/命令/hash，server-id 两次未复现记录 | passed | 不宣称用户研究或完整 connector 再认证 |
+| 唯一建议主项和有界增量可验收 | F1–F6、plan/tasks、允许域/rollback/profile | passed | 晋级时补齐正式三件套并冻结接口 |
+| 文档/链接/证据/hash 与最终 diff 一致 | `git diff --check`、本次 planning-check.py 校验 | passed | 只修改 ROADMAP 与 iterations README；本地证据 ignored |
+
+交接：候选 FR-C1.1 是下一建议领取项；当前软件仍为 beta.26，未实施新 UX 或发布新版本。
+UI-E 的 ≤30 分钟目标保持未验证，不把本次工程师/Playwright 走查认定为用户成功率证据。
 
 ## 2026-12-06 IT-12 发布验收：delivered
 

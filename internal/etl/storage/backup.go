@@ -23,19 +23,21 @@ type BackupManifest struct {
 
 // BackupCounts tallies major control-plane tables.
 type BackupCounts struct {
-	RecoveryEvents     int `json:"recovery_events"`
-	RecoveryOperations int `json:"recovery_operations"`
-	Pipelines          int `json:"pipelines"`
-	Versions           int `json:"versions"`
-	Checkpoints        int `json:"checkpoints"`
-	DLQ                int `json:"dlq"`
-	Audit              int `json:"audit"`
-	Runs               int `json:"runs"`
-	Workers            int `json:"workers"`
-	Tasks              int `json:"tasks"`
-	Plugins            int `json:"plugins"`
-	Connections        int `json:"connections"`
-	Settings           int `json:"settings"`
+	VerificationSummaries int `json:"verification_summaries"`
+	SubmissionReceipts    int `json:"submission_receipts"`
+	RecoveryEvents        int `json:"recovery_events"`
+	RecoveryOperations    int `json:"recovery_operations"`
+	Pipelines             int `json:"pipelines"`
+	Versions              int `json:"versions"`
+	Checkpoints           int `json:"checkpoints"`
+	DLQ                   int `json:"dlq"`
+	Audit                 int `json:"audit"`
+	Runs                  int `json:"runs"`
+	Workers               int `json:"workers"`
+	Tasks                 int `json:"tasks"`
+	Plugins               int `json:"plugins"`
+	Connections           int `json:"connections"`
+	Settings              int `json:"settings"`
 }
 
 // SecretScanResult reports whether raw dump text contained known plaintext secrets.
@@ -71,6 +73,8 @@ func BackupSQLStore(ctx context.Context, d SQLDumper, outDir string, knownPlaint
 		name  string
 		count *int
 	}{
+		{"verification_summaries", &counts.VerificationSummaries},
+		{"submission_receipts", &counts.SubmissionReceipts},
 		{"recovery_events", &counts.RecoveryEvents},
 		{"recovery_operations", &counts.RecoveryOperations},
 		{"pipelines", &counts.Pipelines},
