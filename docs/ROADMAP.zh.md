@@ -1,6 +1,14 @@
 # OpenETL-Go Roadmap
 
-> 当前开发快照（2026-12-10）：用户授权按下述建议开发测试，**FR-C1 已 delivered（本地工程验收）**。
+> 当前交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
+> FR-C1 源码已提交为 `0ed183c`，见 [PR #20](https://github.com/a8851625/openetl-go/pull/20)。
+> 当前 exact-head CI 结果以该 PR 的原 Test / Delivery 检查为准；本轮不发布或 merge。
+> [首轮 GitHub run](https://github.com/a8851625/openetl-go/actions/runs/48776305558) 的完整候选认证成功（25 必需 case / 7 tagged paths），
+> 源码、前端、三 SQL backend、集成和资源检查通过；旧路径证书检查及两个汇总失败，合计 35/38。
+> 根路径证书及 16 条 connector records 已按该 run 的真实记录回填到 `0ed183c`；保留原 gate / allowlist / 预算，完整 Test 工作流复验。
+> 下一轮主项在 CI 通过后确定；UI-E 的 3–5 位外部用户 blocker、CH-C7/C8 候选顺序及 MaxCompute deferred 不变。
+
+> 历史开发快照（2026-12-10）：用户授权按下述建议开发测试，**FR-C1 已 delivered（本地工程验收）**。
 > FR-C1.1 已 delivered（66 UI/数据检查、三 backend/full race、36 frontend tests）；
 > FR-C1.2 已 delivered（真实空表/慢 sink/DLQ/三表 CRUD、pipeline/source/server race）；
 > FR-C1.3 已 delivered（63 项真实 UI/数据，三 backend/full storage/server race）；

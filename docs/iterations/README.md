@@ -4,6 +4,9 @@
 
 # 迭代规划总览（SDD）
 
+> 2026-12-11 GitHub 交付入口：[FR-C1 PR #20](https://github.com/a8851625/openetl-go/pull/20)，源码提交 `0ed183c`。
+> 首轮 GitHub 完整候选认证及 35/38 检查通过，旧路径证书检查与两个汇总失败；真实证据已回填，当前 exact-head 结果以 PR 的原 Test / Delivery 检查为准。用户授权在 CI 通过后确定下一主项，本轮不发布或 merge。
+
 > 2026-12-10 当前状态：[FR-C1](./FR-C1-first-run-recovery/spec.md) `delivered`（本地工程验收），用户继续后的窗口Round: 5/5 closed；最终源码`37b3254`的25必需case、10源码gate、三backend、双engine与原Delivery全部通过，[最终矩阵](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)。旧窗口[PARTIAL交接](./FR-C1-first-run-recovery/evidence/acceptance.md)保留；本次未运行GitHub CI、发布或merge，UI-E研究仍独立blocked_external，不领取第六轮或其他条目。
 > 2026-12-07 候选记录以下均为历史快照；当前正式执行以 FR-C1 spec/plan/tasks 与 ROADMAP 顶部为准。
 
