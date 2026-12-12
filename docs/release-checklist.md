@@ -148,6 +148,36 @@ each assessment.
 | Release tag | | | |
 
 
+## CH-C7 standalone delivery record
+
+Current status (2026-12-12): `active`, Round: 5/5. Draft
+[PR #21](https://github.com/a8851625/openetl-go/pull/21) depends on open FR-C1
+[PR #20](https://github.com/a8851625/openetl-go/pull/20). R1–R4 engineering slices
+are delivered; the final original source/candidate/Delivery gates are still required.
+The fixed [spec](./iterations/CH-C7-drain-rollout/spec.md),
+[plan/tasks](./iterations/CH-C7-drain-rollout/tasks.md) and
+[acceptance matrix](./iterations/CH-C7-drain-rollout/evidence/acceptance.md) preserve
+requirements, evidence and residual boundaries. This section holds the final
+run/commit/artifact identities and authoritative R5 close record.
+
+| Required scope | Evidence | Result / residual |
+| --- | --- | --- |
+| C7-A1–A6 engineering acceptance | R1–R4 targeted/full race, 16 real HTTP/native linear/local-shard/SQL-backend combinations, final image repeats and 7 embedded UI checks | passed at engineering scope; standalone only |
+| Backup7 fidelity and original volume budgets | R5 three-backend NULL/empty/encrypted-proof atomicity; each history table100037 rows, full SQL hashes and original RSS budget | passed locally; GitHub MySQL/PostgreSQL/SQLite jobs also passed on2a61877 |
+| Periodic checkpoint cancel/drain recovery | `r5-periodic-drain-race.log`; original recovery UI21 checks and unchanged MySQL30ms timeout retry | passed locally; original streaming candidate regressions remain mandatory |
+| Original S3 fault/replay/reset path | `r5-s3-outage-local.log`, task-owned MinIO fixture | passed locally; five transient DLQ rows, actual replay/delete recovery; not a release certificate |
+| Original source gate matrix | [run48921711330](https://github.com/a8851625/openetl-go/actions/runs/48921711330) on2a61877, after retained failed run48916682566 | in progress; old0ed183c path certificates are stale and must be regenerated |
+| Preserved candidate,25 mandatory cases,7 tagged paths, strict manifest/readiness | Same original Test workflow; no case, allowlist or budget changes | pending; bind real emitted candidate/image/binary and case artifacts |
+| Original Delivery aggregate and exact PR head | Test / Delivery Passed (aggregated) | pending; cannot declare delivered until all required checks pass |
+| Final diff, documentation and owned resources | `git diff --check`, artifact/secret scan, task-owned cleanup | pending final closeout |
+
+No merge/release or maturity upgrade. At-least-once, business-key/source-version
+duplicate absorption, retained source logs and private cutover proof remain required.
+Both business targets are retained; there is no cross-target transaction or implicit
+checkpoint reset. Distributed drain/nonzero shard tolerance is not certified.
+UI-E external-user research stays blocked; CH-C8 and MaxCompute priority is unchanged.
+Do not claim a sixth round or another implementation item in this delivery.
+
 ## Candidate bytes and post-build evidence
 
 New releases use [candidate build/certify/promote](./candidate-release.md). The publisher loads/uploads the certified image and archives and retains a registry receipt; it does not rebuild after the gate. External connector evidence is bound to the running executable SHA and source commit. PR acceptance includes the exact-candidate aggregate.

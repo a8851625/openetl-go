@@ -76,10 +76,15 @@ backup7；三backend同库restore、旧format6、加密/密钥/大小/namespace�
 疑似非UTC CreatedAt在无时区存储/文本比较中的偏移；R4应实测定位并作最小修复。
 此项不改变原C7验收，也不在R2另起主任务。
 
-## 2026-12-12 当前对账
+## 2026-12-12 R5 领取快照与收口位置
 
 R4 delivered：16 个线性/并行/三元数据库真实组合及最终镜像复核、三 backend
 full storage/backup race、完整 lifecycle race、40 frontend tests 和真实嵌入 UI
 整页重载已通过。Diagnostics TTL、PG migration41 重入、CDC 多表目标预检和
 UI 规范化/草稿 policy 保留已按红证据收口。当前 Round5/5 仅原 source、25-case
-exact-candidate、Delivery 与最终证据/资源收口，C7 仍 active。
+exact-candidate、Delivery 与最终证据/资源收口，领取时 C7 为 active。
+原门禁发现的 SQL NULL 保真、周期 checkpoint 取消竞态与 MinIO 故障注入
+时序已在 R5 内有界修正；不修改原 case、allowlist 或预算。
+本文件固定技术方案；后续当前状态与最终 run/artifact 身份在
+[ROADMAP](../../ROADMAP.zh.md) 和 [交付验收记录](../../release-checklist.md)
+闭合，局部验收矩阵见 evidence/acceptance.md。

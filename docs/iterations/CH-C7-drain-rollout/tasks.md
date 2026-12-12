@@ -6,7 +6,7 @@
 | 2/5 | CH-C7.2：原子 spec/target 切换与持久化 checkpoint 回滚 | delivered | evidence/r2.md |
 | 3/5 | CH-C7.3：不可用 shard 阈值与健康/告警/写入一致 | delivered | evidence/r3.md |
 | 4/5 | CH-C7.4：真实 HTTP/native、三 backend、故障/重放验收 | delivered | evidence/r4.md |
-| 5/5 | CH-C7.5：原完整门禁与证据交付 | active | evidence/acceptance.md |
+| 5/5 | CH-C7.5：原完整门禁与证据交付 | [当前交付状态](../../ROADMAP.zh.md) | evidence/acceptance.md；[最终门禁记录](../../release-checklist.md) |
 
 ```text
 Round: 1/5
@@ -83,8 +83,8 @@ Non-goals: new features/connectors, priority changes, maturity upgrade, merge/re
 Acceptance: C7-A1–A7 final matrix; every original source job, every required candidate case and Delivery success; no case/allowlist/budget changes
 Data semantics: checkpointed at-least-once; retain replayable positions, encrypted proofs and both target business tables
 Rollback: retain original metadata/key and exact candidate; no implicit checkpoint reset or target deletion
-Evidence: evidence/acceptance.md, current GitHub source/candidate/Delivery run and preserved artifacts (pending)
-Result: active
+Evidence: evidence/acceptance.md; final GitHub source/candidate/Delivery provenance is recorded in docs/ROADMAP.zh.md and docs/release-checklist.md
+Result: active at claim; authoritative close record is docs/ROADMAP.zh.md (do not infer delivered from local tests)
 Residual/follow-up: No sixth round; stop after exact gates and safe handoff, without starting CH-C8 or UI-E implementation
 ```
 
@@ -100,6 +100,10 @@ readiness and assert zero writes at disconnection. Original cases,25-case matrix
 100037-row backup scale, allowlists and runtime/resource budgets are unchanged.
 Evidence: three-backend NULL/empty/encrypted proof race passed; original three
 100037-row volume tests passed; periodic cancellation/expired-budget tests passed;
-original recovery UI21 checks passed. New exact source/candidate/Delivery run
-remains required. The MinIO local fixture build and final S3 repetition are pending.
-Round stays5/5 active; no sixth increment or new primary roadmap item.
+original recovery UI21 checks passed. The unchanged MySQL30ms synthetic drain
+case passed without concurrent fixture compilation (r5-api-mysql-timeout-race-a2.log).
+MinIO fixture verification and original S3 repetition passed, including five
+transient outage DLQ rows, replay and deterministic objects (r5-s3-outage-local.log).
+New exact source/candidate/Delivery is still required; its final result is kept
+with the preserved run/artifact identities in the ROADMAP and release checklist.
+Round stays5/5; no sixth increment or new primary roadmap item.

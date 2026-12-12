@@ -1,15 +1,33 @@
-# CH-C7 final acceptance (pending)
+# CH-C7 acceptance matrix and R5 gate handoff
 
-Round: 5/5. CH-C7 remains active. R1–R4 have passing evidence at their stated
-scope. The current source, all original25 exact-candidate cases, source job
-matrix and Delivery aggregate must pass before the item can be delivered.
+Round: 5/5. R1–R4 have passing evidence at their stated scope. The current
+source, all original 25 exact-candidate cases, source job matrix and Delivery
+aggregate must pass before the item can be delivered. The live execution status,
+final run/commit/artifact identities and close record are maintained in
+[ROADMAP](../../../ROADMAP.zh.md) and [release checklist](../../../release-checklist.md).
+This matrix preserves engineering acceptance and red evidence; a local passing
+row alone does not close the original GitHub gates.
 
 No original gate, case, allowlist or budget has been removed or changed.
 No merge/release or sixth increment is authorized by this round. FR-C1 #20
 remains the visible dependency; UI-E research and CH-C8 priority are unchanged.
 
-GitHub run and preserved candidate provenance will be reconciled here after
-actual completion. R4 local images are not substituted for release candidates.
+R4/R5 local images are not substituted for release candidates. Final evidence
+must bind the same preserved candidate to all 25 cases, seven tagged paths,
+strict manifest, readiness and the original Delivery aggregate. Root path
+certificates and connector records are regenerated from real run artifacts.
+
+## C7-A1–A7 acceptance matrix
+
+| Criterion | Evidence (command/file/run) | Result | Residual or final gate |
+| --- | --- | --- | --- |
+| C7-A1 bounded pause/stop waits for current reader/writer, sink ACK, durable DLQ/checkpoint and Close; no later old writes | `r1-targeted-a5.log`, `r1-backend-race-a2.log`; `r4-real-results.json`, real HTTP/native fault paths; `r5-periodic-drain-race.log` | passed at engineering scope | Expired explicit/shutdown deadlines and real Save/Close failures remain visible; original final CI required |
+| C7-A2 lifecycle persistence, concurrent requests and old-generation callbacks cannot affect a replacement | `r1-pause-race-a2.log`, `r1-server-race-a2.log`; `r4-final-lifecycle-race.log`; `r5-api-mysql-timeout-race-a2.log` | passed at engineering scope | Standalone/local shards only; no remote drain certification |
+| C7-A3 preflight/prepare/drain before atomic current/version/checkpoint cutover; failed targets preserve old run | `r2-api-rollout-backends-a3.log`, `r2-final-storage-backends-a3.log`; 16 real combinations and final repeats in `r4.md` | passed at engineering scope | A post-drain SQL failure can leave the old runtime stopped; retry is explicit |
+| C7-A4 persistent cutover position survives encrypted backup/restore/restart and rollback; both target tables retained | `r2-final-backup-race.log`; actual source/version/business-key comparisons and ACK→checkpoint SIGKILL/reset replay in `r4-real-results.json` | passed at engineering scope | Requires retained source logs and idempotent business keys/versions; no cross-target transaction |
+| C7-A5 actual current-generation shard failures drive threshold, health, metrics, alerts and physical drain | `r3-availability-race-a4.log`, `r3-final-api-quota-race.log`, `r3-full-race.log`; `r4-frontend-final-tests.log` 40/40 and `r4-ui-fresh-draft-after-a3.log` 7/7 | passed at engineering scope | Default zero, finite [0,1); nonzero distributed tolerance rejected; UI health projection does not replace runtime evidence |
+| C7-A6 legacy specs, migration41, backup7/read1–6, private encrypted proof and atomic restore on three SQL backends | `r4-full-storage-race-a3.log`; `r5-null-fidelity-race.log`, `r5-volume-{sqlite,mysql,postgres}.json/log` (100037 rows per history table) | passed at engineering scope | Preserve SQL NULL/empty/proof distinction; format7 is not promised readable by older binaries |
+| C7-A7 current source, original paths, failure/recovery and every original mandatory gate agree | R1–R4 full race/real-path/UI evidence; original recovery UI21 checks, S3 outage/replay; final run and exact candidate in ROADMAP/release checklist | final GitHub gate result in close record | All source jobs, 25 cases, seven paths, strict manifest/readiness and Delivery must pass; no case/allowlist/budget change |
 
 ## First source/candidate execution and corrections
 
@@ -33,6 +51,22 @@ fixtures against the modified working tree; they are not release certificates.
 
 The local MySQL30ms synthetic API deadline expired during desired-state SQL
 persistence under simultaneous fixture compilation. Its500 persistence failure
-was accurate and was not reclassified as a successful drain; retry that exact
-case without competing build load. S3 local repetition and new original GitHub
-source/25-case candidate/Delivery remain pending. CH-C7 stays active.
+was accurate and was not reclassified as a successful drain. The unchanged case
+passed without competing fixture compilation in `r5-api-mysql-timeout-race-a2.log`
+(2.346s). Original `hack/e2e-s3-minio.sh` passed in `r5-s3-outage-local.log`: primary
+YAML three-row path, deterministic checkpoint-reset objects, zero writes at fault
+injection, five transient DLQ rows and actual replay/delete recovery all passed.
+Its engineering image was `localhost/openetl-go:c7-r5-a1`, ID
+`bc924d74b1d842f9cff2d560dfb33c492ffc575fd1f779a8fdfc4af16eb55a86`;
+Go1.24.13 linux/arm64 and the task-owned engine were used. No local image is a
+release certificate. New original source/25-case candidate/Delivery results and
+the authoritative completion status belong to the final close record.
+
+## Closeout requirements and unchanged boundary
+
+Inspect final diff and `git diff --check`; keep generated binaries/packed output,
+private backups/credentials and temporary fixture data out of commits. Clean
+only proven task-owned containers, networks, service/tunnels and mounted storage
+after their evidence is retained. Preserve at-least-once and both business targets.
+FR-C1 #20 remains a dependency until merged. Do not merge/release, upgrade maturity,
+start CH-C8/UI-E implementation or claim a sixth round during this delivery.

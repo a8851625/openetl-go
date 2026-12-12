@@ -1,0 +1,16 @@
+=== RUN   TestAPIDrainMetadataBackends
+=== RUN   TestAPIDrainMetadataBackends/mysql
+=== RUN   TestAPIDrainMetadataBackends/mysql/timeout_fencing_retry
+2026-12-12T02:52:28.916Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-12T02:52:29.116Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-12T02:52:29.750Z [INFO] [ed058feb-c535-4c58-86fc-7979f90e5f9c] Opening sink...
+2026-12-12T02:52:29.752Z [INFO] [ed058feb-c535-4c58-86fc-7979f90e5f9c] Opening source...
+2026-12-12T02:52:29.752Z [INFO] [ed058feb-c535-4c58-86fc-7979f90e5f9c] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-12T02:52:29.753Z [INFO] [ed058feb-c535-4c58-86fc-7979f90e5f9c] Source exhausted (EOF). written=0 read=2
+2026-12-12T02:52:29.760Z [INFO] Pipeline started via API: drain-api (ed058feb-c535-4c58-86fc-7979f90e5f9c)
+2026-12-12T02:52:29.799Z [INFO] [ed058feb-c535-4c58-86fc-7979f90e5f9c] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestAPIDrainMetadataBackends (1.29s)
+    --- PASS: TestAPIDrainMetadataBackends/mysql (1.29s)
+        --- PASS: TestAPIDrainMetadataBackends/mysql/timeout_fencing_retry (1.29s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	2.346s

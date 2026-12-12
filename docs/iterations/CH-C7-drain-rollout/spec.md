@@ -1,6 +1,8 @@
 # CH-C7：drain 与原子 rollout
 
-状态：`active`；2026-12-11 用户明确授权「开始完成 CH-C7」。基线 `796191e`，
+执行状态与最终原门禁结果以 [ROADMAP 当前记录](../../ROADMAP.zh.md) 和
+[交付验收记录](../../release-checklist.md) 为准；本文件固定需求与完成定义。
+2026-12-11 用户明确授权「开始完成 CH-C7」。基线 `796191e`，
 依赖已通过 38/38 GitHub CI 的 FR-C1（PR #20，尚未 merge）。唯一主项为 CH-C7。
 ROADMAP 的 CH-C7 及共同验收锚点优先；本迭代不改变 UI-E 外部研究或其他候选顺序。
 
