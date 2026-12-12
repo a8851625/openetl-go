@@ -150,73 +150,106 @@ each assessment.
 
 ## v0.2.12-beta.27 publication
 
+Current status (2026-12-12): `delivered`, Round: 1/5 closed. PR #20 and PR #21 are
+merged. [v0.2.12-beta.27](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.27)
+is a published prerelease with 17 independently verified assets. Both the final
+main and independent tag workflows passed 38/38. Podman cleanup completed after
+publication and published-byte verification, with recoverable data backups.
+
 ```text
-Round: 1/5
+Round: 1/5 closed
 Roadmap item: C7-R1 (explicitly authorized bounded publication follow-up)
 Profile/path: standalone; existing source/candidate/platform/registry matrix
 Objective: merge FR-C1/C7, publish a new certified beta and remove unused Podman resources
-Eligibility: user authorization; PR20/21 exact heads passed38/38; C7 acceptance delivered
+Eligibility: user authorization; PR #20/21 exact heads passed 38/38; C7 acceptance delivered
 Scope: version/npm/example pins, bilingual changelog and delivery evidence; exact existing release workflow; ownership-based Podman cleanup
-Non-goals: new runtime/features, CH-C8/UI-E, maturity changes, tag rewrites or bypassed gates, deleting live/other-project data
-Acceptance: 1) ordered merge with preserved ancestry; 2) final main38/38; 3) independent beta.27 tag certification/promotion; 4) actual17 assets/both GHCR aliases match certificates; 5) unused Podman objects cleaned with recoverable storage backups and protected data inventory
-Evidence: PR/main/tag runs, immutable artifacts/registry receipts, independent published-byte verification and cleanup inventories
-Result: active
-Residual/follow-up: original release/cleanup checks pending; no unrelated claim
+Non-goals: new runtime/features, CH-C8/UI-E, maturity changes, tag rewrites, bypassed gates, deleting protected data
+Acceptance: 1) ordered merges and preserved ancestry; 2) final main 38/38; 3) independent beta.27 certification/promotion; 4) actual17 assets/both GHCR aliases; 5) recoverable cleanup and protected-resource readback
+Evidence: main48940809520; tag48942571837; independent release/candidate audits and cleanup inventories
+Result: delivered
+Residual/follow-up: no mandatory publication/cleanup gap; protected regular/external containers remain; no new roadmap claim
 ```
 
-Preparation run [48937579482](https://github.com/a8851625/openetl-go/actions/runs/48937579482)
-at `2d2e723` retained33 passing jobs. The expected old-certificate rejection
-and a Kafka broker-restart recovery failure prevented candidate collection and
-publication; no tag was created. A single-job retry did not execute the test:
-it requested the absent attempt2 build artifact. A fresh full workflow is
-required to distinguish the original recovery failure from an intermittent
-failure, with every case and gate unchanged. Both failed attempts remain visible.
+| Criterion | Exact evidence | Result | Residual or boundary |
+| --- | --- | --- | --- |
+| Ordered PR merges with certification ancestry | PR #20 merge `14fef13a4fef17557a8e99acabe391ae04d94588`; PR #21 merge `6396fde1600e15d26f4585c2c08428103658efe0`; both ancestors of release source `81ec54b8abc489674b12dcf071e6e1ff2d6c0463` | passed | Earlier exact PR heads passed 38/38; PR #21's merge tree matched its tested tree |
+| Final main source, strict evidence, candidate and Delivery | [run48940809520](https://github.com/a8851625/openetl-go/actions/runs/48940809520),38/38 success on `81ec54b`; independent 135-file audit of artifact 16602893092 | passed | All25 cases, 7 paths and 16 connector records retained; no case/allowlist/budget change |
+| Immutable tag and independent non-snapshot certification | Annotated tag `v0.2.12-beta.27`, tag object `e92589a9c95bf5c345caf6a6d1abf3221a3f4b93`, source `81ec54b`; [Release run48942571837](https://github.com/a8851625/openetl-go/actions/runs/48942571837),38/38 | passed | Actual candidate version 0.2.12-beta.27; promotion job did not rebuild |
+| Actual GitHub prerelease assets | Independent download of 17 assets; every GitHub digest, checksums, 10 platform archives,502102303-byte bundle, certificate and promotion receipt verified; `release_candidate.py verify` passed | passed | Published2026-12-12 07:10:02 UTC; non-draft prerelease |
+| Both actual GHCR aliases and executable | `0.2.12-beta.27` and `v0.2.12-beta.27` share registry manifest `sha256:02f52b8cf039b381cb2135ee6a5ad74116fbdd852ff073c56fcc44d953a5fe3d`; config and compressed/uncompressed layers and executable match certification | passed | Container platform Linux/amd64; arm64 uses platform archives; stable `latest` unchanged |
+| Recoverable unused-data backup | Full gzip/tar read and SHA256; 199 volumes, 191569 files, 16918801202 logical bytes; 2286918083-byte private archive | passed | Numeric ownership, ACLs/xattrs and sparse files retained; caches excluded from data backup |
+| Container/volume/image cleanup and protected readback | 29 containers and 202 volumes removed; all 202 native volume directories absent; 124 visible rootless image IDs and 1 rootful image removed; 477 rootless image-store entries removed, including intermediate images | passed | 12 regular containers, 3 unknown external build containers, 12 data volumes and 10 referenced images preserved; rootful store has no containers/images/volumes |
+| Actual storage reclamation | VM used bytes 105880825856→17784115200; reclaimed 88096710656 bytes (82.05GiB); available 88894533632 bytes (82.79GiB); native `sudo fstrim -v /var` succeeded | passed | Trim's reported discarded ranges are not an additional reclaimed-space claim; shared VM remains running |
 
-Fresh full preparation [run48938864492](https://github.com/a8851625/openetl-go/actions/runs/48938864492)
-at `148fccb07a9a5cd67e8f064ebb130cb1ef4b651f` passed35/38, including all source
-checks except the old embedded certificate, all25 candidate cases,7 tagged paths,
-16 connector records, runtime readiness and complete collection. The Kafka
-broker restart/rebalance/offset replay case passed on the unchanged runtime.
-The three failures are the old-certificate gate and its source/Delivery aggregates.
+### Published identities
 
-Independent metadata/case/probe audit read135 files from certified artifact
-`16602735774` and passed. Candidate SHA256:
+- Candidate SHA256: `3d69875ce59277d7a7e1dcd1c13d2036091edf4fbc2cdfcd2b5a15ea229e5a53`.
+- Certification SHA256: `312875b835df5c3a3a88c0e6476fcb08e8e89beffbdd3318f84507c86092f4e2`.
+- Connector manifest SHA256: `938b4a857d4b388bb561bec00faa4341fc6c160421b6b20c724ac85af39a4d58`.
+- Promotion receipt SHA256: `1ca623c37764c80c66b064bfdaae54b761acef33e1e9c2b93af19aa0cc00446e`.
+- Bundle SHA256: `b30a5d137b69868fd5c0d33544ffaf81f1e562b862b47e2e433c6df181a6012e`.
+- Image config: `sha256:a78f91229ea9b4a3178b9570d54476b1adb501c3a324ea183ac163161427dada`.
+- Image/archive executable SHA256: `2a36193d9bbb0d4d455bd8fdeb853314b11a3fac42f87ed6d1ce8c4de7a168e4`.
+
+### Preparation and original failure records
+
+[Preparation run48937579482](https://github.com/a8851625/openetl-go/actions/runs/48937579482)
+on `2d2e723` retained 33 passing jobs. The expected old-certificate rejection and
+Kafka broker-restart recovery failure blocked collection. Its single-job retry
+never executed the case because the attempt2 build artifact was absent. Both
+attempts remain visible; neither is passing evidence.
+
+The fresh full [run48938864492](https://github.com/a8851625/openetl-go/actions/runs/48938864492)
+on `148fccb07a9a5cd67e8f064ebb130cb1ef4b651f` passed 35/38: all source checks
+except the old embedded certificate, all 25 candidate cases, 7 paths, 16 records,
+readiness and collection passed. The three failures were the old-certificate
+check and its two aggregates. Kafka recovery passed on the unchanged runtime,
+and passed again in final main and the independent tag certification.
+
+Its certified artifact 16602735774 was independently audited: 135 metadata/case/
+probe files, then the complete 1538641455-byte ZIP, platform archives, image,
+executable and bundle. Provider SHA256:
+`dac376daaa02c6abc754e0d0687f8095397ff494a9a7e8be8a09c47452e66d4f`.
+The embedded manifest and seven root path JSON files on `81ec54b` are exact
+copies of that artifact. Candidate SHA256:
 `73e5b02c88a0a9429defc8037da2d0edce5694ece60e5cfb4e597c2e480f3cbf`;
 certification SHA256:
 `f5cd28123e75cc6d6c74ae25fc554d9794f5e83e7f15f6a207e5dabeea1ac213`;
-connector manifest SHA256:
+manifest SHA256:
 `688a73f8bbfa51b16847bb3331acd9c701798b4619dc7766b0a251f3335ac523`.
-Image config:
-`sha256:d24523898f2462276619d17d899fc6396f33c97aad2152d7a94c50d232eb4d36`;
-image/archive executable:
-`9a2ceaa2bef5f124aedc85f20b6f703ff2e6b416807851be39d8c4225166d066`.
-Certification window:2026-12-12 06:06:23–06:12:52 UTC.
-The complete1,538,641,455-byte artifact download and platform/image/bundle
-verification continue separately and must pass before tagging. Its provider
-SHA256 is `dac376daaa02c6abc754e0d0687f8095397ff494a9a7e8be8a09c47452e66d4f`.
+No commit/digest/time field was rewritten. Snapshot preparation did not certify
+the beta.27 executable; the immutable tag built and certified its own assets.
 
-The embedded manifest and seven root path JSON files are exact copies of that
-certified artifact, with no rewritten commit/digest/time fields. This descendant
-changes only existing allowed bookkeeping paths. Final main38/38, the immutable
-beta.27 tag, independent non-snapshot certification, actual published-byte
-verification and subsequent Podman cleanup remain pending.
+### Cleanup evidence and recovery
 
-The new source/npm/example version is0.2.12-beta.27. Snapshot preparation may
-retain GoReleaser's prior-tag SNAPSHOT version; it is not the beta.27 release.
-The immutable beta.27 tag must build/certify its own non-snapshot artifacts and
-the publishing job must promote those exact bytes without rebuilding. Preserve
-every source/candidate case, allowlist and budget. Backup7/source-log/key/replay
-limits are documented in both changelogs. Earlier failed tags remain immutable.
+Private inventories, scripts, backup, original failure logs, final readback and
+recovery instructions remain under `.test/beta27-publication-20261212/`, outside
+Git and release assets. Backup SHA256:
+`8b4ee5dbe5b57dbec9cba40eda4587673cbafdd85816119e3c1b50e74ec3dafd`.
+The archive contains data, so keep the directory private. Recovery instructions
+are in its `RESTORE.md`; original container/volume metadata is retained alongside.
 
-Podman currently has no running containers,41 stopped/created containers and214
-volumes; its100GiB VM filesystem is nearly full. Retain other-project referenced
-storage and back up selected orphan data before deletion. Cleanup occurs after
-publication; inventories and private backups live under
-`.test/beta27-publication-20261212/`, outside release/source commits.
+The original Podman removal calls returned permission errors after removing the
+selected registrations. Exact API-reported residues were reconciled: 15 container
+scratch directories, 168 already-backed-up orphan volume directories and 55 image
+scratch directories. Native deletion checked the exact owned paths, symlinks,
+mounts, remaining references and protected resources; no graphroot reset,
+blanket storage deletion or ownership rewrite was used. The original image prune
+also refused an image referenced by an external build container. Final readback
+proved that all 10 remaining images are referenced by the 12 regular/3 external
+containers, so these are preserved rather than forced away.
+
+This closeout changes only existing allowed bookkeeping documents after the
+certified tag. Version/npm/examples are 0.2.12-beta.27. Upgrade limits remain:
+backup 7 reads 1–6, migration 41 adds cutover proofs, rollback needs retained source
+history and business-key/version replay absorption. Delivery stays at-least-once;
+standalone/local parallel drain is certified, remote drain remains unproven.
+CH-C8 is not claimed, UI-E external research remains independently blocked,
+MaxCompute is deferred, and connector maturity is unchanged.
 
 ## CH-C7 standalone delivery record
 
-Current status (2026-12-12): `delivered`, Round: 5/5 closed. Draft
+Original pre-merge engineering record (2026-12-12): `delivered`, Round: 5/5 closed. Draft
 [PR #21](https://github.com/a8851625/openetl-go/pull/21) depends on open FR-C1
 [PR #20](https://github.com/a8851625/openetl-go/pull/20). R1–R4 engineering slices
 and R5 are delivered. The original source/candidate/Delivery gates passed38/38

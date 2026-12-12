@@ -23,6 +23,10 @@
 
 - 可移植备份保留切换证明的 SQL NULL/空值；周期 checkpoint 刷新使用现有有界持久化策略，在停止读取时保留当前代次的上下文。
 
+### 验证
+
+最终 [main](https://github.com/a8851625/openetl-go/actions/runs/48940809520) 与独立 beta.27 [tag认证/晋升](https://github.com/a8851625/openetl-go/actions/runs/48942571837) 均38/38通过，保留全部25候选场景和7条tagged路径。实际下载核对17个prerelease资产、两个GHCR别名及镜像层/配置/二进制；晋升未重建。完整摘要和原失败记录见 [release checklist](./docs/release-checklist.md#v0212-beta27-publication)。
+
 ### 升级与边界
 
 升级前备份元数据并保留原加密密钥。Migration41 增加私有切换证明；backup format7 兼容读取1–6，旧二进制不承诺读取format7。回滚需要可读取的源历史与业务键/版本吸收重放，不会自动复制或删除两端业务表。

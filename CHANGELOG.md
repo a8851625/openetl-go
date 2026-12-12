@@ -22,6 +22,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Preserve SQL NULL and empty cutover proof values in portable backups. Periodic checkpoint flushes survive read cancellation with the existing bounded durability policy and captured context values.
 
+### Verification
+
+The final [main](https://github.com/a8851625/openetl-go/actions/runs/48940809520) and independent beta.27 [tag certification/promotion](https://github.com/a8851625/openetl-go/actions/runs/48942571837) passed 38/38, retaining all 25 candidate cases and 7 tagged paths. Actual 17 prerelease assets, both GHCR aliases, registry layers/config and executable were independently downloaded and verified; promotion did not rebuild. Full identities and original failure records are in the [release checklist](./docs/release-checklist.md#v0212-beta27-publication).
+
 ### Upgrade and limits
 
 Back up metadata and retain its encryption key before upgrading. Migration41 adds private cutover proofs; backup format7 reads formats1–6, while older binaries are not promised to read format7. Rollback requires retained source history and business-key/version replay absorption; neither target is copied or deleted automatically.

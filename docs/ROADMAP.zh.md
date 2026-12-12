@@ -1,10 +1,9 @@
 # OpenETL-Go Roadmap
 
-> beta.27 发布准备：PR #20/#21 已合并；`148fccb` 的 [run48938864492](https://github.com/a8851625/openetl-go/actions/runs/48938864492) 完成25-case/7-path/16-record候选认证，135份证据独立核对通过，真实证据已回填。最终main38/38、完整资产包复核、tag发布和Podman清理仍待完成；C7-R1保持`active`。
+> 当前交付（2026-12-12）：**C7-R1 beta.27 publication `delivered`，Round:1/5 closed**。PR #20/#21 已按依赖合并；`81ec54b` 的 [main48940809520](https://github.com/a8851625/openetl-go/actions/runs/48940809520) 与独立 [tag48942571837](https://github.com/a8851625/openetl-go/actions/runs/48942571837) 均38/38成功。[v0.2.12-beta.27 prerelease](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.27) 的17资产、25场景、7路径及两个GHCR别名已独立核对；晋升未重建。
+> Podman清理29容器、202卷和闲置镜像，释放82.05GiB，VM可用82.79GiB；199数据卷备份完整校验通过，12普通容器/3外部构建容器/12卷/10被引用镜像保留，trim完成。完整摘要、原失败记录、备份与精确权限残留收口见 [beta.27交付记录](./release-checklist.md#v0212-beta27-publication)。无新增active主项，不领取CH-C8/UI-E或升级maturity。
 
-> 2026-12-12 用户明确授权合并 PR20/21、发布新 beta、清理 Podman 无用资源。领取有界交付后续 **C7-R1 beta.27 publication**，Round:1/5，状态`active`；C7开发验收仍delivered，不领取CH-C8/UI-E或升级maturity。最终main/tag完整门禁、真实17资产/两个GHCR别名和存储清理证据见 [beta.27交付记录](./release-checklist.md#v0212-beta27-publication)。
-
-> 当前交付（2026-12-12）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。
+> 历史工程交付（2026-12-12，合并前）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。
 > [正式 spec/plan/tasks](./iterations/CH-C7-drain-rollout/spec.md) 的 R1–R5 已交付。C7-A1–A7 的工程验收、16 个真实组合、最终镜像复核、完整 race、三 SQL backend、40 frontend tests 和嵌入 UI 整页重载通过；最终原 source/25-case/7 paths/strict/readiness/Delivery 在 `6024843` 的 [GitHub run48928851214](https://github.com/a8851625/openetl-go/actions/runs/48928851214) **38/38 success**。
 > 基线为 `796191e`，FR-C1 [GitHub CI](https://github.com/a8851625/openetl-go/actions/runs/48780724526) 已 38/38，通过独立分支继续；PR #20 尚未合并，保持依赖可见。
 > [最终交付记录](./release-checklist.md#ch-c7-standalone-delivery-record) 保留 source/candidate/artifact/摘要及逐项结果；135份最终认证/用例文件核对通过，canonical29eba93候选的完整ZIP/平台归档/镜像/二进制/bundle本地复核也通过。11个任务容器、2个网络、专用服务/隧道/loop挂载与稀疏磁盘均已收口，审计证据保留。UI-E blocker、CH-C8 次序和 MaxCompute deferred 不变，不 merge/release 或领取第六轮。
@@ -24,7 +23,7 @@ Result: delivered
 Residual/follow-up: no mandatory C7 gap; source log retention and business-key/version replay absorption remain required; distributed drain unproven; CH-C8 not claimed, UI-E external research blocked, MaxCompute deferred
 ```
 
-> 当前交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
+> 历史交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
 > FR-C1 源码已提交为 `0ed183c`，见 [PR #20](https://github.com/a8851625/openetl-go/pull/20)。
 > 当前 exact-head CI 结果以该 PR 的原 Test / Delivery 检查为准；本轮不发布或 merge。
 > [首轮 GitHub run](https://github.com/a8851625/openetl-go/actions/runs/48776305558) 的完整候选认证成功（25 必需 case / 7 tagged paths），
