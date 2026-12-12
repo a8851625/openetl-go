@@ -1,0 +1,538 @@
+{
+  "run_id": 48921711330,
+  "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330",
+  "head_sha": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "Candidate / build",
+      "id": 150462258405,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258405"
+    },
+    {
+      "name": "Gate / Frontend Contracts",
+      "id": 150462258530,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258530"
+    },
+    {
+      "name": "Gate / Storage MySQL (P5 matrix)",
+      "id": 150462258613,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258613"
+    },
+    {
+      "name": "Gate / Lint",
+      "id": 150462258658,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258658"
+    },
+    {
+      "name": "Gate / Connector Evidence Manifest",
+      "id": 150462258667,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258667"
+    },
+    {
+      "name": "Gate / Integration Tests",
+      "id": 150462258670,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258670"
+    },
+    {
+      "name": "Gate / Production Gate (P5)",
+      "id": 150462258674,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258674"
+    },
+    {
+      "name": "Gate / Connector E2E (Go, tagged paths)",
+      "id": 150462258701,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258701"
+    },
+    {
+      "name": "Gate / Unit Tests (-race)",
+      "id": 150462258739,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258739"
+    },
+    {
+      "name": "Gate / Storage Postgres (P5 matrix)",
+      "id": 150462258864,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462258864"
+    },
+    {
+      "name": "Gate / Resource Baseline (size budgets enforced)",
+      "id": 150462259022,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150462259022"
+    },
+    {
+      "name": "Candidate / p1-ui (p1-recovery)",
+      "id": 150464465860,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464465860"
+    },
+    {
+      "name": "Candidate / p1-ui (multi-table)",
+      "id": 150464465861,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464465861"
+    },
+    {
+      "name": "Candidate / p1-ui (p1-references)",
+      "id": 150464465862,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464465862"
+    },
+    {
+      "name": "Candidate / p1-ui (p1-health)",
+      "id": 150464465872,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464465872"
+    },
+    {
+      "name": "Candidate / p1-ui (first-sync)",
+      "id": 150464465936,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464465936"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-http-source.sh)",
+      "id": 150464466068,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466068"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-mysql-postgres.sh)",
+      "id": 150464466069,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466069"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-kafka-multitable-clickhouse.sh)",
+      "id": 150464466087,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466087"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-debezium-mysql.sh)",
+      "id": 150464466093,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466093"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-cdc-postgres.sh)",
+      "id": 150464466096,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466096"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-cdc-mysql.sh)",
+      "id": 150464466100,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466100"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-snapshot-cdc.sh)",
+      "id": 150464466113,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466113"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-postgres-cdc.sh)",
+      "id": 150464466115,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466115"
+    },
+    {
+      "name": "Candidate / cases (tagged)",
+      "id": 150464466116,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466116"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-snapshot-cdc-clickhouse.sh)",
+      "id": 150464466117,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466117"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-kafka.sh)",
+      "id": 150464466122,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466122"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-clickhouse.sh)",
+      "id": 150464466126,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466126"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-clickhouse-replay-ordering.sh)",
+      "id": 150464466141,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466141"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e.sh)",
+      "id": 150464466151,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466151"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-path-mysql-cdc-mysql.sh)",
+      "id": 150464466166,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466166"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-doris.sh)",
+      "id": 150464466183,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466183"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-s3-minio.sh)",
+      "id": 150464466189,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466189"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-kafka-raw-ods.sh)",
+      "id": 150464466228,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466228"
+    },
+    {
+      "name": "Candidate / cases (hack/e2e-doris-source-order.sh)",
+      "id": 150464466278,
+      "conclusion": "success",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150464466278"
+    },
+    {
+      "name": "Gate / Gate Passed (aggregated)",
+      "id": 150465708723,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150465708723"
+    },
+    {
+      "name": "Candidate / certified",
+      "id": 150466684001,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150466684001"
+    },
+    {
+      "name": "Delivery Passed (aggregated)",
+      "id": 150466721359,
+      "conclusion": "failure",
+      "url": "https://github.com/a8851625/openetl-go/actions/runs/48921711330/job/150466721359"
+    }
+  ],
+  "pre_readiness_cases": {
+    "total": 24,
+    "passed": 22,
+    "results": [
+      {
+        "name": "hack/e2e-postgres-cdc.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:00:00Z",
+        "finished_at": "2026-12-12T03:01:04Z",
+        "result": "failed",
+        "exit_code": 22,
+        "error": "mandatory case exited 22",
+        "log_sha256": "a9d8a1cd85870bdedd0f166a671d504313d1690e52905943d1d4d8d340a50bd1"
+      },
+      {
+        "name": "hack/e2e-doris-source-order.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:00:53Z",
+        "finished_at": "2026-12-12T03:02:57Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "3f4b91cd18686141d87208334238a247df110c573c0d904881a024f940c3a944"
+      },
+      {
+        "name": "hack/e2e-doris.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:01:42Z",
+        "finished_at": "2026-12-12T03:05:21Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "83b1441defada718b0508c1d423cbca168f2c7a4717bf4e3ce0c615eb1fafa45"
+      },
+      {
+        "name": "hack/e2e-s3-minio.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:01:38Z",
+        "finished_at": "2026-12-12T03:02:24Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "b80fa59d4216b5ba89d174c8e52c50ce552380e753efea806837444a6d414b5d"
+      },
+      {
+        "name": "hack/e2e.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:01:28Z",
+        "finished_at": "2026-12-12T03:01:58Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "f7328f385682b3f626de8926b3f4048c82608a6780d605ed9b8cfcbfcf59d091"
+      },
+      {
+        "name": "hack/e2e-snapshot-cdc-clickhouse.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:00:40Z",
+        "finished_at": "2026-12-12T03:01:29Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "eac5d17d6518848967664832ca343d6704e1f53ceb6c1daf2dbf683501d7a85a"
+      },
+      {
+        "name": "hack/e2e-kafka-raw-ods.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:01:10Z",
+        "finished_at": "2026-12-12T03:01:53Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "de62624d5009b32aaca0bc62f014b459f0f983c32aa8289f0f5565a5ec5c257a"
+      },
+      {
+        "name": "first-sync",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:10Z",
+        "finished_at": "2026-12-12T03:03:04Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "258dd452805bc33a8f23677a64b411b69b5598c17289404f4bd139488ed45fe4"
+      },
+      {
+        "name": "hack/e2e-kafka.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:42Z",
+        "finished_at": "2026-12-12T03:00:24Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "12843f72fd5f555f097e82c9b775ac0144e7b687d5b0463b2e9d9810080594ad"
+      },
+      {
+        "name": "hack/e2e-clickhouse.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:00:26Z",
+        "finished_at": "2026-12-12T03:00:56Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "f01c663ff3b26f8a35eb78931e8faf38afef8020e837ac1b1a4be7cc55ff998a"
+      },
+      {
+        "name": "hack/e2e-http-source.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:33Z",
+        "finished_at": "2026-12-12T02:59:43Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "3747c85827c5d7cab7d98f941a5ae0877dd1ca8c1ba6b6d218c59bf199a94380"
+      },
+      {
+        "name": "tagged",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:24Z",
+        "finished_at": "2026-12-12T03:02:43Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "0378a0e2c292326b66ceeef9997f1aa247ab1f2be3ca11691d34018c821206a2"
+      },
+      {
+        "name": "hack/e2e-path-mysql-cdc-mysql.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:00:43Z",
+        "finished_at": "2026-12-12T03:01:13Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "f50f4009813831cdc8d34893cb37b6c44330e3d24ec5dde1c3ce39e99e406220"
+      },
+      {
+        "name": "p1-references",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:50Z",
+        "finished_at": "2026-12-12T03:00:33Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "3d31241f14c6e9b11421743d074f13fee2835449eceb09921a728491a3bdc6b5"
+      },
+      {
+        "name": "hack/e2e-debezium-mysql.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:57Z",
+        "finished_at": "2026-12-12T03:00:51Z",
+        "result": "failed",
+        "exit_code": 22,
+        "error": "mandatory case exited 22",
+        "log_sha256": "3ea05768efdfafc508f46158ce8700729af15ed8db307a507618501776cb6a55"
+      },
+      {
+        "name": "hack/e2e-kafka-multitable-clickhouse.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T03:01:32Z",
+        "finished_at": "2026-12-12T03:02:21Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "d37d57c42ee29f697ca35660473de05d826c3ae944083a75519414282d58f26e"
+      },
+      {
+        "name": "hack/e2e-clickhouse-replay-ordering.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:37Z",
+        "finished_at": "2026-12-12T03:00:48Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "36d6d3ebe9b22132c8dfa00f322cdf6d5ab2fee259a1215358be87d05a1cecca"
+      },
+      {
+        "name": "p1-recovery",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:48Z",
+        "finished_at": "2026-12-12T03:00:53Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "4ba23692e82c8643e3cf5dcf12af2e0170bd21f25fb5317cc34f0786abbad444"
+      },
+      {
+        "name": "multi-table",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:49Z",
+        "finished_at": "2026-12-12T03:02:52Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "7d6cc94dd5991e8a3f915cbed54790842e101ff6841622cfb7e94b2e3e396a6d"
+      },
+      {
+        "name": "p1-health",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:10Z",
+        "finished_at": "2026-12-12T03:00:27Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "cbd1f1dbb822ded47eed2b8ae27e366afb148a713efcb84eebe2170d295f9f63"
+      },
+      {
+        "name": "hack/e2e-cdc-postgres.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:50Z",
+        "finished_at": "2026-12-12T03:00:32Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "c43cef4bd9f40fbf3c0b7cef8340c3ca66842f6a2a680f592f797f9592159f2d"
+      },
+      {
+        "name": "hack/e2e-cdc-mysql.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:58Z",
+        "finished_at": "2026-12-12T03:00:24Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "ef043e94dc942f310775560fbc77ee4e6aca92944415205a954e083ef9fa481e"
+      },
+      {
+        "name": "hack/e2e-mysql-postgres.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:57Z",
+        "finished_at": "2026-12-12T03:00:37Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "157066dffb531ff02c2f02f765f1e5fd31a23c5f73d50a02c81650cc759f407b"
+      },
+      {
+        "name": "hack/e2e-snapshot-cdc.sh",
+        "source_commit": "2a61877cc1f66edfd35eba3d3d4741f7d581c119",
+        "image_id": "sha256:0af7e619f741b4392f9186d05eecc7cbb0ce46025e7a696003dcd38686db4e8e",
+        "binary_sha256": "a21469a07e6e18675cf84abbcdfd65b50ca209b39668ecefbb58bb34e73c73db",
+        "started_at": "2026-12-12T02:59:27Z",
+        "finished_at": "2026-12-12T02:59:56Z",
+        "result": "passed",
+        "exit_code": 0,
+        "error": "",
+        "log_sha256": "78ed1d0e8f8b6a52a2ca5ad88aaab3f57e02e6f3aeecb21ece04ab177486c6ca"
+      }
+    ]
+  },
+  "residual": "Retained failure evidence; stale root path certificates and two streaming stop cases prevented strict/readiness/certified/Delivery. Source lifetime corrected after actual PostgreSQL closed-connection reproduction; recertify final source.",
+  "redundant_docs_run": {
+    "run_id": 48922653602,
+    "head_sha": "a882a2190a81f6ec4ed99efadf6dc812c50af5ea",
+    "result": "cancelled",
+    "reason": "Same known-failing streaming runtime; retain complete original run48921711330 and recertify corrected head."
+  }
+}

@@ -1,0 +1,22 @@
+PASS real_embedded_editor_loads_policy
+PASS loaded_hidden_ratio_survives_yaml_export
+PASS editor_update_reaches_real_api_with_hidden_ratio
+PASS server_retains_editor_ratio
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 44, in <module>
+    h.ui('draft_retains_hidden_ratio',f"await page.goto({json.dumps(route)}); await page.waitForLoadState('networkidle'); await page.locator('#dag-pipeline-name').fill('c7-unsaved-draft'); await page.waitForFunction((key)=>JSON.parse(localStorage.getItem(key)||'{{}}').pipelineName==='c7-unsaved-draft','etl_dag_draft_v1:'+{json.dumps(h.pipeline_id)}); const draft=await page.evaluate((key)=>JSON.parse(localStorage.getItem(key)), 'etl_dag_draft_v1:'+{json.dumps(h.pipeline_id)}); if(draft.maxUnavailableShardRatio!==0.5)throw Error('draft ratio lost'); await page.evaluate((draft)=>localStorage.setItem('etl_dag_draft_v1:__new__',JSON.stringify(draft)),draft); page.once('dialog', dialog=>dialog.accept()); await page.goto('http://127.0.0.1:28180/?c7=draft-restore#/designer'); await page.waitForLoadState('networkidle'); await page.getByRole('button',{{name:'YAML',exact:true}}).click(); const restored=await page.getByTestId('dag-yaml').inputValue(); if(!/max_unavailable_shard_ratio: 0.5/.test(restored))throw Error('restored ratio lost'); if(!/logical_shards: 2/.test(restored)||!/max_active_shards: 2/.test(restored))throw Error('restored policy denominator/concurrency lost');")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 17, in ui
+    self.check(name,self.browser('run-code','--filename',str(file))=='true')
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 14, in browser
+    return self.cmd(['playwright-cli','-s='+self.case,'--raw',*argv],timeout=90).stdout.strip()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 12, in cmd
+    return super().cmd(argv,**kw)
+           ~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 69, in cmd
+    raise RuntimeError(self.safe((completed.stdout + completed.stderr)[-4000:]))
+RuntimeError: ### Error
+Error: restored policy denominator/concurrency lost
+

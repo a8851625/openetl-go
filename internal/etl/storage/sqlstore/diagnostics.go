@@ -26,7 +26,10 @@ func DiagnosticTableDDL(primaryKey string) string {
 }
 
 func diagnosticValues(e *storage.DiagnosticEvent) []any {
-	return []any{e.PipelineID, e.RunID, e.RunHistoryID, e.BatchID, e.LinkedID, e.Kind, e.Outcome, e.Code, e.Records, e.Attempt, e.PositionSHA256, e.TargetSHA256, e.CreatedAt}
+	// SQLite compares timestamp text and PostgreSQL uses TIMESTAMP without a
+	// zone here. Normalize the instant before writing so local caller offsets
+	// cannot extend TTL or change fidelity on another backend.
+	return []any{e.PipelineID, e.RunID, e.RunHistoryID, e.BatchID, e.LinkedID, e.Kind, e.Outcome, e.Code, e.Records, e.Attempt, e.PositionSHA256, e.TargetSHA256, e.CreatedAt.UTC()}
 }
 
 func (s *Store) WriteDiagnosticEvent(ctx context.Context, e *storage.DiagnosticEvent, ttl time.Duration, maxRows int) error {

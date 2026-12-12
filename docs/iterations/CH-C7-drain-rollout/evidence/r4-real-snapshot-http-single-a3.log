@@ -1,0 +1,27 @@
+PASS initial_acknowledged_content
+PASS pause_confirms_drained_generation
+PASS durable_source_or_shard_positions
+PASS no_old_writes_after_successful_pause
+PASS resume_reads_paused_source_changes
+PASS pause_confirms_drained_generation
+PASS running_target_cutover_commits_after_drain
+PASS private_proof_absent_versions
+PASS private_proof_absent_versions_1
+PASS private_proof_absent_versions_1_diff
+PASS private_proof_absent_export
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 383, in <module>
+    main()
+    ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 374, in main
+    harness.run()
+    ~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 249, in run
+    self.match(self.new_targets, [[(3, "after-cutover")]] * self.args.tables, "new_target_receives_only_cutover_suffix")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 174, in match
+    self.wait(label, lambda: [[(int(row[0]), row[1]) for row in rows] for rows in self.rows(targets)] == expected)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 103, in wait
+    raise RuntimeError(self.safe(f"timeout {label}: {last}"))
+RuntimeError: timeout new_target_receives_only_cutover_suffix: False

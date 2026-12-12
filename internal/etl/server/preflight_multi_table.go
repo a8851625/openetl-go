@@ -43,7 +43,7 @@ var describeMultiTablePreflightSources = readMultiTablePreflightSources
 var buildMultiTablePreflightSink = registry.BuildSink
 
 func (s *Server) checkMultiTablePreflight(ctx context.Context, spec *pipeline.Spec, result *PreflightResult) bool {
-	if spec == nil || !strings.EqualFold(spec.Source.Type, "mysql_snapshot_cdc") ||
+	if spec == nil || !(strings.EqualFold(spec.Source.Type, "mysql_snapshot_cdc") || strings.EqualFold(spec.Source.Type, "mysql_cdc")) ||
 		!strings.EqualFold(spec.Sink.Type, "clickhouse") || !isMySQLMultiTableSource(spec) {
 		return false
 	}
@@ -85,7 +85,7 @@ func (s *Server) checkMultiTablePreflight(ctx context.Context, spec *pipeline.Sp
 			row.SinkKeys = append([]string(nil), row.PrimaryKeys...)
 		}
 		if len(src.Schema.Columns) > 0 {
-			if src.Snapshot.Kind == "none" {
+			if strings.EqualFold(spec.Source.Type, "mysql_snapshot_cdc") && src.Snapshot.Kind == "none" {
 				level := "error"
 				if wildcard || boolField(spec.Source.Config, "skip_no_pk_tables", false) {
 					level = "warning"
@@ -343,6 +343,15 @@ func readMultiTablePreflightSourcesDB(ctx context.Context, db *sql.DB, spec *pip
 		}
 		if err != nil {
 			item.Issues = append(item.Issues, PreflightIssue{Level: "error", Check: "source-table-read", Message: err.Error(), Remediation: "verify table existence and SELECT privileges for this selected table"})
+		} else if strings.EqualFold(spec.Source.Type, "mysql_cdc") {
+			// CDC has no snapshot cursor. Derive identity from the actual source
+			// key without imposing snapshot key/SELECT traversal semantics.
+			item.Snapshot.Kind = "none"
+			for _, column := range item.Schema.Columns {
+				if column.Primary {
+					item.Snapshot.Key = append(item.Snapshot.Key, column.Name)
+				}
+			}
 		} else {
 			coverage, keyErr := source.ProbeSnapshotCoverage(ctx, db, database, []string{name}, stringField(spec.Source.Config, "pk_column", "id"), stringMapField(spec.Source.Config, "pk_columns"), stringField(spec.Source.Config, "no_pk_snapshot", "skip"))
 			if keyErr != nil {

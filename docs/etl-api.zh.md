@@ -159,6 +159,36 @@ Pipeline 响应会暴露三个生命周期字段：`desired_state` 是持久化�
 `desired_state=running` 再打开 source；stop/pause 会先持久化静止意图再改变 runner。
 若 desired state 持久化失败，请求返回非 2xx，runner 保持原状态。
 
+pause/stop 会等待当前 generation 停止新读，并完成 sink ACK、持久化 DLQ/checkpoint
+及资源关闭。等待时 `status=draining`；成功 HTTP 200 包含 `drained:true` 与
+`generation`。API 最多等待 20 秒；HTTP 504 `pipeline_draining` 与 `drained:false`
+表示尚未确认排空，应等待后重试同一操作。旧运行未静止前 start 和 checkpoint
+变更仍被拒绝。HTTP 409 `pipeline_drain_failed` 表示运行失败，HTTP 500 表示
+元数据保存失败。资源 Close 失败需修复资源并重启进程，保留 checkpoint/DLQ。
+远端 worker 只有取消请求、没有排空证明时不能返回成功。
+
+PUT、spec 导入、历史回滚和调度变更先准备候选，再排空旧运行并保存其运行历史。
+当前配置、版本、generation 和 checkpoint reset/restore 在同一 SQL 事务中提交。
+保存失败保留旧配置和位置，但旧运行可能已停止；读回状态后重试 start 或 update。
+源坐标或逻辑分片归属变化会重置进入重放，仅变更 sink 保留源位置。候选通过明确
+start 或其配置的 schedule 启动。
+
+历史回滚恢复离开该版本时保存的位置，让切换后的记录重放到旧目标；不删除或复制
+两端业务数据。需保留源日志、transform state 快照，并让 sink 吸收重复。快照缺失
+或损坏返回 409 `cutover_checkpoint_unavailable`，不能使用新目标已经推进的位置。
+私有快照上限 4 MiB，超限拒绝且不截断；沿用现有配置加密策略，不出现在公开
+versions/diff/export 中。Migration 41 与 backup format 7 保留快照，兼容读取 1–6。
+回滚二进制前保留原密钥及元数据备份，不承诺旧二进制读取新格式。
+
+本地并行 stats 的 `shard_availability` 包含 generation、实际失败数/比例、阈值、
+超阈值决定和 drain 超时标记。metrics 提供 `shard_generation`、
+`unavailable_shards`、`unavailable_shard_ratio`、`max_unavailable_shard_ratio`、
+`shard_threshold_exceeded`、`shard_drain_timed_out`，Prometheus 对应 `etl_*` gauge。
+阈值内继续 running，但 health 为 degraded；超过阈值后物理状态保持 draining 至
+Done，health 为 failed。告警使用同一 generation 和决定。部分失败的 batch 仍以
+failed 结束，新代次清零这些事实。未启动分片显示 queued/unavailable=false。
+关闭进程保留失败的 observed state，不覆盖成成功 stopped。
+
 checkpoint `set` 与 `reset` 都是管理操作，只允许在 pipeline 已 stopped 或 paused
 时执行。运行态调用返回 HTTP `409`、错误码 `pipeline_not_quiescent` 和处置建议。
 成功操作会在同一事务中提升 `generation` 并修改 checkpoint；旧 generation 的在途
@@ -407,6 +437,11 @@ curl -X POST -H "X-API-Token: $ETL_API_TOKEN" \
 `sink.config.prefix=orders/`、`sink.config.key_column=id`、
 `sink.config.auto_create_topic=true`、`batch_size=500` 或 `dlq.enable=true`。
 Web 向导可以在创建前把这些补丁应用到草稿 spec。
+
+显式多表 `mysql_snapshot_cdc -> clickhouse` 和 `mysql_cdc -> clickhouse` 直连路径返回
+`preflight.tables`，逐表保留源/目标、实际主键、schema、权限与 DDL 预览。
+CDC-only 的 `snapshot.kind=none`，不要求快照游标；不兼容目标在排空旧运行前阻断。
+通用目标断连仍是 warning，该表保持 unknown；高级 transform/routing 不据此宣称已验证。
 
 ## 连接测试
 

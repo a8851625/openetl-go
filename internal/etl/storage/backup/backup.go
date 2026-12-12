@@ -1,7 +1,7 @@
 // Package backup provides control-plane metadata backup and restore for the
 // three public storage backends (SQLite / MySQL / PostgreSQL).
 //
-// Backup format (v6, readable with v1/v2/v3/v4/v5 compatibility) is a JSON document covering every table required by
+// Backup format (v7, readable with v1–v6 compatibility) is a JSON document covering every table required by
 // PR-1.3 acceptance: pipelines, versions, checkpoints, DLQ, audit, runs,
 // workers, tasks, plugins, connections and settings. Secrets remain as stored
 // (enc:v1 envelopes) — plaintext is never re-encoded into the backup.
@@ -20,11 +20,11 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
 
-const FormatVersion = 6
+const FormatVersion = 7
 
 // Snapshot is the on-disk / portable representation of a control-plane backup.
 type Snapshot struct {
-	// FormatVersion 6 adds latest verification summaries. FormatVersion 5 adds durable submission receipts. FormatVersion 4 adds safe diagnostics. FormatVersion 2 adds PluginArtifacts (WASM bytes) and fidelity-preserved
+	// FormatVersion 7 adds private version cutover checkpoints. FormatVersion 6 adds latest verification summaries. FormatVersion 5 adds durable submission receipts. FormatVersion 4 adds safe diagnostics. FormatVersion 2 adds PluginArtifacts (WASM bytes) and fidelity-preserved
 	// audit/run-history rows. Version 3 retains recovery events, operations and
 	// DLQ associations. Version 1, 2 and 3 products remain readable.
 	FormatVersion   int                        `json:"format_version"`
@@ -182,7 +182,7 @@ func ReadJSON(r io.Reader) (*Snapshot, error) {
 	if snap.FormatVersion == 0 {
 		snap.FormatVersion = 1
 	}
-	if snap.FormatVersion != 1 && snap.FormatVersion != 2 && snap.FormatVersion != 3 && snap.FormatVersion != 4 && snap.FormatVersion != 5 && snap.FormatVersion != FormatVersion {
+	if snap.FormatVersion != 1 && snap.FormatVersion != 2 && snap.FormatVersion != 3 && snap.FormatVersion != 4 && snap.FormatVersion != 5 && snap.FormatVersion != 6 && snap.FormatVersion != FormatVersion {
 		return nil, fmt.Errorf("backup: unsupported format_version %d (want %d or legacy 1)", snap.FormatVersion, FormatVersion)
 	}
 	return &snap, nil

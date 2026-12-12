@@ -269,13 +269,21 @@ func TestLegacySpecCiphertextRemainsReadable(t *testing.T) {
 
 func TestLegacyPlaintextSpecRecoveryFlow(t *testing.T) {
 	dir := t.TempDir()
+	input := filepath.Join(dir, "linear.jsonl")
+	if err := os.WriteFile(input, []byte("{\"id\":1}\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	// Rollback now performs real preflight; retain the legacy plaintext shape
+	// while supplying a readable, isolated file and target directory.
+	legacySpec := strings.ReplaceAll(linearSpecYAML, "path: linear.jsonl", "path: "+input)
+	legacySpec = strings.ReplaceAll(legacySpec, "output_dir: ./out", "output_dir: "+filepath.Join(dir, "out"))
 	dbPath := filepath.Join(dir, "etl.db")
 	ctx := context.Background()
 	store := openSpecCryptoTestStore(t, dbPath)
-	if err := store.SavePipeline(ctx, &storage.PipelineRow{ID: "legacy-plain-id", Name: "legacy-plain", SpecYAML: linearSpecYAML, Status: "created"}); err != nil {
+	if err := store.SavePipeline(ctx, &storage.PipelineRow{ID: "legacy-plain-id", Name: "legacy-plain", SpecYAML: legacySpec, Status: "created"}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.SavePipelineVersion(ctx, "legacy-plain-id", linearSpecYAML); err != nil {
+	if _, err := store.SavePipelineVersion(ctx, "legacy-plain-id", legacySpec); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("ETL_SPEC_ENCRYPTION_KEY", "")

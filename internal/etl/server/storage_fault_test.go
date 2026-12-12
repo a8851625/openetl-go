@@ -16,12 +16,19 @@ import (
 )
 
 type serverFaultFixture struct {
-	store      *sqlite.Store
+	store      faultStorage
 	server     *Server
 	sourcePath string
 }
 
-func newServerFaultFixture(t *testing.T) *serverFaultFixture {
+type faultStorage interface {
+	storage.Storage
+	storage.DiagnosticStore
+	storage.RetentionPurger
+	SetFailureInjector(func(string) error)
+}
+
+func newServerFaultFixture(t *testing.T, stores ...faultStorage) *serverFaultFixture {
 	t.Helper()
 	dir := t.TempDir()
 	sourcePath := filepath.Join(dir, "input.jsonl")
@@ -31,9 +38,15 @@ func newServerFaultFixture(t *testing.T) *serverFaultFixture {
 	t.Setenv("ETL_SPEC_ENCRYPTION_KEY", "")
 	t.Setenv("ETL_SPEC_ENCRYPTION_KEY_ID", "")
 	t.Setenv("ETL_SPEC_ENCRYPTION_PREVIOUS_KEYS", "")
-	store, err := sqlite.New(filepath.Join(dir, "etl.db"))
-	if err != nil {
-		t.Fatal(err)
+	var store faultStorage
+	if len(stores) > 0 {
+		store = stores[0]
+	} else {
+		var err error
+		store, err = sqlite.New(filepath.Join(dir, "etl.db"))
+		if err != nil {
+			t.Fatal(err)
+		}
 	}
 	t.Cleanup(func() { _ = store.Close() })
 	s, err := NewServer(store, filepath.Join(dir, "pipes"))

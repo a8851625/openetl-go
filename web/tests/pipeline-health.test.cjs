@@ -2,6 +2,19 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadSource } = require('./load-typescript.cjs');
 const health = loadSource('src/lib/pipeline-health.ts');
+const api = loadSource('src/lib/api.ts');
+
+test('normalized API rows retain quota failure and recovered generation through repeated normalization', () => {
+  const failed = api.normalizePipelines({ pipelines: [pipeline({ status: 'draining', stats: {
+    shard_availability: { generation: 2, unavailable_shards: 2, threshold_exceeded: true },
+  } })] });
+  assert.equal(health.derivePipelineHealth(api.normalizePipeline(failed[0])), 'failed');
+  const recovered = api.normalizePipeline(pipeline({ stats: { shard_availability: {
+    generation: 3, unavailable_shards: 0, threshold_exceeded: false,
+  } } }));
+  assert.equal(health.derivePipelineHealth(recovered, metric({ shard_generation: 2, health: 'failed', shard_threshold_exceeded: true })), 'unknown');
+  assert.equal(health.derivePipelineHealth(recovered, metric({ shard_generation: 3 })), 'healthy');
+});
 
 function pipeline(overrides = {}) {
   return {
@@ -20,6 +33,36 @@ function metric(overrides = {}) {
     ...overrides,
   };
 }
+
+test('draining remains explicit and participates in health totals', () => {
+  const p = pipeline({ status: 'draining' });
+  assert.equal(health.derivePipelineHealth(p, metric()), 'draining');
+  const counts = health.countHealth([p]);
+  assert.equal(counts.draining, 1);
+  assert.equal(counts.paused, 0);
+  assert.equal(counts.healthy, 0);
+  assert.equal(health.healthBuckets(counts).reduce((sum, item) => sum + item.value, 0), 1);
+});
+
+test('current shard quota is failed while physical runtime still drains', () => {
+  const p = pipeline({ status: 'draining', stats: {
+    shard_availability: { generation: 2, unavailable_shards: 2, threshold_exceeded: true },
+  } });
+  assert.equal(health.derivePipelineHealth(p), 'failed');
+});
+
+test('partial shards degrade and an old quota metric cannot poison recovery', () => {
+  const p = pipeline({ stats: { shard_availability: {
+    generation: 2, unavailable_shards: 1, threshold_exceeded: false,
+  } } });
+  assert.equal(health.derivePipelineHealth(p, metric()), 'degraded');
+  const recovered = pipeline({ stats: { shard_availability: {
+    generation: 3, unavailable_shards: 0, threshold_exceeded: false,
+  } } });
+  const stale = metric({ shard_generation: 2, shard_threshold_exceeded: true, health: 'failed' });
+  assert.equal(health.derivePipelineHealth(recovered, stale), 'unknown');
+  assert.equal(health.derivePipelineHealth(recovered, metric({ shard_generation: 3 })), 'healthy');
+});
 
 test('an open write circuit is actionable and recovers after it closes', () => {
   const p = pipeline();

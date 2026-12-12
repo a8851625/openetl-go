@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 366, in <module>
+    main()
+    ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 357, in main
+    harness.run()
+    ~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 216, in run
+    self.prepare()
+    ~~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 211, in prepare
+    self.run_app()
+    ~~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 130, in run_app
+    self.cmd(cmd + self.app_args(maintenance))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 65, in cmd
+    raise RuntimeError(self.safe(completed.stderr[-4000:]))
+RuntimeError: Error: something went wrong with the request: "listen tcp 127.0.0.1:28000: bind: address already in use\n"
+

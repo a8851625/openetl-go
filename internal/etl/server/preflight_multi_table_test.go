@@ -19,6 +19,69 @@ type multiPreflightSink struct {
 	keyError error
 }
 
+type multiPreflightBadContract struct{ multiPreflightSink }
+
+func (*multiPreflightBadContract) ValidateTargetContract(context.Context) error {
+	return errors.New("Memory requires ReplacingMergeTree")
+}
+
+func TestMultiTableCDCPreflightBlocksBadTargetBeforeRollout(t *testing.T) {
+	spec, sources := multiPreflightFixture()
+	spec.Source.Type = "mysql_cdc"
+	for i := range sources {
+		sources[i].Snapshot.Kind = "none" // CDC-only, not missing snapshot coverage.
+	}
+	previousSource, previousSink := describeMultiTablePreflightSources, buildMultiTablePreflightSink
+	t.Cleanup(func() {
+		describeMultiTablePreflightSources = previousSource
+		buildMultiTablePreflightSink = previousSink
+	})
+	describeMultiTablePreflightSources = func(context.Context, *pipeline.Spec) ([]multiTablePreflightSource, error) { return sources, nil }
+	buildMultiTablePreflightSink = func(_ string, cfg map[string]any) (core.Sink, error) {
+		if cfg["table"] == "users_synced" {
+			return &multiPreflightBadContract{}, nil
+		}
+		return &multiPreflightSink{exists: true}, nil
+	}
+	result := &PreflightResult{Passed: true}
+	if !(&Server{}).checkMultiTablePreflight(context.Background(), spec, result) || result.Passed || len(result.Tables) != 2 {
+		t.Fatalf("bad CDC target accepted: %#v", result)
+	}
+	if result.Tables[0].Status != "passed" || result.Tables[1].Status != "blocked" ||
+		!preflightIssuesContain(result, "sink-target-contract") || preflightIssuesContain(result, "snapshot-table-key") {
+		t.Fatalf("wrong per-table CDC result: %#v", result.Tables)
+	}
+}
+
+func TestMultiTableCDCReaderDerivesCompositeKeysWithoutSnapshotProbe(t *testing.T) {
+	db, mock, err := sqlmock.New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	spec, _ := multiPreflightFixture()
+	spec.Source.Type = "mysql_cdc"
+	spec.Source.Config["database"] = "app"
+	for _, table := range []string{"orders", "users"} {
+		mock.ExpectQuery("SELECT column_name, column_type, is_nullable, column_key").WithArgs("app", table).
+			WillReturnRows(sqlmock.NewRows([]string{"column_name", "column_type", "is_nullable", "column_key"}).
+				AddRow("tenant_id", "bigint", "NO", "PRI").AddRow(table+"_id", "varchar(100)", "NO", "PRI"))
+		mock.ExpectQuery("SELECT \\* FROM `app`.`" + table + "` LIMIT 0").WillReturnRows(sqlmock.NewRows([]string{"tenant_id", table + "_id"}))
+	}
+	rows, err := readMultiTablePreflightSourcesDB(context.Background(), db, spec)
+	if err != nil || len(rows) != 2 {
+		t.Fatalf("rows=%#v err=%v", rows, err)
+	}
+	for _, row := range rows {
+		if len(row.Issues) != 0 || row.Snapshot.Kind != "none" || !reflect.DeepEqual(row.Snapshot.Key, []string{"tenant_id", row.Schema.Table + "_id"}) {
+			t.Fatalf("CDC identity unexpectedly used snapshot traversal: %#v", row)
+		}
+	}
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatal(err)
+	}
+}
+
 type multiPreflightUnknown struct{}
 
 func (multiPreflightUnknown) Error() string             { return "effective grants cannot be read" }

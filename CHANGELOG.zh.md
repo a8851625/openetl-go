@@ -4,10 +4,20 @@
 
 ## [Unreleased]
 
+- 暂停/停止等待当前运行的 sink ACK、持久化 checkpoint/DLQ 与资源关闭；显示 `draining`、有界超时及保存/Close 失败，排空未完成前阻止重启和重置。
+
+- 配置/目标切换在排空后原子提交；历史回滚恢复持久化切换位置，包含生命周期 fence 和私有加密备份材料。保留两端业务表；migration 41 与 backup format 7 兼容读取 1–6。
+
+- 本地并行运行支持默认零容忍的不可用 shard 阈值；drain、health、metrics 和告警使用同代次的决定，部分失败 batch 不假报成功。关闭时保留失败状态，并保护告警队列并发关闭。
+
 - 首次任务向导保留提交身份，重试先找回原任务，再检查并重试启动；提交全过程互斥。
 - 首次运行显示当前代次的读侧/目标确认/空表/DLQ 事实，不以读完冒充交付。
 - 最近核验摘要可刷新/重启恢复，保留方法、范围和时间；新写入、配置变化及重启后显示历史，读错误显示未知。三 SQL backend/backup format 6 保留有界摘要，不持久化业务样本。
 - API 可选 submission_key 原子保存任务/版本/回执，同 key 冲突、未知与过期结果明确可见；三 SQL backend 与备份 format 5 保留回执，旧无 key 客户端兼容。
+
+- 多表 MySQL CDC→ClickHouse 在排空旧运行前逐表校验目标；UI 保留 shard 可用性事实，PostgreSQL 切换 checkpoint 迁移可安全重入。
+
+- 可移植备份保留切换证明的 SQL NULL/空值；周期 checkpoint 刷新使用现有有界持久化策略，在停止读取时保留当前代次的上下文。
 
 ## [0.2.12-beta.26] - 2026-12-06
 

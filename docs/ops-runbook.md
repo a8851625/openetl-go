@@ -31,6 +31,43 @@ Thresholds: `ETL_HEALTH_CHECKPOINT_STALE_SEC` (300), `ETL_HEALTH_CDC_LAG_MS` (60
 
 ## 1. Backup
 
+Before backup or a target change, pause/stop every writer and verify
+`drained:true` for its generation. `draining` or HTTP 504 means the old runtime
+may still commit; wait and retry the same operation. Do not reset its checkpoint
+or replace it. A failed resource Close requires process restart after repair,
+retaining metadata, checkpoint and DLQ. Distributed cancellation alone does not
+prove remote writers are drained.
+
+During pause/stop, new runner reads are canceled first. The source's WAL connection
+or consumer session stays open until sink/DLQ delivery, checkpoint persistence and
+the final external acknowledgement settle; it is then closed before drain succeeds.
+Source prefetch remains bounded and is never itself a durable checkpoint boundary.
+Startup cancellation/deadlines and the existing drain budgets still apply.
+
+For a target rollout, keep both targets and source history. An update drains the
+old runtime and commits spec/version/fence/position atomically. If persistence
+fails after drain, the last configuration remains but its runtime may be stopped;
+retry the update or start that same configuration after checking state. Rollback
+uses the old version's saved cutover position and replays the suffix; it does not
+undo business writes. Missing proof, unavailable source logs/state snapshots or
+an unreadable encryption key requires recovery from an intact backup or a
+reviewed source replay. Do not bypass the error with the advanced new position.
+
+Migration 41 adds private cutover snapshots; backup format 7 reads formats 1–6.
+Keep encryption keys and backups before binary rollback. Configure
+`ETL_SPEC_ENCRYPTION_KEY` to protect checkpoint/state positions in metadata;
+without it the existing development plaintext policy also applies to these
+private snapshots. Public version, diff and spec exports omit recovery state.
+
+For local shard tolerance, default `parallelism.max_unavailable_shard_ratio: 0`
+stops new work on any shard failure. An explicit ratio in `[0,1)` allows the
+boundary itself; exceeding it cancels new shard work and drains current writes.
+Inspect the generation-tagged `shard_availability`, metrics and alert code
+`shard_unavailable_threshold_exceeded`. `draining` plus failed health means
+physical commit/closure is still pending, including after a 35-second budget
+timeout. Retain checkpoint/DLQ and repair resources before restarting. A partial
+batch is failed even within tolerance; reconcile coverage by business key.
+
 ### 1.0 Connection deletion conflicts
 
 Inspect `GET /api/v2/connections/{name}/references` before deleting a saved

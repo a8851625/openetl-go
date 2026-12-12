@@ -1,0 +1,22 @@
+PASS real_embedded_editor_loads_policy
+PASS loaded_hidden_ratio_survives_yaml_export
+PASS editor_update_reaches_real_api_with_hidden_ratio
+PASS server_retains_editor_ratio
+PASS draft_retains_hidden_ratio
+PASS health_projection_ignores_stale_shard_generation
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/.test/ch-c7-20261211/r4-ui.py", line 35, in <module>
+    h.ui('health_projection_over_threshold_reports_failed_during_drain',f"await page.unroute('**/api/v2/pipelines'); await page.route('**/api/v2/pipelines',route=>route.fulfill({{json:{{pipelines:[{{id:{json.dumps(h.pipeline_id)},name:'c7-ui-policy-edited',status:'draining',dlq_backlog:0,dlq_backlog_known:true,stats:{{shard_availability:{{generation:2,unavailable_shards:2,threshold_exceeded:true}}}}}}]}}}})); await page.reload(); await page.waitForLoadState('networkidle'); const row=page.locator('.pipeline-row').filter({{hasText:'c7-ui-policy-edited'}}); await row.waitFor(); await row.locator('[data-health=failed]').waitFor();")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/.test/ch-c7-20261211/r4-ui.py", line 13, in ui
+    self.check(name,self.browser('run-code','--filename',str(file))=='true')
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/.test/ch-c7-20261211/r4-ui.py", line 10, in browser
+    return self.cmd(['playwright-cli','-s='+self.case,'--raw',*argv],timeout=90).stdout.strip()
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/.test/ch-c7-20261211/r4-ui.py", line 8, in cmd
+    return super().cmd(argv,**kw)
+           ~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 69, in cmd
+    raise RuntimeError(self.safe(completed.stderr[-4000:]))
+RuntimeError

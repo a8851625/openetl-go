@@ -15,6 +15,7 @@ function loadSource(relativePath) {
   const module = { exports: {} };
   modules.set(filename, module);
   const resolveDependency = (name) => {
+    if (name === 'react') return require(name);
     if (!name.startsWith('.')) throw new Error('Unsupported test dependency ' + name);
     const target = path.resolve(path.dirname(filename), name);
     return loadSource(path.relative(root, target.endsWith('.ts') ? target : target + '.ts'));

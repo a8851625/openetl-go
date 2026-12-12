@@ -189,7 +189,9 @@ func TestDesiredStatePersistenceFailureDoesNotChangeRuntime(t *testing.T) {
 	}{
 		{name: "start", action: "start", initialStatus: pipeline.StatusStopped, desired: storage.PipelineDesiredStopped, wantStatus: http.StatusUnprocessableEntity},
 		{name: "stop", action: "stop", initialStatus: pipeline.StatusRunning, desired: storage.PipelineDesiredRunning, wantStatus: http.StatusInternalServerError},
-		{name: "pause", action: "pause", initialStatus: pipeline.StatusRunning, desired: storage.PipelineDesiredRunning, wantStatus: http.StatusConflict},
+		// Metadata persistence failure is a server error; 409 is reserved for
+		// a real lifecycle/drain conflict. Runtime and desired state stay intact.
+		{name: "pause", action: "pause", initialStatus: pipeline.StatusRunning, desired: storage.PipelineDesiredRunning, wantStatus: http.StatusInternalServerError},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			f := newServerFaultFixture(t)

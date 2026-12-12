@@ -1,0 +1,82 @@
+2026/12/12 01:32:21 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+2026-12-12T01:32:22.319Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="kafka" field="password"
+2026/12/12 01:32:24 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+2026/12/12 01:32:27 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+--- FAIL: TestPostgresConformance (2.44s)
+    --- FAIL: TestPostgresConformance/RecoveryLegacyMigration (0.16s)
+        recovery_migration_test.go:43: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+    --- FAIL: TestPostgresConformance/Settings (0.04s)
+        conformance_test.go:1083: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+    --- FAIL: TestPostgresConformance/SecretFields (0.04s)
+        conformance_test.go:1123: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestConnectionReferenceTransactionsAcrossBackends (0.85s)
+    --- FAIL: TestConnectionReferenceTransactionsAcrossBackends/postgres (0.07s)
+        connection_references_test.go:138: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestPipelineRolloutBackends (2.69s)
+    --- FAIL: TestPipelineRolloutBackends/postgres (0.31s)
+        --- FAIL: TestPipelineRolloutBackends/postgres/restore_backup_cipher_scope (0.05s)
+            rollout_test.go:59: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/migration41_reopen (0.05s)
+            rollout_test.go:170: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.cutover (0.04s)
+            rollout_test.go:191: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.current (0.04s)
+            rollout_test.go:191: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.version (0.04s)
+            rollout_test.go:191: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.delete (0.06s)
+            rollout_test.go:191: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+        --- FAIL: TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.save (0.04s)
+            rollout_test.go:191: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+2026-12-12T01:32:32.335Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="password"
+2026-12-12T01:32:32.336Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="api_token"
+2026-12-12T01:32:32.545Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql" field="password"
+2026-12-12T01:32:33.616Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+2026-12-12T01:32:33.822Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+2026-12-12T01:32:34.321Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="custom" field="api_token"
+--- FAIL: TestSubmissionReceipts (0.45s)
+    --- FAIL: TestSubmissionReceipts/postgres (0.04s)
+        submission_test.go:25: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestSubmissionEncryptedDigestAndRotation (0.34s)
+    --- FAIL: TestSubmissionEncryptedDigestAndRotation/postgres (0.04s)
+        submission_test.go:175: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestBackupRestoreUpgradePath (0.75s)
+    --- FAIL: TestBackupRestoreUpgradePath/postgres (0.04s)
+        upgrade_test.go:355: postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestVerificationStorage (0.50s)
+    --- FAIL: TestVerificationStorage/sqlite (0.31s)
+        verification_test.go:65: backup lost summary
+    --- FAIL: TestVerificationStorage/mysql (0.14s)
+        verification_test.go:65: backup lost summary
+    --- FAIL: TestVerificationStorage/postgres (0.04s)
+        verification_test.go:19: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage	23.855s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	40.331s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.557s
+--- FAIL: TestPipelineCRUD (0.07s)
+    postgres_test.go:51: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestPipelineVersion (0.06s)
+    postgres_test.go:88: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestCheckpointCRUD (0.06s)
+    postgres_test.go:117: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestDLQCRUD (0.05s)
+    postgres_test.go:158: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestAudit (0.06s)
+    postgres_test.go:226: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestRunHistory (0.04s)
+    postgres_test.go:253: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestWorkerRegistry (0.06s)
+    postgres_test.go:283: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestPluginCRUD (0.05s)
+    postgres_test.go:335: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestSettings (0.06s)
+    postgres_test.go:375: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+--- FAIL: TestTasks (0.06s)
+    postgres_test.go:410: open postgres: versioned migration 41 failed: ERROR: column "cutover_checkpoint" of relation "pipeline_versions" already exists (SQLSTATE 42701)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/postgres	0.586s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	13.717s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	5.925s
+FAIL

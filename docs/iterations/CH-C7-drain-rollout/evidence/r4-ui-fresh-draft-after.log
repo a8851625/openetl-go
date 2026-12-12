@@ -1,0 +1,16 @@
+PASS real_embedded_editor_loads_policy
+PASS loaded_hidden_ratio_survives_yaml_export
+PASS editor_update_reaches_real_api_with_hidden_ratio
+PASS server_retains_editor_ratio
+PASS draft_retains_hidden_ratio
+FAIL health_projection_ignores_stale_shard_generation
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 45, in <module>
+    h.ui('health_projection_ignores_stale_shard_generation',f"await page.route('**/api/v2/pipelines',route=>route.fulfill({{json:{{pipelines:[{{id:{json.dumps(h.pipeline_id)},name:'c7-ui-policy-edited',status:'running',dlq_backlog:0,dlq_backlog_known:true,stats:{{shard_availability:{{generation:2,unavailable_shards:0,threshold_exceeded:false}}}}}}]}}}})); await page.route('**/api/v2/metrics',route=>route.fulfill({{json:{{pipelines:[{{id:{json.dumps(h.pipeline_id)},name:'c7-ui-policy-edited',status:'running',health:'degraded',shard_generation:1,unavailable_shards:1,shard_threshold_exceeded:true}}]}}}})); await page.goto('http://127.0.0.1:28180/#/pipelines'); await page.waitForLoadState('networkidle'); const row=page.locator('.pipeline-row').filter({{hasText:'c7-ui-policy-edited'}}); await row.waitFor(); if(await row.locator('[data-health]').getAttribute('data-health')==='failed'||await row.locator('[data-health]').getAttribute('data-health')==='degraded')throw Error('stale shard fact applied');")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_ui_e2e.py", line 17, in ui
+    self.check(name,self.browser('run-code','--filename',str(file))=='true')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 93, in check
+    raise AssertionError(self.safe(f"{name}: {facts}"))
+AssertionError: health_projection_ignores_stale_shard_generation: {}

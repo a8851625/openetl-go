@@ -1,0 +1,38 @@
+[
+  {
+    "name": "r4-final-a3-mysql_cdc-native-sqlite-s2",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 37
+  },
+  {
+    "name": "r4-final-a3-mysql_snapshot_cdc-http-sqlite-s2",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 37
+  },
+  {
+    "name": "r4-final-a3-mysql_cdc-native-mysql-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 29
+  },
+  {
+    "name": "r4-final-a3-mysql_snapshot_cdc-native-mysql-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 29
+  },
+  {
+    "name": "r4-final-a3-mysql_cdc-http-postgresql-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 29
+  },
+  {
+    "name": "r4-final-a3-mysql_snapshot_cdc-http-postgresql-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 29
+  }
+]

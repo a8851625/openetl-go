@@ -34,6 +34,7 @@ const (
 	PipelineCompleted     PipelineHealth = "completed"
 	PipelineStopped       PipelineHealth = "stopped"
 	PipelineStarting      PipelineHealth = "starting"
+	PipelineDraining      PipelineHealth = "draining"
 	PipelineRestoreFailed PipelineHealth = "restore_failed"
 	PipelineUnknown       PipelineHealth = "unknown"
 )
@@ -59,8 +60,10 @@ func DefaultHealthThresholds() HealthThresholds {
 
 // PipelineHealthInput is the minimal signal set used to derive pipeline health.
 type PipelineHealthInput struct {
-	Status        string
-	RecordsFailed int64
+	UnavailableShards      int
+	ShardThresholdExceeded bool
+	Status                 string
+	RecordsFailed          int64
 	// RecordsDLQ is a cumulative per-runner counter (records ever captured by
 	// the DLQ in this process). It is diagnostic only and must NOT drive
 	// health: it resets on restart and never decreases after replay/delete.
@@ -95,6 +98,9 @@ func DerivePipelineHealth(in PipelineHealthInput, th HealthThresholds) PipelineH
 	}
 
 	s := strings.ToLower(strings.TrimSpace(in.Status))
+	if in.ShardThresholdExceeded {
+		return PipelineFailed
+	}
 	switch s {
 	case "failed", "error":
 		return PipelineFailed
@@ -106,12 +112,14 @@ func DerivePipelineHealth(in PipelineHealthInput, th HealthThresholds) PipelineH
 		return PipelineCompleted
 	case "starting":
 		return PipelineStarting
+	case "draining":
+		return PipelineDraining
 	case "stopped":
 		return PipelineStopped
 	case "restore_failed":
 		return PipelineRestoreFailed
 	case "running":
-		if in.DLQFileCount > 0 ||
+		if in.UnavailableShards > 0 || in.DLQFileCount > 0 ||
 			(in.CDCLagMs > 0 && in.CDCLagMs > th.HighCDCLagMs) ||
 			(in.CheckpointAgeSeconds > th.StaleCheckpointSec) ||
 			in.CircuitBreakerState == 1 { // open
@@ -168,7 +176,7 @@ func AggregateHealth(components []ComponentHealth, pipelineHealth map[string]Pip
 		switch h {
 		case PipelineFailed:
 			failed++
-		case PipelineDegraded, PipelineRestoreFailed, PipelineUnknown:
+		case PipelineDegraded, PipelineRestoreFailed, PipelineUnknown, PipelineDraining:
 			degraded++
 		}
 	}

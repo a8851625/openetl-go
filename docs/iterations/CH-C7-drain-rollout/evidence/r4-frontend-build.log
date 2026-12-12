@@ -1,0 +1,21 @@
+
+> sync-canal-etl-ui@0.2.12-beta.26 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 2184 modules transformed.
+rendering chunks...
+computing gzip size...
+../resource/public/index.html                     0.90 kB │ gzip:   0.48 kB
+../resource/public/assets/index-ByvisTDF.css     79.18 kB │ gzip:  13.87 kB
+../resource/public/assets/index-By3Z-gbk.js   1,138.83 kB │ gzip: 343.77 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.23s

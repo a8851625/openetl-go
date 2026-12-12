@@ -1,0 +1,32 @@
+PASS initial_acknowledged_content
+PASS pause_confirms_drained_generation
+PASS durable_source_or_shard_positions
+PASS no_old_writes_after_successful_pause
+PASS resume_reads_paused_source_changes
+PASS pause_confirms_drained_generation
+PASS running_target_cutover_commits_after_drain
+PASS private_proof_absent_versions
+PASS private_proof_absent_versions_1
+PASS private_proof_absent_versions_1_diff
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 366, in <module>
+    main()
+    ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 357, in main
+    harness.run()
+    ~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 237, in run
+    value = self.http("GET", f"pipelines/{self.pipeline_id}/" + path)[1]
+            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 77, in http
+    value = json.loads(text) if text else {}
+            ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

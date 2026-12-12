@@ -1,0 +1,86 @@
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/pause_cancellation
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/expired_explicit_budget
+2026-12-12T02:20:37.166Z [ERRO] [checkpoint-zero-survivor] checkpoint save failed: context deadline exceeded — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2300
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline.func1
+    /workspace/internal/etl/pipeline/drain_test.go:56
+
+--- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline (0.03s)
+    --- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/pause_cancellation (0.00s)
+    --- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/expired_explicit_budget (0.02s)
+=== RUN   TestRunnerPauseWaitsForWriteAndCheckpoint
+2026-12-12T02:20:37.169Z [INFO] [test-runner] Opening sink...
+2026-12-12T02:20:37.169Z [INFO] [test-runner] Opening source...
+2026-12-12T02:20:37.169Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T02:20:37.203Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseWaitsForWriteAndCheckpoint (0.04s)
+=== RUN   TestRunnerPauseDeadlinePreservesPendingGeneration
+2026-12-12T02:20:37.204Z [INFO] [test-runner] Opening sink...
+2026-12-12T02:20:37.205Z [INFO] [test-runner] Opening source...
+2026-12-12T02:20:37.205Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T02:20:37.239Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseDeadlinePreservesPendingGeneration (0.04s)
+=== RUN   TestRunnerPauseWaitsForReaderResourceClose
+2026-12-12T02:20:37.241Z [INFO] [test-runner] Opening sink...
+2026-12-12T02:20:37.241Z [INFO] [test-runner] Opening source...
+2026-12-12T02:20:37.242Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T02:20:37.248Z [INFO] [test-runner] Source exhausted (EOF). written=4 read=5
+2026-12-12T02:20:37.280Z [INFO] [test-runner] Pipeline finished. written=5 read=5 failed=0
+--- PASS: TestRunnerPauseWaitsForReaderResourceClose (0.04s)
+=== RUN   TestRunnerPauseReportsResourceCloseFailureSafely
+2026-12-12T02:20:37.281Z [INFO] [test-runner] Opening sink...
+2026-12-12T02:20:37.282Z [INFO] [test-runner] Opening source...
+2026-12-12T02:20:37.282Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T02:20:37.298Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseReportsResourceCloseFailureSafely (0.02s)
+=== RUN   TestRunnerPauseCannotHideCheckpointFailure
+2026-12-12T02:20:37.299Z [INFO] [test-runner] Opening sink...
+2026-12-12T02:20:37.299Z [INFO] [test-runner] Opening source...
+2026-12-12T02:20:37.300Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T02:20:37.314Z [ERRO] [test-runner] checkpoint save failed: injected checkpoint failure — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2300
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /workspace/internal/etl/pipeline/pipeline.go:1649
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1641
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1222
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1277
+8.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T02:20:37.315Z [ERRO] [test-runner] checkpoint blocked until restart: checkpoint save failed: injected checkpoint failure — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1298
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T02:20:37.315Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseCannotHideCheckpointFailure (0.02s)
+=== RUN   TestRunnerFlushesThrottledCheckpointWhenStreamBecomesIdle
+--- PASS: TestRunnerFlushesThrottledCheckpointWhenStreamBecomesIdle (0.03s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	1.263s

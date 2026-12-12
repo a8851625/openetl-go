@@ -1,0 +1,7 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline
+internal/etl/pipeline/runner_iface.go:6:2: "fmt" imported and not used
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline [build failed]
+FAIL	github.com/a8851625/openetl-go/internal/etl/server [build failed]
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	0.840s
+FAIL	github.com/a8851625/openetl-go/internal/etl/orchestrator [build failed]
+FAIL

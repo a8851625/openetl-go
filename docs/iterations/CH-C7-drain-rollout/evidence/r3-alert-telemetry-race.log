@@ -1,0 +1,65 @@
+=== RUN   TestManagerDropsWhenQueueFull
+2026/12/11 23:33:07 [ALERT] queue full, dropping event title="second" job="p2" level=error dropped_total=1
+--- PASS: TestManagerDropsWhenQueueFull (0.00s)
+=== RUN   TestManagerConcurrentSendAndClose
+--- PASS: TestManagerConcurrentSendAndClose (0.00s)
+=== RUN   TestManagerDedupKeepsGenerationBoundaries
+--- PASS: TestManagerDedupKeepsGenerationBoundaries (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.369s
+=== RUN   TestDerivePipelineHealth
+=== RUN   TestDerivePipelineHealth/failed
+=== RUN   TestDerivePipelineHealth/paused_not_unhealthy
+=== RUN   TestDerivePipelineHealth/completed_ok
+=== RUN   TestDerivePipelineHealth/scheduled_ok
+=== RUN   TestDerivePipelineHealth/running_healthy
+=== RUN   TestDerivePipelineHealth/running_dlq_backlog_degraded
+=== RUN   TestDerivePipelineHealth/cumulative_dlq_counter_ignored
+=== RUN   TestDerivePipelineHealth/sticky_last_error_ignored
+=== RUN   TestDerivePipelineHealth/unknown_backlog_count
+=== RUN   TestDerivePipelineHealth/open_breaker_with_unknown_backlog
+=== RUN   TestDerivePipelineHealth/running_lag_degraded
+=== RUN   TestDerivePipelineHealth/running_checkpoint_stale
+=== RUN   TestDerivePipelineHealth/running_cb_open
+--- PASS: TestDerivePipelineHealth (0.00s)
+    --- PASS: TestDerivePipelineHealth/failed (0.00s)
+    --- PASS: TestDerivePipelineHealth/paused_not_unhealthy (0.00s)
+    --- PASS: TestDerivePipelineHealth/completed_ok (0.00s)
+    --- PASS: TestDerivePipelineHealth/scheduled_ok (0.00s)
+    --- PASS: TestDerivePipelineHealth/running_healthy (0.00s)
+    --- PASS: TestDerivePipelineHealth/running_dlq_backlog_degraded (0.00s)
+    --- PASS: TestDerivePipelineHealth/cumulative_dlq_counter_ignored (0.00s)
+    --- PASS: TestDerivePipelineHealth/sticky_last_error_ignored (0.00s)
+    --- PASS: TestDerivePipelineHealth/unknown_backlog_count (0.00s)
+    --- PASS: TestDerivePipelineHealth/open_breaker_with_unknown_backlog (0.00s)
+    --- PASS: TestDerivePipelineHealth/running_lag_degraded (0.00s)
+    --- PASS: TestDerivePipelineHealth/running_checkpoint_stale (0.00s)
+    --- PASS: TestDerivePipelineHealth/running_cb_open (0.00s)
+=== RUN   TestAggregateHealth
+--- PASS: TestAggregateHealth (0.00s)
+=== RUN   TestRestoreFailedHealthIsVisibleAndDegraded
+--- PASS: TestRestoreFailedHealthIsVisibleAndDegraded (0.00s)
+=== RUN   TestUnknownPipelineHealthPreventsConfirmedOverallHealth
+--- PASS: TestUnknownPipelineHealthPreventsConfirmedOverallHealth (0.00s)
+=== RUN   TestEscapePrometheusLabel
+--- PASS: TestEscapePrometheusLabel (0.00s)
+=== RUN   TestPrometheusHandlerEscapesPipelineName
+--- PASS: TestPrometheusHandlerEscapesPipelineName (0.00s)
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts/partial_running
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts/threshold_draining
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts/recovered_generation
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts/normal_paused
+=== RUN   TestShardAvailabilityHealthUsesCurrentFacts/normal_completed
+--- PASS: TestShardAvailabilityHealthUsesCurrentFacts (0.00s)
+    --- PASS: TestShardAvailabilityHealthUsesCurrentFacts/partial_running (0.00s)
+    --- PASS: TestShardAvailabilityHealthUsesCurrentFacts/threshold_draining (0.00s)
+    --- PASS: TestShardAvailabilityHealthUsesCurrentFacts/recovered_generation (0.00s)
+    --- PASS: TestShardAvailabilityHealthUsesCurrentFacts/normal_paused (0.00s)
+    --- PASS: TestShardAvailabilityHealthUsesCurrentFacts/normal_completed (0.00s)
+=== RUN   TestPrometheusHandlerEmitsStateMetrics
+--- PASS: TestPrometheusHandlerEmitsStateMetrics (0.00s)
+=== RUN   TestPrometheusResourceBudgetsAndAdmission
+--- PASS: TestPrometheusResourceBudgetsAndAdmission (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.367s

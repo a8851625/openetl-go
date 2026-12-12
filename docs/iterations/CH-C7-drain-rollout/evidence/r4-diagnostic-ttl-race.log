@@ -1,0 +1,14 @@
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/Diagnostics
+--- PASS: TestSQLiteConformance (0.40s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.39s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/Diagnostics
+--- PASS: TestMySQLConformance (0.49s)
+    --- PASS: TestMySQLConformance/Diagnostics (0.49s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/Diagnostics
+--- PASS: TestPostgresConformance (0.57s)
+    --- PASS: TestPostgresConformance/Diagnostics (0.57s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	3.281s

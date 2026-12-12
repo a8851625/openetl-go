@@ -22,6 +22,7 @@ type DAGRunnerWrapper struct {
 	mu             sync.Mutex
 	done           chan struct{}
 	runActive      bool
+	quiesceStatus  pipeline.Status
 	startedAt      time.Time
 	frozenDuration time.Duration
 }
@@ -42,6 +43,7 @@ func (w *DAGRunnerWrapper) Start(ctx context.Context) error {
 	}
 	w.done = make(chan struct{})
 	w.runActive = true
+	w.quiesceStatus = ""
 	done := w.done
 	w.frozenDuration = 0
 	w.startedAt = time.Now()
@@ -52,8 +54,8 @@ func (w *DAGRunnerWrapper) Start(ctx context.Context) error {
 		if w.done == done {
 			w.runActive = false
 		}
-		w.mu.Unlock()
 		close(done)
+		w.mu.Unlock()
 		w.logBuf.Errorf("Start failed: %v", err)
 		return err
 	}
@@ -69,22 +71,15 @@ func (w *DAGRunnerWrapper) Start(ctx context.Context) error {
 		if w.done == done {
 			w.runActive = false
 		}
+		close(done)
 		w.mu.Unlock()
 		w.logBuf.Infof("Pipeline %s finished (DAG mode)", w.exec.spec.Name)
-		close(done)
 	}()
 	return nil
 }
 
 func (w *DAGRunnerWrapper) Stop() error {
-	w.mu.Lock()
-	if !w.startedAt.IsZero() {
-		w.frozenDuration += time.Since(w.startedAt)
-		w.startedAt = time.Time{}
-	}
-	w.mu.Unlock()
-	w.logBuf.Infof("Pipeline %s stopping", w.exec.spec.Name)
-	return w.exec.Stop()
+	return w.StopContext(context.Background())
 }
 
 func (w *DAGRunnerWrapper) Wait() {
@@ -99,6 +94,15 @@ func (w *DAGRunnerWrapper) Done() <-chan struct{} {
 
 func (w *DAGRunnerWrapper) Status() pipeline.Status {
 	s := w.exec.Status()
+	w.mu.Lock()
+	requested, active := w.quiesceStatus, w.runActive
+	w.mu.Unlock()
+	if s != "failed" && requested != "" {
+		if active {
+			return pipeline.StatusDraining
+		}
+		return requested
+	}
 	switch s {
 	case "running":
 		return pipeline.StatusRunning
@@ -180,7 +184,43 @@ func (w *DAGRunnerWrapper) IncrementDLQDelete(n int64) {
 }
 
 func (w *DAGRunnerWrapper) Pause() error {
-	return w.exec.Stop()
+	return w.PauseContext(context.Background())
+}
+
+func (w *DAGRunnerWrapper) IsQuiescent() bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return !w.runActive
+}
+
+func (w *DAGRunnerWrapper) PauseContext(ctx context.Context) error {
+	return w.quiesce(ctx, pipeline.StatusPaused)
+}
+func (w *DAGRunnerWrapper) StopContext(ctx context.Context) error {
+	return w.quiesce(ctx, pipeline.StatusStopped)
+}
+
+func (w *DAGRunnerWrapper) quiesce(ctx context.Context, requested pipeline.Status) error {
+	w.mu.Lock()
+	done, active := w.done, w.runActive
+	w.quiesceStatus = requested
+	if !w.startedAt.IsZero() {
+		w.frozenDuration += time.Since(w.startedAt)
+		w.startedAt = time.Time{}
+	}
+	w.mu.Unlock()
+	if err := w.exec.Stop(); err != nil {
+		return err
+	}
+	if active {
+		if err := pipeline.WaitForDrain(ctx, done); err != nil {
+			return err
+		}
+	}
+	if w.exec.Status() == "failed" {
+		return &pipeline.DrainError{Code: "dag_failed"}
+	}
+	return nil
 }
 
 func (w *DAGRunnerWrapper) Resume(ctx context.Context) error {

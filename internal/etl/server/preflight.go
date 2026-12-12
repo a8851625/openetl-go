@@ -114,6 +114,19 @@ type PreflightResult struct {
 // entries (never fatal — partial checks are allowed).
 func (s *Server) RunPreflight(ctx context.Context, spec *pipeline.Spec) *PreflightResult {
 	result := &PreflightResult{Passed: true}
+	var quotaError string
+	if err := pipeline.ValidateShardAvailability(spec); err != nil {
+		quotaError = err.Error()
+	}
+	if s.distributed && spec != nil && spec.Parallelism != nil && spec.Parallelism.MaxUnavailableShardRatio != 0 {
+		quotaError = "unavailable shard tolerance requires standalone local shards; remote drain is unproven"
+	}
+	if quotaError != "" {
+		result.Passed = false
+		result.Issues = append(result.Issues, PreflightIssue{Level: "error", Check: "shard-availability", Message: quotaError, Remediation: "Use a finite ratio in [0,1) with standalone local shards."})
+		result.FieldIssues = append(result.FieldIssues, PreflightFieldIssue{Field: "parallelism.max_unavailable_shard_ratio", Level: "error", Check: "shard-availability", Message: quotaError, Remediation: "Use standalone local shards or leave the default zero tolerance."})
+		return result
+	}
 
 	s.checkRuntimeStateRequirements(spec, result)
 	s.checkTransformConfigRequirements(spec, result)

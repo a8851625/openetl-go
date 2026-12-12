@@ -2,7 +2,7 @@ package pipeline
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/alert"
@@ -112,55 +112,11 @@ func (pr *ParallelRunner) IncrementDLQDelete(n int64) {
 }
 
 func (pr *ParallelRunner) Pause() error {
-	pr.mu.Lock()
-	if pr.status != StatusRunning {
-		status := pr.status
-		pr.mu.Unlock()
-		return fmt.Errorf("pipeline %s is not running (status=%s)", pr.spec.Name, status)
+	err := pr.PauseContext(context.Background())
+	if errors.Is(err, ErrRemoteDrainUnproven) {
+		return nil // compatibility: local dispatch cancellation, not worker drain
 	}
-	instances := append([]*Runner(nil), pr.instances...)
-	done, cancel := pr.done, pr.cancel
-	// Claim the parent state before the last child can finish. Done may be
-	// published during child Pause, so late state/cancel reads could otherwise
-	// overwrite completed or affect a replacement generation.
-	pr.freezeDurationLocked()
-	pr.status = StatusPaused
-	pr.mu.Unlock()
-	defer func() {
-		if cancel != nil {
-			cancel()
-		}
-	}()
-	fail := func(err error) error {
-		pr.mu.Lock()
-		if pr.done == done && pr.status == StatusPaused {
-			pr.status = StatusFailed
-		}
-		pr.mu.Unlock()
-		return err
-	}
-
-	// Pause children before cancelling the shared parent context. Otherwise a
-	// child can observe cancellation, finish and close its runtime before its
-	// Pause call, turning a successful pause into a spurious stop error.
-	for _, inst := range instances {
-		status := inst.Status()
-		if status == StatusFailed {
-			return fail(fmt.Errorf("pipeline %s: shard failed during pause", pr.spec.Name))
-		}
-		if status != StatusRunning {
-			continue
-		}
-		if err := inst.Pause(); err != nil {
-			// A child can finish between Status and Pause. Its already-closed
-			// runtime is quiescent; an actual failure must remain visible.
-			if status := inst.Status(); status != StatusRunning && status != StatusFailed {
-				continue
-			}
-			return fail(err)
-		}
-	}
-	return nil
+	return err
 }
 
 func (pr *ParallelRunner) Resume(ctx context.Context) error {
@@ -277,6 +233,9 @@ func NewPipeline(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *a
 // master-worker does not orphan existing checkpoints. Multi-shard paths still
 // use "{name}.shard-{idx}".
 func NewDistributedPipeline(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *alert.Manager, dispatcher ShardDispatcher) (RunnerInterface, error) {
+	if spec.Parallelism != nil && spec.Parallelism.MaxUnavailableShardRatio != 0 {
+		return nil, errors.New("parallelism.max_unavailable_shard_ratio is supported only by standalone local shards; remote drain is unproven")
+	}
 	// Work on a shallow copy so we never mutate the caller's stored Spec
 	// (e.g. Server.specs map entries returned by the API).
 	runSpec := *spec

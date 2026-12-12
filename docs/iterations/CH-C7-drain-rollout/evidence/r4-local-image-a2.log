@@ -1,0 +1,10 @@
+STEP 1/11: FROM alpine:3.19
+STEP 2/11: WORKDIR /app
+--> Using cache 713d4835c1e84a6e5c28f47bba9c3a1129c40c2755dd6d1a156b758a78e0a723
+--> 713d4835c1e8
+STEP 3/11: RUN apk add --no-cache ca-certificates tzdata wget     && addgroup -g 1001 etl     && adduser -D -u 1001 -G etl etl
+--> Using cache 717167abc2811a6b012fabfab967af41337e7488e9534e23b361b30584f4cf97
+--> 717167abc281
+STEP 4/11: COPY openetl-go ./openetl-go
+Error: building at STEP "COPY openetl-go ./openetl-go": checking on sources under "/run/ch-c7-20261211/data/tmp/libpod_builder393939938/build": copier: stat: "/openetl-go": no such file or directory
+

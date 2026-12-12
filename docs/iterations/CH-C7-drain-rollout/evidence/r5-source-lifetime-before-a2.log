@@ -1,0 +1,149 @@
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/pause
+2026-12-12T03:08:02.371Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:02.371Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:02.371Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+    source_lifetime_test.go:111: quiesce closed the streaming session before sink ACK
+2026-12-12T03:08:02.373Z [ERRO] [test-runner] external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2313
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /workspace/internal/etl/pipeline/pipeline.go:1649
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1641
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1222
+8.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1277
+9.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.373Z [ERRO] [test-runner] checkpoint blocked until restart: external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1246
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1254
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.374Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/stop
+2026-12-12T03:08:02.375Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:02.375Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:02.375Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+    source_lifetime_test.go:111: quiesce closed the streaming session before sink ACK
+2026-12-12T03:08:02.377Z [ERRO] [test-runner] external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2313
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /workspace/internal/etl/pipeline/pipeline.go:1649
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1641
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1222
+8.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1277
+9.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.377Z [ERRO] [test-runner] checkpoint blocked until restart: external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1298
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.377Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/parent_cancellation
+2026-12-12T03:08:02.378Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:02.378Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:02.379Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+    source_lifetime_test.go:111: quiesce closed the streaming session before sink ACK
+2026-12-12T03:08:02.380Z [ERRO] [test-runner] external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2313
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /workspace/internal/etl/pipeline/pipeline.go:1649
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1641
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1222
+8.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1277
+9.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.380Z [ERRO] [test-runner] checkpoint blocked until restart: external checkpoint acknowledgement failed: stream connection closed before durable acknowledgement — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1298
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1024
+
+2026-12-12T03:08:02.381Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- FAIL: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck (0.03s)
+    --- FAIL: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/pause (0.03s)
+    --- FAIL: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/stop (0.00s)
+    --- FAIL: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/parent_cancellation (0.00s)
+=== RUN   TestRunnerSourceOpenStillHonorsStartupCancellation
+2026-12-12T03:08:02.382Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:02.382Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:02.382Z [ERRO] [test-runner] Failed to open source: context canceled 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /workspace/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerSourceOpenStillHonorsStartupCancellation.func1
+    /workspace/internal/etl/pipeline/source_lifetime_test.go:154
+
+--- PASS: TestRunnerSourceOpenStillHonorsStartupCancellation (0.00s)
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	0.071s
+FAIL

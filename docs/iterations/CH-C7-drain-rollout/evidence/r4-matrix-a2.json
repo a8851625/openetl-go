@@ -1,0 +1,20 @@
+[
+  {
+    "name": "r4-matrix-a2-mysql_cdc-http-sqlite-t1-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 35
+  },
+  {
+    "name": "r4-matrix-a2-mysql_cdc-http-sqlite-t2-s1",
+    "exit_code": 0,
+    "passed": true,
+    "checks": 35
+  },
+  {
+    "name": "r4-matrix-a2-mysql_cdc-native-sqlite-t1-s1",
+    "exit_code": 1,
+    "passed": false,
+    "checks": 32
+  }
+]
