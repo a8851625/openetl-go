@@ -150,10 +150,11 @@ each assessment.
 
 ## CH-C7 standalone delivery record
 
-Current status (2026-12-12): `active`, Round: 5/5. Draft
+Current status (2026-12-12): `delivered`, Round: 5/5 closed. Draft
 [PR #21](https://github.com/a8851625/openetl-go/pull/21) depends on open FR-C1
 [PR #20](https://github.com/a8851625/openetl-go/pull/20). R1–R4 engineering slices
-are delivered; the final original source/candidate/Delivery gates are still required.
+and R5 are delivered. The original source/candidate/Delivery gates passed38/38
+on6024843 in [run48928851214](https://github.com/a8851625/openetl-go/actions/runs/48928851214).
 The fixed [spec](./iterations/CH-C7-drain-rollout/spec.md),
 [plan/tasks](./iterations/CH-C7-drain-rollout/tasks.md) and
 [acceptance matrix](./iterations/CH-C7-drain-rollout/evidence/acceptance.md) preserve
@@ -166,11 +167,11 @@ run/commit/artifact identities and authoritative R5 close record.
 | Backup7 fidelity and original volume budgets | R5 three-backend NULL/empty/encrypted-proof atomicity; each history table100037 rows, full SQL hashes and original RSS budget | passed locally and in GitHub on29eba93; independent three-backend result/artifact hashes verified |
 | Periodic checkpoint cancel/drain recovery and source session lifetime | `r5-periodic-drain-race.log`, source lifetime red/green, original recovery UI21 checks and unchanged MySQL30ms timeout retry | passed locally; original PostgreSQL/Debezium e2e and two C7 multi-table/local-shard fault paths passed on the corrected engineering image |
 | Original S3 fault/replay/reset path | `r5-s3-outage-local.log`, task-owned MinIO fixture | passed locally; five transient DLQ rows, actual replay/delete recovery; not a release certificate |
-| Original source gate matrix | [run48924725124](https://github.com/a8851625/openetl-go/actions/runs/48924725124) on29eba93; earlier failures retained | nine non-manifest source jobs passed;35/38 overall because old manifest and two aggregates failed; original Test/Delivery recheck required after exact evidence rebind |
+| Original source gate matrix | [run48928851214](https://github.com/a8851625/openetl-go/actions/runs/48928851214) on6024843; earlier failures retained | passed all10 source jobs and Gate aggregate; current metadata descendant accepted without a policy/allowlist change |
 | Corrected lifecycle acceptance and real paths | pipeline97.817s, server288.503s (fresh MySQL/PostgreSQL fixtures), orchestrator4.621s; real CDC/native and snapshot+CDC/HTTP two-table/two-shard fault checks37 each | passed locally; failed stale-key and conflicting local harness attempts are retained |
-| Preserved candidate,25 mandatory cases,7 tagged paths, strict manifest/readiness | Same original Test workflow on29eba93; candidate-certified-48924725124-1 | passed25/25 and7/7;135 retained metadata/case/probe files verified; seven root certificates and16 connector records copied exactly from the emitted candidate; rebound local strict passed |
-| Original Delivery aggregate and exact PR head | Test / Delivery Passed (aggregated) | pending; cannot declare delivered until all required checks pass |
-| Final diff, documentation and owned resources | `git diff --check`, candidate provenance audit and task-owned cleanup |11 owned fixture containers and2 networks removed; dedicated GoDev service/tunnels/mount retained only for final checks; full local archive audit and final resource settlement remain |
+| Preserved candidate,25 mandatory cases,7 tagged paths, strict manifest/readiness | Same original Test workflow on6024843; candidate-certified-48928851214-1; canonical29eba93 evidence retained | passed25/25 and7/7; both runs'135 metadata/case/probe files verified; canonical root certificates/16 records match the emitted artifact; strict accepts6024843 |
+| Original Delivery aggregate and exact PR head | Test / Delivery Passed (aggregated), run48928851214 | passed38/38 on6024843; final bookkeeping descendants change only existing allowed documentation paths; current PR head's original checks remain visible in PR #21 |
+| Final diff, documentation and owned resources | `git diff --check`, full canonical artifact audit, owned-resource-cleanup.json | passed;11 fixture containers,2 networks, service3290,2 tunnels, loop0 mount and task sparse image removed; private audit/candidate artifacts retained, shared default VM not stopped/reset |
 
 Frozen candidate provenance (all from actual GitHub artifact16596212135):
 
@@ -190,9 +191,32 @@ Frozen candidate provenance (all from actual GitHub artifact16596212135):
 CI completed full archive/platform/image verification before certification. The
 local metadata audit checked every case/probe result, command/artifact SHA, identity
 and tagged path via CRC-checked reads of that immutable GitHub ZIP. A whole ZIP
-download initially ended with EOF; resumable range download and full local asset
-verification continue independently. No source file, case, allowlist or budget
+download initially ended with EOF; resumable range download then matched the entire
+GitHub artifact digest, and full local candidate verification passed all platform
+archives, image configuration/labels, executable hashes,25 cases and bundle SHA.
+No source file, case, allowlist or budget
 changed during the evidence rebind. Do not call the old35/38 run Delivery passed.
+
+Final exact-head6024843 evidence (CI38/38 and135 locally audited metadata/case files):
+
+| Identity | Value |
+| --- | --- |
+| Artifact | [candidate-certified-48928851214-1](https://github.com/a8851625/openetl-go/actions/runs/48928851214/artifacts/16598225645),1538604591 bytes |
+| GitHub artifact digest | `ec9f2abf6aa23883f854292f0e699a7084d66ea290d83c9adfd1dc6b3071f2e2` |
+| candidate.json SHA256 | `1ba46da74dc6428f19a34f2b257a2cec4ace7587bfbc3147daebf15812e6f46f` |
+| certification.json SHA256 | `af39add2c33d8ea8f0c4c8c5b21a5ed63aebf8d92aab176d9ca9522fc4097086` |
+| Generated manifest SHA256 | `643981bd4d6be02659c0b881f8e87d0e6828bc2fe557d841e4962aa2454d6487` |
+| Image configuration | `sha256:ac4466c875ed7b0cf4a9e31e8a1edc6b4008e13d4fa3598089c0db71044f1bd8` |
+| Image/default Linux executable | `37ecb091c79f9c891302905315c6ead2048621b168720f78b2a38ac014233c6b` |
+| Bundle SHA256 | `64739ee0b6702593928b45730ecef7aef246a6507201aa6b1ab5fb3d13791f0a` |
+| Certification window |2026-12-12T04:16:07Z–04:22:15Z |
+
+C7-A1–A7 all passed at their stated acceptance scopes; no mandatory C7 skip/block
+remains. Canonical source29eba93 and metadata descendant6024843 are distinct,
+truthful identities; the root manifest/path certificates keep the actual canonical
+source rather than changing their commit field after the fact. The final closeout
+changes only ROADMAP, iteration index and this existing allowed delivery record.
+The fixed C7 spec/plan/tasks and engineering matrix refer here for current status.
 
 No merge/release or maturity upgrade. At-least-once, business-key/source-version
 duplicate absorption, retained source logs and private cutover proof remain required.

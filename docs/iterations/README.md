@@ -4,7 +4,7 @@
 
 # 迭代规划总览（SDD）
 
-> 2026-12-12 当前实现主项：[CH-C7 drain 与原子 rollout](./CH-C7-drain-rollout/spec.md) `active`；Round: 5/5；R1–R4 已交付。冻结29eba93的GitHub run48924725124已通过九项非清单源码检查及完整25case/7paths/strict/readiness，真实认证证据已回填；当前等待回填后原Test/Delivery复验及最终资源收口，见[交付记录](../release-checklist.md#ch-c7-standalone-delivery-record)。FR-C1 PR #20 仍 open；UI-E 研究 blocker 与其他候选顺序不变。
+> 2026-12-12 当前交付：[CH-C7 drain 与原子 rollout](./CH-C7-drain-rollout/spec.md) `delivered`；R1–R5及C7-A1–A7闭合，Round:5/5 closed。`6024843` 的GitHub run48928851214原source/25case/7paths/strict/readiness/Delivery **38/38 success**，最终候选证据及任务资源收口见[交付记录](../release-checklist.md#ch-c7-standalone-delivery-record)。没有新的active实现主项；PR #20/#21仍open，不merge/release，UI-E研究blocker与CH-C8/MaxCompute次序不变。
 
 > 2026-12-11 GitHub 交付入口：[FR-C1 PR #20](https://github.com/a8851625/openetl-go/pull/20)，源码提交 `0ed183c`。
 > 首轮 GitHub 完整候选认证及 35/38 检查通过，旧路径证书检查与两个汇总失败；真实证据已回填，当前 exact-head 结果以 PR 的原 Test / Delivery 检查为准。用户授权在 CI 通过后确定下一主项，本轮不发布或 merge。
@@ -38,7 +38,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
-| [CH-C7](./CH-C7-drain-rollout/spec.md) | drain、原子 rollout 与持久化回滚、shard 阈值 | C7.1–C7.5；A1–A7 | FR-C1；线性/本地并行、三 SQL backend 与 HTTP/native | `active`（R1–R4 delivered；Round5/5 原完整 source/candidate/Delivery） |
+| [CH-C7](./CH-C7-drain-rollout/spec.md) | drain、原子 rollout 与持久化回滚、shard 阈值 | C7.1–C7.5；A1–A7 | FR-C1；线性/本地并行、三 SQL backend 与 HTTP/native | `delivered`（R1–R5闭合；6024843原完整CI38/38；[交付记录](../release-checklist.md#ch-c7-standalone-delivery-record)） |
 | [FR-C1](./FR-C1-first-run-recovery/spec.md) | 首次提交可恢复，首次运行结果可确认 | FR-C1.1–1.4；F1–F6 | IT-10/11/12既有契约；三SQL backend与真实MySQL/ClickHouse | `delivered`（2026-12-10，本地工程验收；c2 Round5/5 closed；[最终矩阵](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)，GitHub CI/发布/merge及UI-E研究另列） |
 | [IT-12](./IT-12-runtime-operations/spec.md) | 运行历史错误持久化、资源预算与背压、诊断事件流 | P5-RH1、CH-C5、CH-C6 | H1 → C5 → C6；standalone 与三 SQL metadata backend | `delivered`（Round 5/5 closed；[验收矩阵](./IT-12-runtime-operations/evidence/r5.md)，保留 at-least-once 与 best-effort 事件边界） |
 | [PR-2-RR1](./PR-2-recovery-regression-20261201/spec.md) | 恢复边界回归与 beta.23 | PR-2/PR-2.4 有界后续 | IT-11 closeout、审查复现；用户授权 merge/release | `delivered`（2026-12-05，RR1.1–.5/A1–A7闭合；继续窗口Round1/5 closed；main/tag各38/38、实际prerelease/17资产/registry hash通过；[验收](../ROADMAP.zh.md#rr15-发布验收与当前剩余项)） |
@@ -126,7 +126,7 @@ IT-3 集中在 `storage`/`backup`/CI 基准），在满足「同一时间只推�
 | schema evolution：additive-only 单独排期 | 2026-09-06 用户确认 | IT-3 |
 | 待决策：ClickHouse 写入吞吐是否立项 | 未决 | IT-3（与 RA-8 合并测定） |
 | 项目级发布门槛 / 移除 beta 判定 | — | IT-4 |
-| ClickHouse 迭代启发候选 `CH-C1`–`CH-C8` | `CH-C1`/`CH-C3`/`CH-C2` 已由 IT-5 交付；`CH-C4` 主体由 IT-8 交付；`CH-C5`/`CH-C6` 已由 IT-12 交付；`CH-C7` 已晋级 active；`CH-C8` 保持候选池 | IT-5/IT-8/IT-12；C7 已晋级；C8 未晋级 |
+| ClickHouse 迭代启发候选 `CH-C1`–`CH-C8` | `CH-C1`/`CH-C3`/`CH-C2` 已由 IT-5 交付；`CH-C4` 主体由 IT-8 交付；`CH-C5`/`CH-C6` 已由 IT-12 交付；`CH-C7` 已交付；`CH-C8` 保持候选池 | IT-5/IT-8/IT-12/C7；C8 未晋级 |
 | FR-C1：首次提交可恢复、首次运行结果可确认 | `delivered`（2026-12-10，本地F1–F6验收；c2 Round5/5 closed） | [正式 spec/plan/tasks](./FR-C1-first-run-recovery/spec.md)，[最终验收](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)；未运行GitHub CI或发布，UI-E研究仍独立blocked_external |
 | EV-1：connector evidence manifest provenance | `delivered`（2026-11-09 同日补齐；当前清单 16 条，发布候选绑定归 GA-C1） | 见 ROADMAP EV-1 与 P1 技术修复窗口 |
 | EV-3：resource-baseline 度量口径与预算灰度 | `delivered`（2026-11-28：freeze8dfbf84 / run46032636182 全部通过；A1–A9 与第5轮关闭） | IT-9（./IT-9-resource-metrics/） |

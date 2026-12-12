@@ -1,11 +1,24 @@
 # OpenETL-Go Roadmap
 
-> 当前开发主项（2026-12-12）：CH-C7 为唯一 `active` 实现主项；Round: 5/5。
-> [正式 spec/plan/tasks](./iterations/CH-C7-drain-rollout/spec.md) 的 R1–R4 已交付；16 个真实组合、最终镜像三元数据库复核、完整 lifecycle/storage/backup race、40 frontend tests 和嵌入 UI 整页重载通过。见 [R4 证据](./iterations/CH-C7-drain-rollout/evidence/r4.md)。
+> 当前交付（2026-12-12）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。
+> [正式 spec/plan/tasks](./iterations/CH-C7-drain-rollout/spec.md) 的 R1–R5 已交付。C7-A1–A7 的工程验收、16 个真实组合、最终镜像复核、完整 race、三 SQL backend、40 frontend tests 和嵌入 UI 整页重载通过；最终原 source/25-case/7 paths/strict/readiness/Delivery 在 `6024843` 的 [GitHub run48928851214](https://github.com/a8851625/openetl-go/actions/runs/48928851214) **38/38 success**。
 > 基线为 `796191e`，FR-C1 [GitHub CI](https://github.com/a8851625/openetl-go/actions/runs/48780724526) 已 38/38，通过独立分支继续；PR #20 尚未合并，保持依赖可见。
-> 当前仅原完整 source、25-case exact-candidate 与 Delivery 门禁及交付证据/资源收口；UI-E blocker、CH-C8 次序和 MaxCompute deferred 不变，不自动 merge/release 或领取第六轮。
-> C7-A1–A7 工程验收与两轮红证据见 [验收矩阵](./iterations/CH-C7-drain-rollout/evidence/acceptance.md)；当前源码/候选/Delivery 及最终关闭记录统一在 [CH-C7 交付记录](./release-checklist.md#ch-c7-standalone-delivery-record)。R5 内三 backend SQL NULL 保真、周期 checkpoint 取消恢复和原 S3 outage/DLQ/replay 已通过本地复验。第二轮 CI32/38，两个 streaming stop409 经真实 PostgreSQL closed-connection 复现后修正 source lifetime；原 PG/Debezium、两组 C7 多表并行故障路径各37checks、完整 pipeline/server/orchestrator race 已通过本地复验。原完整 GitHub 门禁与真实认证证据仍需重新闭合。
-> 冻结实现 `29eba93` 的 [run48924725124](https://github.com/a8851625/openetl-go/actions/runs/48924725124) 已通过九项非清单源码检查及完整25case/7paths/strict/readiness候选认证，整体35/38；旧清单导致其检查及两个汇总失败。真实候选产物16596212135的135份认证/用例证据已核对并原样回填7份根证书和16条connector记录，当前本地strict通过。最终原Test/Delivery须在回填后的PR head复验；CH-C7仍active，Round5/5，无新的开发主项或maturity升级。
+> [最终交付记录](./release-checklist.md#ch-c7-standalone-delivery-record) 保留 source/candidate/artifact/摘要及逐项结果；135份最终认证/用例文件核对通过，canonical29eba93候选的完整ZIP/平台归档/镜像/二进制/bundle本地复核也通过。11个任务容器、2个网络、专用服务/隧道/loop挂载与稀疏磁盘均已收口，审计证据保留。UI-E blocker、CH-C8 次序和 MaxCompute deferred 不变，不 merge/release 或领取第六轮。
+> C7-A1–A7 工程验收与两轮红证据见 [验收矩阵](./iterations/CH-C7-drain-rollout/evidence/acceptance.md)；当前源码/候选/Delivery 及最终关闭记录统一在 [CH-C7 交付记录](./release-checklist.md#ch-c7-standalone-delivery-record)。R5 内三 backend SQL NULL 保真、周期 checkpoint 取消恢复和原 S3 outage/DLQ/replay 已通过本地复验。第二轮 CI32/38，两个 streaming stop409 经真实 PostgreSQL closed-connection 复现后修正 source lifetime；原 PG/Debezium、两组 C7 多表并行故障路径各37checks、完整 pipeline/server/orchestrator race 已通过本地复验。这些前置修正已在后续完整38/38中完成复验。
+> 冻结实现 `29eba93` 的 [run48924725124](https://github.com/a8851625/openetl-go/actions/runs/48924725124) 的35/38及更早红证据原样保留；七份根证书和16条connector记录均来自该真实候选。回填后的 `6024843` 已完成上述完整38/38复验，本次最终收口只更新既有允许的交付文档，不改变 runtime、用例、allowlist 或预算；当前PR head的原Test检查见 [PR #21](https://github.com/a8851625/openetl-go/pull/21)。无maturity升级。
+
+```text
+Round: 5/5 closed
+Roadmap item: CH-C7 / CH-C7.5
+Profile/path: standalone linear/local shards; MySQL CDC/snapshot+CDC -> ClickHouse HTTP/native; SQLite/MySQL/PostgreSQL metadata
+Objective: bounded drain, atomic spec/version/checkpoint rollout and persisted rollback, consistent shard policy, original full delivery gates
+Scope: fixed C7 spec/plan/tasks; final source/candidate evidence and owned resource settlement
+Non-goals: remote drain certification, new connectors, priority/maturity changes, merge/release, sixth increment
+Acceptance: C7-A1–A7 passed; original source matrix, all25 cases,7 paths, strict/readiness and Delivery passed
+Evidence: R1–R5 matrix; source29eba93/canonical artifact16596212135; verified6024843/run48928851214 (38/38); exact-head artifact16598225645 and135 audited evidence files; full canonical archive audit and owned cleanup
+Result: delivered
+Residual/follow-up: no mandatory C7 gap; source log retention and business-key/version replay absorption remain required; distributed drain unproven; CH-C8 not claimed, UI-E external research blocked, MaxCompute deferred
+```
 
 > 当前交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
 > FR-C1 源码已提交为 `0ed183c`，见 [PR #20](https://github.com/a8851625/openetl-go/pull/20)。
