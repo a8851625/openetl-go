@@ -164,6 +164,14 @@ Result: active
 Residual/follow-up: original release/cleanup checks pending; no unrelated claim
 ```
 
+Preparation run [48937579482](https://github.com/a8851625/openetl-go/actions/runs/48937579482)
+at `2d2e723` retained33 passing jobs. The expected old-certificate rejection
+and a Kafka broker-restart recovery failure prevented candidate collection and
+publication; no tag was created. A single-job retry did not execute the test:
+it requested the absent attempt2 build artifact. A fresh full workflow is
+required to distinguish the original recovery failure from an intermittent
+failure, with every case and gate unchanged. Both failed attempts remain visible.
+
 The new source/npm/example version is0.2.12-beta.27. Snapshot preparation may
 retain GoReleaser's prior-tag SNAPSHOT version; it is not the beta.27 release.
 The immutable beta.27 tag must build/certify its own non-snapshot artifacts and
