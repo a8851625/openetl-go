@@ -1,0 +1,121 @@
+=== RUN   TestDurableCommitContextHonorsCallerAndShutdownDeadlines
+--- PASS: TestDurableCommitContextHonorsCallerAndShutdownDeadlines (0.00s)
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/pause_cancellation
+=== RUN   TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/expired_explicit_budget
+2026-12-12T03:08:22.666Z [ERRO] [checkpoint-zero-survivor] checkpoint save failed: context deadline exceeded — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:461
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2326
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1714
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline.func1
+    /workspace/internal/etl/pipeline/drain_test.go:56
+
+--- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline (0.02s)
+    --- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/pause_cancellation (0.00s)
+    --- PASS: TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline/expired_explicit_budget (0.02s)
+=== RUN   TestRunnerPauseWaitsForWriteAndCheckpoint
+2026-12-12T03:08:22.667Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.667Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.668Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.702Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseWaitsForWriteAndCheckpoint (0.04s)
+=== RUN   TestRunnerPauseDeadlinePreservesPendingGeneration
+2026-12-12T03:08:22.703Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.704Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.704Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.738Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseDeadlinePreservesPendingGeneration (0.04s)
+=== RUN   TestRunnerPauseWaitsForReaderResourceClose
+2026-12-12T03:08:22.739Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.740Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.740Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.747Z [INFO] [test-runner] Source exhausted (EOF). written=4 read=5
+2026-12-12T03:08:22.778Z [INFO] [test-runner] Pipeline finished. written=5 read=5 failed=0
+--- PASS: TestRunnerPauseWaitsForReaderResourceClose (0.04s)
+=== RUN   TestRunnerPauseReportsResourceCloseFailureSafely
+2026-12-12T03:08:22.779Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.780Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.780Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.795Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseReportsResourceCloseFailureSafely (0.02s)
+=== RUN   TestRunnerPauseCannotHideCheckpointFailure
+2026-12-12T03:08:22.797Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.797Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.798Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.812Z [ERRO] [test-runner] checkpoint save failed: injected checkpoint failure — circuit breaker tripped, pipeline will pause 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:461
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2326
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1714
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).recordCheckpointBoundary
+    /workspace/internal/etl/pipeline/pipeline.go:1675
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    /workspace/internal/etl/pipeline/pipeline.go:1667
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    /workspace/internal/etl/pipeline/pipeline.go:1248
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1303
+8.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1050
+
+2026-12-12T03:08:22.813Z [ERRO] [test-runner] checkpoint blocked until restart: checkpoint save failed: injected checkpoint failure — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:461
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    /workspace/internal/etl/pipeline/pipeline.go:2391
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:2241
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    /workspace/internal/etl/pipeline/pipeline.go:1714
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1272
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    /workspace/internal/etl/pipeline/pipeline.go:1280
+7.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    /workspace/internal/etl/pipeline/pipeline.go:1050
+
+2026-12-12T03:08:22.814Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerPauseCannotHideCheckpointFailure (0.02s)
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/pause
+2026-12-12T03:08:22.831Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.831Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.832Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.833Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/stop
+2026-12-12T03:08:22.834Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.834Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.835Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.836Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/parent_cancellation
+2026-12-12T03:08:22.836Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.837Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.837Z [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-12T03:08:22.838Z [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck (0.01s)
+    --- PASS: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/pause (0.00s)
+    --- PASS: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/stop (0.00s)
+    --- PASS: TestRunnerSourceLifetimeSurvivesReadCancellationUntilDurableAck/parent_cancellation (0.00s)
+=== RUN   TestRunnerSourceOpenStillHonorsStartupCancellation
+2026-12-12T03:08:22.839Z [INFO] [test-runner] Opening sink...
+2026-12-12T03:08:22.839Z [INFO] [test-runner] Opening source...
+2026-12-12T03:08:22.840Z [ERRO] [test-runner] Failed to open source: context canceled 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /workspace/internal/etl/pipeline/pipeline.go:461
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /workspace/internal/etl/pipeline/pipeline.go:817
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestRunnerSourceOpenStillHonorsStartupCancellation.func1
+    /workspace/internal/etl/pipeline/source_lifetime_test.go:154
+
+--- PASS: TestRunnerSourceOpenStillHonorsStartupCancellation (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	1.246s

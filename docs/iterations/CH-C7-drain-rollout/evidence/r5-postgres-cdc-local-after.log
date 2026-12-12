@@ -1,0 +1,36 @@
+==> Start PostgreSQL (wal_level=logical) and MySQL sink
+  PASS: postgres (wal_level=logical) and mysql sink are up
+mysql: [Warning] Using a password on the command line interface can be insecure.
+  PASS: source and target tables created
+==> Run the postgres_cdc -> mysql pipeline
+  PASS: logical replication slot created
+  PASS: publication created
+
+==> 1. INSERT propagates
+mysql: [Warning] Using a password on the command line interface can be insecure.
+  PASS: 2 inserts landed with the right content
+
+==> 2. UPDATE propagates and the metadata primary key is honoured
+  PASS: update propagated (metadata PK upsert, no duplicate row)
+mysql: [Warning] Using a password on the command line interface can be insecure.
+  PASS: still exactly one row for id=1
+
+==> 3. DELETE propagates
+  PASS: delete propagated (1 row left)
+
+==> 4. Idle keepalive: the stream survives past the sender timeout
+  PASS: slot stayed active across the sender timeout while idle
+  PASS: stream resumed after the idle period (no reconnect gap)
+  PASS: confirmed_flush_lsn advanced with new events (0/19516D0 -> 0/1951878)
+
+==> 5. Restart resumes from the durable LSN checkpoint
+  PASS: checkpoint carries the durable LSN
+mysql: [Warning] Using a password on the command line interface can be insecure.
+  PASS: restart resumed from the checkpoint and applied the new row
+mysql: [Warning] Using a password on the command line interface can be insecure.
+  PASS: no duplicate replay of already-acknowledged rows
+
+==> 6. TRUNCATE is refused (production-safe default)
+  PASS: TRUNCATE aborted the stream instead of silently leaving stale sink rows
+
+==> All postgres_cdc e2e assertions passed

@@ -1,0 +1,55 @@
+2026-12-12T03:03:06.760Z [INFO] {2a4f60cf8762f01803c7c343c997da91} OpenETL-Go Version: 0.2.12-beta.26
+2026-12-12T03:03:06.761Z [INFO] Runtime config: map[api_auth:false checkpoint_dir:./data/checkpoint dlq_dir:./data/dlq etl_address::8001 insecure_dev:false log_dir:./logs plugins_dir:./data/plugins profile:development restore_strict:false role:standalone server_address::8000 specs_dir:./pipes storage:sqlite tls_enabled:false worker_labels:]
+2026-12-12T03:03:06.818Z [INFO] {2a4f60cf8762f01803c7c343c997da91} Storage backend initialized: type=sqlite
+2026-12-12T03:03:06.830Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-12T03:03:06.833Z [INFO] {2a4f60cf8762f01803c7c343c997da91} Loaded pipeline: pg-cdc-to-mysql (15a4d75b-645d-4643-a4f2-bd4e8d590a1c)
+2026-12-12T03:03:06.856Z [INFO] {2a4f60cf8762f01803c7c343c997da91} [15a4d75b-645d-4643-a4f2-bd4e8d590a1c] Opening sink...
+2026-12-12T03:03:06.859Z [INFO] {2a4f60cf8762f01803c7c343c997da91} [15a4d75b-645d-4643-a4f2-bd4e8d590a1c] Opening source...
+2026-12-12T03:03:06.863Z [INFO] [15a4d75b-645d-4643-a4f2-bd4e8d590a1c] Pipeline started (postgres_cdc → mysql)
+2026-12-12T03:03:06.864Z [INFO] {2a4f60cf8762f01803c7c343c997da91} Started pipeline: pg-cdc-to-mysql (15a4d75b-645d-4643-a4f2-bd4e8d590a1c)
+2026-12-12T03:03:06.865Z [INFO] {2a4f60cf8762f01803c7c343c997da91} ETL service started: role=standalone specs=./pipes api=:8001
+2026-12-12T03:03:06.865Z [INFO] {2a4f60cf8762f01803c7c343c997da91} Scheduler started
+2026-12-12T03:03:06.865Z [WARN] ⚠️  ETL_API_TOKEN is NOT set — all API endpoints are unauthenticated! Set ETL_API_TOKEN environment variable before production deployment.
+2026-12-12T03:03:06.866Z [INFO] Hot reload watching ./pipes
+2026-12-12T03:03:06.866Z [INFO] ETL server listening on :8001
+2026-12-12T03:03:06.866Z [INFO] Master node started, monitoring worker health
+2026-12-12T03:03:06.867Z [INFO] Standalone worker started: id=standalone-worker slots=4
+2026-12-12T03:03:06.868Z [INFO] pid[1]: http server started listening on [:8000]
+2026-12-12T03:03:06.868Z [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-12-12T03:03:06.868Z [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
+
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+
+2026-12-12T03:03:40.529Z [ERRO] [15a4d75b-645d-4643-a4f2-bd4e8d590a1c] external checkpoint acknowledgement failed: acknowledge postgres LSN 0/1951878: write failed: write tcp 10.88.0.54:34946->192.168.127.254:15432: use of closed network connection — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2313
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1298
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1024
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+[ALERT] {"level":"error","title":"Checkpoint boundary failure — pipeline at risk","message":"[15a4d75b-645d-4643-a4f2-bd4e8d590a1c] external checkpoint acknowledgement failed: acknowledge postgres LSN 0/1951878: write failed: write tcp 10.88.0.54:34946-\u003e192.168.127.254:15432: use of closed network connection. Source checkpoint was not advanced because state could not be bound to it.","job_name":"15a4d75b-645d-4643-a4f2-bd4e8d590a1c","timestamp":"2026-12-12T03:03:40.529174342Z"}
+2026-12-12T03:03:40.529Z [INFO] [15a4d75b-645d-4643-a4f2-bd4e8d590a1c] Pipeline finished. written=6 read=6 failed=0

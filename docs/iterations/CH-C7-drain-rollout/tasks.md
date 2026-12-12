@@ -107,3 +107,22 @@ transient outage DLQ rows, replay and deterministic objects (r5-s3-outage-local.
 New exact source/candidate/Delivery is still required; its final result is kept
 with the preserved run/artifact identities in the ROADMAP and release checklist.
 Round stays5/5; no sixth increment or new primary roadmap item.
+
+R5 streaming acknowledgement correction: run48921711330 on2a61877 completed
+32/38;22/24 pre-readiness cases passed. Debezium/MySQL and PostgreSQL CDC stopped
+with409. The original local PostgreSQL script reproduced a closed WAL connection
+before the final persisted checkpoint could be acknowledged. Canceling the source's
+Open context also ends Kafka consumer sessions. Keep a separate source lifetime
+until read/write loops settle; cancel new Read calls immediately and close the
+source after the durable ACK boundary. During Open, a cancellation bridge still
+honors startup cancellation/deadlines. No source protocol, ack policy, gate or
+budget is weakened. Corrected regression tests exercise pause, stop and parent
+cancellation with persistence-before-external-ack ordering; startup cancellation
+still fails promptly. Original PostgreSQL and Debezium e2e passed on the engineering
+image; final source/candidate/Delivery is recorded in the live close record.
+
+Retain fixture failures: the reused conformance database contained encrypted rows
+under another test key, so full server restart validation correctly refused it;
+rerun on new dedicated backend databases. Two C7 harnesses mistakenly shared its
+fixed c7-real-app/port28000; rerun them sequentially without changing assertions.
+These failures are preserved in evidence, not reported as passing checks.

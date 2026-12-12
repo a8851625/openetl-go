@@ -88,3 +88,10 @@ exact-candidate、Delivery 与最终证据/资源收口，领取时 C7 为 activ
 本文件固定技术方案；后续当前状态与最终 run/artifact 身份在
 [ROADMAP](../../ROADMAP.zh.md) 和 [交付验收记录](../../release-checklist.md)
 闭合，局部验收矩阵见 evidence/acceptance.md。
+
+R5 原 streaming 门禁补充：取消 runner 的 Read context 不得提前结束
+source.Open 的 WAL/consumer 会话。source lifetime 保留 generation/context values，
+Open 阶段桥接原取消/截止时间；打开成功后只由排空结束的资源关闭取消。
+sink ACK/durable DLQ → checkpoint Save → external source ACK 的顺序不变，
+源预取仍有界且不作为提交边界。仅改现有 Runner 生命周期和对应回归测试；
+真正的 session/协议失败仍阻止成功排空，不放宽原 API/SDK/commit timeout。

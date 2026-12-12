@@ -128,8 +128,12 @@ type Runner struct {
 	frozenDuration time.Duration
 
 	cancel context.CancelFunc
-	stopCh chan struct{}
-	done   chan struct{}
+	// sourceCancel releases the source's session/connection only after the
+	// reader/write loops have settled their durable acknowledgement boundary.
+	// cancel stops new Read calls without prematurely ending that session.
+	sourceCancel context.CancelFunc
+	stopCh       chan struct{}
+	done         chan struct{}
 	// runActive is true after Start has reserved a runLoop slot and remains
 	// true until that runLoop has closed its own done channel.
 	runActive  bool
@@ -790,8 +794,25 @@ func (r *Runner) Start(ctx context.Context) error {
 	}
 
 	g.Log().Infof(ctx, "[%s] Opening source...", r.spec.Name)
-	reader, err := r.source.Open(ctx, cp)
+	sourceCtx, sourceCancel := context.WithCancel(context.WithoutCancel(ctx))
+	r.mu.Lock()
+	r.sourceCancel = sourceCancel
+	r.mu.Unlock()
+	// Open must still honor startup cancellation/deadlines. Detach this bridge
+	// after Open so pause/stop can cancel reads while the source retains its
+	// WAL connection or consumer session for the final persisted checkpoint ACK.
+	stopOpenCancellation := context.AfterFunc(ctx, sourceCancel)
+	reader, err := r.source.Open(sourceCtx, cp)
+	stopOpenCancellation()
+	if err == nil {
+		err = ctx.Err()
+	}
 	if err != nil {
+		if reader != nil {
+			r.mu.Lock()
+			r.reader = reader
+			r.mu.Unlock()
+		}
 		r.setStatus(StatusFailed)
 		r.logError(fmt.Sprintf("Failed to open source: %v", err))
 		markStartFailed("open source", err)
@@ -902,6 +923,8 @@ func (r *Runner) closeRuntime() error {
 	r.mu.Lock()
 	reader := r.reader
 	r.reader = nil
+	sourceCancel := r.sourceCancel
+	r.sourceCancel = nil
 	transforms := r.transforms
 	sink := r.sink
 	hooks := r.hooks
@@ -909,6 +932,9 @@ func (r *Runner) closeRuntime() error {
 		r.runtimeNeedsRebuild = true
 	}
 	r.mu.Unlock()
+	if sourceCancel != nil {
+		sourceCancel()
+	}
 	if provider, ok := reader.(core.ReadProgressProvider); ok {
 		progress := provider.ReadProgress()
 		r.mu.Lock()

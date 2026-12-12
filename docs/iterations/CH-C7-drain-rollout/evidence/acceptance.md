@@ -64,6 +64,51 @@ the authoritative completion status belong to the final close record.
 
 ## Closeout requirements and unchanged boundary
 
+Second original run48921711330 on2a61877 finished32/38;22/24 pre-readiness cases
+passed, including the corrected recovery UI and S3 path. All nine non-manifest
+source jobs passed. Stale root path certificates and two real streaming stop409s
+prevented certified/readiness/Delivery; `r5-second-ci.json` retains each case and
+job identity. The redundant documentation-only run48922653602 was cancelled after
+those same runtime failures were known, without removing any original case.
+
+The original PostgreSQL e2e locally reproduced a closed WAL connection before
+external acknowledgement (`r5-postgres-cdc-{local,runtime}-red.log`). The source
+Open context had been canceled along with Read, ending the WAL/Kafka session.
+The bounded Runner correction retains a separate source lifetime until the final
+durable ACK and resource close, while the startup cancellation bridge still
+honors the original caller. Meaningful regression red/green is retained in
+`r5-source-lifetime-before-a2.log` and `r5-source-lifetime-after.log` (1.246s).
+Original PostgreSQL and Debezium scripts passed in their `*-local-after.log`.
+Debezium's local task engine required invoking the image's real HEALTHCHECK once;
+the script's healthy predicate and original waits were unchanged. These are local
+engineering results on image `ed1e67b3e191d958167bd91e1ce98a403596a44dd104dd6b666c293d591c9382`,
+binary `4267e5c0bbee710892b32d726602c8d0860335fc865d63bda12da09bf5f701f9`,
+Go1.24.13 linux/arm64; no release certificate is inferred.
+
+Retained local fixture failures: `r5-source-lifetime-full-race.log.gz` passed
+pipeline97.817s/orchestrator4.621s but server276.076s refused old encrypted
+conformance rows under another test key. New isolated MySQL/PostgreSQL databases
+are required for the rerun. The two initial parallel C7 harness invocations shared
+fixed container/port28000 and conflicted; their logs are retained as gz files.
+Rerun sequentially, preserving every assertion. Final local repeats and the exact
+candidate/source/Delivery outcomes are attached in the authoritative close record.
+
+The sequential final-image real repeats passed37 checks each: MySQL CDC/native
+and snapshot+CDC/HTTP, both with two tables/two local shards, atomic target
+cutover/rollback, backup/restore/restart, checkpoint reset duplicate absorption,
+actual ACK→checkpoint SIGKILL and outage/DLQ/replay. See
+`r5-source-lifetime-real-paths.json` and the two `r5-lifetime-*-a2.log` files.
+The image/binary identities match the engineering provenance above; no protocol
+or timeout was altered to make these repetitions pass.
+
+The new isolated MySQL/PostgreSQL databases passed the complete server package
+with `go test -race ./internal/etl/server -count=1` (288.503s), including all three
+C7 metadata backends; `r5-source-lifetime-server-race-a2.log` is the final green
+result. Pipeline97.817s and orchestrator4.621s remain passed in the full-run log.
+There is no remaining local mandatory C7 regression skip/block. Original final
+GitHub source/25-case candidate/Delivery still must pass on the frozen corrected
+source; local engineering checks do not certify release artifacts.
+
 Inspect final diff and `git diff --check`; keep generated binaries/packed output,
 private backups/credentials and temporary fixture data out of commits. Clean
 only proven task-owned containers, networks, service/tunnels and mounted storage

@@ -38,6 +38,12 @@ or replace it. A failed resource Close requires process restart after repair,
 retaining metadata, checkpoint and DLQ. Distributed cancellation alone does not
 prove remote writers are drained.
 
+During pause/stop, new runner reads are canceled first. The source's WAL connection
+or consumer session stays open until sink/DLQ delivery, checkpoint persistence and
+the final external acknowledgement settle; it is then closed before drain succeeds.
+Source prefetch remains bounded and is never itself a durable checkpoint boundary.
+Startup cancellation/deadlines and the existing drain budgets still apply.
+
 For a target rollout, keep both targets and source history. An update drains the
 old runtime and commits spec/version/fence/position atomically. If persistence
 fails after drain, the last configuration remains but its runtime may be stopped;
