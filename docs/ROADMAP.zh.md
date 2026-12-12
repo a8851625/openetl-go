@@ -1,5 +1,7 @@
 # OpenETL-Go Roadmap
 
+> 2026-12-12 用户明确授权合并 PR20/21、发布新 beta、清理 Podman 无用资源。领取有界交付后续 **C7-R1 beta.27 publication**，Round:1/5，状态`active`；C7开发验收仍delivered，不领取CH-C8/UI-E或升级maturity。最终main/tag完整门禁、真实17资产/两个GHCR别名和存储清理证据见 [beta.27交付记录](./release-checklist.md#v0212-beta27-publication)。
+
 > 当前交付（2026-12-12）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。
 > [正式 spec/plan/tasks](./iterations/CH-C7-drain-rollout/spec.md) 的 R1–R5 已交付。C7-A1–A7 的工程验收、16 个真实组合、最终镜像复核、完整 race、三 SQL backend、40 frontend tests 和嵌入 UI 整页重载通过；最终原 source/25-case/7 paths/strict/readiness/Delivery 在 `6024843` 的 [GitHub run48928851214](https://github.com/a8851625/openetl-go/actions/runs/48928851214) **38/38 success**。
 > 基线为 `796191e`，FR-C1 [GitHub CI](https://github.com/a8851625/openetl-go/actions/runs/48780724526) 已 38/38，通过独立分支继续；PR #20 尚未合并，保持依赖可见。

@@ -4,6 +4,14 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12-beta.27] - 2026-12-12
+
+- Retain first-submission identity across retries and recover an existing task before retrying startup; serialize the complete submission flow.
+- Distinguish current-generation source progress, target acknowledgements, empty snapshots and DLQ facts when verifying first sync.
+- Persist bounded verification summaries and submission receipts across refresh/restart and all three SQL backends/backups. New writes, spec changes and restart make prior results historical; read errors remain unknown.
+- Support optional idempotent `submission_key` with atomic task/version/receipt persistence and visible conflicts, unknown and expired results; clients without a key remain compatible.
+- Keep streaming source sessions open through the final durable checkpoint acknowledgement during pause/stop; startup cancellation/deadlines and genuine persistence/Close errors remain visible.
+
 - Pause/stop waits for the captured runtime's sink acknowledgement, durable checkpoint/DLQ and resource closure. Expose `draining`, bounded timeout and visible persistence/Close failures; prevent restart/reset while drain remains active.
 
 - Atomically commit drained spec/target rollouts and restore historical cutover checkpoints on rollback, including lifecycle fencing and private encrypted backup material. Preserve both targets; migration 41 and backup format 7 read legacy formats 1–6.
@@ -13,6 +21,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Validate each direct MySQL CDC/ClickHouse table target before a rollout drains the old run. Preserve shard availability through UI normalization and make PostgreSQL cutover checkpoint migration safe to resume.
 
 - Preserve SQL NULL and empty cutover proof values in portable backups. Periodic checkpoint flushes survive read cancellation with the existing bounded durability policy and captured context values.
+
+### Upgrade and limits
+
+Back up metadata and retain its encryption key before upgrading. Migration41 adds private cutover proofs; backup format7 reads formats1–6, while older binaries are not promised to read format7. Rollback requires retained source history and business-key/version replay absorption; neither target is copied or deleted automatically.
+
+Delivery remains at-least-once. Drain/rollout certification covers standalone linear/local parallel runs and SQLite/MySQL/PostgreSQL metadata with MySQL CDC/snapshot+CDC → ClickHouse HTTP/native. Nonzero distributed shard tolerance is rejected; remote drain remains unproven. Connector maturity and the external-user research gates are unchanged.
 
 ## [0.2.12-beta.26] - 2026-12-06
 

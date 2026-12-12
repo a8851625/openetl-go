@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+## [0.2.12-beta.27] - 2026-12-12
+
+- 暂停/停止时保留 streaming source 会话，直到最后一个持久化 checkpoint 完成源端确认；启动取消/截止时间和真实保存/Close 错误仍明确可见。
+
 - 暂停/停止等待当前运行的 sink ACK、持久化 checkpoint/DLQ 与资源关闭；显示 `draining`、有界超时及保存/Close 失败，排空未完成前阻止重启和重置。
 
 - 配置/目标切换在排空后原子提交；历史回滚恢复持久化切换位置，包含生命周期 fence 和私有加密备份材料。保留两端业务表；migration 41 与 backup format 7 兼容读取 1–6。
@@ -18,6 +22,12 @@
 - 多表 MySQL CDC→ClickHouse 在排空旧运行前逐表校验目标；UI 保留 shard 可用性事实，PostgreSQL 切换 checkpoint 迁移可安全重入。
 
 - 可移植备份保留切换证明的 SQL NULL/空值；周期 checkpoint 刷新使用现有有界持久化策略，在停止读取时保留当前代次的上下文。
+
+### 升级与边界
+
+升级前备份元数据并保留原加密密钥。Migration41 增加私有切换证明；backup format7 兼容读取1–6，旧二进制不承诺读取format7。回滚需要可读取的源历史与业务键/版本吸收重放，不会自动复制或删除两端业务表。
+
+交付仍为 at-least-once。Drain/rollout 认证覆盖 standalone 线性/本地并行、SQLite/MySQL/PostgreSQL metadata，以及 MySQL CDC/snapshot+CDC → ClickHouse HTTP/native。分布式非零 shard 容忍会被拒绝，远端排空仍未认证；不升级 connector maturity，也不替代外部用户研究门槛。
 
 ## [0.2.12-beta.26] - 2026-12-06
 

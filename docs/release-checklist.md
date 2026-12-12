@@ -148,6 +148,35 @@ each assessment.
 | Release tag | | | |
 
 
+## v0.2.12-beta.27 publication
+
+```text
+Round: 1/5
+Roadmap item: C7-R1 (explicitly authorized bounded publication follow-up)
+Profile/path: standalone; existing source/candidate/platform/registry matrix
+Objective: merge FR-C1/C7, publish a new certified beta and remove unused Podman resources
+Eligibility: user authorization; PR20/21 exact heads passed38/38; C7 acceptance delivered
+Scope: version/npm/example pins, bilingual changelog and delivery evidence; exact existing release workflow; ownership-based Podman cleanup
+Non-goals: new runtime/features, CH-C8/UI-E, maturity changes, tag rewrites or bypassed gates, deleting live/other-project data
+Acceptance: 1) ordered merge with preserved ancestry; 2) final main38/38; 3) independent beta.27 tag certification/promotion; 4) actual17 assets/both GHCR aliases match certificates; 5) unused Podman objects cleaned with recoverable storage backups and protected data inventory
+Evidence: PR/main/tag runs, immutable artifacts/registry receipts, independent published-byte verification and cleanup inventories
+Result: active
+Residual/follow-up: original release/cleanup checks pending; no unrelated claim
+```
+
+The new source/npm/example version is0.2.12-beta.27. Snapshot preparation may
+retain GoReleaser's prior-tag SNAPSHOT version; it is not the beta.27 release.
+The immutable beta.27 tag must build/certify its own non-snapshot artifacts and
+the publishing job must promote those exact bytes without rebuilding. Preserve
+every source/candidate case, allowlist and budget. Backup7/source-log/key/replay
+limits are documented in both changelogs. Earlier failed tags remain immutable.
+
+Podman currently has no running containers,41 stopped/created containers and214
+volumes; its100GiB VM filesystem is nearly full. Retain other-project referenced
+storage and back up selected orphan data before deletion. Cleanup occurs after
+publication; inventories and private backups live under
+`.test/beta27-publication-20261212/`, outside release/source commits.
+
 ## CH-C7 standalone delivery record
 
 Current status (2026-12-12): `delivered`, Round: 5/5 closed. Draft
