@@ -2,6 +2,7 @@ package sqlstore
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -38,8 +39,15 @@ func (s *Store) WritePipelineFidelity(ctx context.Context, p *storage.PipelineRo
 }
 
 func (s *Store) WritePipelineVersionFidelity(ctx context.Context, v *storage.PipelineVersion) error {
+	var cutover any = v.CutoverCheckpoint
+	if v.BackupCutoverCheckpointNull {
+		if v.CutoverCheckpoint != "" {
+			return fmt.Errorf("cutover checkpoint conflicts with backup SQL NULL marker")
+		}
+		cutover = nil
+	}
 	return s.insertBackupRow(ctx, "pipeline_versions", "id,pipeline,version,spec_yaml,created_at,cutover_checkpoint",
-		v.ID, v.Pipeline, v.Version, v.SpecYAML, v.CreatedAt, v.CutoverCheckpoint)
+		v.ID, v.Pipeline, v.Version, v.SpecYAML, v.CreatedAt, cutover)
 }
 
 func (s *Store) WriteCheckpointFidelity(ctx context.Context, r *storage.CheckpointRecord) error {
@@ -173,7 +181,7 @@ func (s *Store) AdvanceBackupSequences(ctx context.Context) error {
 // ListAllPipelineVersions includes ID-keyed, legacy name-keyed and orphaned
 // history. A successful empty name lookup must never hide ID-keyed history.
 func (s *Store) ListAllPipelineVersions(ctx context.Context) ([]*storage.PipelineVersion, error) {
-	rows, err := s.query(ctx, "SELECT id,pipeline,version,spec_yaml,created_at,COALESCE(cutover_checkpoint,'') FROM pipeline_versions ORDER BY id")
+	rows, err := s.query(ctx, "SELECT id,pipeline,version,spec_yaml,created_at,cutover_checkpoint FROM pipeline_versions ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
@@ -181,9 +189,11 @@ func (s *Store) ListAllPipelineVersions(ctx context.Context) ([]*storage.Pipelin
 	var versions []*storage.PipelineVersion
 	for rows.Next() {
 		v := new(storage.PipelineVersion)
-		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt, &v.CutoverCheckpoint); err != nil {
+		var cutover sql.NullString
+		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt, &cutover); err != nil {
 			return nil, err
 		}
+		v.CutoverCheckpoint, v.BackupCutoverCheckpointNull = cutover.String, !cutover.Valid
 		versions = append(versions, v)
 	}
 	return versions, rows.Err()

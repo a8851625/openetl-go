@@ -9,8 +9,70 @@ import (
 	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/alert"
+	"github.com/a8851625/openetl-go/internal/etl/checkpoint"
 	"github.com/a8851625/openetl-go/internal/etl/core"
 )
+
+type drainCheckpointScopeKey struct{}
+
+type cancellationAwareCPStore struct{ *memoryCPStore }
+
+func (s *cancellationAwareCPStore) Save(ctx context.Context, cp core.Checkpoint) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if ctx.Value(drainCheckpointScopeKey{}) != "captured-generation" {
+		return errors.New("checkpoint lost captured context scope")
+	}
+	if deadline, ok := ctx.Deadline(); !ok || time.Until(deadline) > batchCommitTimeout {
+		return errors.New("checkpoint has no bounded commit deadline")
+	}
+	return s.memoryCPStore.Save(ctx, cp)
+}
+
+func TestPeriodicCheckpointSurvivesPauseCancellationWithoutExtendingDeadline(t *testing.T) {
+	for _, expired := range []bool{false, true} {
+		t.Run(map[bool]string{false: "pause cancellation", true: "expired explicit budget"}[expired], func(t *testing.T) {
+			store := &cancellationAwareCPStore{newMemoryCPStore()}
+			r := newCheckpointWriteBatchRunner(t, nil, store, noopDLQ{})
+			r.checkpointInterval = time.Hour
+			r.lastCheckpointSave = time.Now()
+			r.writeBatch(context.Background(), checkpointTestBatch())
+			if len(r.pendingCheckpointProcessed) == 0 || checkpointSaved(t, store.memoryCPStore, r.spec.Name) {
+				t.Fatal("no throttled acknowledged boundary to flush")
+			}
+			r.checkpointInterval = time.Millisecond
+			r.lastCheckpointSave = time.Now().Add(-time.Second)
+			ctx := context.WithValue(context.Background(), drainCheckpointScopeKey{}, "captured-generation")
+			if expired {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithDeadline(ctx, time.Now().Add(-time.Second))
+				defer cancel()
+			} else {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			if flushed := r.flushPendingCheckpoint(ctx, false); flushed == expired {
+				t.Fatalf("flushed=%v expired=%v", flushed, expired)
+			}
+			cp, err := store.Load(context.Background(), r.spec.Name)
+			if expired {
+				if err != nil || cp != nil || !r.checkpointBlocked || len(r.pendingCheckpointProcessed) == 0 {
+					t.Fatal("expired budget advanced or discarded checkpoint", cp, err)
+				}
+				return
+			}
+			if err != nil || cp == nil || r.checkpointBlocked || len(r.pendingCheckpointProcessed) != 0 {
+				t.Fatal("pause cancellation lost acknowledged boundary", cp, err)
+			}
+			envelope, ok, err := checkpoint.ParseEnvelope(cp.Position)
+			if err != nil || !ok || string(envelope.Source) != `{"offset":2}` {
+				t.Fatal("latest durable source position changed", envelope, err)
+			}
+		})
+	}
+}
 
 func drainTestRunner(t *testing.T) (*Runner, *slowSink, *memoryCPStore) {
 	t.Helper()

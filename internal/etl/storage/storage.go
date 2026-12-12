@@ -167,6 +167,8 @@ type PipelineVersion struct {
 	CreatedAt time.Time `json:"created_at"`
 	// Stored recovery material; clear it in public API responses, keep in backups.
 	CutoverCheckpoint string `json:"cutover_checkpoint,omitempty"`
+	// Backup-only SQL fidelity: absent proof (NULL) differs from an empty value.
+	BackupCutoverCheckpointNull bool `json:"backup_cutover_checkpoint_null,omitempty"`
 }
 
 // RunRecord captures the history of a single pipeline execution.

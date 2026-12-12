@@ -2855,6 +2855,7 @@ func (s *Server) handlePipelineVersions(w http.ResponseWriter, r *http.Request, 
 			}
 			v.SpecYAML = masked
 			v.CutoverCheckpoint = ""
+			v.BackupCutoverCheckpointNull = false
 		}
 		json.NewEncoder(w).Encode(map[string]any{"versions": versions})
 
@@ -2889,6 +2890,7 @@ func (s *Server) handlePipelineVersions(w http.ResponseWriter, r *http.Request, 
 		}
 		v.SpecYAML = masked
 		v.CutoverCheckpoint = ""
+		v.BackupCutoverCheckpointNull = false
 		json.NewEncoder(w).Encode(map[string]any{"version": v})
 
 	case 3:
@@ -2960,6 +2962,7 @@ func (s *Server) handlePipelineVersionDiff(w http.ResponseWriter, r *http.Reques
 	}
 	v.SpecYAML = historicalYAML
 	v.CutoverCheckpoint = ""
+	v.BackupCutoverCheckpointNull = false
 
 	json.NewEncoder(w).Encode(map[string]any{
 		"version":    v,

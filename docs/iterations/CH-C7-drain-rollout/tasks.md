@@ -87,3 +87,19 @@ Evidence: evidence/acceptance.md, current GitHub source/candidate/Delivery run a
 Result: active
 Residual/follow-up: No sixth round; stop after exact gates and safe handoff, without starting CH-C8 or UI-E implementation
 ```
+
+R5 bounded gate corrections (2026-12-12): first GitHub run48916682566 on65f963e
+finished27/38. Three production/storage jobs failed raw SQL backup fidelity for
+cutover_checkpoint NULL vs empty; preserve an explicit backup-only NULL marker,
+reject contradictory proof/NULL input atomically, and keep it out of public versions.
+Three original streaming/recovery cases failed a periodic checkpoint flush racing
+with Stop cancellation; use the existing bounded commit context and retain caller
+fencing values, without extending explicit/shutdown deadlines. MinIO outage started
+after its short file input had completed; admit the same five-row spec after HTTP
+readiness and assert zero writes at disconnection. Original cases,25-case matrix,
+100037-row backup scale, allowlists and runtime/resource budgets are unchanged.
+Evidence: three-backend NULL/empty/encrypted proof race passed; original three
+100037-row volume tests passed; periodic cancellation/expired-budget tests passed;
+original recovery UI21 checks passed. New exact source/candidate/Delivery run
+remains required. The MinIO local fixture build and final S3 repetition are pending.
+Round stays5/5 active; no sixth increment or new primary roadmap item.

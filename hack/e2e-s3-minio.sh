@@ -168,7 +168,7 @@ OUTAGE_DIR="$ROOT_DIR/data-s3-outage"
 "$CONTAINER_CLI" rm -f "$APP_CONTAINER" >/dev/null 2>&1 || true
 mc_sh "mc alias set local http://127.0.0.1:9001 minio minio123 >/dev/null && mc rb --force local/etl-bucket >/dev/null 2>&1 || true"
 rm -rf "$OUTAGE_DIR"
-mkdir -p "$OUTAGE_DIR/pipes" "$OUTAGE_DIR/checkpoint" "$OUTAGE_DIR/dlq" "$OUTAGE_DIR/output"
+mkdir -p "$OUTAGE_DIR/pipes" "$OUTAGE_DIR/empty-pipes" "$OUTAGE_DIR/checkpoint" "$OUTAGE_DIR/dlq" "$OUTAGE_DIR/output"
 chmod -R a+rwX "$OUTAGE_DIR"
 cat >"$OUTAGE_DIR/input.jsonl" <<'EOF'
 {"id":1,"first":"Ada","last":"Lovelace","status":"active"}
@@ -219,14 +219,32 @@ EOF
   --add-host host.docker.internal:host-gateway \
   --name "$APP_CONTAINER" \
   -p 8007:8001 \
-  -v "$OUTAGE_DIR/pipes:/app/pipes:ro" \
+  -v "$OUTAGE_DIR/empty-pipes:/app/pipes:ro" \
   -v "$OUTAGE_DIR:/app/data" \
   -v "$ROOT_DIR/logs:/app/logs" \
   "$IMAGE" >/dev/null
 
 wait_http "http://127.0.0.1:8007/api/v2/health"
+# Admit the unchanged file/rate-limiter/S3 spec only after HTTP is ready. YAML
+# startup can finish this short input before the health probe returns, leaving
+# no writes for the intended outage. The primary case above still loads YAML.
+cat >"$OUTAGE_DIR/create.json" <<EOF
+{"submission_key":"b1855d74-282a-4390-9718-b402e4c29aaf","spec":{
+ "name":"$OUTAGE_PIPELINE",
+ "source":{"type":"file","config":{"path":"/app/data/input.jsonl","format":"json"}},
+ "transforms":[{"type":"rate_limiter","config":{"rps":1,"burst":1}}],
+ "sink":{"type":"s3","config":{"endpoint":"http://host.docker.internal:9001","region":"us-east-1","bucket":"etl-bucket","access_key":"minio","secret_key":"minio123","format":"jsonl","prefix":"s3-outage/","max_retries":0,"retry_base_ms":50}},
+ "batch_size":5,"checkpoint_interval_sec":1,"backpressure_buffer":10,
+ "retry":{"max_attempts":1,"initial_interval_ms":50,"max_interval_ms":50},"dlq":{"enable":true}
+}}
+EOF
+created="$(curl -fsS -H 'Content-Type: application/json' --data-binary "@$OUTAGE_DIR/create.json" http://127.0.0.1:8007/api/v2/pipelines)"
+echo "$created" | grep '"status":"stopped"' >/dev/null
+curl -fsS -X POST "http://127.0.0.1:8007/api/v2/pipelines/$OUTAGE_PIPELINE/start" >/dev/null
 compose -f docker-compose.dev.yml stop -t 0 minio >/dev/null
 wait_http_down "http://127.0.0.1:9001/minio/health/live"
+body="$(curl -fsS http://127.0.0.1:8007/api/v2/pipelines)"
+echo "$body" | grep "\"name\":\"$OUTAGE_PIPELINE\"" | grep '"records_written":0' >/dev/null
 wait_pipeline_dlq "$OUTAGE_PIPELINE" 5
 dlq_body="$(curl -fsS "http://127.0.0.1:8007/api/v2/dlq/$OUTAGE_PIPELINE?contains=Ada&limit=10")"
 echo "$dlq_body" | grep '"error_class":"transient"'

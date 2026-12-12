@@ -3,6 +3,7 @@ package storage_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -25,10 +26,84 @@ func TestPipelineRolloutBackends(t *testing.T) {
 		t.Run(backend.name, func(t *testing.T) {
 			t.Run("restore_backup_cipher_scope", func(t *testing.T) { testPipelineRollout(t, backend.open) })
 			t.Run("migration41_reopen", func(t *testing.T) { testPipelineCutoverMigration(t, backend.open) })
+			t.Run("backup_sql_null_empty_and_proof", func(t *testing.T) { testCutoverBackupSQLFidelity(t, backend.open) })
 			for _, point := range []string{"pipeline.cutover", "pipeline.current", "pipeline.version", "checkpoint.delete", "checkpoint.save"} {
 				t.Run("atomic_fault_"+point, func(t *testing.T) { testPipelineRolloutFault(t, backend.open, point) })
 			}
 		})
+	}
+}
+
+func testCutoverBackupSQLFidelity(t *testing.T, open func(*testing.T) (storage.Storage, func())) {
+	s, view, keys := rolloutFixture(t, open)
+	ctx := context.Background()
+	if err := view.SaveRollout(ctx, "c7-rollout", "cutover", rolloutNewSpec, "updated", keys, false, 0, storage.RolloutExpectation{Version: 1}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.SavePipelineVersion(ctx, "c7-rollout", "name: empty-proof"); err != nil {
+		t.Fatal(err)
+	}
+	db, _, _ := recoveryReopener(t, s)
+	if _, err := db.Exec("UPDATE pipeline_versions SET cutover_checkpoint='' WHERE pipeline='c7-rollout' AND version=3"); err != nil {
+		t.Fatal(err)
+	}
+	read := func() map[int]sql.NullString {
+		t.Helper()
+		rows, err := db.Query("SELECT version,cutover_checkpoint FROM pipeline_versions WHERE pipeline='c7-rollout' ORDER BY version")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		values := map[int]sql.NullString{}
+		for rows.Next() {
+			var version int
+			var proof sql.NullString
+			if err := rows.Scan(&version, &proof); err != nil {
+				t.Fatal(err)
+			}
+			values[version] = proof
+		}
+		if err := rows.Err(); err != nil {
+			t.Fatal(err)
+		}
+		return values
+	}
+	before := read()
+	if !before[1].Valid || !strings.HasPrefix(before[1].String, "enc:") || before[2].Valid || !before[3].Valid || before[3].String != "" {
+		t.Fatal("invalid encrypted/NULL/empty fixture", before)
+	}
+	snapshot, err := backup.Export(ctx, s, backup.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var encoded bytes.Buffer
+	if err := backup.WriteJSON(&encoded, snapshot); err != nil {
+		t.Fatal(err)
+	}
+	decoded, err := backup.ReadJSON(&encoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := backup.Restore(ctx, s, decoded, backup.Options{ClearBeforeRestore: true}); err != nil {
+		t.Fatal(err)
+	}
+	if after := read(); !reflect.DeepEqual(before, after) {
+		t.Fatal("portable backup changed raw SQL proof states", before, after)
+	}
+	bad := *decoded
+	bad.Versions = append([]*storage.PipelineVersion(nil), decoded.Versions...)
+	for i, version := range bad.Versions {
+		if version.Version == 1 {
+			copyVersion := *version
+			copyVersion.BackupCutoverCheckpointNull = true
+			bad.Versions[i] = &copyVersion
+		}
+	}
+	if err := backup.Restore(ctx, s, &bad, backup.Options{ClearBeforeRestore: true}); err == nil {
+		t.Fatal("conflicting proof/NULL marker was accepted")
+	}
+	if after := read(); !reflect.DeepEqual(before, after) {
+		t.Fatal("invalid restore changed retained proof", before, after)
 	}
 }
 

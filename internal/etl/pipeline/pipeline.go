@@ -1318,7 +1318,7 @@ func (r *Runner) durableCommitContext(caller context.Context) (context.Context, 
 	if !shutdownDeadline.IsZero() && shutdownDeadline.Before(deadline) {
 		deadline = shutdownDeadline
 	}
-	commitCtx, cancel := context.WithDeadline(context.Background(), deadline)
+	commitCtx, cancel := context.WithDeadline(context.WithoutCancel(caller), deadline)
 	return diagnostics.CopyBatch(caller, commitCtx), cancel
 }
 
@@ -1679,6 +1679,11 @@ func (r *Runner) flushPendingCheckpoint(ctx context.Context, force bool) bool {
 	diagnosticBatch := r.pendingDiagnosticBatch
 	r.mu.RUnlock()
 	ctx = diagnostics.WithBatch(ctx, diagnosticBatch)
+	// A periodic tick can race with pause cancellation after the sink ACK.
+	// Keep the retained checkpoint durable with the same bounded commit policy
+	// as writes, preserving caller fencing values and explicit deadlines.
+	ctx, cancel := r.durableCommitContext(ctx)
+	defer cancel()
 
 	if !r.saveCommittedCheckpoint(ctx, processed, committed) {
 		return false

@@ -17,6 +17,8 @@
 
 - 多表 MySQL CDC→ClickHouse 在排空旧运行前逐表校验目标；UI 保留 shard 可用性事实，PostgreSQL 切换 checkpoint 迁移可安全重入。
 
+- 可移植备份保留切换证明的 SQL NULL/空值；周期 checkpoint 刷新使用现有有界持久化策略，在停止读取时保留当前代次的上下文。
+
 ## [0.2.12-beta.26] - 2026-12-06
 
 - 发布夹具以真实 TCP SQL 返回和 MySQL 授权完成为就绪条件；PostgreSQL 临时初始化服务不再被 socket 探针提前判定为可用。

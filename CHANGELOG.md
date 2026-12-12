@@ -12,6 +12,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Validate each direct MySQL CDC/ClickHouse table target before a rollout drains the old run. Preserve shard availability through UI normalization and make PostgreSQL cutover checkpoint migration safe to resume.
 
+- Preserve SQL NULL and empty cutover proof values in portable backups. Periodic checkpoint flushes survive read cancellation with the existing bounded durability policy and captured context values.
+
 ## [0.2.12-beta.26] - 2026-12-06
 
 - Require actual authenticated TCP SQL results and completed MySQL bootstrap grants before admitting release fixtures. PostgreSQL readiness excludes its temporary socket-only initialization server.
