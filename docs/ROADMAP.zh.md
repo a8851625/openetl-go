@@ -5,6 +5,7 @@
 > 基线为 `796191e`，FR-C1 [GitHub CI](https://github.com/a8851625/openetl-go/actions/runs/48780724526) 已 38/38，通过独立分支继续；PR #20 尚未合并，保持依赖可见。
 > 当前仅原完整 source、25-case exact-candidate 与 Delivery 门禁及交付证据/资源收口；UI-E blocker、CH-C8 次序和 MaxCompute deferred 不变，不自动 merge/release 或领取第六轮。
 > C7-A1–A7 工程验收与两轮红证据见 [验收矩阵](./iterations/CH-C7-drain-rollout/evidence/acceptance.md)；当前源码/候选/Delivery 及最终关闭记录统一在 [CH-C7 交付记录](./release-checklist.md#ch-c7-standalone-delivery-record)。R5 内三 backend SQL NULL 保真、周期 checkpoint 取消恢复和原 S3 outage/DLQ/replay 已通过本地复验。第二轮 CI32/38，两个 streaming stop409 经真实 PostgreSQL closed-connection 复现后修正 source lifetime；原 PG/Debezium、两组 C7 多表并行故障路径各37checks、完整 pipeline/server/orchestrator race 已通过本地复验。原完整 GitHub 门禁与真实认证证据仍需重新闭合。
+> 冻结实现 `29eba93` 的 [run48924725124](https://github.com/a8851625/openetl-go/actions/runs/48924725124) 已通过九项非清单源码检查及完整25case/7paths/strict/readiness候选认证，整体35/38；旧清单导致其检查及两个汇总失败。真实候选产物16596212135的135份认证/用例证据已核对并原样回填7份根证书和16条connector记录，当前本地strict通过。最终原Test/Delivery须在回填后的PR head复验；CH-C7仍active，Round5/5，无新的开发主项或maturity升级。
 
 > 当前交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
 > FR-C1 源码已提交为 `0ed183c`，见 [PR #20](https://github.com/a8851625/openetl-go/pull/20)。

@@ -4,7 +4,7 @@
 
 # 迭代规划总览（SDD）
 
-> 2026-12-12 当前实现主项：[CH-C7 drain 与原子 rollout](./CH-C7-drain-rollout/spec.md) `active`；Round: 5/5；R1–R4 已交付，当前仅原 source、25-case exact-candidate、Delivery 与最终交付证据。FR-C1 PR #20 仍 open；UI-E 研究 blocker 与其他候选顺序不变。
+> 2026-12-12 当前实现主项：[CH-C7 drain 与原子 rollout](./CH-C7-drain-rollout/spec.md) `active`；Round: 5/5；R1–R4 已交付。冻结29eba93的GitHub run48924725124已通过九项非清单源码检查及完整25case/7paths/strict/readiness，真实认证证据已回填；当前等待回填后原Test/Delivery复验及最终资源收口，见[交付记录](../release-checklist.md#ch-c7-standalone-delivery-record)。FR-C1 PR #20 仍 open；UI-E 研究 blocker 与其他候选顺序不变。
 
 > 2026-12-11 GitHub 交付入口：[FR-C1 PR #20](https://github.com/a8851625/openetl-go/pull/20)，源码提交 `0ed183c`。
 > 首轮 GitHub 完整候选认证及 35/38 检查通过，旧路径证书检查与两个汇总失败；真实证据已回填，当前 exact-head 结果以 PR 的原 Test / Delivery 检查为准。用户授权在 CI 通过后确定下一主项，本轮不发布或 merge。
