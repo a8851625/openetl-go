@@ -21,7 +21,7 @@ func Restore(ctx context.Context, store storage.Storage, snap *Snapshot, opts Op
 	if store == nil || snap == nil {
 		return fmt.Errorf("backup: store and snapshot are required")
 	}
-	if snap.FormatVersion != 0 && snap.FormatVersion != 1 && snap.FormatVersion != 2 && snap.FormatVersion != 3 && snap.FormatVersion != 4 && snap.FormatVersion != 5 && snap.FormatVersion != FormatVersion {
+	if snap.FormatVersion != 0 && snap.FormatVersion != 1 && snap.FormatVersion != 2 && snap.FormatVersion != 3 && snap.FormatVersion != 4 && snap.FormatVersion != 5 && snap.FormatVersion != 6 && snap.FormatVersion != FormatVersion {
 		return fmt.Errorf("backup: unsupported format_version %d", snap.FormatVersion)
 	}
 	raw := storage.UnwrapStorage(store)

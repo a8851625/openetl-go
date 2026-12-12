@@ -1,0 +1,52 @@
+
+> sync-canal-etl-ui@0.2.12-beta.26 test
+> node --test tests/*.test.cjs
+
+✔ remaining backlog comes from the complete filtered SQL count (1.024792ms)
+✔ partial HTTP failure retains completed rows and does not invent failed zero (0.12575ms)
+✔ dry-run counts eligibility independently of actual writes (0.101542ms)
+✔ missing, failed and invalid measurements remain unknown (0.13975ms)
+✔ count-only and older results cannot become verified content (6.100666ms)
+✔ a mixed or empty report cannot certify all table content (0.165917ms)
+✔ unknown read scope stays explicit for older or unsupported backends (0.099375ms)
+✔ deselecting all tables cannot silently request all pipeline tables (1.232792ms)
+✔ a partial, duplicate or different-table report cannot certify the selection (0.193292ms)
+✔ normalized API rows retain quota failure and recovered generation through repeated normalization (0.954375ms)
+✔ draining remains explicit and participates in health totals (0.227167ms)
+✔ current shard quota is failed while physical runtime still drains (0.083958ms)
+✔ partial shards degrade and an old quota metric cannot poison recovery (0.108834ms)
+✔ an open write circuit is actionable and recovers after it closes (0.347292ms)
+✔ failed restoration appears in issues and the failed health count (0.110042ms)
+✔ an unreadable DLQ backlog remains unknown and actionable (0.120667ms)
+✔ confirmed degradation remains visible when another signal is unknown (0.096125ms)
+✔ server health applies configured thresholds in both directions (0.104083ms)
+✔ legacy metrics retain default thresholds and cumulative errors stay diagnostic (0.149459ms)
+✔ issue classification uses the same threshold snapshot as server health (0.640125ms)
+✔ missing or stale metrics cannot confirm healthy delivery (0.084833ms)
+✔ stable IDs keep metrics separate for pipelines with the same display name (0.1015ms)
+✔ task identity and filter context survives route serialization on existing pages (2.142708ms)
+✔ invalid, duplicate and sensitive identity parameters yield explicit safe state (0.413ms)
+✔ a task cannot silently select a different pipeline in a detail route (0.114458ms)
+✔ legacy navigation stays usable without inventing recovery identity (0.167375ms)
+✔ row identity uses the exact server string and refuses rounded legacy numbers (0.109834ms)
+✔ known association comes from the stored record and mismatches are visible (0.151083ms)
+✔ lost create response resumes the same saved ID without validation or another create (1.139541ms)
+✔ lost start response checks current generation and never starts an already running task again (0.223708ms)
+✔ start failure retries only start on the original task, while unknown and expired receipts block create (0.297ms)
+✔ unreadable or unwritable identity never becomes an implicit new submission; storage contains only key and intent (0.835042ms)
+✔ an explicit save-only or start choice retains the original creation key (0.330625ms)
+✔ wizard keeps unexposed spec fields while structured edits and removals remain authoritative (1.373ms)
+✔ real table selection emits a per-table snapshot key map and synchronizes table selectors (0.193667ms)
+✔ connection refresh keeps advanced behavior fields while connection credentials stay in the catalog (0.135125ms)
+✔ multi-table snapshot preserves different real keys and does not spread a scalar cursor to other tables (0.32275ms)
+✔ multi-table routing defaults cannot replace an imported target or explicitly edited keys (0.149667ms)
+✔ source refresh preserves the chosen database and cannot invent a global cursor for multi-table data (0.163334ms)
+✔ retained spec drafts redact secrets and preserve catalog/environment references (0.428791ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 660.79475

@@ -449,6 +449,7 @@ func (s *Store) runVersionedMigrations() error {
 		{38, "persist submission receipts", SubmissionTableDDL()},
 		{39, "allow encrypted submission digests", "SELECT 1"},
 		{40, "persist latest verification summary", VerificationTableDDL()},
+		{41, "persist private version cutover checkpoints", "ALTER TABLE pipeline_versions ADD COLUMN cutover_checkpoint TEXT"},
 	}
 
 	for _, m := range migrations {
@@ -1095,9 +1096,9 @@ func (s *Store) SavePipelineVersion(ctx context.Context, name string, specYAML s
 func (s *Store) GetPipelineVersion(ctx context.Context, name string, version int) (*storage.PipelineVersion, error) {
 	v := &storage.PipelineVersion{}
 	err := s.queryRow(ctx,
-		`SELECT id, pipeline, version, spec_yaml, created_at FROM pipeline_versions WHERE pipeline=? AND version=?`,
+		`SELECT id, pipeline, version, spec_yaml, created_at, COALESCE(cutover_checkpoint,'') FROM pipeline_versions WHERE pipeline=? AND version=?`,
 		name, version,
-	).Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt)
+	).Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt, &v.CutoverCheckpoint)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -1106,7 +1107,7 @@ func (s *Store) GetPipelineVersion(ctx context.Context, name string, version int
 
 func (s *Store) ListPipelineVersions(ctx context.Context, name string) ([]*storage.PipelineVersion, error) {
 	rows, err := s.query(ctx,
-		`SELECT id, pipeline, version, spec_yaml, created_at FROM pipeline_versions WHERE pipeline=? ORDER BY version DESC`,
+		`SELECT id, pipeline, version, spec_yaml, created_at, COALESCE(cutover_checkpoint,'') FROM pipeline_versions WHERE pipeline=? ORDER BY version DESC`,
 		name)
 	if err != nil {
 		return nil, err
@@ -1115,7 +1116,7 @@ func (s *Store) ListPipelineVersions(ctx context.Context, name string) ([]*stora
 	var result []*storage.PipelineVersion
 	for rows.Next() {
 		v := &storage.PipelineVersion{}
-		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt); err != nil {
+		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt, &v.CutoverCheckpoint); err != nil {
 			return nil, err
 		}
 		result = append(result, v)

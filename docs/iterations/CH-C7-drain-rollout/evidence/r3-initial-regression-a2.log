@@ -1,0 +1,46 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-2759033249/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-3682108973/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestParallelPauseStopsAllReadersBeforeWaiting
+2026-12-11T23:21:27.017+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:21:27.018+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:21:27.018+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:21:27.018+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:21:27.019+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:21:27.019+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:21:27.023+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:21:27.023+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestParallelPauseStopsAllReadersBeforeWaiting (0.01s)
+=== RUN   TestParallelPauseKeepsLateResourceFailureVisible
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:21:27.024+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:21:27.049+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:21:27.049+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestParallelPauseKeepsLateResourceFailureVisible (0.03s)
+=== RUN   TestParallelPauseClaimsStateBeforeLastChildFinishes
+--- PASS: TestParallelPauseClaimsStateBeforeLastChildFinishes (0.00s)
+=== RUN   TestParallelPauseDoesNotCancelReplacementGeneration
+--- PASS: TestParallelPauseDoesNotCancelReplacementGeneration (0.00s)
+=== RUN   TestParallelPausePreservesFailedChildAndCancelsRun
+--- PASS: TestParallelPausePreservesFailedChildAndCancelsRun (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	2.231s
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.588s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.588s [no tests to run]
+=== RUN   TestHealthEndpointIncludesBusinessComponents
+2026-12-11T23:21:29.202+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestHealthEndpointIncludesBusinessComponents (0.35s)
+=== RUN   TestHealthSurfacesPlaintextSecrets
+2026-12-11T23:21:29.550+08:00 [WARN] Startup detected plaintext secrets: connections=1 settings=0; stop writers and run --remediate-secrets with the encryption key configured
+--- PASS: TestHealthSurfacesPlaintextSecrets (0.34s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	2.739s

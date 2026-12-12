@@ -1,0 +1,68 @@
+
+> sync-canal-etl-ui@0.2.12-beta.26 lint
+> eslint src --max-warnings 9999
+
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/ConnectionsPage.tsx
+  205:6  warning  React Hook useEffect has a missing dependency: 'applyType'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/DagEditorPage.tsx
+   45:6   warning  'PluginSchemaResp' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   51:6   warning  'PluginListResp' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+  242:25  warning  'id' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
+  385:36  warning  'lang' is defined but never used. Allowed unused args must match /^_/u              @typescript-eslint/no-unused-vars
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/MyPluginsPage.tsx
+  383:6  warning  React Hook useCallback has a missing dependency: 't'. Either include it or remove the dependency array. If 't' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+  414:6  warning  React Hook useCallback has a missing dependency: 't'. Either include it or remove the dependency array. If 't' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/layout/app-shell.tsx
+  44:3  warning  'Tooltip' is defined but never used. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+  45:3  warning  'TooltipContent' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  47:3  warning  'TooltipTrigger' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/schedule-editor-dialog.tsx
+  23:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/shared/error-details.tsx
+  26:48  warning  Unnecessary escape character: \.  no-useless-escape
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/shared/pipeline-health-badge.tsx
+  38:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/shared/status-badge.tsx
+  34:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/theme-provider.tsx
+  85:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/ui/badge.tsx
+  30:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/components/ui/button.tsx
+  48:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/configFields.tsx
+   33:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   41:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   50:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   68:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  107:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/lib/uptime.tsx
+  6:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/main.tsx
+   56:10  warning  Fast refresh only works when a file has exports. Move your component(s) to a separate file                                                                                                              react-refresh/only-export-components
+  104:9   warning  The 'metricsList' logical expression could make the dependencies of useMemo Hook (at line 123) change on every render. To fix this, wrap the initialization of 'metricsList' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/pages/pipelines/PipelineDetailPage.tsx
+  117:6  warning  React Hook useEffect has a missing dependency: 'pipeline'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  136:6  warning  React Hook useEffect has a missing dependency: 'pipeline'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  166:6  warning  React Hook useEffect has a missing dependency: 'pipeline'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/Users/Admin/Documents/workspace/sync-canal-go/web/src/pages/pipelines/shards-inline.tsx
+  6:3  warning  't' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 29 problems (0 errors, 29 warnings)
+

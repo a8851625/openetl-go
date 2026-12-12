@@ -1,0 +1,3 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-125630145/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	2.688s

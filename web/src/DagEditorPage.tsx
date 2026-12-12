@@ -415,6 +415,7 @@ export function DagEditorPage({ t, lang, plugins, schema, onAction, editTarget }
   const [aiResult, setAiResult] = useState<AIGenerationResp | null>(null);
   const [parallelism, setParallelism] = useState(1);
   const [maxActiveShards, setMaxActiveShards] = useState(1);
+  const [maxUnavailableShardRatio, setMaxUnavailableShardRatio] = useState(0);
   const [transformWorkers, setTransformWorkers] = useState(1);
   const [sinkConcurrency, setSinkConcurrency] = useState(0);
   const [shardStrategy, setShardStrategy] = useState('round_robin');
@@ -545,6 +546,7 @@ export function DagEditorPage({ t, lang, plugins, schema, onAction, editTarget }
     setTags(Array.isArray(spec.tags) ? spec.tags.join(', ') : '');
     if (spec.schedule?.type) setSchedule(spec.schedule);
     const parallelismSpec = spec.parallelism || {};
+    setMaxUnavailableShardRatio(Number(parallelismSpec.max_unavailable_shard_ratio || 0));
     const shardingSpec = parallelismSpec.sharding || {};
     const executionSpec = parallelismSpec.execution || {};
     const logicalShards = Math.max(1, Number(shardingSpec.logical_shards || parallelismSpec.shard_total || parallelismSpec.count) || 1);
@@ -671,6 +673,13 @@ export function DagEditorPage({ t, lang, plugins, schema, onAction, editTarget }
       setNodes(draft.nodes);
       setEdges(Array.isArray(draft.edges) ? draft.edges : []);
       if (typeof draft.pipelineName === 'string' && draft.pipelineName) setPipelineName(draft.pipelineName);
+      if (Number.isFinite(draft.maxUnavailableShardRatio) && draft.maxUnavailableShardRatio >= 0 && draft.maxUnavailableShardRatio < 1) setMaxUnavailableShardRatio(draft.maxUnavailableShardRatio);
+      if (Number.isInteger(draft.parallelism) && draft.parallelism >= 1) setParallelism(draft.parallelism);
+      if (Number.isInteger(draft.maxActiveShards) && draft.maxActiveShards >= 1) setMaxActiveShards(Math.min(draft.maxActiveShards, Math.max(1, draft.parallelism || 1)));
+      if (['round_robin', 'pk_mod', 'hash_modulo', 'partition', 'id_range', 'table'].includes(draft.shardStrategy)) setShardStrategy(draft.shardStrategy);
+      if (typeof draft.shardKey === 'string') setShardKey(draft.shardKey);
+      if (Number.isInteger(draft.transformWorkers) && draft.transformWorkers >= 1) setTransformWorkers(draft.transformWorkers);
+      if (Number.isInteger(draft.sinkConcurrency) && draft.sinkConcurrency >= 0) setSinkConcurrency(draft.sinkConcurrency);
       setCanvasDirty(true);
       setTopologyNotice(t('dag.draftRestored'));
     } catch {
@@ -683,11 +692,11 @@ export function DagEditorPage({ t, lang, plugins, schema, onAction, editTarget }
   useEffect(() => {
     if (nodes.length === 0 && edges.length === 0) return;
     try {
-      window.localStorage.setItem(draftKey, JSON.stringify({ nodes, edges, pipelineName }));
+      window.localStorage.setItem(draftKey, JSON.stringify({ nodes, edges, pipelineName, maxUnavailableShardRatio, parallelism, maxActiveShards, shardStrategy, shardKey, transformWorkers, sinkConcurrency }));
     } catch {
       /* quota or private mode — persistence is best effort */
     }
-  }, [nodes, edges, pipelineName, draftKey]);
+  }, [nodes, edges, pipelineName, maxUnavailableShardRatio, parallelism, maxActiveShards, shardStrategy, shardKey, transformWorkers, sinkConcurrency, draftKey]);
 
   // Warn before losing unsaved work on a real navigation/refresh.
   useEffect(() => {
@@ -951,7 +960,8 @@ export function DagEditorPage({ t, lang, plugins, schema, onAction, editTarget }
       schedule: schedule.type !== 'streaming' ? schedule : undefined,
       tags: tagList.length > 0 ? tagList : undefined,
       worker_selector: Object.keys(matchLabels).length > 0 ? { match_labels: matchLabels } : undefined,
-      parallelism: parallelism > 1 ? {
+      parallelism: parallelism > 1 || maxUnavailableShardRatio !== 0 ? {
+        max_unavailable_shard_ratio: maxUnavailableShardRatio || undefined,
         sharding: {
           strategy: shardStrategy,
           key: shardKey || undefined,

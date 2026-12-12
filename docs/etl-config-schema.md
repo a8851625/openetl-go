@@ -27,6 +27,7 @@ batch_size: 1000
 checkpoint_interval_sec: 30
 backpressure_buffer: 100
 parallelism:
+  max_unavailable_shard_ratio: 0 # finite [0,1); local shards, default zero tolerance
   sharding:
     strategy: pk_mod
     key: id
@@ -130,6 +131,16 @@ parallelism:
 compatibility but is not active in the current runner. Use
 `parallelism.sharding.logical_shards` and
 `parallelism.execution.max_active_shards` for source-side parallelism.
+
+`parallelism.max_unavailable_shard_ratio` applies to standalone local shards.
+Only actual failures in the current generation count; queued, completed and
+actively paused/stopped shards do not. With four shards and a ratio of `0.5`,
+two unavailable shards continue with degraded health; three stop new shard work
+and drain in-flight sink/DLQ/checkpoint work. Failed shards make a batch result
+incomplete even below the threshold, so it ends failed. Repair and restart from
+retained checkpoints; sinks must absorb replay. Threshold drain has a 35-second
+wait budget and remains active/failed if resources have not closed. Remote
+worker drain is unproven; nonzero tolerance is rejected in distributed mode.
 
 Legacy form remains valid:
 

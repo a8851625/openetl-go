@@ -1,0 +1,15 @@
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	25.542s
+2026-12-12T01:34:55.394Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="api_key"
+--- FAIL: TestBackupRestoreConformance (1.54s)
+    --- FAIL: TestBackupRestoreConformance/mysql (0.04s)
+        conformance_test.go:65: refusing nonempty backup test database: counts={VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:2 Checkpoints:1 DeadLetters:1 AuditLogs:1 RunHistory:2 Workers:1 Tasks:1 Plugins:1 Connections:1 Settings:2} err=<nil>
+    --- FAIL: TestBackupRestoreConformance/postgres (0.07s)
+        conformance_test.go:65: refusing nonempty backup test database: counts={VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:2 Checkpoints:1 DeadLetters:1 AuditLogs:1 RunHistory:2 Workers:1 Tasks:1 Plugins:1 Connections:1 Settings:2} err=<nil>
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup	34.734s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.362s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.667s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.801s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.440s
+FAIL

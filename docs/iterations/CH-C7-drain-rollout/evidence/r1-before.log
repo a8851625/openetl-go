@@ -1,0 +1,30 @@
+2026-12-11T21:23:48.183+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T21:23:48.184+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T21:23:48.184+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T21:23:48.186+08:00 [INFO] [test-runner] Pipeline paused — source reading suspended, checkpoint preserved
+2026-12-11T21:23:48.187+08:00 [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- FAIL: TestRunnerPauseWaitsForWriteAndCheckpoint (0.02s)
+    drain_test.go:66: pause returned before sink ACK/checkpoint: <nil>
+2026-12-11T21:23:48.187+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T21:23:48.187+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T21:23:48.187+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T21:23:48.190+08:00 [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- FAIL: TestRunnerPauseDeadlinePreservesPendingGeneration (0.00s)
+    drain_test.go:96: runner lacks context-aware pause
+2026-12-11T21:23:48.190+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T21:23:48.190+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T21:23:48.190+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T21:23:48.196+08:00 [INFO] [test-runner] Source exhausted (EOF). written=4 read=5
+2026-12-11T21:23:48.196+08:00 [INFO] [test-runner] Pipeline finished. written=5 read=5 failed=0
+--- FAIL: TestRunnerPauseWaitsForReaderResourceClose (0.01s)
+    drain_test.go:164: pause returned while reader Close was blocked: pipeline test-runner is not running (status=completed)
+2026-12-11T21:23:48.197+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T21:23:48.197+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T21:23:48.197+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T21:23:48.200+08:00 [INFO] [test-runner] Pipeline paused — source reading suspended, checkpoint preserved
+2026-12-11T21:23:48.210+08:00 [INFO] [test-runner] Pipeline finished. written=2 read=2 failed=0
+--- FAIL: TestRunnerPauseReportsResourceCloseFailureSafely (0.01s)
+    drain_test.go:194: resource close failure hidden: status=paused err=<nil>
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline	1.490s
+FAIL

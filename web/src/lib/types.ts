@@ -16,7 +16,19 @@ export type PreflightTableResult = {
   ddl_preview?: { dialect: string; table: string; statements?: string[]; warnings?: string[] };
 };
 
+export type ShardAvailability = {
+  supported: boolean;
+  generation: number;
+  logical_shards: number;
+  unavailable_shards: number;
+  unavailable_shard_ratio: number;
+  max_unavailable_shard_ratio: number;
+  threshold_exceeded: boolean;
+  drain_timed_out: boolean;
+};
+
 export type PipelineStats = {
+  shard_availability?: ShardAvailability;
   records_read: number;
   records_written: number;
   records_failed: number;
@@ -34,6 +46,12 @@ export type PipelineStats = {
 };
 
 export type MetricsPipeline = PipelineStats & {
+  shard_generation?: number;
+  unavailable_shards?: number;
+  unavailable_shard_ratio?: number;
+  max_unavailable_shard_ratio?: number;
+  shard_threshold_exceeded?: boolean;
+  shard_drain_timed_out?: boolean;
   id?: string;
   name: string;
   status: string;
@@ -92,6 +110,7 @@ export type Pipeline = {
 };
 
 export type ShardInfo = {
+  unavailable?: boolean;
   index: number;
   status: string;
   stats: PipelineStats;

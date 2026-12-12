@@ -1,0 +1,5 @@
+# github.com/a8851625/openetl-go/internal/etl/server [github.com/a8851625/openetl-go/internal/etl/server.test]
+internal/etl/server/diagnostics_test.go:38:39: cannot use f.store (variable of interface type faultStorage) as diagnostics.Store value in argument to diagnostics.New: faultStorage does not implement diagnostics.Store (missing method ListDiagnosticEvents)
+internal/etl/server/submission_test.go:151:27: f.store.CountObjects undefined (type faultStorage has no field or method CountObjects)
+FAIL	github.com/a8851625/openetl-go/internal/etl/server [build failed]
+FAIL

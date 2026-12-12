@@ -59,14 +59,20 @@ func (r *MetricsRegistry) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 }
 
 type PipelineMetrics struct {
-	ResourceBudget *resourcebudget.Snapshot `json:"resource_budget,omitempty"`
-	ID             string                   `json:"id,omitempty"`
-	Name           string                   `json:"name"`
-	Status         string                   `json:"status"`
-	RecordsRead    int64                    `json:"records_read"`
-	RecordsWritten int64                    `json:"records_written"`
-	RecordsFailed  int64                    `json:"records_failed"`
-	RecordsDLQ     int64                    `json:"records_dlq"`
+	ShardGeneration          int64                    `json:"shard_generation"`
+	UnavailableShards        int                      `json:"unavailable_shards"`
+	UnavailableShardRatio    float64                  `json:"unavailable_shard_ratio"`
+	MaxUnavailableShardRatio float64                  `json:"max_unavailable_shard_ratio"`
+	ShardThresholdExceeded   bool                     `json:"shard_threshold_exceeded"`
+	ShardDrainTimedOut       bool                     `json:"shard_drain_timed_out"`
+	ResourceBudget           *resourcebudget.Snapshot `json:"resource_budget,omitempty"`
+	ID                       string                   `json:"id,omitempty"`
+	Name                     string                   `json:"name"`
+	Status                   string                   `json:"status"`
+	RecordsRead              int64                    `json:"records_read"`
+	RecordsWritten           int64                    `json:"records_written"`
+	RecordsFailed            int64                    `json:"records_failed"`
+	RecordsDLQ               int64                    `json:"records_dlq"`
 	// DLQFileCount is the current DLQ backlog. -1 means the count query failed
 	// and the value is unknown; it must not be rendered as an empty backlog.
 	DLQFileCount          int        `json:"dlq_file_count"`
@@ -208,6 +214,16 @@ func PrometheusHandler(getMetrics func() []PipelineMetrics, resources ...func() 
 # TYPE etl_backpressure_capacity gauge
 # HELP etl_circuit_breaker_state Circuit breaker state (0=closed, 1=open, 2=half_open).
 # TYPE etl_circuit_breaker_state gauge
+# HELP etl_unavailable_shards Actual failed shards in the current generation.
+# TYPE etl_unavailable_shards gauge
+# HELP etl_unavailable_shard_ratio Current failed shard ratio.
+# TYPE etl_unavailable_shard_ratio gauge
+# HELP etl_max_unavailable_shard_ratio Configured maximum unavailable ratio.
+# TYPE etl_max_unavailable_shard_ratio gauge
+# HELP etl_shard_threshold_exceeded Current shard threshold has been exceeded.
+# TYPE etl_shard_threshold_exceeded gauge
+# HELP etl_shard_drain_timed_out Threshold drain remains active after its wait budget.
+# TYPE etl_shard_drain_timed_out gauge
 # HELP etl_sink_rows_written_total Total rows written per sink.
 # TYPE etl_sink_rows_written_total counter
 # HELP etl_sink_batches_sent_total Total batches sent per sink.
@@ -255,17 +271,32 @@ func PrometheusHandler(getMetrics func() []PipelineMetrics, resources ...func() 
 			fmt.Fprintf(w, "etl_backpressure_depth{pipeline=\"%s\"} %d\n", p, m.BackpressureDepth)
 			fmt.Fprintf(w, "etl_backpressure_capacity{pipeline=\"%s\"} %d\n", p, m.BackpressureCapacity)
 			fmt.Fprintf(w, "etl_circuit_breaker_state{pipeline=\"%s\"} %d\n", p, m.CircuitBreakerState)
+			fmt.Fprintf(w, "etl_unavailable_shards{pipeline=\"%s\"} %d\n", p, m.UnavailableShards)
+			fmt.Fprintf(w, "etl_unavailable_shard_ratio{pipeline=\"%s\"} %g\n", p, m.UnavailableShardRatio)
+			fmt.Fprintf(w, "etl_max_unavailable_shard_ratio{pipeline=\"%s\"} %g\n", p, m.MaxUnavailableShardRatio)
+			thresholdExceeded := 0
+			if m.ShardThresholdExceeded {
+				thresholdExceeded = 1
+			}
+			fmt.Fprintf(w, "etl_shard_threshold_exceeded{pipeline=\"%s\"} %d\n", p, thresholdExceeded)
+			drainTimedOut := 0
+			if m.ShardDrainTimedOut {
+				drainTimedOut = 1
+			}
+			fmt.Fprintf(w, "etl_shard_drain_timed_out{pipeline=\"%s\"} %d\n", p, drainTimedOut)
 			health := DerivePipelineHealth(PipelineHealthInput{
-				Status:               m.Status,
-				RecordsFailed:        m.RecordsFailed,
-				RecordsDLQ:           m.RecordsDLQ,
-				DLQFileCount:         m.DLQFileCount,
-				LastError:            m.LastError,
-				CheckpointAgeSeconds: m.CheckpointAgeSeconds,
-				CDCLagMs:             m.CDCLagMs,
-				SourceReadLatencyMs:  m.SourceReadLatencyMs,
-				SinkWriteLatencyMs:   m.SinkWriteLatencyMs,
-				CircuitBreakerState:  m.CircuitBreakerState,
+				UnavailableShards:      m.UnavailableShards,
+				ShardThresholdExceeded: m.ShardThresholdExceeded,
+				Status:                 m.Status,
+				RecordsFailed:          m.RecordsFailed,
+				RecordsDLQ:             m.RecordsDLQ,
+				DLQFileCount:           m.DLQFileCount,
+				LastError:              m.LastError,
+				CheckpointAgeSeconds:   m.CheckpointAgeSeconds,
+				CDCLagMs:               m.CDCLagMs,
+				SourceReadLatencyMs:    m.SourceReadLatencyMs,
+				SinkWriteLatencyMs:     m.SinkWriteLatencyMs,
+				CircuitBreakerState:    m.CircuitBreakerState,
 			}, DefaultHealthThresholds())
 			healthyVal := 0
 			if health == PipelineHealthy {

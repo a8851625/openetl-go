@@ -27,7 +27,7 @@ func (s *Store) ReadBackupPage(ctx context.Context, table string, afterKey *stri
 	case "pipelines":
 		columns, key = "id,name,spec_yaml,status,desired_state,observed_state,generation,COALESCE(restore_error,''),created_at,updated_at", "id"
 	case "pipeline_versions":
-		columns, key, numericKey = "id,pipeline,version,spec_yaml,created_at", "id", true
+		columns, key, numericKey = "id,pipeline,version,spec_yaml,created_at,COALESCE(cutover_checkpoint,'')", "id", true
 	case "checkpoints":
 		columns, key = "job_name,source,position,generation,timestamp,updated_at", "job_name"
 	case "dead_letters":
@@ -106,7 +106,7 @@ func scanBackupRow(table string, rows *sql.Rows) (storage.BackupRow, error) {
 		value, key = r, r.ID
 	case "pipeline_versions":
 		r := new(storage.PipelineVersion)
-		err = rows.Scan(&r.ID, &r.Pipeline, &r.Version, &r.SpecYAML, &r.CreatedAt)
+		err = rows.Scan(&r.ID, &r.Pipeline, &r.Version, &r.SpecYAML, &r.CreatedAt, &r.CutoverCheckpoint)
 		value, key = r, strconv.FormatInt(r.ID, 10)
 	case "checkpoints":
 		r := new(storage.CheckpointRecord)

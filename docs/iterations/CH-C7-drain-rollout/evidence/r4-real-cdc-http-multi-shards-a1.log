@@ -1,0 +1,17 @@
+PASS initial_acknowledged_content
+FAIL schema_rejection_preserves_running_generation
+Traceback (most recent call last):
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 417, in <module>
+    main()
+    ~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 408, in main
+    harness.run()
+    ~~~~~~~~~~~^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 246, in run
+    self.check("schema_rejection_preserves_running_generation", status == 400 and self.detail()["status"] == "running"
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               and self.detail()["generation"] == generation, schema_blocked=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/ch_c7_e2e.py", line 93, in check
+    raise AssertionError(self.safe(f"{name}: {facts}"))
+AssertionError: schema_rejection_preserves_running_generation: {'schema_blocked': 1}

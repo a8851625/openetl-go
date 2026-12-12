@@ -429,6 +429,9 @@ export function useApi<T>(path: string, refreshKey: number, enabled = true): Api
 
 export function zeroPipelineStats(raw: any = {}): PipelineStats {
   return {
+    shard_availability: raw.shard_availability && typeof raw.shard_availability === 'object'
+      ? { ...raw.shard_availability }
+      : undefined,
     records_read: Number(raw.records_read) || 0,
     records_written: Number(raw.records_written) || 0,
     records_failed: Number(raw.records_failed) || 0,

@@ -3,6 +3,7 @@ package pipeline
 import (
 	"context"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -182,6 +183,8 @@ type TableRegexPattern struct {
 // N workers each run an independent instance of the pipeline, each with
 // its own checkpoint scoped to a shard/partition.
 type ParallelismConfig struct {
+	// Defaults to zero tolerance. Equality is allowed; values must be in [0,1).
+	MaxUnavailableShardRatio float64 `yaml:"max_unavailable_shard_ratio,omitempty" json:"max_unavailable_shard_ratio,omitempty"`
 	// Count is the legacy number of parallel instances (goroutines).
 	// For Kafka: should match or be ≤ partition count.
 	// For MySQL batch: N ID-range shards are created.
@@ -501,6 +504,9 @@ func ApplyDefaults(spec *Spec) {
 
 func ValidateSpec(spec *Spec) error {
 	var problems []string
+	if err := ValidateShardAvailability(spec); err != nil {
+		problems = append(problems, err.Error())
+	}
 	ApplyDefaultSchedule(spec)
 	if strings.TrimSpace(spec.Name) == "" {
 		problems = append(problems, "name is required")
@@ -618,6 +624,17 @@ func ValidateSpec(spec *Spec) error {
 		}
 	}
 
+	return nil
+}
+
+func ValidateShardAvailability(spec *Spec) error {
+	if spec == nil || spec.Parallelism == nil {
+		return nil
+	}
+	ratio := spec.Parallelism.MaxUnavailableShardRatio
+	if math.IsNaN(ratio) || math.IsInf(ratio, 0) || ratio < 0 || ratio >= 1 {
+		return fmt.Errorf("parallelism.max_unavailable_shard_ratio must be finite and in [0,1)")
+	}
 	return nil
 }
 

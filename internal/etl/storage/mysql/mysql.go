@@ -278,6 +278,7 @@ func (s *Store) runVersionedMigrations() error {
 		{38, "persist submission receipts", sqlstore.SubmissionTableDDL()},
 		{39, "allow encrypted submission digests", "ALTER TABLE submission_receipts MODIFY COLUMN spec_hash TEXT NOT NULL"},
 		{40, "persist latest verification summary", strings.Replace(sqlstore.VerificationTableDDL(), "summary_json TEXT", "summary_json MEDIUMTEXT", 1)},
+		{41, "persist private version cutover checkpoints", "ALTER TABLE pipeline_versions ADD COLUMN cutover_checkpoint MEDIUMTEXT"},
 	}
 
 	for _, m := range migrations {

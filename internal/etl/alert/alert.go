@@ -86,6 +86,7 @@ func (c *LogChannel) Send(ctx context.Context, event Event) error {
 func (c *LogChannel) Name() string { return "log" }
 
 type Manager struct {
+	closed   bool
 	mu       sync.RWMutex
 	channels []Channel
 	queue    chan Event
@@ -146,19 +147,31 @@ func NewManager() *Manager {
 
 func (m *Manager) Register(ch Channel) {
 	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		return
+	}
 	defer m.mu.Unlock()
 	m.channels = append(m.channels, ch)
 }
 
 // alertFingerprint generates a dedup key from title + job name.
 func alertFingerprint(e Event) string {
-	return e.JobName + "|" + e.Title
+	key := e.JobName + "|" + e.Title
+	if generation := e.Labels["generation"]; generation != "" {
+		key += "|generation=" + generation
+	}
+	return key
 }
 
 func (m *Manager) Send(ctx context.Context, event Event) {
 	// Dedup: suppress if the same alert fingerprint was sent recently.
 	fp := alertFingerprint(event)
 	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		return
+	}
 	if lastSent, ok := m.dedup[fp]; ok {
 		if time.Since(lastSent) < m.dedupWindow {
 			m.mu.Unlock()
@@ -166,11 +179,12 @@ func (m *Manager) Send(ctx context.Context, event Event) {
 		}
 	}
 	m.dedup[fp] = time.Now()
-	m.mu.Unlock()
 
 	select {
 	case m.queue <- event:
+		m.mu.Unlock()
 	default:
+		m.mu.Unlock()
 		n := m.dropped.Add(1)
 		telemetry.DefaultRegistry.Counter("alert_dropped_total").Inc()
 		// Structured log context so operators can correlate drops without
@@ -192,6 +206,11 @@ func (m *Manager) SendAll(ctx context.Context, events []Event) {
 }
 
 func (m *Manager) Close() {
-	close(m.queue)
+	m.mu.Lock()
+	if !m.closed {
+		m.closed = true
+		close(m.queue)
+	}
+	m.mu.Unlock()
 	m.wg.Wait()
 }

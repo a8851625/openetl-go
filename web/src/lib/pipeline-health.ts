@@ -11,6 +11,7 @@ export type PipelineHealth =
   | 'completed'
   | 'stopped'
   | 'starting'
+  | 'draining'
   | 'unknown';
 
 export type IssueSeverity = 'blocking' | 'warning' | 'info';
@@ -43,6 +44,7 @@ export type HealthCounts = {
   completed: number;
   stopped: number;
   starting: number;
+  draining: number;
   unknown: number;
   total: number;
 };
@@ -59,11 +61,20 @@ function healthThresholds(m?: MetricsPipeline) {
 
 export function derivePipelineHealth(p: Pipeline, m?: MetricsPipeline): PipelineHealth {
   const s = (p.status || '').trim().toLowerCase();
+  if (m && (
+    (p.id && m.id ? p.id !== m.id : p.name !== m.name) ||
+    (m.status && m.status.trim().toLowerCase() !== s) ||
+    (p.stats?.shard_availability?.generation && m.shard_generation &&
+      p.stats.shard_availability.generation !== m.shard_generation)
+  )) m = undefined;
+  const availability = p.stats?.shard_availability;
+  if (availability?.threshold_exceeded || m?.shard_threshold_exceeded) return 'failed';
   if (s === 'failed' || s === 'error' || s === 'restore_failed') return 'failed';
   if (s === 'paused') return 'paused';
   if (s === 'scheduled') return 'scheduled';
   if (s === 'completed') return 'completed';
   if (s === 'starting') return 'starting';
+  if (s === 'draining') return 'draining';
   if (s === 'stopped') return 'stopped';
   if (s === 'running') {
     if (
@@ -78,7 +89,7 @@ export function derivePipelineHealth(p: Pipeline, m?: MetricsPipeline): Pipeline
     // included, which pinned a recovered pipeline to "degraded" forever and made
     // a restarted pipeline with real DLQ rows look healthy. Backlog comes from
     // the server's current row count.
-    if (pipelineDLQBacklog(p) > 0 || m?.circuit_breaker_state === 1 || m?.health === 'degraded') {
+    if ((availability?.unavailable_shards || 0) > 0 || (m?.unavailable_shards || 0) > 0 || pipelineDLQBacklog(p) > 0 || m?.circuit_breaker_state === 1 || m?.health === 'degraded') {
       return 'degraded';
     }
     if (p.dlq_backlog_known === false || (m && m.dlq_file_count < 0)) return 'unknown';
@@ -107,6 +118,7 @@ export function countHealth(
     completed: 0,
     stopped: 0,
     starting: 0,
+    draining: 0,
     unknown: 0,
     total: pipelines.length,
   };
@@ -137,6 +149,7 @@ export function healthBuckets(
     'completed',
     'scheduled',
     'starting',
+    'draining',
     'unknown',
   ];
   return [

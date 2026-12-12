@@ -1,0 +1,542 @@
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-1559147135/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+2026-12-11T22:57:32.766+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:33.144+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:33.513+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:33.936+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:34.324+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:34.692+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:35.055+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:35.715+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:35.864+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="identity" field="api_token"
+2026-12-11T22:57:35.865+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="identity" field="password"
+2026-12-11T22:57:36.564+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:38.161+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:39.738+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:40.712+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:41.668+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:42.666+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:43.632+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:44.594+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:45.554+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:46.497+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:47.458+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:47.901+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="password"
+2026-12-11T22:57:48.047+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="file_sink" field="password"
+2026-12-11T22:57:49.037+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:49.433+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/11 22:57:52 packets.go:58 unexpected EOF
+2026-12-11T22:57:53.770+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/11 22:57:56 packets.go:58 unexpected EOF
+2026-12-11T22:57:57.911+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:59.831+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:00.247+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:01.049+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:01.707+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:02.067+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:02.071+08:00 [INFO] Loaded DAG pipeline: dag-file-demo (b001a2be-96f2-47b5-ae0a-a1bdd4d97fd7)
+2026-12-11T22:58:02.423+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:02.429+08:00 [INFO] Restored DAG pipeline from DB: dag-file-demo (dag-db-id)
+2026-12-11T22:58:02.779+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:02.783+08:00 [INFO] Loaded pipeline: linear-file-demo (63de0006-bc70-468a-815a-33aa879145ec)
+2026-12-11T22:58:03.125+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:03.129+08:00 [INFO] Loaded DAG pipeline: dag-file-demo (9a0bab4a-8044-45de-9cc2-06d4f1c77c6e)
+2026-12-11T22:58:03.132+08:00 [INFO] Loaded pipeline: linear-file-demo (a97755da-f0f0-4d11-97b1-9a5fe656ec34)
+2026-12-11T22:58:03.474+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:03.478+08:00 [INFO] Loaded DAG pipeline: dag-file-demo (d672dbb3-8d57-4458-8911-9c3e2c28384e)
+2026-12-11T22:58:03.479+08:00 [WARN] Skip duplicate pipeline dag-file-demo in dag2.yaml; first defined in dag1.yaml
+2026-12-11T22:58:03.838+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:03.842+08:00 [INFO] Loaded DAG pipeline: dag-file-demo (ccbdb6ee-2515-4b07-928d-935d53fdb335)
+2026-12-11T22:58:03.846+08:00 [INFO] Loaded DAG pipeline: dag-file-3 (08655c1b-b71f-4265-b034-8fbe8857102a)
+2026-12-11T22:58:24.095+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:24.680+08:00 [INFO] [91c0505f-5285-45f5-b4e6-4330bdcf091f] Opening sink...
+2026-12-11T22:58:24.680+08:00 [INFO] [91c0505f-5285-45f5-b4e6-4330bdcf091f] Opening source...
+2026-12-11T22:58:24.681+08:00 [INFO] [91c0505f-5285-45f5-b4e6-4330bdcf091f] Pipeline started (file → file_sink)
+2026-12-11T22:58:24.681+08:00 [INFO] [91c0505f-5285-45f5-b4e6-4330bdcf091f] Source exhausted (EOF). written=0 read=20
+2026-12-11T22:58:24.687+08:00 [INFO] Pipeline started via API: diagnostic-real (91c0505f-5285-45f5-b4e6-4330bdcf091f)
+2026-12-11T22:58:24.696+08:00 [INFO] [91c0505f-5285-45f5-b4e6-4330bdcf091f] Pipeline finished. written=20 read=20 failed=0
+2026-12-11T22:58:24.901+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:25.263+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:25.847+08:00 [INFO] [1c436592-8d96-4460-a513-8cf80e3a311e] Opening sink...
+2026-12-11T22:58:25.847+08:00 [INFO] [1c436592-8d96-4460-a513-8cf80e3a311e] Opening source...
+2026-12-11T22:58:25.848+08:00 [INFO] [1c436592-8d96-4460-a513-8cf80e3a311e] Pipeline started (file → file_sink)
+2026-12-11T22:58:25.848+08:00 [INFO] [1c436592-8d96-4460-a513-8cf80e3a311e] Source exhausted (EOF). written=0 read=20
+2026-12-11T22:58:25.851+08:00 [INFO] Pipeline started via API: diagnostic-real (1c436592-8d96-4460-a513-8cf80e3a311e)
+2026-12-11T22:58:25.858+08:00 [INFO] [1c436592-8d96-4460-a513-8cf80e3a311e] Pipeline finished. written=20 read=20 failed=0
+2026-12-11T22:58:26.210+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:26.567+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:26.918+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:27.272+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:27.621+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:27.969+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:28.318+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:28.668+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:29.017+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:29.394+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:29.739+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:29.923+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:30.268+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:30.451+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:30.796+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:31.149+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:31.523+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:31.872+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:32.217+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:32.569+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:32.919+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:33.270+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:33.619+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:33.978+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:34.403+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:34.769+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:35.117+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:35.469+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:35.820+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:39.188+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:39.633+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="api_token"
+2026-12-11T22:58:39.777+08:00 [INFO] [717adc41-2b53-410d-a62f-9cb076f0589c] Opening sink...
+2026-12-11T22:58:39.778+08:00 [INFO] [717adc41-2b53-410d-a62f-9cb076f0589c] Opening source...
+2026-12-11T22:58:39.778+08:00 [INFO] [717adc41-2b53-410d-a62f-9cb076f0589c] Pipeline started (file → file_sink)
+2026-12-11T22:58:39.778+08:00 [INFO] [717adc41-2b53-410d-a62f-9cb076f0589c] Source exhausted (EOF). written=0 read=1
+2026-12-11T22:58:39.783+08:00 [INFO] Pipeline started via API: first-run (717adc41-2b53-410d-a62f-9cb076f0589c)
+2026-12-11T22:58:39.783+08:00 [INFO] [717adc41-2b53-410d-a62f-9cb076f0589c] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T22:58:40.132+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:40.479+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:40.482+08:00 [WARN] DLQ backlog count failed for pipeline unknown: injected DLQ count failure
+2026-12-11T22:58:40.484+08:00 [WARN] DLQ backlog count failed for pipeline unknown: injected DLQ count failure
+2026-12-11T22:58:40.826+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:41.171+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:41.375+08:00 [INFO] DLQ janitor: purged 3 entries older than 2026-12-11T22:58:41+08:00
+2026-12-11T22:58:41.376+08:00 [INFO] audit janitor: purged 1 entries older than 2026-12-11T22:58:41+08:00
+2026-12-11T22:58:41.382+08:00 [WARN] ETL_JANITOR_BATCH_LIMIT=99999999 exceeds hard cap 100000; clamping
+2026-12-11T22:58:41.382+08:00 [WARN] ETL_DLQ_MAX_COUNT=99999999 exceeds hard cap 1000000; clamping
+2026-12-11T22:58:41.781+08:00 [WARN] DLQ janitor: evicted 2 oldest entries to enforce max_count=4
+2026-12-11T22:58:42.151+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:42.155+08:00 [INFO] Restored pipeline from DB: restore-stopped (restore-stopped)
+2026-12-11T22:58:42.157+08:00 [INFO] Pipeline restore-stopped (restore-stopped) not started because desired_state=stopped
+2026-12-11T22:58:42.158+08:00 [INFO] Scheduler started
+2026-12-11T22:58:42.235+08:00 [INFO] Scheduler stopped
+2026-12-11T22:58:42.610+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:42.614+08:00 [INFO] Restored pipeline from DB: restore-paused (restore-paused)
+2026-12-11T22:58:42.616+08:00 [INFO] Pipeline restore-paused (restore-paused) not started because desired_state=paused
+2026-12-11T22:58:42.616+08:00 [INFO] Scheduler started
+2026-12-11T22:58:42.694+08:00 [INFO] Scheduler stopped
+2026-12-11T22:58:43.041+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:43.390+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:43.734+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:44.089+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:44.435+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:44.776+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:45.119+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:45.464+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:45.823+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:46.360+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:46.532+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:46.707+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:47.047+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:47.393+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:47.731+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:48.072+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:48.715+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:49.082+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:49.711+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:50.628+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:51.264+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:51.887+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:52.521+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:53.152+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:53.778+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:54.400+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:55.026+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:55.656+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:56.277+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:56.907+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:57.527+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:58.151+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:58.155+08:00 [DEBU] Kafka source preflight passed: brokers=[127.0.0.1:63806] topic=orders.events partitions=2 logical_shards=1
+2026-12-11T22:58:58.774+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:58:58.777+08:00 [DEBU] Kafka source preflight passed: brokers=[127.0.0.1:63817] topic=orders.events partitions=1 logical_shards=1
+2026-12-11T22:58:59.398+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:00.031+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:00.659+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:02.062+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:03.465+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:04.087+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:04.711+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:06.128+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:06.131+08:00 [DEBU] Kafka sink preflight passed: brokers=[127.0.0.1:63886] topic=ods.orders partitions=2
+2026-12-11T22:59:06.761+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:07.393+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:08.013+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:08.634+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:09.256+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:09.879+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:10.507+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:11.127+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:11.764+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:12.393+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:13.019+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:13.650+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:15.056+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:15.681+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:16.307+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:16.927+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:17.572+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:18.204+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:18.836+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:19.461+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:20.083+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:20.709+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:22.102+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:23.498+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:24.127+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:24.748+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:25.668+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:26.374+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:27.028+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:27.393+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:27.785+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:28.148+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:28.791+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/11 22:59:31 packets.go:58 unexpected EOF
+2026-12-11T22:59:32.546+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+[mysql] 2026/12/11 22:59:35 packets.go:58 unexpected EOF
+2026-12-11T22:59:36.228+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:36.823+08:00 [INFO] [931774c7-1393-4deb-b43b-e079cc5837c8] Opening sink...
+2026-12-11T22:59:36.824+08:00 [INFO] [931774c7-1393-4deb-b43b-e079cc5837c8] Opening source...
+2026-12-11T22:59:36.824+08:00 [INFO] [931774c7-1393-4deb-b43b-e079cc5837c8] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:36.824+08:00 [INFO] [931774c7-1393-4deb-b43b-e079cc5837c8] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:36.828+08:00 [INFO] Pipeline started via API: drain-api (931774c7-1393-4deb-b43b-e079cc5837c8)
+2026-12-11T22:59:36.843+08:00 [INFO] [931774c7-1393-4deb-b43b-e079cc5837c8] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:37.188+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:37.791+08:00 [INFO] [87686ab4-8709-4fe5-a206-a18f22c0c76b] Opening sink...
+2026-12-11T22:59:37.792+08:00 [INFO] [87686ab4-8709-4fe5-a206-a18f22c0c76b] Opening source...
+2026-12-11T22:59:37.793+08:00 [INFO] [87686ab4-8709-4fe5-a206-a18f22c0c76b] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:37.796+08:00 [INFO] [87686ab4-8709-4fe5-a206-a18f22c0c76b] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:37.802+08:00 [INFO] Pipeline started via API: drain-api (87686ab4-8709-4fe5-a206-a18f22c0c76b)
+2026-12-11T22:59:37.841+08:00 [INFO] [87686ab4-8709-4fe5-a206-a18f22c0c76b] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:38.236+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:38.838+08:00 [INFO] [8eb69c86-4f54-4175-bb60-2c71126f4787] Opening sink...
+2026-12-11T22:59:38.838+08:00 [INFO] [8eb69c86-4f54-4175-bb60-2c71126f4787] Opening source...
+2026-12-11T22:59:38.839+08:00 [INFO] [8eb69c86-4f54-4175-bb60-2c71126f4787] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:38.839+08:00 [INFO] [8eb69c86-4f54-4175-bb60-2c71126f4787] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:38.843+08:00 [INFO] Pipeline started via API: drain-api (8eb69c86-4f54-4175-bb60-2c71126f4787)
+2026-12-11T22:59:38.857+08:00 [INFO] [8eb69c86-4f54-4175-bb60-2c71126f4787] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:38.857+08:00 [ERRO] Pipeline 8eb69c86-4f54-4175-bb60-2c71126f4787 generation 1 terminal observed-state persistence failed: injected observed-state failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).observeManagedPipeline
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:167
+
+2026-12-11T22:59:39.223+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:39.831+08:00 [INFO] [dedfd9d4-74d0-4ec8-9c51-345e4dcd6682] Opening sink...
+2026-12-11T22:59:39.832+08:00 [INFO] [dedfd9d4-74d0-4ec8-9c51-345e4dcd6682] Opening source...
+2026-12-11T22:59:39.832+08:00 [INFO] [dedfd9d4-74d0-4ec8-9c51-345e4dcd6682] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:39.832+08:00 [INFO] [dedfd9d4-74d0-4ec8-9c51-345e4dcd6682] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:39.840+08:00 [INFO] Pipeline started via API: drain-api (dedfd9d4-74d0-4ec8-9c51-345e4dcd6682)
+2026-12-11T22:59:39.856+08:00 [INFO] [dedfd9d4-74d0-4ec8-9c51-345e4dcd6682] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:40.222+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:40.817+08:00 [INFO] [68dde2e7-2dd4-4354-ab47-e0631c61d2b1] Opening sink...
+2026-12-11T22:59:40.817+08:00 [INFO] [68dde2e7-2dd4-4354-ab47-e0631c61d2b1] Opening source...
+2026-12-11T22:59:40.818+08:00 [INFO] [68dde2e7-2dd4-4354-ab47-e0631c61d2b1] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:40.818+08:00 [INFO] [68dde2e7-2dd4-4354-ab47-e0631c61d2b1] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:40.822+08:00 [INFO] Pipeline started via API: drain-api (68dde2e7-2dd4-4354-ab47-e0631c61d2b1)
+2026-12-11T22:59:40.858+08:00 [INFO] [68dde2e7-2dd4-4354-ab47-e0631c61d2b1] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:41.213+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:41.822+08:00 [INFO] [b96656c3-7d7c-4b54-b05f-07fa5f2d6d53] Opening sink...
+2026-12-11T22:59:41.823+08:00 [INFO] [b96656c3-7d7c-4b54-b05f-07fa5f2d6d53] Opening source...
+2026-12-11T22:59:41.823+08:00 [INFO] [b96656c3-7d7c-4b54-b05f-07fa5f2d6d53] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:41.824+08:00 [INFO] [b96656c3-7d7c-4b54-b05f-07fa5f2d6d53] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:41.828+08:00 [INFO] Pipeline started via API: drain-api (b96656c3-7d7c-4b54-b05f-07fa5f2d6d53)
+2026-12-11T22:59:41.842+08:00 [INFO] [b96656c3-7d7c-4b54-b05f-07fa5f2d6d53] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:41.842+08:00 [ERRO] Pipeline b96656c3-7d7c-4b54-b05f-07fa5f2d6d53 generation 1 terminal observed-state persistence failed: injected observed-state failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).observeManagedPipeline
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:167
+
+2026-12-11T22:59:42.199+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:42.551+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:42.909+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:43.270+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:43.634+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:43.984+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:44.337+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:44.708+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:45.059+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:45.425+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:45.837+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:46.035+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:46.390+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:46.590+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:46.944+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:47.152+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:47.511+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:47.882+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:48.182+08:00 [INFO] Pipeline started via API: admission-first (admission-first)
+2026-12-11T22:59:48.488+08:00 [INFO] Pipeline started via API: admission-second (admission-second)
+2026-12-11T22:59:48.846+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:49.487+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:49.854+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:51.129+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:51.141+08:00 [WARN] Pipeline restore-dag-connection (restore-dag-connection) restore failed at dag_connection_resolve: node source1 connection: "missing-dag-source" not found
+2026-12-11T22:59:51.142+08:00 [WARN] Pipeline restore-dag-yaml (restore-dag-yaml) restore failed at dag_yaml_parse: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `invalid` into orchestrator.DAG
+2026-12-11T22:59:51.144+08:00 [WARN] Pipeline restore-linear-connection (restore-linear-connection) restore failed at linear_connection_resolve: source connection: "missing-linear-source" not found
+2026-12-11T22:59:51.145+08:00 [WARN] Pipeline restore-linear-yaml (restore-linear-yaml) restore failed at linear_yaml_parse: yaml: line 2: did not find expected node content
+2026-12-11T22:59:51.147+08:00 [WARN] Pipeline restore-runner-build (restore-runner-build) restore failed at runner_build: build sink: file_sink sink format "xml" is not supported; use json, jsonl, csv, or parquet
+2026-12-11T22:59:51.150+08:00 [WARN] Pipeline restore-spec-validate (restore-spec-validate) restore failed at spec_validate: invalid pipeline "restore-spec-validate": unknown source.type "restore_unknown_source"
+2026-12-11T22:59:51.169+08:00 [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-11T22:59:51.317+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:51.329+08:00 [WARN] Pipeline restore-dag-connection (restore-dag-connection) restore failed at dag_connection_resolve: node source1 connection: "missing-dag-source" not found
+2026-12-11T22:59:51.331+08:00 [WARN] Pipeline restore-dag-yaml (restore-dag-yaml) restore failed at dag_yaml_parse: yaml: unmarshal errors:
+  line 2: cannot unmarshal !!str `invalid` into orchestrator.DAG
+2026-12-11T22:59:51.333+08:00 [WARN] Pipeline restore-linear-connection (restore-linear-connection) restore failed at linear_connection_resolve: source connection: "missing-linear-source" not found
+2026-12-11T22:59:51.334+08:00 [WARN] Pipeline restore-linear-yaml (restore-linear-yaml) restore failed at linear_yaml_parse: yaml: line 2: did not find expected node content
+2026-12-11T22:59:51.335+08:00 [WARN] Pipeline restore-runner-build (restore-runner-build) restore failed at runner_build: build sink: file_sink sink format "xml" is not supported; use json, jsonl, csv, or parquet
+2026-12-11T22:59:51.336+08:00 [WARN] Pipeline restore-spec-validate (restore-spec-validate) restore failed at spec_validate: invalid pipeline "restore-spec-validate": unknown source.type "restore_unknown_source"
+2026-12-11T22:59:51.698+08:00 [WARN] Pipeline restore-repair (restore-repair-id) restore failed at linear_connection_resolve: source connection: "restore-repair-source" not found
+2026-12-11T22:59:52.018+08:00 [INFO] Restored pipeline from DB: restore-repair (restore-repair-id)
+2026-12-11T22:59:52.402+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:52.769+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:53.130+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:53.743+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening sink...
+2026-12-11T22:59:53.744+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening source...
+2026-12-11T22:59:53.744+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:53.744+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:53.747+08:00 [INFO] Pipeline started via API: drain-api (baf269f6-5d85-45df-940e-4f5649fc8dc9)
+2026-12-11T22:59:53.751+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:56.512+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening sink...
+2026-12-11T22:59:56.513+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Resuming from checkpoint
+2026-12-11T22:59:56.513+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening source...
+2026-12-11T22:59:56.513+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline started (file → file_sink)
+2026-12-11T22:59:56.513+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:56.515+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:56.516+08:00 [INFO] Pipeline started via API: drain-api (baf269f6-5d85-45df-940e-4f5649fc8dc9)
+2026-12-11T22:59:56.680+08:00 [INFO] Restored pipeline from DB: drain-api (baf269f6-5d85-45df-940e-4f5649fc8dc9)
+2026-12-11T22:59:56.993+08:00 [INFO] Pipeline rolled back to version 1: baf269f6-5d85-45df-940e-4f5649fc8dc9
+2026-12-11T22:59:57.294+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening sink...
+2026-12-11T22:59:57.295+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Resuming from checkpoint
+2026-12-11T22:59:57.295+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Opening source...
+2026-12-11T22:59:57.296+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:57.296+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:57.297+08:00 [INFO] [baf269f6-5d85-45df-940e-4f5649fc8dc9] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:59:57.300+08:00 [INFO] Pipeline started via API: drain-api (baf269f6-5d85-45df-940e-4f5649fc8dc9)
+2026-12-11T22:59:57.661+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:59:58.288+08:00 [INFO] [53143a01-edd0-4e02-a70b-48be9b9e96ee] Opening sink...
+2026-12-11T22:59:58.289+08:00 [INFO] [53143a01-edd0-4e02-a70b-48be9b9e96ee] Opening source...
+2026-12-11T22:59:58.289+08:00 [INFO] [53143a01-edd0-4e02-a70b-48be9b9e96ee] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:59:58.289+08:00 [INFO] [53143a01-edd0-4e02-a70b-48be9b9e96ee] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:59:58.293+08:00 [INFO] Pipeline started via API: drain-api (53143a01-edd0-4e02-a70b-48be9b9e96ee)
+2026-12-11T23:00:00.299+08:00 [INFO] [53143a01-edd0-4e02-a70b-48be9b9e96ee] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:01.287+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:01.926+08:00 [INFO] [b9f1140a-07e8-4fd6-b307-f28706aa92e9] Opening sink...
+2026-12-11T23:00:01.926+08:00 [INFO] [b9f1140a-07e8-4fd6-b307-f28706aa92e9] Opening source...
+2026-12-11T23:00:01.927+08:00 [INFO] [b9f1140a-07e8-4fd6-b307-f28706aa92e9] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:00:01.927+08:00 [INFO] [b9f1140a-07e8-4fd6-b307-f28706aa92e9] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:01.930+08:00 [INFO] Pipeline started via API: drain-api (b9f1140a-07e8-4fd6-b307-f28706aa92e9)
+2026-12-11T23:00:01.934+08:00 [INFO] [b9f1140a-07e8-4fd6-b307-f28706aa92e9] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:03.521+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:04.123+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening sink...
+2026-12-11T23:00:04.124+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening source...
+2026-12-11T23:00:04.125+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:00:04.125+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:04.128+08:00 [INFO] Pipeline started via API: drain-api (156e3626-b48f-4022-91bd-aacdc772ee98)
+2026-12-11T23:00:04.131+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:06.828+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening sink...
+2026-12-11T23:00:06.829+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Resuming from checkpoint
+2026-12-11T23:00:06.829+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening source...
+2026-12-11T23:00:06.829+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline started (file → file_sink)
+2026-12-11T23:00:06.829+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:06.831+08:00 [INFO] Pipeline started via API: drain-api (156e3626-b48f-4022-91bd-aacdc772ee98)
+2026-12-11T23:00:06.832+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:06.985+08:00 [INFO] Restored pipeline from DB: drain-api (156e3626-b48f-4022-91bd-aacdc772ee98)
+2026-12-11T23:00:07.298+08:00 [INFO] Pipeline rolled back to version 1: 156e3626-b48f-4022-91bd-aacdc772ee98
+2026-12-11T23:00:07.599+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening sink...
+2026-12-11T23:00:07.600+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Resuming from checkpoint
+2026-12-11T23:00:07.600+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Opening source...
+2026-12-11T23:00:07.600+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:00:07.601+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:07.603+08:00 [INFO] [156e3626-b48f-4022-91bd-aacdc772ee98] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:07.605+08:00 [INFO] Pipeline started via API: drain-api (156e3626-b48f-4022-91bd-aacdc772ee98)
+2026-12-11T23:00:07.978+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:08.591+08:00 [INFO] [134cc76a-5f30-4ab4-a858-46dffe8484cf] Opening sink...
+2026-12-11T23:00:08.592+08:00 [INFO] [134cc76a-5f30-4ab4-a858-46dffe8484cf] Opening source...
+2026-12-11T23:00:08.592+08:00 [INFO] [134cc76a-5f30-4ab4-a858-46dffe8484cf] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:00:08.592+08:00 [INFO] [134cc76a-5f30-4ab4-a858-46dffe8484cf] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:08.596+08:00 [INFO] Pipeline started via API: drain-api (134cc76a-5f30-4ab4-a858-46dffe8484cf)
+2026-12-11T23:00:10.601+08:00 [INFO] [134cc76a-5f30-4ab4-a858-46dffe8484cf] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:11.578+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:12.176+08:00 [INFO] [7f414ebb-c9b3-4ed8-a057-207f8ff593a4] Opening sink...
+2026-12-11T23:00:12.176+08:00 [INFO] [7f414ebb-c9b3-4ed8-a057-207f8ff593a4] Opening source...
+2026-12-11T23:00:12.177+08:00 [INFO] [7f414ebb-c9b3-4ed8-a057-207f8ff593a4] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:00:12.177+08:00 [INFO] [7f414ebb-c9b3-4ed8-a057-207f8ff593a4] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:00:12.180+08:00 [INFO] Pipeline started via API: drain-api (7f414ebb-c9b3-4ed8-a057-207f8ff593a4)
+2026-12-11T23:00:12.183+08:00 [INFO] [7f414ebb-c9b3-4ed8-a057-207f8ff593a4] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T23:00:13.782+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:14.142+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:14.495+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:14.872+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:15.222+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:15.572+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:15.920+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:16.086+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:16.437+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:16.454+08:00 [WARN] Pipeline history-retry run-history completion persistence failed; pending snapshot retained
+2026-12-11T23:00:17.125+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:17.140+08:00 [WARN] Pipeline history-shutdown run-history completion persistence failed; pending snapshot retained
+2026-12-11T23:00:17.517+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:17.934+08:00 [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-11T23:00:17.934+08:00 [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-11T23:00:18.080+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:18.706+08:00 [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-11T23:00:18.706+08:00 [WARN] ETL_PROFILE=production is running with ETL_INSECURE_DEV=true; production secret/TLS gates are bypassed for explicit development use only
+2026-12-11T23:00:19.057+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:19.748+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:20.430+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:21.078+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:21.717+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:22.370+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:23.012+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:23.360+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:23.708+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:24.075+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:24.373+08:00 [INFO] Pipeline b2d33f55-ad98-410c-bc42-057593c87423 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:24.376+08:00 [INFO] Pipeline b2d33f55-ad98-410c-bc42-057593c87423 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:24.962+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> b2d33f55-ad98-410c-bc42-057593c87423
+2026-12-11T23:00:24.962+08:00 [INFO] Triggering pipeline b2d33f55-ad98-410c-bc42-057593c87423
+2026-12-11T23:00:25.641+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:25.645+08:00 [INFO] Pipeline 56591888-dafb-414b-b886-9f191022154e waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:25.646+08:00 [INFO] Pipeline 56591888-dafb-414b-b886-9f191022154e waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:25.958+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 56591888-dafb-414b-b886-9f191022154e
+2026-12-11T23:00:25.958+08:00 [INFO] Triggering pipeline 56591888-dafb-414b-b886-9f191022154e
+2026-12-11T23:00:26.634+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:26.929+08:00 [INFO] Pipeline 29882d00-5e56-4a19-a490-22414bb7ce04 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:26.932+08:00 [INFO] Pipeline 29882d00-5e56-4a19-a490-22414bb7ce04 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:27.545+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 29882d00-5e56-4a19-a490-22414bb7ce04
+2026-12-11T23:00:27.545+08:00 [INFO] Triggering pipeline 29882d00-5e56-4a19-a490-22414bb7ce04
+2026-12-11T23:00:28.239+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:28.244+08:00 [INFO] Pipeline 7d9c7cfe-52ff-4f6f-8ad1-ed8d3e022740 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:28.246+08:00 [INFO] Pipeline 7d9c7cfe-52ff-4f6f-8ad1-ed8d3e022740 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:28.554+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 7d9c7cfe-52ff-4f6f-8ad1-ed8d3e022740
+2026-12-11T23:00:28.555+08:00 [INFO] Triggering pipeline 7d9c7cfe-52ff-4f6f-8ad1-ed8d3e022740
+2026-12-11T23:00:29.255+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:29.553+08:00 [INFO] Scheduled pipeline 4fca1d85-0dd4-4a1a-ae3b-367bb41240dc every 1m0s
+2026-12-11T23:00:30.156+08:00 [INFO] Pipeline 4fca1d85-0dd4-4a1a-ae3b-367bb41240dc waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:30.157+08:00 [INFO] Pipeline 4fca1d85-0dd4-4a1a-ae3b-367bb41240dc waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:30.462+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 4fca1d85-0dd4-4a1a-ae3b-367bb41240dc
+2026-12-11T23:00:30.462+08:00 [INFO] Triggering pipeline 4fca1d85-0dd4-4a1a-ae3b-367bb41240dc
+2026-12-11T23:00:31.160+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:31.164+08:00 [INFO] Scheduled pipeline e5939150-5c42-44af-a4cc-9c84627addac every 1m0s
+2026-12-11T23:00:31.466+08:00 [INFO] Pipeline e5939150-5c42-44af-a4cc-9c84627addac waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:31.467+08:00 [INFO] Pipeline e5939150-5c42-44af-a4cc-9c84627addac waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:31.475+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> e5939150-5c42-44af-a4cc-9c84627addac
+2026-12-11T23:00:31.475+08:00 [INFO] Triggering pipeline e5939150-5c42-44af-a4cc-9c84627addac
+2026-12-11T23:00:32.159+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:32.454+08:00 [INFO] Pipeline 0fd570b0-17db-469f-bacc-296fc800d1b4 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:32.457+08:00 [INFO] Pipeline 0fd570b0-17db-469f-bacc-296fc800d1b4 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:33.063+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 0fd570b0-17db-469f-bacc-296fc800d1b4
+2026-12-11T23:00:33.063+08:00 [INFO] Triggering pipeline 0fd570b0-17db-469f-bacc-296fc800d1b4
+2026-12-11T23:00:33.747+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:34.043+08:00 [INFO] Pipeline 755afebe-c1fd-4a02-a1d3-536548fa7401 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:34.045+08:00 [INFO] Pipeline 755afebe-c1fd-4a02-a1d3-536548fa7401 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:34.659+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> 755afebe-c1fd-4a02-a1d3-536548fa7401
+2026-12-11T23:00:34.659+08:00 [INFO] Triggering pipeline 755afebe-c1fd-4a02-a1d3-536548fa7401
+2026-12-11T23:00:35.355+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:35.653+08:00 [INFO] Scheduled pipeline c8aa114d-70be-4ee1-894a-54c5f6d00234 every 1m0s
+2026-12-11T23:00:36.260+08:00 [INFO] Pipeline c8aa114d-70be-4ee1-894a-54c5f6d00234 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:36.261+08:00 [INFO] Pipeline c8aa114d-70be-4ee1-894a-54c5f6d00234 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:36.568+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> c8aa114d-70be-4ee1-894a-54c5f6d00234
+2026-12-11T23:00:36.568+08:00 [INFO] Triggering pipeline c8aa114d-70be-4ee1-894a-54c5f6d00234
+2026-12-11T23:00:37.254+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:37.985+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:38.292+08:00 [INFO] Pipeline a3c01923-edbc-49a9-93c5-30b775336b40 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:38.295+08:00 [INFO] Pipeline a3c01923-edbc-49a9-93c5-30b775336b40 waiting for dependencies: [scheduler-fault-upstream]
+2026-12-11T23:00:38.306+08:00 [INFO] Dependency trigger: scheduler-fault-upstream -> a3c01923-edbc-49a9-93c5-30b775336b40
+2026-12-11T23:00:38.306+08:00 [INFO] Triggering pipeline a3c01923-edbc-49a9-93c5-30b775336b40
+2026-12-11T23:00:38.989+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:38.991+08:00 [INFO] Scheduled pipeline pipe-cron with cron "0 0 0 1 1 *" (entry 1)
+2026-12-11T23:00:38.992+08:00 [INFO] Registered pipeline cron-batch (pipe-cron) with scheduler (type=cron)
+2026-12-11T23:00:38.993+08:00 [INFO] Scheduler started
+2026-12-11T23:00:39.046+08:00 [INFO] Scheduler stopped
+2026-12-11T23:00:39.405+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:39.408+08:00 [INFO] Scheduled pipeline pipe-periodic every 1s
+2026-12-11T23:00:39.408+08:00 [INFO] Registered pipeline periodic-batch (pipe-periodic) with scheduler (type=periodic)
+2026-12-11T23:00:39.410+08:00 [INFO] Scheduler started
+2026-12-11T23:00:40.409+08:00 [INFO] Triggering pipeline pipe-periodic
+2026-12-11T23:00:40.730+08:00 [INFO] Scheduler stopped
+2026-12-11T23:00:40.731+08:00 [ERRO] Failed to start pipeline pipe-periodic: persist running observed state: context canceled 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*Scheduler).triggerPipeline
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/orchestrator/scheduler.go:451
+2.  github.com/a8851625/openetl-go/internal/etl/orchestrator.(*Scheduler).registerDeferredLocked.func2
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/orchestrator/scheduler.go:232
+
+2026-12-11T23:00:41.090+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:41.391+08:00 [INFO] Started pipeline: dep-upstream (pipe-upstream)
+2026-12-11T23:00:41.391+08:00 [INFO] Pipeline pipe-downstream waiting for dependencies: [pipe-upstream]
+2026-12-11T23:00:41.391+08:00 [INFO] Registered pipeline dep-downstream (pipe-downstream) with scheduler (type=dependency)
+2026-12-11T23:00:41.392+08:00 [INFO] Scheduler started
+2026-12-11T23:00:41.401+08:00 [INFO] Dependency trigger: pipe-upstream -> pipe-downstream
+2026-12-11T23:00:41.402+08:00 [INFO] Triggering pipeline pipe-downstream
+2026-12-11T23:00:41.703+08:00 [INFO] Scheduler stopped
+2026-12-11T23:00:42.792+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:44.648+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="identity" field="password"
+2026-12-11T23:00:46.144+08:00 [WARN] Startup detected plaintext secrets: connections=1 settings=0; stop writers and run --remediate-secrets with the encryption key configured
+2026-12-11T23:00:47.215+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:47.217+08:00 [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-11T23:00:47.218+08:00 [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-11T23:00:47.885+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:47.887+08:00 [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-11T23:00:47.888+08:00 [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 0 snapshotted, 1 skipped (no usable key)
+2026-12-11T23:00:48.544+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:48.545+08:00 [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-11T23:00:48.546+08:00 [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-11T23:00:49.401+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:50.894+08:00 [INFO] Restored pipeline from DB: linear-file-demo (rotate-id)
+2026-12-11T23:00:51.260+08:00 [INFO] Restored pipeline from DB: linear-file-demo (legacy-id)
+2026-12-11T23:00:51.621+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:00:51.625+08:00 [INFO] Restored pipeline from DB: linear-file-demo (legacy-plain-id)
+--- FAIL: TestLegacyPlaintextSpecRecoveryFlow (1.58s)
+    spec_crypto_recovery_test.go:300: plaintext rollback status=400 body={"code":"pipeline_rollback_failed","error":"preflight failed","errors":["file source path \"linear.jsonl\" is not readable: stat linear.jsonl: no such file or directory"],"issues":[{"code":"file-source-readable","level":"error","scope":"preflight","check":"file-source-readable","message":"file source path \"linear.jsonl\" is not readable: stat linear.jsonl: no such file or directory","remediation":"verify the file exists and is mounted/readable from the ETL process or container"}],"message":"preflight failed","operation":"rollback","valid":false}
+2026-12-11T23:00:54.272+08:00 [INFO] Restored pipeline from DB: crypto-linear (6348b246-cd49-48ca-bee0-4a096c3c64f7)
+2026-12-11T23:00:56.672+08:00 [INFO] Pipeline rolled back to version 1: 6348b246-cd49-48ca-bee0-4a096c3c64f7
+2026-12-11T23:00:56.861+08:00 [INFO] Restored pipeline from DB: crypto-linear (6348b246-cd49-48ca-bee0-4a096c3c64f7)
+2026-12-11T23:00:57.722+08:00 [INFO] Restored DAG pipeline from DB: crypto-dag (ba46f75a-a3c4-43bf-b127-4ca05642e59c)
+2026-12-11T23:01:00.353+08:00 [INFO] Pipeline rolled back to version 1: ba46f75a-a3c4-43bf-b127-4ca05642e59c
+2026-12-11T23:01:00.534+08:00 [INFO] Restored DAG pipeline from DB: crypto-dag (ba46f75a-a3c4-43bf-b127-4ca05642e59c)
+2026-12-11T23:01:00.887+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:01.536+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:01.898+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:03.136+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:03.790+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:05.020+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:06.599+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:07.299+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:07.953+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:08.608+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:09.849+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:10.510+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:11.180+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:11.945+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:11.951+08:00 [INFO] Restored pipeline from DB: same-name (75cf6072-1608-4749-9dc2-80dea5e942f3)
+2026-12-11T23:01:11.951+08:00 [INFO] Restored pipeline from DB: same-name (9a76de74-182e-4559-a554-487750d6b602)
+2026-12-11T23:01:12.302+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:13.398+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:14.623+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:15.423+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:15.793+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:16.154+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:16.523+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:17.190+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:18.125+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:18.912+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:19.057+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="missing_validation_source" field="password"
+2026-12-11T23:01:19.559+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:20.203+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:20.667+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:21.018+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:01:21.627+08:00 [WARN] invalid ETL_WORKER_LABELS JSON "{not-json": invalid character 'n' looking for beginning of object key string
+2026-12-11T23:01:21.627+08:00 [WARN] invalid ETL_WORKER_LABELS pair "badpair" (expected key=value)
+2026-12-11T23:01:21.966+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+FAIL
+FAIL	github.com/a8851625/openetl-go/internal/etl/server	231.558s
+FAIL

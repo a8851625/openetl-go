@@ -491,11 +491,19 @@ type TransformCloser interface {
 // CloseChain calls Close on any transform in the chain that implements TransformCloser.
 // This prevents goroutine leaks on pipeline stop/restart.
 func (tc TransformChain) CloseChain() {
+	_ = tc.CloseChainWithError()
+}
+
+// CloseChainWithError preserves resource failures for lifecycle callers while
+// retaining the legacy CloseChain method for SDK compatibility.
+func (tc TransformChain) CloseChainWithError() error {
+	var failures []error
 	for _, t := range tc {
 		if c, ok := t.(TransformCloser); ok {
-			_ = c.Close()
+			failures = append(failures, c.Close())
 		}
 	}
+	return errors.Join(failures...)
 }
 
 func (tc TransformChain) Name() string {

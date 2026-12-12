@@ -1,0 +1,14 @@
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-4074391293/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestAPIScheduleCutoverRejectsCapturedOldRuntime
+2026-12-11T23:04:49.308+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestAPIScheduleCutoverRejectsCapturedOldRuntime (0.66s)
+=== RUN   TestLegacyPlaintextSpecRecoveryFlow
+2026-12-11T23:04:49.997+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:04:50.003+08:00 [INFO] Restored pipeline from DB: linear-file-demo (legacy-plain-id)
+2026-12-11T23:04:51.230+08:00 [INFO] Pipeline rolled back to version 1: legacy-plain-id
+2026-12-11T23:04:51.405+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:04:51.410+08:00 [INFO] Restored pipeline from DB: linear-file-demo (legacy-plain-id)
+--- PASS: TestLegacyPlaintextSpecRecoveryFlow (1.79s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	4.891s

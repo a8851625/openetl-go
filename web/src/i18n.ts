@@ -254,6 +254,7 @@ const dict: Dict = {
   'health.completed': { en: 'Completed', zh: '已完成' },
   'health.stopped': { en: 'Stopped', zh: '已停止' },
   'health.starting': { en: 'Starting', zh: '启动中' },
+  'health.draining': { en: 'Draining', zh: '正在排空' },
   'health.unknown': { en: 'Unknown', zh: '未知' },
   'issues.eyebrow': { en: 'Ops · /issues', zh: '运维 · /issues' },
   'issues.title': { en: 'Issue center', zh: '问题中心' },
@@ -1261,6 +1262,7 @@ const dict: Dict = {
   'status.stopped': { en: 'Stopped', zh: '已停止' },
   'status.starting': { en: 'Starting', zh: '启动中' },
   'status.paused': { en: 'Paused', zh: '已暂停' },
+  'status.draining': { en: 'Draining', zh: '正在排空' },
   'status.error': { en: 'Error', zh: '错误' },
   'status.scheduled': { en: 'Scheduled', zh: '已调度' },
 

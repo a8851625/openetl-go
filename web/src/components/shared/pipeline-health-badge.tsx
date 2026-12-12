@@ -18,6 +18,7 @@ const STYLES: Record<PipelineHealth, string> = {
   stopped: 'border-transparent bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
   starting:
     'border-transparent bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
+  draining: 'border-transparent bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
   unknown: 'border-transparent bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
 };
 
@@ -30,6 +31,7 @@ const ICONS: Record<PipelineHealth, ComponentType<{ className?: string }>> = {
   completed: CheckCircle2,
   stopped: PauseCircle,
   starting: PlayCircle,
+  draining: Clock3,
   unknown: AlertTriangle,
 };
 
@@ -48,6 +50,7 @@ export function healthLabel(t: TFunc | undefined, health: PipelineHealth): strin
     completed: 'Completed',
     stopped: 'Stopped',
     starting: 'Starting',
+    draining: 'Draining',
     unknown: 'Unknown',
   };
   return fallback[health];
@@ -88,6 +91,7 @@ export function HealthDot({ health, className }: { health: PipelineHealth; class
     completed: 'bg-blue-500',
     stopped: 'bg-slate-400',
     starting: 'bg-amber-400 animate-pulse',
+    draining: 'bg-amber-400 animate-pulse',
     unknown: 'bg-slate-400',
   };
   return (

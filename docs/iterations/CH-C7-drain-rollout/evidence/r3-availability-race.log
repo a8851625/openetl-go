@@ -1,0 +1,4 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline [github.com/a8851625/openetl-go/internal/etl/pipeline.test]
+internal/etl/pipeline/parallel_availability_test.go:40:53: unknown field Offset in struct literal of type core.Record
+FAIL	github.com/a8851625/openetl-go/internal/etl/pipeline [build failed]
+FAIL

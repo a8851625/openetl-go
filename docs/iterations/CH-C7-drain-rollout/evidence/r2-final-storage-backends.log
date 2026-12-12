@@ -1,0 +1,54 @@
+=== RUN   TestPipelineRolloutBackends
+=== RUN   TestPipelineRolloutBackends/sqlite
+=== RUN   TestPipelineRolloutBackends/sqlite/restore_backup_cipher_scope
+=== RUN   TestPipelineRolloutBackends/sqlite/migration41_reopen
+=== RUN   TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.cutover
+=== RUN   TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.current
+=== RUN   TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.version
+=== RUN   TestPipelineRolloutBackends/sqlite/atomic_fault_checkpoint.delete
+=== RUN   TestPipelineRolloutBackends/sqlite/atomic_fault_checkpoint.save
+=== RUN   TestPipelineRolloutBackends/mysql
+=== RUN   TestPipelineRolloutBackends/mysql/restore_backup_cipher_scope
+=== RUN   TestPipelineRolloutBackends/mysql/migration41_reopen
+=== RUN   TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.cutover
+=== RUN   TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.current
+=== RUN   TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.version
+=== RUN   TestPipelineRolloutBackends/mysql/atomic_fault_checkpoint.delete
+=== RUN   TestPipelineRolloutBackends/mysql/atomic_fault_checkpoint.save
+=== RUN   TestPipelineRolloutBackends/postgres
+=== RUN   TestPipelineRolloutBackends/postgres/restore_backup_cipher_scope
+=== RUN   TestPipelineRolloutBackends/postgres/migration41_reopen
+=== RUN   TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.cutover
+=== RUN   TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.current
+=== RUN   TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.version
+=== RUN   TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.delete
+=== RUN   TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.save
+--- PASS: TestPipelineRolloutBackends (3.59s)
+    --- PASS: TestPipelineRolloutBackends/sqlite (1.69s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/restore_backup_cipher_scope (0.26s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/migration41_reopen (0.31s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.cutover (0.24s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.current (0.22s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/atomic_fault_pipeline.version (0.22s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/atomic_fault_checkpoint.delete (0.22s)
+        --- PASS: TestPipelineRolloutBackends/sqlite/atomic_fault_checkpoint.save (0.22s)
+    --- PASS: TestPipelineRolloutBackends/mysql (0.86s)
+        --- PASS: TestPipelineRolloutBackends/mysql/restore_backup_cipher_scope (0.17s)
+        --- PASS: TestPipelineRolloutBackends/mysql/migration41_reopen (0.20s)
+        --- PASS: TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.cutover (0.10s)
+        --- PASS: TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.current (0.10s)
+        --- PASS: TestPipelineRolloutBackends/mysql/atomic_fault_pipeline.version (0.10s)
+        --- PASS: TestPipelineRolloutBackends/mysql/atomic_fault_checkpoint.delete (0.10s)
+        --- PASS: TestPipelineRolloutBackends/mysql/atomic_fault_checkpoint.save (0.10s)
+    --- PASS: TestPipelineRolloutBackends/postgres (1.05s)
+        --- PASS: TestPipelineRolloutBackends/postgres/restore_backup_cipher_scope (0.19s)
+        --- PASS: TestPipelineRolloutBackends/postgres/migration41_reopen (0.27s)
+        --- PASS: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.cutover (0.12s)
+        --- PASS: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.current (0.11s)
+        --- PASS: TestPipelineRolloutBackends/postgres/atomic_fault_pipeline.version (0.12s)
+        --- PASS: TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.delete (0.11s)
+        --- PASS: TestPipelineRolloutBackends/postgres/atomic_fault_checkpoint.save (0.12s)
+=== RUN   TestPipelineRolloutProofLimitsAndLegacy
+--- PASS: TestPipelineRolloutProofLimitsAndLegacy (0.46s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	5.607s

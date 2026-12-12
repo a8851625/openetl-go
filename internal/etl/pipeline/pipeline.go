@@ -63,6 +63,8 @@ const (
 	StatusStopped   Status = "stopped"
 	StatusFailed    Status = "failed"
 	StatusCompleted Status = "completed"
+	StatusDraining  Status = "draining"
+	StatusQueued    Status = "queued"
 )
 
 // batchCommitTimeout bounds one writeBatch commit: the sink write (with
@@ -78,16 +80,17 @@ const batchCommitTimeout = 30 * time.Second
 var ErrRunnerStopping = errors.New("pipeline runner is still stopping")
 
 type Stats struct {
-	RecordsRead    int64  `json:"records_read"`
-	RecordsWritten int64  `json:"records_written"`
-	RecordsFailed  int64  `json:"records_failed"`
-	RecordsDLQ     int64  `json:"records_dlq"`
-	BytesRead      int64  `json:"bytes_read"`
-	BytesWritten   int64  `json:"bytes_written"`
-	DLQReplayCount int64  `json:"dlq_replay_count"`
-	DLQDeleteCount int64  `json:"dlq_delete_count"`
-	LastError      string `json:"last_error,omitempty"`
-	LastErrorCode  string `json:"last_error_code,omitempty"`
+	ShardAvailability *ShardAvailability `json:"shard_availability,omitempty"`
+	RecordsRead       int64              `json:"records_read"`
+	RecordsWritten    int64              `json:"records_written"`
+	RecordsFailed     int64              `json:"records_failed"`
+	RecordsDLQ        int64              `json:"records_dlq"`
+	BytesRead         int64              `json:"bytes_read"`
+	BytesWritten      int64              `json:"bytes_written"`
+	DLQReplayCount    int64              `json:"dlq_replay_count"`
+	DLQDeleteCount    int64              `json:"dlq_delete_count"`
+	LastError         string             `json:"last_error,omitempty"`
+	LastErrorCode     string             `json:"last_error_code,omitempty"`
 	// LastErrorRemediation is deliberately separate from LastError so API/UI
 	// clients can render a safe next step without parsing human log text.
 	LastErrorRemediation string     `json:"last_error_remediation,omitempty"`
@@ -129,7 +132,8 @@ type Runner struct {
 	done   chan struct{}
 	// runActive is true after Start has reserved a runLoop slot and remains
 	// true until that runLoop has closed its own done channel.
-	runActive bool
+	runActive  bool
+	completion *runCompletion
 	// managedRuntime is true for runners created through NewRunner. These
 	// runners rebuild source/transform/sink instances for each execution
 	// generation. Hand-built runners remain useful for focused unit tests and
@@ -401,7 +405,7 @@ func (r *Runner) buildRuntime() error {
 func (r *Runner) Status() Status {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	return r.status
+	return drainStatus(r.status, r.done, r.runActive)
 }
 
 func (r *Runner) freezeDurationLocked() {
@@ -611,6 +615,10 @@ func (r *Runner) recordsFailed() int64 {
 
 func (r *Runner) Start(ctx context.Context) error {
 	r.mu.Lock()
+	if r.closeFailedLocked() {
+		r.mu.Unlock()
+		return &DrainError{Code: "runtime_close_failed"}
+	}
 	if r.status == StatusRunning {
 		r.mu.Unlock()
 		return fmt.Errorf("pipeline %s is already running", r.spec.Name)
@@ -653,6 +661,7 @@ func (r *Runner) Start(ctx context.Context) error {
 	r.pendingDLQReported = 0
 	r.pendingDLQOverflowed = false
 	r.done = make(chan struct{})
+	r.completion = &runCompletion{done: r.done}
 	r.runActive = true
 	done := r.done
 	ctx, cancel := context.WithCancel(ctx)
@@ -664,7 +673,7 @@ func (r *Runner) Start(ctx context.Context) error {
 	// Issues, dashboard) show the startup failure instead of an empty
 	// last_error that rendered "No open issues" for a failed pipeline (UI-A.3).
 	markStartFailed := func(stage string, startErr error) {
-		r.closeRuntime()
+		closeErr := r.closeRuntime()
 		r.mu.Lock()
 		active := r.runActive
 		if active {
@@ -682,10 +691,16 @@ func (r *Runner) Start(ctx context.Context) error {
 			}
 		}
 		cancel := r.cancel
-		r.mu.Unlock()
+		if r.completion != nil && r.completion.done == done {
+			r.completion.err = r.drainErrorLocked()
+			if closeErr != nil {
+				r.completion.err = &DrainError{Code: "runtime_close_failed", Cause: closeErr}
+			}
+		}
 		if active {
 			close(done)
 		}
+		r.mu.Unlock()
 		if cancel != nil {
 			cancel()
 		}
@@ -855,60 +870,13 @@ func targetContractValidatorForSink(sink core.Sink) (core.TargetContractValidato
 }
 
 func (r *Runner) Stop() error {
-	r.mu.Lock()
-	if r.status != StatusRunning {
-		r.mu.Unlock()
-		return nil
-	}
-	r.freezeDurationLocked()
-	r.status = StatusStopped
-	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
-	cancel := r.cancel
-	r.mu.Unlock()
-
-	// Cancel the loop ctx so readLoop stops reading new records and
-	// writeLoop exits its select loop. Do NOT hold r.mu across the cancel
-	// — writeBatch/saveCommittedCheckpoint acquire r.mu internally.
-	if cancel != nil {
-		cancel()
-	}
-
-	// Wait for any in-flight batch commit to finish before returning so
-	// that sink writes / DLQ routing / checkpoint saves already underway
-	// are not observed as "context canceled" failures. writeBatch derives
-	// bounded durability contexts; newly entered stages also honor the shared
-	// shutdown deadline. This wait is bounded by the tracker, and runActive
-	// prevents resources from being reopened until the loops are quiescent.
-	// The tracker supports concurrent
-	// Stop() callers (Stop is documented idempotent), unlike
-	// sync.WaitGroup which forbids concurrent Wait.
-	r.inflightBatch.wait(35 * time.Second)
-
-	r.mu.Lock()
-	r.logInfo(fmt.Sprintf("Pipeline stopped. written=%d read=%d", r.stats.RecordsWritten, r.stats.RecordsRead))
-	r.mu.Unlock()
-	return nil
+	return r.StopContext(context.Background())
 }
 
-// Pause temporarily stops reading new records from the source while keeping
-// the pipeline's checkpoint and sink connection alive. The in-flight batch
-// is allowed to flush. Resume by calling Start() again (which reloads from
-// the existing checkpoint). For CDC pipelines sharing a replication slot,
-// this is safer than Stop+Start because the slot is only released on full Stop.
+// Pause stops new reads and waits for the captured execution to finish its
+// durable boundary and close resources. Resume rebuilds from the checkpoint.
 func (r *Runner) Pause() error {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.status != StatusRunning {
-		return fmt.Errorf("pipeline %s is not running (status=%s)", r.spec.Name, r.status)
-	}
-	r.freezeDurationLocked()
-	r.status = StatusPaused
-	r.shutdownCommitDeadline = time.Now().Add(batchCommitTimeout)
-	if r.cancel != nil {
-		r.cancel()
-	}
-	r.logInfo("Pipeline paused — source reading suspended, checkpoint preserved")
-	return nil
+	return r.PauseContext(context.Background())
 }
 
 // Resume restarts reading from the existing checkpoint after a Pause.
@@ -930,7 +898,7 @@ func (r *Runner) setStatus(s Status) {
 // It is called only after the reader/write loops are quiescent, or when Start
 // fails before they begin. The next managed Start builds fresh components while
 // retaining the existing checkpoint store and checkpoint key.
-func (r *Runner) closeRuntime() {
+func (r *Runner) closeRuntime() error {
 	r.mu.Lock()
 	reader := r.reader
 	r.reader = nil
@@ -948,20 +916,25 @@ func (r *Runner) closeRuntime() {
 		r.mu.Unlock()
 	}
 
+	var closeErrors []error
 	if reader != nil {
-		_ = reader.Close()
+		closeErrors = append(closeErrors, reader.Close())
 	}
-	transforms.CloseChain()
+	closeErrors = append(closeErrors, transforms.CloseChainWithError())
 	if sink != nil {
-		_ = sink.Close()
+		closeErrors = append(closeErrors, sink.Close())
 	}
 	fireHook(context.Background(), hooks, core.HookOnShutdown, core.HookContext{
 		PipelineName: r.spec.Name,
 		Config:       r.spec.Hooks.getConfig(core.HookOnShutdown),
 	})
+	return errors.Join(closeErrors...)
 }
 
 func (r *Runner) runLoop(ctx context.Context, done chan struct{}) {
+	r.mu.RLock()
+	completion := r.completion
+	r.mu.RUnlock()
 	defer func() {
 		if rec := recover(); rec != nil {
 			r.mu.Lock()
@@ -971,9 +944,25 @@ func (r *Runner) runLoop(ctx context.Context, done chan struct{}) {
 			r.setStatus(StatusFailed)
 			r.logError(fmt.Sprintf("Pipeline panic: %v", rec))
 		}
-		r.closeRuntime()
+		closeErr := r.closeRuntime()
 
 		r.mu.Lock()
+		if closeErr != nil {
+			r.freezeDurationLocked()
+			r.status = StatusFailed
+			r.stats.LastError = "Runtime resource shutdown failed; checkpoint and DLQ are preserved"
+			r.stats.LastErrorCode = "runtime_close_failed"
+			r.stats.LastErrorRemediation = "Repair source/sink resources and restart the process to release them, retaining the checkpoint and DLQ."
+		}
+		if r.checkpointBlocked && r.status != StatusFailed {
+			r.freezeDurationLocked()
+			r.status = StatusFailed
+			if r.stats.LastErrorCode == "" {
+				r.stats.LastErrorCode = "drain_checkpoint_blocked"
+				r.stats.LastError = "Drain ended with an uncommitted source range; checkpoint and pending DLQ are preserved"
+				r.stats.LastErrorRemediation = "Repair checkpoint/DLQ storage, then restart from the preserved position; do not reset it."
+			}
+		}
 		if r.status == StatusRunning {
 			r.freezeDurationLocked()
 			r.status = StatusStopped
@@ -985,11 +974,17 @@ func (r *Runner) runLoop(ctx context.Context, done chan struct{}) {
 		if r.done == done {
 			r.runActive = false
 		}
+		if completion != nil && completion.done == done {
+			completion.err = r.drainErrorLocked()
+			if closeErr != nil {
+				completion.err = &DrainError{Code: "runtime_close_failed", Cause: closeErr}
+			}
+		}
+		close(done)
 		r.mu.Unlock()
 		if cancel != nil {
 			cancel()
 		}
-		close(done)
 	}()
 
 	records := make(chan queuedRecord, r.backpressureBuffer)

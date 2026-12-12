@@ -283,8 +283,8 @@ func TestParallelPauseClaimsStateBeforeLastChildFinishes(t *testing.T) {
 	if err := pr.Pause(); err != nil {
 		t.Fatal(err)
 	}
-	if observed != StatusPaused || pr.Status() != StatusPaused {
-		t.Fatalf("child boundary saw %s; parent ended %s; want paused", observed, pr.Status())
+	if observed != StatusDraining || pr.Status() != StatusPaused {
+		t.Fatalf("child boundary saw %s; parent ended %s; want draining then paused", observed, pr.Status())
 	}
 	select {
 	case <-done:

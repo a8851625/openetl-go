@@ -1,0 +1,62 @@
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/PipelineCRUD
+=== RUN   TestSQLiteConformance/PipelineDuplicateNamesUseID
+=== RUN   TestSQLiteConformance/PipelineStatus
+=== RUN   TestSQLiteConformance/PipelineRestoreState
+=== RUN   TestSQLiteConformance/PipelineLifecycleFence
+=== RUN   TestSQLiteConformance/PipelineVersions
+=== RUN   TestSQLiteConformance/PipelineAtomicLifecycle
+=== RUN   TestSQLiteConformance/CheckpointCRUD
+=== RUN   TestSQLiteConformance/CheckpointConcurrent
+--- PASS: TestSQLiteConformance (2.14s)
+    --- PASS: TestSQLiteConformance/PipelineCRUD (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineDuplicateNamesUseID (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineStatus (0.23s)
+    --- PASS: TestSQLiteConformance/PipelineRestoreState (0.22s)
+    --- PASS: TestSQLiteConformance/PipelineLifecycleFence (0.26s)
+    --- PASS: TestSQLiteConformance/PipelineVersions (0.25s)
+    --- PASS: TestSQLiteConformance/PipelineAtomicLifecycle (0.21s)
+    --- PASS: TestSQLiteConformance/CheckpointCRUD (0.21s)
+    --- PASS: TestSQLiteConformance/CheckpointConcurrent (0.34s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/PipelineCRUD
+=== RUN   TestMySQLConformance/PipelineDuplicateNamesUseID
+=== RUN   TestMySQLConformance/PipelineStatus
+=== RUN   TestMySQLConformance/PipelineRestoreState
+=== RUN   TestMySQLConformance/PipelineLifecycleFence
+=== RUN   TestMySQLConformance/PipelineVersions
+=== RUN   TestMySQLConformance/PipelineAtomicLifecycle
+=== RUN   TestMySQLConformance/CheckpointCRUD
+=== RUN   TestMySQLConformance/CheckpointConcurrent
+--- PASS: TestMySQLConformance (2.06s)
+    --- PASS: TestMySQLConformance/PipelineCRUD (1.00s)
+    --- PASS: TestMySQLConformance/PipelineDuplicateNamesUseID (0.08s)
+    --- PASS: TestMySQLConformance/PipelineStatus (0.07s)
+    --- PASS: TestMySQLConformance/PipelineRestoreState (0.11s)
+    --- PASS: TestMySQLConformance/PipelineLifecycleFence (0.11s)
+    --- PASS: TestMySQLConformance/PipelineVersions (0.07s)
+    --- PASS: TestMySQLConformance/PipelineAtomicLifecycle (0.09s)
+    --- PASS: TestMySQLConformance/CheckpointCRUD (0.07s)
+    --- PASS: TestMySQLConformance/CheckpointConcurrent (0.46s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/PipelineCRUD
+=== RUN   TestPostgresConformance/PipelineDuplicateNamesUseID
+=== RUN   TestPostgresConformance/PipelineStatus
+=== RUN   TestPostgresConformance/PipelineRestoreState
+=== RUN   TestPostgresConformance/PipelineLifecycleFence
+=== RUN   TestPostgresConformance/PipelineVersions
+=== RUN   TestPostgresConformance/PipelineAtomicLifecycle
+=== RUN   TestPostgresConformance/CheckpointCRUD
+=== RUN   TestPostgresConformance/CheckpointConcurrent
+--- PASS: TestPostgresConformance (1.33s)
+    --- PASS: TestPostgresConformance/PipelineCRUD (0.32s)
+    --- PASS: TestPostgresConformance/PipelineDuplicateNamesUseID (0.15s)
+    --- PASS: TestPostgresConformance/PipelineStatus (0.10s)
+    --- PASS: TestPostgresConformance/PipelineRestoreState (0.10s)
+    --- PASS: TestPostgresConformance/PipelineLifecycleFence (0.11s)
+    --- PASS: TestPostgresConformance/PipelineVersions (0.10s)
+    --- PASS: TestPostgresConformance/PipelineAtomicLifecycle (0.11s)
+    --- PASS: TestPostgresConformance/CheckpointCRUD (0.11s)
+    --- PASS: TestPostgresConformance/CheckpointConcurrent (0.21s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	7.332s

@@ -1009,6 +1009,16 @@ type runtimeScheduleActivation struct {
 // transaction commits, so an invalid or injected scheduler failure cannot
 // leave a durable spec behind or activate the candidate runner early.
 func (s *Server) stageRuntimeSchedule(id string, runner pipeline.RunnerInterface, sched *orchestrator.ScheduleConfig) (*runtimeScheduleActivation, error) {
+	s.mu.RLock()
+	current := s.pipelines[id]
+	s.mu.RUnlock()
+	if current != nil && current != runner && !runtimeIsQuiescent(current) {
+		return nil, fmt.Errorf("%w: pipeline %s must finish draining before replacing its runtime", storage.ErrPipelineNotQuiescent, id)
+	}
+	return s.prepareRuntimeSchedule(id, runner, sched)
+}
+
+func (s *Server) prepareRuntimeSchedule(id string, runner pipeline.RunnerInterface, sched *orchestrator.ScheduleConfig) (*runtimeScheduleActivation, error) {
 	activation := &runtimeScheduleActivation{}
 	effectiveSchedule := s.resolveScheduleDependencies(sched)
 	if err := orchestrator.ValidateScheduleConfig(id, effectiveSchedule); err != nil {
@@ -1215,17 +1225,40 @@ func powFloat(base, exp float64) float64 {
 }
 
 func (s *Server) StopAll() {
-	ctx := context.Background()
 	if s.scheduler != nil {
 		s.scheduler.StopAll()
 	}
 	s.mu.RLock()
-	defer s.mu.RUnlock()
+	runners := make(map[string]pipeline.RunnerInterface, len(s.pipelines))
 	for id, runner := range s.pipelines {
-		if err := runner.Stop(); err != nil {
-			g.Log().Warningf(context.Background(), "Failed to stop pipeline %s (%s): %v", s.pipelineNames[id], id, err)
+		runners[id] = runner
+	}
+	s.mu.RUnlock()
+	for id, runner := range runners {
+		lock := s.lifecycleLock(id)
+		lock.Lock()
+		ctx, cancel := context.WithTimeout(context.Background(), apiDrainTimeout)
+		if err := s.checkCurrentRuntime(id, runner); err != nil {
+			cancel()
+			lock.Unlock()
+			continue
 		}
-		_ = s.store.UpdatePipelineStatus(ctx, id, "stopped")
+		row, loadErr := s.pipelineLifecycle(ctx, id)
+		// Shutdown must still cancel/drain a writer when metadata is unavailable.
+		drainErr := quiesceRuntime(ctx, storage.PipelineDesiredStopped, runner)
+		desiredErr := s.lifecycleStore.UpdatePipelineDesiredState(ctx, id, storage.PipelineDesiredStopped)
+		var observedErr, historyErr error
+		if runtimeIsQuiescent(runner) {
+			historyErr = s.prepareRunHistory(ctx, id)
+		}
+		if drainErr == nil && loadErr == nil && row != nil {
+			observedErr = s.lifecycleStore.UpdatePipelineObservedState(ctx, id, row.Generation, "stopped")
+		}
+		if err := errors.Join(loadErr, drainErr, desiredErr, observedErr, historyErr); err != nil {
+			g.Log().Warningf(context.Background(), "Pipeline %s shutdown did not confirm a successful stopped state: %v", id, err)
+		}
+		cancel()
+		lock.Unlock()
 	}
 }
 
@@ -2264,6 +2297,10 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 				dagSpec.Retry = &orchestrator.RetryConfig{MaxAttempts: 3, InitialIntervalMs: 1000, MaxIntervalMs: 30000}
 			}
 
+			lock := s.lifecycleLock(id)
+			lock.Lock()
+			defer lock.Unlock()
+
 			specChanged := false
 			s.mu.RLock()
 			oldDagSpec, dagSpecExists := s.dagSpecs[id]
@@ -2285,6 +2322,9 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 				writePipelineIssues(w, http.StatusBadRequest, "update", dagValidationSummary(issues), issues, nil)
 				return
 			}
+			if dagSpecExists {
+				req.ResetCheckpoint = req.ResetCheckpoint || rolloutCheckpointIncompatible(nil, oldDagSpec, nil, &dagSpec)
+			}
 			updateWarnings := tapUnimplementedConfigWarningsForDAG(&dagSpec)
 			runtime := runtimeDAGSpec(&dagSpec, id)
 			exec, err := orchestrator.NewDAGExecutor(runtime, s.cpAdapter, s.dlqWriter, s.alertManager)
@@ -2296,43 +2336,18 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			runner := orchestrator.NewDAGRunnerWrapper(exec)
-			s.mu.RLock()
-			oldRunner := s.pipelines[id]
-			s.mu.RUnlock()
-			schedule := orchestratorSchedule(dagSpec.Schedule)
 			yamlBytes, err := yaml.Marshal(&dagSpec)
 			if err != nil {
 				w.WriteHeader(http.StatusInternalServerError)
 				json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal DAG spec: %v", err)})
 				return
 			}
-			activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-			if err != nil {
-				_ = runner.Stop()
-				w.WriteHeader(http.StatusBadRequest)
-				json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate DAG schedule: %v", err)})
-				return
-			}
-			if err := s.specStore.SaveWithIDAndCheckpointReset(r.Context(), id, dagSpec.Name, string(yamlBytes), "updated", req.ResetCheckpoint); err != nil {
-				s.rollbackRuntimeSchedule(activation, runner)
+			if err := s.commitPreparedPipeline(r.Context(), id, dagSpec.Name, string(yamlBytes), "updated", runner, nil, &dagSpec, req.ResetCheckpoint, 0); err != nil {
 				if writeConnectionReferenceConflict(w, err) {
 					return
 				}
-				if errors.Is(err, storage.ErrPipelineNotQuiescent) {
-					w.WriteHeader(http.StatusConflict)
-				} else {
-					w.WriteHeader(http.StatusInternalServerError)
-				}
-				json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist DAG pipeline update: %v", err)})
+				writePipelineRolloutError(w, err)
 				return
-			}
-
-			s.mu.Lock()
-			s.registerPipelineLocked(id, dagSpec.Name, runner, nil, &dagSpec)
-			s.mu.Unlock()
-			s.commitRuntimeScheduleStatus(r.Context(), id, schedule, activation)
-			if oldRunner != nil {
-				_ = oldRunner.Stop()
 			}
 
 			s.audit(r, "pipeline.update", id)
@@ -2372,6 +2387,10 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 
+		lock := s.lifecycleLock(id)
+		lock.Lock()
+		defer lock.Unlock()
+
 		// Restore previously stored secrets before connection merge/preflight when
 		// the client resubmitted GET-masked placeholders (e.g. password="p****d").
 		s.mu.RLock()
@@ -2399,8 +2418,8 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 		checkpointWarning := ""
 		if specExists {
 			specChanged = pipeline.SpecChanged(oldSpec, &spec)
-			if specChanged && pipeline.IsCheckpointIncompatible(oldSpec, &spec) {
-				checkpointWarning = "Source type or table changed; old checkpoint is incompatible and will be reset"
+			if specChanged && rolloutCheckpointIncompatible(oldSpec, nil, &spec, nil) {
+				checkpointWarning = "Source coordinates or logical shard ownership changed; old checkpoint is incompatible and will be reset"
 				req.ResetCheckpoint = true
 			}
 		}
@@ -2429,43 +2448,18 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 			return
 		}
-		s.mu.RLock()
-		oldRunner := s.pipelines[id]
-		s.mu.RUnlock()
-		schedule := orchestratorSchedule(spec.Schedule)
 		yamlBytes, err := pipeline.MarshalSpecYAML(&spec)
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal pipeline spec: %v", err)})
 			return
 		}
-		activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-		if err != nil {
-			_ = runner.Stop()
-			w.WriteHeader(http.StatusBadRequest)
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate pipeline schedule: %v", err)})
-			return
-		}
-		if err := s.specStore.SaveWithIDAndCheckpointReset(r.Context(), id, spec.Name, string(yamlBytes), "updated", req.ResetCheckpoint); err != nil {
-			s.rollbackRuntimeSchedule(activation, runner)
+		if err := s.commitPreparedPipeline(r.Context(), id, spec.Name, string(yamlBytes), "updated", runner, &spec, nil, req.ResetCheckpoint, 0); err != nil {
 			if writeConnectionReferenceConflict(w, err) {
 				return
 			}
-			if errors.Is(err, storage.ErrPipelineNotQuiescent) {
-				w.WriteHeader(http.StatusConflict)
-			} else {
-				w.WriteHeader(http.StatusInternalServerError)
-			}
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist pipeline update: %v", err)})
+			writePipelineRolloutError(w, err)
 			return
-		}
-
-		s.mu.Lock()
-		s.registerPipelineLocked(id, spec.Name, runner, &spec, nil)
-		s.mu.Unlock()
-		s.commitRuntimeScheduleStatus(r.Context(), id, schedule, activation)
-		if oldRunner != nil {
-			_ = oldRunner.Stop()
 		}
 
 		if !isDeferredSchedule(orchestratorSchedule(spec.Schedule)) {
@@ -2520,6 +2514,11 @@ type pipelineScheduleRequest struct {
 }
 
 func (s *Server) handlePipelineSchedule(w http.ResponseWriter, r *http.Request, name string) {
+	if r.Method == http.MethodPut || r.Method == http.MethodDelete {
+		lock := s.lifecycleLock(name)
+		lock.Lock()
+		defer lock.Unlock()
+	}
 	w.Header().Set("Content-Type", "application/json")
 
 	switch r.Method {
@@ -2580,33 +2579,10 @@ func (s *Server) handlePipelineSchedule(w http.ResponseWriter, r *http.Request, 
 		}
 		s.mu.RUnlock()
 
-		var nextSchedule *orchestrator.ScheduleConfig
-		if nextDAG != nil {
-			nextSchedule = orchestratorSchedule(nextDAG.Schedule)
-		} else {
-			nextSchedule = orchestratorSchedule(nextSpec.Schedule)
-		}
-		activation, err := s.stageRuntimeSchedule(name, runner, nextSchedule)
-		if err != nil {
-			w.WriteHeader(http.StatusBadRequest)
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate schedule: %v", err)})
+		if err := s.commitPipelineSchedule(r.Context(), name, "schedule_updated", runner, nextSpec, nextDAG); err != nil {
+			writePipelineRolloutError(w, err)
 			return
 		}
-
-		if err := s.persistPipelineScheduleSnapshot(r.Context(), name, "schedule_updated", nextSpec, nextDAG); err != nil {
-			s.rollbackRuntimeSchedule(activation, runner)
-			w.WriteHeader(http.StatusInternalServerError)
-			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
-			return
-		}
-		s.mu.Lock()
-		if nextDAG != nil {
-			s.dagSpecs[name].Schedule = nextDAG.Schedule
-		} else if nextSpec != nil {
-			s.specs[name].Schedule = nextSpec.Schedule
-		}
-		s.mu.Unlock()
-		s.commitRuntimeScheduleStatus(r.Context(), name, nextSchedule, activation)
 		s.audit(r, "pipeline.schedule.update", name)
 		json.NewEncoder(w).Encode(map[string]any{"id": name, "name": s.pipelineNames[name], "enabled": true, "schedule": req})
 
@@ -2634,31 +2610,9 @@ func (s *Server) handlePipelineSchedule(w http.ResponseWriter, r *http.Request, 
 		}
 		s.mu.RUnlock()
 
-		activation, err := s.stageRuntimeSchedule(name, runner, nil)
-		if err != nil {
-			w.WriteHeader(http.StatusBadRequest)
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("disable schedule: %v", err)})
+		if err := s.commitPipelineSchedule(r.Context(), name, "schedule_disabled", runner, nextSpec, nextDAG); err != nil {
+			writePipelineRolloutError(w, err)
 			return
-		}
-
-		if err := s.persistPipelineScheduleSnapshot(r.Context(), name, "schedule_disabled", nextSpec, nextDAG); err != nil {
-			s.rollbackRuntimeSchedule(activation, runner)
-			w.WriteHeader(http.StatusInternalServerError)
-			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
-			return
-		}
-		s.mu.Lock()
-		if nextDAG != nil {
-			s.dagSpecs[name].Schedule = nil
-		} else if nextSpec != nil {
-			s.specs[name].Schedule = nil
-		}
-		s.mu.Unlock()
-		s.commitRuntimeScheduleStatus(r.Context(), name, nil, activation)
-		if runner != nil && runner.Status() == pipeline.StatusRunning {
-			_ = s.store.UpdatePipelineStatus(r.Context(), name, "running")
-		} else {
-			_ = s.store.UpdatePipelineStatus(r.Context(), name, "stopped")
 		}
 		s.audit(r, "pipeline.schedule.disable", name)
 		json.NewEncoder(w).Encode(map[string]any{"id": name, "name": s.pipelineNames[name], "enabled": false})
@@ -2819,6 +2773,9 @@ func (s *Server) handlePipelineDAG(w http.ResponseWriter, r *http.Request, name 
 
 // handlePipelineDelete stops and deletes a pipeline.
 func (s *Server) handlePipelineDelete(w http.ResponseWriter, r *http.Request, name string) {
+	lock := s.lifecycleLock(name)
+	lock.Lock()
+	defer lock.Unlock()
 	s.mu.RLock()
 	displayName := s.pipelineNames[name]
 	runner, hasRunner := s.pipelines[name]
@@ -2833,6 +2790,16 @@ func (s *Server) handlePipelineDelete(w http.ResponseWriter, r *http.Request, na
 		return
 	}
 
+	if hasRunner {
+		if err := quiesceRuntime(r.Context(), storage.PipelineDesiredStopped, runner); err != nil {
+			writePipelineRolloutError(w, err)
+			return
+		}
+		if err := s.prepareRunHistory(r.Context(), name); err != nil {
+			writePipelineRolloutError(w, err)
+			return
+		}
+	}
 	// Commit the durable delete (pipeline + versions + checkpoint on built-in
 	// SQL stores) before changing the in-memory runner/scheduler. A storage
 	// failure therefore leaves the last successful runtime state untouched.
@@ -2844,11 +2811,6 @@ func (s *Server) handlePipelineDelete(w http.ResponseWriter, r *http.Request, na
 
 	if s.scheduler != nil {
 		s.scheduler.Unregister(name)
-	}
-	if hasRunner {
-		if err := runner.Stop(); err != nil {
-			g.Log().Warningf(s.ctx, "Pipeline %s (%s) persisted as deleted but runner stop failed: %v", displayName, name, err)
-		}
 	}
 	s.mu.Lock()
 	s.unregisterPipelineLocked(name)
@@ -2892,6 +2854,7 @@ func (s *Server) handlePipelineVersions(w http.ResponseWriter, r *http.Request, 
 				return
 			}
 			v.SpecYAML = masked
+			v.CutoverCheckpoint = ""
 		}
 		json.NewEncoder(w).Encode(map[string]any{"versions": versions})
 
@@ -2925,6 +2888,7 @@ func (s *Server) handlePipelineVersions(w http.ResponseWriter, r *http.Request, 
 			return
 		}
 		v.SpecYAML = masked
+		v.CutoverCheckpoint = ""
 		json.NewEncoder(w).Encode(map[string]any{"version": v})
 
 	case 3:
@@ -2995,6 +2959,7 @@ func (s *Server) handlePipelineVersionDiff(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	v.SpecYAML = historicalYAML
+	v.CutoverCheckpoint = ""
 
 	json.NewEncoder(w).Encode(map[string]any{
 		"version":    v,
@@ -3028,6 +2993,9 @@ func maskStoredSpecYAML(specYAML string) (string, error) {
 
 // handlePipelineVersionRollback rolls back to a historical version.
 func (s *Server) handlePipelineVersionRollback(w http.ResponseWriter, r *http.Request, name string, version int) {
+	lock := s.lifecycleLock(name)
+	lock.Lock()
+	defer lock.Unlock()
 	v, err := s.specStore.GetVersion(r.Context(), name, version)
 	if err != nil {
 		w.WriteHeader(500)
@@ -3066,15 +3034,17 @@ func (s *Server) handleLinearVersionRollback(w http.ResponseWriter, r *http.Requ
 		json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 		return
 	}
+	preflight := s.RunPreflight(r.Context(), &spec)
+	if _, failed := formatPreflightIssues(preflight); failed {
+		writePipelineIssues(w, http.StatusBadRequest, "rollback", "preflight failed", preflightPipelineIssues(preflight), nil)
+		return
+	}
 	runner, err := s.newRunner(runtime)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 		return
 	}
-	s.mu.RLock()
-	oldRunner := s.pipelines[id]
-	s.mu.RUnlock()
 	schedule := orchestratorSchedule(spec.Schedule)
 
 	yamlBytes, err := pipeline.MarshalSpecYAML(&spec)
@@ -3083,25 +3053,9 @@ func (s *Server) handleLinearVersionRollback(w http.ResponseWriter, r *http.Requ
 		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal rollback spec: %v", err)})
 		return
 	}
-	activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-	if err != nil {
-		_ = runner.Stop()
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate rollback schedule: %v", err)})
+	if err := s.commitPreparedPipeline(r.Context(), id, spec.Name, string(yamlBytes), "rollback", runner, &spec, nil, false, version); err != nil {
+		writePipelineRolloutError(w, err)
 		return
-	}
-	if err := s.specStore.SaveWithID(r.Context(), id, spec.Name, string(yamlBytes), "rollback"); err != nil {
-		s.rollbackRuntimeSchedule(activation, runner)
-		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist pipeline rollback: %v", err)})
-		return
-	}
-	s.mu.Lock()
-	s.registerPipelineLocked(id, spec.Name, runner, &spec, nil)
-	s.mu.Unlock()
-	s.commitRuntimeScheduleStatus(r.Context(), id, schedule, activation)
-	if oldRunner != nil {
-		_ = oldRunner.Stop()
 	}
 	if !isDeferredSchedule(schedule) {
 		s.dispatchIfParallel(r.Context(), runner, runtime)
@@ -3139,10 +3093,6 @@ func (s *Server) handleDAGVersionRollback(w http.ResponseWriter, r *http.Request
 		return
 	}
 	runner := orchestrator.NewDAGRunnerWrapper(exec)
-	s.mu.RLock()
-	oldRunner := s.pipelines[id]
-	s.mu.RUnlock()
-	schedule := orchestratorSchedule(spec.Schedule)
 
 	yamlBytes, err := yaml.Marshal(&spec)
 	if err != nil {
@@ -3150,25 +3100,9 @@ func (s *Server) handleDAGVersionRollback(w http.ResponseWriter, r *http.Request
 		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal DAG rollback spec: %v", err)})
 		return
 	}
-	activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-	if err != nil {
-		_ = runner.Stop()
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate DAG rollback schedule: %v", err)})
+	if err := s.commitPreparedPipeline(r.Context(), id, spec.Name, string(yamlBytes), "rollback", runner, nil, &spec, false, version); err != nil {
+		writePipelineRolloutError(w, err)
 		return
-	}
-	if err := s.specStore.SaveWithID(r.Context(), id, spec.Name, string(yamlBytes), "rollback"); err != nil {
-		s.rollbackRuntimeSchedule(activation, runner)
-		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist DAG rollback: %v", err)})
-		return
-	}
-	s.mu.Lock()
-	s.registerPipelineLocked(id, spec.Name, runner, nil, &spec)
-	s.mu.Unlock()
-	s.commitRuntimeScheduleStatus(r.Context(), id, schedule, activation)
-	if oldRunner != nil {
-		_ = oldRunner.Stop()
 	}
 	s.finishVersionRollback(w, r, id, spec.Name, version)
 }
@@ -3304,15 +3238,20 @@ func (s *Server) handleSpecImport(w http.ResponseWriter, r *http.Request) {
 
 		s.mu.RLock()
 		existingID, resolveErr := s.resolvePipelineRefLocked(dagSpec.Name)
-		oldDagSpec := s.dagSpecs[existingID]
 		exists := resolveErr == nil
 		s.mu.RUnlock()
-		if exists && oldDagSpec != nil {
-			preserveDAGSpecSecrets(&dagSpec, oldDagSpec)
-		}
 		id := existingID
 		if !exists {
 			id = newPipelineInstanceID()
+		}
+		lock := s.lifecycleLock(id)
+		lock.Lock()
+		defer lock.Unlock()
+		s.mu.RLock()
+		oldDagSpec := s.dagSpecs[id]
+		s.mu.RUnlock()
+		if oldDagSpec != nil {
+			preserveDAGSpecSecrets(&dagSpec, oldDagSpec)
 		}
 		runtime := runtimeDAGSpec(&dagSpec, id)
 		exec, err := orchestrator.NewDAGExecutor(runtime, s.cpAdapter, s.dlqWriter, s.alertManager)
@@ -3322,38 +3261,18 @@ func (s *Server) handleSpecImport(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		runner := orchestrator.NewDAGRunnerWrapper(exec)
-		schedule := orchestratorSchedule(dagSpec.Schedule)
-		s.mu.RLock()
-		oldRunner := s.pipelines[id]
-		s.mu.RUnlock()
 		yamlBytes, err := yaml.Marshal(&dagSpec)
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 			return
 		}
-		activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-		if err != nil {
-			_ = runner.Stop()
-			w.WriteHeader(http.StatusBadRequest)
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("activate imported DAG schedule: %v", err)})
-			return
-		}
-		if err := s.specStore.SaveWithID(r.Context(), id, dagSpec.Name, string(yamlBytes), "imported"); err != nil {
-			s.rollbackRuntimeSchedule(activation, runner)
+		if err := s.commitPreparedPipeline(r.Context(), id, dagSpec.Name, string(yamlBytes), "imported", runner, nil, &dagSpec, false, 0); err != nil {
 			if writeConnectionReferenceConflict(w, err) {
 				return
 			}
-			w.WriteHeader(http.StatusInternalServerError)
-			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist imported DAG spec: %v", err)})
+			writePipelineRolloutError(w, err)
 			return
-		}
-		s.mu.Lock()
-		s.registerPipelineLocked(id, dagSpec.Name, runner, nil, &dagSpec)
-		s.mu.Unlock()
-		s.commitRuntimeScheduleStatus(r.Context(), id, schedule, activation)
-		if exists && oldRunner != nil {
-			_ = oldRunner.Stop()
 		}
 		action := "created"
 		if exists {
@@ -3446,9 +3365,11 @@ func (s *Server) handleSpecImport(w http.ResponseWriter, r *http.Request) {
 
 // handlePipelinesPut is a helper to update an existing pipeline (used by spec import).
 func (s *Server) handlePipelinesPut(ctx context.Context, id string, spec *pipeline.Spec) error {
+	lock := s.lifecycleLock(id)
+	lock.Lock()
+	defer lock.Unlock()
 	s.mu.RLock()
 	oldSpec := s.specs[id]
-	oldRunner := s.pipelines[id]
 	s.mu.RUnlock()
 	if oldSpec != nil {
 		preserveLinearSpecSecrets(spec, oldSpec)
@@ -3460,6 +3381,10 @@ func (s *Server) handlePipelinesPut(ctx context.Context, id string, spec *pipeli
 		return err
 	}
 
+	preflight := s.RunPreflight(ctx, spec)
+	if _, failed := formatPreflightIssues(preflight); failed {
+		return fmt.Errorf("import preflight failed")
+	}
 	runtime := runtimeSpec(spec, id)
 	runner, err := s.newRunner(runtime)
 	if err != nil {
@@ -3471,22 +3396,8 @@ func (s *Server) handlePipelinesPut(ctx context.Context, id string, spec *pipeli
 		_ = runner.Stop()
 		return fmt.Errorf("marshal imported pipeline spec: %w", err)
 	}
-	activation, err := s.stageRuntimeSchedule(id, runner, schedule)
-	if err != nil {
-		_ = runner.Stop()
-		return fmt.Errorf("activate imported pipeline schedule: %w", err)
-	}
-	if err := s.specStore.SaveWithID(ctx, id, spec.Name, string(yamlBytes), "imported"); err != nil {
-		s.rollbackRuntimeSchedule(activation, runner)
-		return fmt.Errorf("persist imported pipeline spec: %w", err)
-	}
-
-	s.mu.Lock()
-	s.registerPipelineLocked(id, spec.Name, runner, spec, nil)
-	s.mu.Unlock()
-	s.commitRuntimeScheduleStatus(ctx, id, schedule, activation)
-	if oldRunner != nil {
-		_ = oldRunner.Stop()
+	if err := s.commitPreparedPipeline(ctx, id, spec.Name, string(yamlBytes), "imported", runner, spec, nil, pipeline.IsCheckpointIncompatible(oldSpec, spec), 0); err != nil {
+		return err
 	}
 	if !isDeferredSchedule(schedule) {
 		s.dispatchIfParallel(ctx, runner, runtime)
@@ -3677,26 +3588,26 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 
 	case "stop":
 		if r.Method == http.MethodPost {
-			if err := s.requestPipelineQuiesce(r.Context(), id, storage.PipelineDesiredStopped, runner); err != nil {
-				w.WriteHeader(http.StatusInternalServerError)
-				json.NewEncoder(w).Encode(map[string]any{"error": err.Error(), "code": "pipeline_lifecycle_persistence"})
+			result, err := s.quiescePipeline(r.Context(), id, storage.PipelineDesiredStopped, runner)
+			if err != nil {
+				writePipelineQuiesceError(w, runner, err)
 				return
 			}
 			s.audit(r, "pipeline.stop", id)
-			json.NewEncoder(w).Encode(map[string]any{"id": id, "name": name, "status": "stopped", "desired_state": "stopped", "observed_state": "stopped"})
+			json.NewEncoder(w).Encode(result)
 			return
 		}
 		w.WriteHeader(http.StatusMethodNotAllowed)
 
 	case "pause":
 		if r.Method == http.MethodPost {
-			if err := s.requestPipelineQuiesce(r.Context(), id, storage.PipelineDesiredPaused, runner); err != nil {
-				w.WriteHeader(http.StatusConflict)
-				json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
+			result, err := s.quiescePipeline(r.Context(), id, storage.PipelineDesiredPaused, runner)
+			if err != nil {
+				writePipelineQuiesceError(w, runner, err)
 				return
 			}
 			s.audit(r, "pipeline.pause", id)
-			json.NewEncoder(w).Encode(map[string]any{"id": id, "name": name, "status": "paused", "desired_state": "paused", "observed_state": "paused"})
+			json.NewEncoder(w).Encode(result)
 			return
 		}
 		w.WriteHeader(http.StatusMethodNotAllowed)
@@ -5383,6 +5294,7 @@ func (s *Server) getPipelineMetrics() []telemetry.PipelineMetrics {
 	for _, id := range ids {
 		runner := runners[id]
 		stats := runner.Stats()
+		availability := pipelineShardAvailability(stats)
 		pipelineMetrics := runner.MetricsSnapshot()
 		checkpointAgeSeconds := int64(0)
 		if cp, err := s.cpAdapter.Load(ctx, id); err == nil && cp != nil && !cp.Timestamp.IsZero() {
@@ -5397,51 +5309,59 @@ func (s *Server) getPipelineMetrics() []telemetry.PipelineMetrics {
 		cbState := runner.CircuitBreakerState()
 		status := string(runner.Status())
 		health := telemetry.DerivePipelineHealth(telemetry.PipelineHealthInput{
-			Status:               status,
-			RecordsFailed:        stats.RecordsFailed,
-			RecordsDLQ:           stats.RecordsDLQ,
-			DLQFileCount:         dlqFileCount,
-			LastError:            stats.LastError,
-			CheckpointAgeSeconds: checkpointAgeSeconds,
-			CDCLagMs:             pipelineMetrics.CDCLagMs,
-			SourceReadLatencyMs:  pipelineMetrics.SourceReadLatencyMs,
-			SinkWriteLatencyMs:   pipelineMetrics.SinkWriteLatencyMs,
-			CircuitBreakerState:  cbState,
+			UnavailableShards:      availability.Unavailable,
+			ShardThresholdExceeded: availability.ThresholdExceeded,
+			Status:                 status,
+			RecordsFailed:          stats.RecordsFailed,
+			RecordsDLQ:             stats.RecordsDLQ,
+			DLQFileCount:           dlqFileCount,
+			LastError:              stats.LastError,
+			CheckpointAgeSeconds:   checkpointAgeSeconds,
+			CDCLagMs:               pipelineMetrics.CDCLagMs,
+			SourceReadLatencyMs:    pipelineMetrics.SourceReadLatencyMs,
+			SinkWriteLatencyMs:     pipelineMetrics.SinkWriteLatencyMs,
+			CircuitBreakerState:    cbState,
 		}, thresholds)
 		metrics = append(metrics, telemetry.PipelineMetrics{
-			ID:                    id,
-			Name:                  names[id],
-			Status:                status,
-			Health:                string(health),
-			HealthThresholds:      thresholds,
-			RecordsRead:           stats.RecordsRead,
-			RecordsWritten:        stats.RecordsWritten,
-			RecordsFailed:         stats.RecordsFailed,
-			RecordsDLQ:            stats.RecordsDLQ,
-			DLQFileCount:          dlqFileCount,
-			DLQReplayCount:        stats.DLQReplayCount,
-			DLQDeleteCount:        stats.DLQDeleteCount,
-			LastError:             stats.LastError,
-			LastErrorCode:         stats.LastErrorCode,
-			LastErrorRemediation:  stats.LastErrorRemediation,
-			LastCheckpoint:        stats.LastCheckpoint,
-			CheckpointAgeSeconds:  checkpointAgeSeconds,
-			CheckpointFencedTotal: pipelineMetrics.CheckpointFencedTotal,
-			SourceReadLatencyMs:   pipelineMetrics.SourceReadLatencyMs,
-			SinkWriteLatencyMs:    pipelineMetrics.SinkWriteLatencyMs,
-			ResourceBudget:        pipelineMetrics.ResourceBudget,
-			LastBatchSize:         pipelineMetrics.LastBatchSize,
-			AvgBatchSize:          pipelineMetrics.AvgBatchSize,
-			BatchCount:            pipelineMetrics.BatchCount,
-			CDCLagMs:              pipelineMetrics.CDCLagMs,
-			BackpressureDepth:     pipelineMetrics.BackpressureDepth,
-			BackpressureCapacity:  pipelineMetrics.BackpressureCapacity,
-			CircuitBreakerState:   cbState,
-			SinkMetrics:           convertSinkMetrics(runner.SinkMetrics()),
-			StateMetrics:          convertStateMetrics(runner.StateMetrics()),
-			TransformMetrics:      convertTransformMetrics(runner.TransformMetrics()),
-			StartedAt:             stats.StartedAt,
-			Uptime:                stats.Uptime,
+			ShardGeneration:          availability.Generation,
+			UnavailableShards:        availability.Unavailable,
+			UnavailableShardRatio:    availability.Ratio,
+			MaxUnavailableShardRatio: availability.MaxRatio,
+			ShardThresholdExceeded:   availability.ThresholdExceeded,
+			ShardDrainTimedOut:       availability.DrainTimedOut,
+			ID:                       id,
+			Name:                     names[id],
+			Status:                   status,
+			Health:                   string(health),
+			HealthThresholds:         thresholds,
+			RecordsRead:              stats.RecordsRead,
+			RecordsWritten:           stats.RecordsWritten,
+			RecordsFailed:            stats.RecordsFailed,
+			RecordsDLQ:               stats.RecordsDLQ,
+			DLQFileCount:             dlqFileCount,
+			DLQReplayCount:           stats.DLQReplayCount,
+			DLQDeleteCount:           stats.DLQDeleteCount,
+			LastError:                stats.LastError,
+			LastErrorCode:            stats.LastErrorCode,
+			LastErrorRemediation:     stats.LastErrorRemediation,
+			LastCheckpoint:           stats.LastCheckpoint,
+			CheckpointAgeSeconds:     checkpointAgeSeconds,
+			CheckpointFencedTotal:    pipelineMetrics.CheckpointFencedTotal,
+			SourceReadLatencyMs:      pipelineMetrics.SourceReadLatencyMs,
+			SinkWriteLatencyMs:       pipelineMetrics.SinkWriteLatencyMs,
+			ResourceBudget:           pipelineMetrics.ResourceBudget,
+			LastBatchSize:            pipelineMetrics.LastBatchSize,
+			AvgBatchSize:             pipelineMetrics.AvgBatchSize,
+			BatchCount:               pipelineMetrics.BatchCount,
+			CDCLagMs:                 pipelineMetrics.CDCLagMs,
+			BackpressureDepth:        pipelineMetrics.BackpressureDepth,
+			BackpressureCapacity:     pipelineMetrics.BackpressureCapacity,
+			CircuitBreakerState:      cbState,
+			SinkMetrics:              convertSinkMetrics(runner.SinkMetrics()),
+			StateMetrics:             convertStateMetrics(runner.StateMetrics()),
+			TransformMetrics:         convertTransformMetrics(runner.TransformMetrics()),
+			StartedAt:                stats.StartedAt,
+			Uptime:                   stats.Uptime,
 		})
 	}
 	return metrics
@@ -5610,16 +5530,18 @@ func (s *Server) getHealthStatus() map[string]string {
 			display = id
 		}
 		pipelineHealth[display] = telemetry.DerivePipelineHealth(telemetry.PipelineHealthInput{
-			Status:               string(runner.Status()),
-			RecordsFailed:        stats.RecordsFailed,
-			RecordsDLQ:           stats.RecordsDLQ,
-			DLQFileCount:         dlqCount,
-			LastError:            stats.LastError,
-			CheckpointAgeSeconds: cpAge,
-			CDCLagMs:             pm.CDCLagMs,
-			SourceReadLatencyMs:  pm.SourceReadLatencyMs,
-			SinkWriteLatencyMs:   pm.SinkWriteLatencyMs,
-			CircuitBreakerState:  runner.CircuitBreakerState(),
+			UnavailableShards:      pipelineShardAvailability(stats).Unavailable,
+			ShardThresholdExceeded: pipelineShardAvailability(stats).ThresholdExceeded,
+			Status:                 string(runner.Status()),
+			RecordsFailed:          stats.RecordsFailed,
+			RecordsDLQ:             stats.RecordsDLQ,
+			DLQFileCount:           dlqCount,
+			LastError:              stats.LastError,
+			CheckpointAgeSeconds:   cpAge,
+			CDCLagMs:               pm.CDCLagMs,
+			SourceReadLatencyMs:    pm.SourceReadLatencyMs,
+			SinkWriteLatencyMs:     pm.SinkWriteLatencyMs,
+			CircuitBreakerState:    runner.CircuitBreakerState(),
 		}, th)
 		if stats.LastErrorCode != "" || stats.LastErrorRemediation != "" {
 			code := stats.LastErrorCode
@@ -6330,4 +6252,11 @@ func (s *Server) handleAIGenerate(w http.ResponseWriter, r *http.Request) {
 		"review":               review,
 		"context_pack_version": contextPack.Version,
 	})
+}
+
+func pipelineShardAvailability(stats pipeline.Stats) pipeline.ShardAvailability {
+	if stats.ShardAvailability != nil {
+		return *stats.ShardAvailability
+	}
+	return pipeline.ShardAvailability{}
 }

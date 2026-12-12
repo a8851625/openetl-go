@@ -1,0 +1,115 @@
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-1945212119/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestHealthEndpointIncludesBusinessComponents
+2026-12-11T23:41:03.520+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestHealthEndpointIncludesBusinessComponents (0.35s)
+=== RUN   TestAPIPauseWaitsForRealSinkAndCheckpoint
+2026-12-11T23:41:03.856+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:41:04.433+08:00 [INFO] [aa178db9-422f-4557-8330-b10d3f615c95] Opening sink...
+2026-12-11T23:41:04.433+08:00 [INFO] [aa178db9-422f-4557-8330-b10d3f615c95] Opening source...
+2026-12-11T23:41:04.434+08:00 [INFO] [aa178db9-422f-4557-8330-b10d3f615c95] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:41:04.435+08:00 [INFO] [aa178db9-422f-4557-8330-b10d3f615c95] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:41:04.438+08:00 [INFO] Pipeline started via API: drain-api (aa178db9-422f-4557-8330-b10d3f615c95)
+2026-12-11T23:41:04.454+08:00 [INFO] [aa178db9-422f-4557-8330-b10d3f615c95] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestAPIPauseWaitsForRealSinkAndCheckpoint (0.93s)
+=== RUN   TestAPIPauseDeadlineCannotFencePendingCommit
+2026-12-11T23:41:04.791+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:41:05.363+08:00 [INFO] [aab56d1d-8560-4c6c-96d5-6daea145efe9] Opening sink...
+2026-12-11T23:41:05.364+08:00 [INFO] [aab56d1d-8560-4c6c-96d5-6daea145efe9] Opening source...
+2026-12-11T23:41:05.364+08:00 [INFO] [aab56d1d-8560-4c6c-96d5-6daea145efe9] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:41:05.364+08:00 [INFO] [aab56d1d-8560-4c6c-96d5-6daea145efe9] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:41:05.367+08:00 [INFO] Pipeline started via API: drain-api (aab56d1d-8560-4c6c-96d5-6daea145efe9)
+2026-12-11T23:41:05.406+08:00 [INFO] [aab56d1d-8560-4c6c-96d5-6daea145efe9] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestAPIPauseDeadlineCannotFencePendingCommit (0.95s)
+=== RUN   TestAPIPausePersistenceFailureIsVisibleAndRetryable
+2026-12-11T23:41:05.739+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:41:06.310+08:00 [INFO] [7db5fe2d-81b1-4a8d-8caf-06d2372c5f00] Opening sink...
+2026-12-11T23:41:06.310+08:00 [INFO] [7db5fe2d-81b1-4a8d-8caf-06d2372c5f00] Opening source...
+2026-12-11T23:41:06.311+08:00 [INFO] [7db5fe2d-81b1-4a8d-8caf-06d2372c5f00] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T23:41:06.311+08:00 [INFO] [7db5fe2d-81b1-4a8d-8caf-06d2372c5f00] Source exhausted (EOF). written=0 read=2
+2026-12-11T23:41:06.314+08:00 [INFO] Pipeline started via API: drain-api (7db5fe2d-81b1-4a8d-8caf-06d2372c5f00)
+2026-12-11T23:41:06.326+08:00 [INFO] [7db5fe2d-81b1-4a8d-8caf-06d2372c5f00] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestAPIPausePersistenceFailureIsVisibleAndRetryable (0.92s)
+=== RUN   TestHealthSurfacesPlaintextSecrets
+2026-12-11T23:41:06.700+08:00 [WARN] Startup detected plaintext secrets: connections=1 settings=0; stop writers and run --remediate-secrets with the encryption key configured
+--- PASS: TestHealthSurfacesPlaintextSecrets (0.37s)
+=== RUN   TestAPIShardQuotaHealthMetricsAndShutdownAgree
+2026-12-11T23:41:07.045+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:41:07.331+08:00 [INFO] Dispatching 4 shards for pipeline f9836456-0fcc-4adb-998c-5801308a71f2 (labels=map[])
+2026-12-11T23:41:07.619+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening sink...
+2026-12-11T23:41:07.619+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening source...
+2026-12-11T23:41:07.620+08:00 [ERRO] [f9836456-0fcc-4adb-998c-5801308a71f2] Failed to open source: controlled API shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).startManagedPipelineLocked
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:95
+5.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).requestPipelineStart
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:218
+6.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).handlePipelineAction
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/server.go:3490
+7.  github.com/a8851625/openetl-go/internal/etl/server.specCryptoRequest
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/spec_crypto_recovery_test.go:62
+8.  github.com/a8851625/openetl-go/internal/etl/server.TestAPIShardQuotaHealthMetricsAndShutdownAgree
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/shard_availability_test.go:122
+
+2026-12-11T23:41:07.620+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening sink...
+[ALERT] {"level":"warning","title":"Shard unavailable within threshold","message":"generation=1 unavailable=1/4 ratio=0.25 max=0.5; retain checkpoint/DLQ and repair failed shards","job_name":"f9836456-0fcc-4adb-998c-5801308a71f2","labels":{"code":"shard_unavailable","generation":"1"},"timestamp":"2026-12-11T23:41:07.62028+08:00"}
+2026-12-11T23:41:07.620+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening source...
+2026-12-11T23:41:07.620+08:00 [ERRO] [f9836456-0fcc-4adb-998c-5801308a71f2] Failed to open source: controlled API shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).startManagedPipelineLocked
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:95
+5.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).requestPipelineStart
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/lifecycle.go:218
+6.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).handlePipelineAction
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/server.go:3490
+7.  github.com/a8851625/openetl-go/internal/etl/server.specCryptoRequest
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/spec_crypto_recovery_test.go:62
+8.  github.com/a8851625/openetl-go/internal/etl/server.TestAPIShardQuotaHealthMetricsAndShutdownAgree
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/shard_availability_test.go:122
+
+2026-12-11T23:41:07.621+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening sink...
+2026-12-11T23:41:07.621+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening source...
+2026-12-11T23:41:07.621+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Pipeline started (test_c7_shard_availability_source → test_c7_drain_probe_sink)
+2026-12-11T23:41:07.621+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening sink...
+2026-12-11T23:41:07.622+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Opening source...
+2026-12-11T23:41:07.622+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Pipeline started (test_c7_shard_availability_source → test_c7_drain_probe_sink)
+2026-12-11T23:41:07.623+08:00 [INFO] Pipeline started via API: quota-api (f9836456-0fcc-4adb-998c-5801308a71f2)
+2026-12-11T23:41:07.629+08:00 [ERRO] [f9836456-0fcc-4adb-998c-5801308a71f2] readLoop panic: controlled API shard runtime failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1006
+3.  github.com/a8851625/openetl-go/internal/etl/server.(*apiShardReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/server/shard_availability_test.go:70
+4.  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/core/sharding.go:123
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).readLoop
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1096
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1009
+
+[ALERT] {"level":"error","title":"Unavailable shard threshold exceeded","message":"generation=1 unavailable=3/4 ratio=0.75 max=0.5; retain checkpoint/DLQ and repair failed shards","job_name":"f9836456-0fcc-4adb-998c-5801308a71f2","labels":{"code":"shard_unavailable_threshold_exceeded","generation":"1"},"timestamp":"2026-12-11T23:41:07.644414+08:00"}
+2026-12-11T23:41:07.650+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:41:07.651+08:00 [INFO] [f9836456-0fcc-4adb-998c-5801308a71f2] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:41:07.653+08:00 [WARN] Pipeline f9836456-0fcc-4adb-998c-5801308a71f2 shutdown did not confirm a successful stopped state: pipeline drain failed (shard_failed)
+2026-12-11T23:41:07.655+08:00 [WARN] Pipeline f9836456-0fcc-4adb-998c-5801308a71f2 shutdown did not confirm a successful stopped state: pipeline drain failed (shard_failed)
+--- PASS: TestAPIShardQuotaHealthMetricsAndShutdownAgree (0.95s)
+=== RUN   TestAPIShardQuotaRejectsInvalidRatio
+2026-12-11T23:41:07.982+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T23:41:08.124+08:00 [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="file" field="api_token"
+--- PASS: TestAPIShardQuotaRejectsInvalidRatio (0.89s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	7.612s

@@ -38,8 +38,8 @@ func (s *Store) WritePipelineFidelity(ctx context.Context, p *storage.PipelineRo
 }
 
 func (s *Store) WritePipelineVersionFidelity(ctx context.Context, v *storage.PipelineVersion) error {
-	return s.insertBackupRow(ctx, "pipeline_versions", "id,pipeline,version,spec_yaml,created_at",
-		v.ID, v.Pipeline, v.Version, v.SpecYAML, v.CreatedAt)
+	return s.insertBackupRow(ctx, "pipeline_versions", "id,pipeline,version,spec_yaml,created_at,cutover_checkpoint",
+		v.ID, v.Pipeline, v.Version, v.SpecYAML, v.CreatedAt, v.CutoverCheckpoint)
 }
 
 func (s *Store) WriteCheckpointFidelity(ctx context.Context, r *storage.CheckpointRecord) error {
@@ -173,7 +173,7 @@ func (s *Store) AdvanceBackupSequences(ctx context.Context) error {
 // ListAllPipelineVersions includes ID-keyed, legacy name-keyed and orphaned
 // history. A successful empty name lookup must never hide ID-keyed history.
 func (s *Store) ListAllPipelineVersions(ctx context.Context) ([]*storage.PipelineVersion, error) {
-	rows, err := s.query(ctx, "SELECT id,pipeline,version,spec_yaml,created_at FROM pipeline_versions ORDER BY id")
+	rows, err := s.query(ctx, "SELECT id,pipeline,version,spec_yaml,created_at,COALESCE(cutover_checkpoint,'') FROM pipeline_versions ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
@@ -181,7 +181,7 @@ func (s *Store) ListAllPipelineVersions(ctx context.Context) ([]*storage.Pipelin
 	var versions []*storage.PipelineVersion
 	for rows.Next() {
 		v := new(storage.PipelineVersion)
-		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt); err != nil {
+		if err := rows.Scan(&v.ID, &v.Pipeline, &v.Version, &v.SpecYAML, &v.CreatedAt, &v.CutoverCheckpoint); err != nil {
 			return nil, err
 		}
 		versions = append(versions, v)

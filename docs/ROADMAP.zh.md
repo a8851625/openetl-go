@@ -1,5 +1,10 @@
 # OpenETL-Go Roadmap
 
+> 当前开发主项（2026-12-12）：CH-C7 为唯一 `active` 实现主项；Round: 5/5。
+> [正式 spec/plan/tasks](./iterations/CH-C7-drain-rollout/spec.md) 的 R1–R4 已交付；16 个真实组合、最终镜像三元数据库复核、完整 lifecycle/storage/backup race、40 frontend tests 和嵌入 UI 整页重载通过。见 [R4 证据](./iterations/CH-C7-drain-rollout/evidence/r4.md)。
+> 基线为 `796191e`，FR-C1 [GitHub CI](https://github.com/a8851625/openetl-go/actions/runs/48780724526) 已 38/38，通过独立分支继续；PR #20 尚未合并，保持依赖可见。
+> 当前仅原完整 source、25-case exact-candidate 与 Delivery 门禁及交付证据/资源收口；UI-E blocker、CH-C8 次序和 MaxCompute deferred 不变，不自动 merge/release 或领取第六轮。
+
 > 当前交付入口（2026-12-11）：用户授权“把 FR-C1 提交并通过 GitHub CI，再确定下一轮开发主项”。
 > FR-C1 源码已提交为 `0ed183c`，见 [PR #20](https://github.com/a8851625/openetl-go/pull/20)。
 > 当前 exact-head CI 结果以该 PR 的原 Test / Delivery 检查为准；本轮不发布或 merge。

@@ -1,0 +1,171 @@
+# github.com/a8851625/openetl-go/internal/etl/server.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-3224347150/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestAPIRolloutMetadataBackends
+=== RUN   TestAPIRolloutMetadataBackends/sqlite
+=== RUN   TestAPIRolloutMetadataBackends/sqlite/drain_restart_rollback
+2026-12-11T22:57:17.863+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:18.450+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening sink...
+2026-12-11T22:57:18.451+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening source...
+2026-12-11T22:57:18.451+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:18.451+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:18.456+08:00 [INFO] Pipeline started via API: drain-api (c4786da6-ac68-4902-b970-9bc45ca1ed20)
+2026-12-11T22:57:18.459+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:21.083+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening sink...
+2026-12-11T22:57:21.084+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Resuming from checkpoint
+2026-12-11T22:57:21.084+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening source...
+2026-12-11T22:57:21.085+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline started (file → file_sink)
+2026-12-11T22:57:21.085+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:21.087+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:21.087+08:00 [INFO] Pipeline started via API: drain-api (c4786da6-ac68-4902-b970-9bc45ca1ed20)
+2026-12-11T22:57:21.240+08:00 [INFO] Restored pipeline from DB: drain-api (c4786da6-ac68-4902-b970-9bc45ca1ed20)
+2026-12-11T22:57:21.544+08:00 [INFO] Pipeline rolled back to version 1: c4786da6-ac68-4902-b970-9bc45ca1ed20
+2026-12-11T22:57:21.836+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening sink...
+2026-12-11T22:57:21.837+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Resuming from checkpoint
+2026-12-11T22:57:21.837+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Opening source...
+2026-12-11T22:57:21.837+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:21.837+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:21.839+08:00 [INFO] [c4786da6-ac68-4902-b970-9bc45ca1ed20] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:21.840+08:00 [INFO] Pipeline started via API: drain-api (c4786da6-ac68-4902-b970-9bc45ca1ed20)
+=== RUN   TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry
+=== RUN   TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry/timeout
+2026-12-11T22:57:22.184+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:22.773+08:00 [INFO] [60d62a74-6225-4b31-ab4b-9073fe20e9e7] Opening sink...
+2026-12-11T22:57:22.774+08:00 [INFO] [60d62a74-6225-4b31-ab4b-9073fe20e9e7] Opening source...
+2026-12-11T22:57:22.774+08:00 [INFO] [60d62a74-6225-4b31-ab4b-9073fe20e9e7] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:22.774+08:00 [INFO] [60d62a74-6225-4b31-ab4b-9073fe20e9e7] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:22.778+08:00 [INFO] Pipeline started via API: drain-api (60d62a74-6225-4b31-ab4b-9073fe20e9e7)
+2026-12-11T22:57:24.784+08:00 [INFO] [60d62a74-6225-4b31-ab4b-9073fe20e9e7] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry/pipeline.version
+2026-12-11T22:57:25.747+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:26.337+08:00 [INFO] [df763f3f-5c6e-4990-a12a-e8c90a919100] Opening sink...
+2026-12-11T22:57:26.338+08:00 [INFO] [df763f3f-5c6e-4990-a12a-e8c90a919100] Opening source...
+2026-12-11T22:57:26.338+08:00 [INFO] [df763f3f-5c6e-4990-a12a-e8c90a919100] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:26.339+08:00 [INFO] [df763f3f-5c6e-4990-a12a-e8c90a919100] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:26.342+08:00 [INFO] Pipeline started via API: drain-api (df763f3f-5c6e-4990-a12a-e8c90a919100)
+2026-12-11T22:57:26.346+08:00 [INFO] [df763f3f-5c6e-4990-a12a-e8c90a919100] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestAPIRolloutMetadataBackends/mysql
+=== RUN   TestAPIRolloutMetadataBackends/mysql/drain_restart_rollback
+2026-12-11T22:57:27.890+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:28.108+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:28.765+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening sink...
+2026-12-11T22:57:28.779+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening source...
+2026-12-11T22:57:28.780+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:28.780+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:28.815+08:00 [INFO] Pipeline started via API: drain-api (426f2f08-a677-403c-baf8-fe5da0e5c0cb)
+2026-12-11T22:57:28.824+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:31.737+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening sink...
+2026-12-11T22:57:31.738+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Resuming from checkpoint
+2026-12-11T22:57:31.739+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening source...
+2026-12-11T22:57:31.739+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline started (file → file_sink)
+2026-12-11T22:57:31.739+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:31.748+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:31.749+08:00 [INFO] Pipeline started via API: drain-api (426f2f08-a677-403c-baf8-fe5da0e5c0cb)
+2026-12-11T22:57:31.953+08:00 [INFO] Restored pipeline from DB: drain-api (de4cb1f7-6f22-4bba-a922-fcf0321d1179)
+2026-12-11T22:57:31.954+08:00 [INFO] Restored pipeline from DB: drain-api (d14ec480-57e3-4977-a62b-5c0ad63bd6b6)
+2026-12-11T22:57:31.955+08:00 [INFO] Restored pipeline from DB: drain-api (a0f5fcf7-833c-46cf-b508-42c89093e92b)
+2026-12-11T22:57:31.956+08:00 [INFO] Restored pipeline from DB: drain-api (ae36620b-6c34-4263-9666-558719f2c17c)
+2026-12-11T22:57:31.957+08:00 [INFO] Restored pipeline from DB: drain-api (fc90d91c-ffd4-4d9c-91a9-0db2d0486087)
+2026-12-11T22:57:31.958+08:00 [INFO] Restored pipeline from DB: drain-api (716c1853-9af2-48ec-9e6b-0ef03f984d24)
+2026-12-11T22:57:31.959+08:00 [INFO] Restored pipeline from DB: drain-api (a467b56c-f91e-4c5d-9dfe-20676791796c)
+2026-12-11T22:57:31.960+08:00 [INFO] Restored pipeline from DB: drain-api (f5b13ea5-ffa8-4641-82e4-d25637d2894c)
+2026-12-11T22:57:31.961+08:00 [INFO] Restored pipeline from DB: drain-api (fa0b9881-eaa3-497e-8b75-bcc8d53c04df)
+2026-12-11T22:57:31.962+08:00 [INFO] Restored pipeline from DB: drain-api (426f2f08-a677-403c-baf8-fe5da0e5c0cb)
+2026-12-11T22:57:32.308+08:00 [INFO] Pipeline rolled back to version 1: 426f2f08-a677-403c-baf8-fe5da0e5c0cb
+2026-12-11T22:57:32.622+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening sink...
+2026-12-11T22:57:32.624+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Resuming from checkpoint
+2026-12-11T22:57:32.624+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Opening source...
+2026-12-11T22:57:32.624+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:32.624+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:32.630+08:00 [INFO] [426f2f08-a677-403c-baf8-fe5da0e5c0cb] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:32.632+08:00 [INFO] Pipeline started via API: drain-api (426f2f08-a677-403c-baf8-fe5da0e5c0cb)
+=== RUN   TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry
+=== RUN   TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry/timeout
+2026-12-11T22:57:33.035+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:33.261+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:33.930+08:00 [INFO] [149d13d4-a69f-4100-a0f6-4c5aaffd0706] Opening sink...
+2026-12-11T22:57:33.932+08:00 [INFO] [149d13d4-a69f-4100-a0f6-4c5aaffd0706] Opening source...
+2026-12-11T22:57:33.933+08:00 [INFO] [149d13d4-a69f-4100-a0f6-4c5aaffd0706] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:33.933+08:00 [INFO] [149d13d4-a69f-4100-a0f6-4c5aaffd0706] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:33.943+08:00 [INFO] Pipeline started via API: drain-api (149d13d4-a69f-4100-a0f6-4c5aaffd0706)
+2026-12-11T22:57:35.964+08:00 [INFO] [149d13d4-a69f-4100-a0f6-4c5aaffd0706] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry/pipeline.version
+2026-12-11T22:57:36.984+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:37.202+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:37.846+08:00 [INFO] [808c1f2d-819b-43a6-801c-904831322714] Opening sink...
+2026-12-11T22:57:37.848+08:00 [INFO] [808c1f2d-819b-43a6-801c-904831322714] Opening source...
+2026-12-11T22:57:37.848+08:00 [INFO] [808c1f2d-819b-43a6-801c-904831322714] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:37.848+08:00 [INFO] [808c1f2d-819b-43a6-801c-904831322714] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:37.856+08:00 [INFO] Pipeline started via API: drain-api (808c1f2d-819b-43a6-801c-904831322714)
+2026-12-11T22:57:37.863+08:00 [INFO] [808c1f2d-819b-43a6-801c-904831322714] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestAPIRolloutMetadataBackends/postgres
+=== RUN   TestAPIRolloutMetadataBackends/postgres/drain_restart_rollback
+2026-12-11T22:57:39.476+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:39.717+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:40.355+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening sink...
+2026-12-11T22:57:40.357+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening source...
+2026-12-11T22:57:40.357+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:40.357+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:40.361+08:00 [INFO] Pipeline started via API: drain-api (88baeb7a-08e9-4ee9-91ce-9438d0976725)
+2026-12-11T22:57:40.366+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:43.068+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening sink...
+2026-12-11T22:57:43.071+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Resuming from checkpoint
+2026-12-11T22:57:43.071+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening source...
+2026-12-11T22:57:43.071+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline started (file → file_sink)
+2026-12-11T22:57:43.071+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:43.074+08:00 [INFO] Pipeline started via API: drain-api (88baeb7a-08e9-4ee9-91ce-9438d0976725)
+2026-12-11T22:57:43.089+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:43.268+08:00 [INFO] Restored pipeline from DB: drain-api (221a5b1e-1d84-4953-9b7b-ba1a1c62bdba)
+2026-12-11T22:57:43.270+08:00 [INFO] Restored pipeline from DB: drain-api (197728ef-0cf7-4b19-8434-4d7c3fb3dfd4)
+2026-12-11T22:57:43.271+08:00 [INFO] Restored pipeline from DB: drain-api (5f190f7b-bcec-4eb2-b6d9-258ca0c0ce0a)
+2026-12-11T22:57:43.276+08:00 [INFO] Restored pipeline from DB: drain-api (08e1fe07-ba7a-4678-8c80-bf5ad400755d)
+2026-12-11T22:57:43.277+08:00 [INFO] Restored pipeline from DB: drain-api (50059f7f-db8b-42a9-a17c-b72e1335ed7d)
+2026-12-11T22:57:43.278+08:00 [INFO] Restored pipeline from DB: drain-api (acbbd822-91b3-4552-8f35-7d77f4d8ba3c)
+2026-12-11T22:57:43.278+08:00 [INFO] Restored pipeline from DB: drain-api (f0e35253-dd64-4937-ab36-3f745e9e7ea0)
+2026-12-11T22:57:43.279+08:00 [INFO] Restored pipeline from DB: drain-api (d622c08f-5028-4a0f-b57a-5890b6912dc3)
+2026-12-11T22:57:43.280+08:00 [INFO] Restored pipeline from DB: drain-api (2311cd60-7e33-44be-9edc-72c358364a3a)
+2026-12-11T22:57:43.281+08:00 [INFO] Restored pipeline from DB: drain-api (88baeb7a-08e9-4ee9-91ce-9438d0976725)
+2026-12-11T22:57:43.601+08:00 [INFO] Pipeline rolled back to version 1: 88baeb7a-08e9-4ee9-91ce-9438d0976725
+2026-12-11T22:57:43.901+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening sink...
+2026-12-11T22:57:43.903+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Resuming from checkpoint
+2026-12-11T22:57:43.903+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Opening source...
+2026-12-11T22:57:43.903+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:43.903+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:43.905+08:00 [INFO] [88baeb7a-08e9-4ee9-91ce-9438d0976725] Pipeline finished. written=2 read=2 failed=0
+2026-12-11T22:57:43.906+08:00 [INFO] Pipeline started via API: drain-api (88baeb7a-08e9-4ee9-91ce-9438d0976725)
+=== RUN   TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry
+=== RUN   TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry/timeout
+2026-12-11T22:57:44.273+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:44.507+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:45.125+08:00 [INFO] [d4b64d1d-5259-4753-bb55-45e0cf106244] Opening sink...
+2026-12-11T22:57:45.128+08:00 [INFO] [d4b64d1d-5259-4753-bb55-45e0cf106244] Opening source...
+2026-12-11T22:57:45.128+08:00 [INFO] [d4b64d1d-5259-4753-bb55-45e0cf106244] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:45.128+08:00 [INFO] [d4b64d1d-5259-4753-bb55-45e0cf106244] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:45.133+08:00 [INFO] Pipeline started via API: drain-api (d4b64d1d-5259-4753-bb55-45e0cf106244)
+2026-12-11T22:57:47.141+08:00 [INFO] [d4b64d1d-5259-4753-bb55-45e0cf106244] Pipeline finished. written=2 read=2 failed=0
+=== RUN   TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry/pipeline.version
+2026-12-11T22:57:48.094+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:48.342+08:00 [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-11T22:57:48.969+08:00 [INFO] [7632429c-861d-4679-929b-26e3d212a22d] Opening sink...
+2026-12-11T22:57:48.972+08:00 [INFO] [7632429c-861d-4679-929b-26e3d212a22d] Opening source...
+2026-12-11T22:57:48.973+08:00 [INFO] [7632429c-861d-4679-929b-26e3d212a22d] Pipeline started (file → test_c7_drain_probe_sink)
+2026-12-11T22:57:48.973+08:00 [INFO] [7632429c-861d-4679-929b-26e3d212a22d] Source exhausted (EOF). written=0 read=2
+2026-12-11T22:57:48.978+08:00 [INFO] Pipeline started via API: drain-api (7632429c-861d-4679-929b-26e3d212a22d)
+2026-12-11T22:57:48.984+08:00 [INFO] [7632429c-861d-4679-929b-26e3d212a22d] Pipeline finished. written=2 read=2 failed=0
+--- PASS: TestAPIRolloutMetadataBackends (32.74s)
+    --- PASS: TestAPIRolloutMetadataBackends/sqlite (10.04s)
+        --- PASS: TestAPIRolloutMetadataBackends/sqlite/drain_restart_rollback (4.35s)
+        --- PASS: TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry (5.69s)
+            --- PASS: TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry/timeout (3.54s)
+            --- PASS: TestAPIRolloutMetadataBackends/sqlite/timeout_atomic_fault_retry/pipeline.version (2.15s)
+    --- PASS: TestAPIRolloutMetadataBackends/mysql (11.58s)
+        --- PASS: TestAPIRolloutMetadataBackends/mysql/drain_restart_rollback (5.14s)
+        --- PASS: TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry (6.44s)
+            --- PASS: TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry/timeout (3.95s)
+            --- PASS: TestAPIRolloutMetadataBackends/mysql/timeout_atomic_fault_retry/pipeline.version (2.49s)
+    --- PASS: TestAPIRolloutMetadataBackends/postgres (11.12s)
+        --- PASS: TestAPIRolloutMetadataBackends/postgres/drain_restart_rollback (4.81s)
+        --- PASS: TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry (6.31s)
+            --- PASS: TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry/timeout (3.82s)
+            --- PASS: TestAPIRolloutMetadataBackends/postgres/timeout_atomic_fault_retry/pipeline.version (2.49s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	34.714s

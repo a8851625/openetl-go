@@ -259,6 +259,7 @@ components:
         parallelism:
           type: object
           properties:
+            max_unavailable_shard_ratio: { type: number, minimum: 0, maximum: 1, exclusiveMaximum: true, default: 0, description: Standalone local shards only; actual current-generation failures exceeding this ratio cancel new work and drain. Equality is allowed. Partial batch outcomes remain failed. }
             sharding:
               type: object
               properties:
@@ -283,7 +284,7 @@ components:
       properties:
         id: { type: string, description: Pipeline instance UUID }
         name: { type: string }
-        status: { type: string, enum: [running, stopped, failed, paused, completed, scheduled, restore_failed] }
+        status: { type: string, enum: [running, draining, stopped, failed, paused, completed, scheduled, restore_failed] }
         desired_state:
           type: string
           enum: [running, stopped, paused]
@@ -514,6 +515,7 @@ paths:
     put:
       tags: [Pipelines]
       summary: Update an existing pipeline
+      description: Prepare and preflight the candidate, drain the old generation and settle its history, then atomically commit spec/version/fence and checkpoint reset. Failure retains the old configuration; its runtime can be stopped. Source coordinates or logical shard ownership changes enter replay.
       requestBody:
         content:
           application/json:
@@ -524,7 +526,10 @@ paths:
                 spec: { $ref: '#/components/schemas/PipelineSpec' }
                 reset_checkpoint: { type: boolean }
       responses:
-        '200': { description: Updated }
+        '200': { description: Drained candidate committed }
+        '409': { description: Drain failed or current generation changed }
+        '500': { description: Atomic metadata commit failed }
+        '504': { description: Old generation still draining; retry the same update }
 
   /pipelines/{id}:
     get:
@@ -561,7 +566,10 @@ paths:
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
-        '200': { description: Stopped }
+        '200': { description: Captured generation drained; response includes drained true and generation }
+        '409': { description: Runtime drain failed or remote drain unproven }
+        '500': { description: Lifecycle persistence failed }
+        '504': { description: Captured generation still draining; retry the same operation }
 
   /pipelines/{id}/pause:
     post:
@@ -570,7 +578,10 @@ paths:
       parameters:
         - { name: id, in: path, required: true, schema: { type: string } }
       responses:
-        '200': { description: Paused }
+        '200': { description: Captured generation drained; response includes drained true and generation }
+        '409': { description: Runtime drain failed or remote drain unproven }
+        '500': { description: Lifecycle persistence failed }
+        '504': { description: Captured generation still draining; retry the same operation }
 
   /pipelines/{id}/resume:
     post:

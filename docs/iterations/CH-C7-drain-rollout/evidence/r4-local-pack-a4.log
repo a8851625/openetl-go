@@ -1,0 +1,19 @@
+v2.10.0
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.27.3 darwin/arm64
+  GF Version(go.mod): 
+    github.com/gogf/gf/v2@v2.10.0
+CLI Detail:
+  Installed At: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261209/tools/gf
+  Built Go Version: go1.25.6
+  Built GF Version: v2.10.0
+  Git Commit: 2026-01-26 20:37:48 8c8c7c8c71ce428b8d81cd3967c1912fb4ce727b
+  Built Time: 2026-01-26 20:39:57
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2026-12-12T09:53:59+08:00
+4e86e4e0207c3d415d3f17a8d444ca82dfb739aeab34eb341d8bf8c3b1b95be2  /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261209/tools/gf
+Packing resource -> internal/packed/packed.go via /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261209/tools/gf
+path 'internal/packed/packed.go' is not empty, files might be overwrote, continue? [y/n]: done!
+OK: internal/packed/packed.go (  483682 bytes, gres.Add present)

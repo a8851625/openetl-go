@@ -2,6 +2,7 @@ package pipeline
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync"
 	"time"
@@ -52,15 +53,25 @@ type ShardDispatcher interface {
 // set, Start() does NOT run instances inline — it creates task_assignments and
 // waits for worker processes to execute them. See NewDistributedPipeline.
 type ParallelRunner struct {
-	resourcePool    *resourcebudget.Pool
-	spec            *Spec
-	cpStore         core.CheckpointStore
-	dlqWriter       DLQWriter
-	alertMgr        *alert.Manager
-	parallelism     int
-	logicalShards   int
-	maxActiveShards int
-	logBuf          *LogBuffer
+	nextRunGeneration      int64
+	runGeneration          int64
+	maxUnavailableRatio    float64
+	unavailableShards      []bool
+	attemptedShards        []bool
+	canceledShards         []bool
+	thresholdExceeded      bool
+	thresholdDrainTimedOut bool
+	availabilityWG         *sync.WaitGroup
+	availabilitySettling   bool
+	resourcePool           *resourcebudget.Pool
+	spec                   *Spec
+	cpStore                core.CheckpointStore
+	dlqWriter              DLQWriter
+	alertMgr               *alert.Manager
+	parallelism            int
+	logicalShards          int
+	maxActiveShards        int
+	logBuf                 *LogBuffer
 
 	// distributed, when true with a non-nil dispatcher, makes Start() delegate
 	// shard execution to worker processes instead of running instances inline
@@ -75,6 +86,7 @@ type ParallelRunner struct {
 	cancel         context.CancelFunc
 	done           chan struct{}
 	runActive      bool
+	completion     *runCompletion
 	startedAt      time.Time
 	frozenDuration time.Duration
 }
@@ -83,6 +95,9 @@ type ParallelRunner struct {
 // Count <= 1, a single-runner ParallelRunner is returned (works identically to
 // a regular Runner, but exposes aggregated stats).
 func NewParallelRunner(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter, am *alert.Manager) (*ParallelRunner, error) {
+	if err := ValidateShardAvailability(spec); err != nil {
+		return nil, err
+	}
 	if err := ValidateResourceBudget(spec); err != nil {
 		return nil, err
 	}
@@ -95,17 +110,18 @@ func NewParallelRunner(spec *Spec, cpStore core.CheckpointStore, dlqW DLQWriter,
 	maxActive := cfg.MaxActiveShardCount()
 
 	pr := &ParallelRunner{
-		spec:            spec,
-		cpStore:         cpStore,
-		dlqWriter:       dlqW,
-		alertMgr:        am,
-		parallelism:     logicalShards,
-		logicalShards:   logicalShards,
-		maxActiveShards: maxActive,
-		logBuf:          NewLogBuffer(500),
-		status:          StatusStopped,
-		done:            make(chan struct{}),
-		instances:       make([]*Runner, logicalShards),
+		spec:                spec,
+		cpStore:             cpStore,
+		dlqWriter:           dlqW,
+		alertMgr:            am,
+		parallelism:         logicalShards,
+		logicalShards:       logicalShards,
+		maxActiveShards:     maxActive,
+		maxUnavailableRatio: cfg.MaxUnavailableShardRatio,
+		logBuf:              NewLogBuffer(500),
+		status:              StatusStopped,
+		done:                make(chan struct{}),
+		instances:           make([]*Runner, logicalShards),
 	}
 
 	for i := 0; i < logicalShards; i++ {
@@ -166,9 +182,21 @@ func (pr *ParallelRunner) Instance(i int) *Runner {
 }
 
 func (pr *ParallelRunner) Shards() []ShardInfo {
+	pr.mu.RLock()
+	defer pr.mu.RUnlock()
 	shards := make([]ShardInfo, len(pr.instances))
 	for i, inst := range pr.instances {
 		shards[i] = ShardInfo{Index: i, Status: inst.Status(), Stats: inst.Stats()}
+		if len(pr.attemptedShards) > i {
+			if !pr.attemptedShards[i] {
+				shards[i].Status = StatusQueued
+				shards[i].Stats = Stats{}
+			}
+			shards[i].Unavailable = pr.unavailableShards[i]
+			if pr.canceledShards[i] && !pr.unavailableShards[i] {
+				shards[i].Status = StatusStopped
+			}
+		}
 	}
 	return shards
 }
@@ -184,6 +212,12 @@ func (pr *ParallelRunner) Start(ctx context.Context) error {
 		pr.mu.Unlock()
 		return fmt.Errorf("pipeline %s: %w", pr.spec.Name, ErrRunnerStopping)
 	}
+	for _, instance := range pr.instances {
+		if !instance.IsQuiescent() {
+			pr.mu.Unlock()
+			return fmt.Errorf("pipeline %s: %w", pr.spec.Name, ErrRunnerStopping)
+		}
+	}
 	if pr.spec.ResourceBudget != nil {
 		pr.resourcePool = resourcebudget.New(*pr.spec.ResourceBudget)
 		for _, instance := range pr.instances {
@@ -194,9 +228,22 @@ func (pr *ParallelRunner) Start(ctx context.Context) error {
 		}
 	}
 	pr.status = StatusRunning
+	if pr.nextRunGeneration > pr.runGeneration {
+		pr.runGeneration = pr.nextRunGeneration
+	} else {
+		pr.runGeneration++
+	}
+	pr.unavailableShards = make([]bool, len(pr.instances))
+	pr.attemptedShards = make([]bool, len(pr.instances))
+	pr.canceledShards = make([]bool, len(pr.instances))
+	pr.thresholdExceeded = false
+	pr.thresholdDrainTimedOut = false
+	pr.availabilityWG = &sync.WaitGroup{}
+	pr.availabilitySettling = false
 	pr.frozenDuration = 0
 	pr.startedAt = time.Now()
 	pr.done = make(chan struct{})
+	pr.completion = &runCompletion{done: pr.done}
 	pr.runActive = true
 	done := pr.done
 	// Assign pr.cancel while still holding pr.mu so a concurrent Stop() — which
@@ -215,23 +262,38 @@ func (pr *ParallelRunner) Start(ctx context.Context) error {
 		}
 		return nil
 	}
+	go pr.monitorAvailability(ctx, done)
 
 	if pr.maxActiveShards > 0 && pr.maxActiveShards < len(pr.instances) {
 		pr.startInlineBounded(ctx, done)
 		return nil
 	}
 
-	started := make([]*Runner, 0, len(pr.instances))
+	waits := make([]localShardWait, 0, len(pr.instances))
 	for i, inst := range pr.instances {
-		if err := inst.Start(ctx); err != nil {
-			pr.stopAll()
-			go pr.waitForInstances(done, started, StatusFailed)
-			return fmt.Errorf("shard-%d start: %w", i, err)
+		if !pr.reserveShard(done, i) {
+			break
 		}
-		started = append(started, inst)
+		if err := inst.Start(ctx); err != nil {
+			ignoreCanceled := ctx.Err() != nil && (errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded))
+			waits = append(waits, localShardWait{i, inst, inst.Done(), ignoreCanceled})
+			if !ignoreCanceled {
+				pr.noteUnavailable(done, i)
+			} else {
+				pr.noteCanceledShard(done, i)
+			}
+			pr.watchShard(done, i, inst, ignoreCanceled)
+			if pr.ShardAvailability().ThresholdExceeded {
+				go pr.waitForLocalShards(ctx, done, waits)
+				return fmt.Errorf("%w: shard-%d start failed", ErrShardUnavailableThreshold, i)
+			}
+			continue
+		}
+		waits = append(waits, localShardWait{i, inst, inst.Done(), false})
+		pr.watchShard(done, i, inst, false)
 	}
 
-	go pr.waitForInstances(done, started, StatusCompleted)
+	go pr.waitForLocalShards(ctx, done, waits)
 	return nil
 }
 
@@ -239,9 +301,6 @@ func (pr *ParallelRunner) startInlineBounded(ctx context.Context, done chan stru
 	go func() {
 		sem := make(chan struct{}, pr.maxActiveShards)
 		var wg sync.WaitGroup
-		var failed bool
-		var failedMu sync.Mutex
-
 	launchLoop:
 		for i, inst := range pr.instances {
 			select {
@@ -249,59 +308,48 @@ func (pr *ParallelRunner) startInlineBounded(ctx context.Context, done chan stru
 				break launchLoop
 			case sem <- struct{}{}:
 			}
-			pr.mu.RLock()
-			stillRunning := pr.status == StatusRunning && pr.runActive
-			pr.mu.RUnlock()
-			if !stillRunning {
+			if !pr.reserveShard(done, i) {
 				<-sem
 				break launchLoop
 			}
 			wg.Add(1)
-			go func(idx int, runner *Runner) {
+			go func(index int, runner *Runner) {
 				defer wg.Done()
 				defer func() { <-sem }()
-				if err := runner.Start(ctx); err != nil {
-					failedMu.Lock()
-					failed = true
-					failedMu.Unlock()
-					pr.logBuf.Errorf("shard-%d start: %v", idx, err)
-					pr.mu.RLock()
-					cancel := pr.cancel
-					pr.mu.RUnlock()
-					if cancel != nil {
-						cancel()
+				err := runner.Start(ctx)
+				ignoreCanceled := err != nil && ctx.Err() != nil && (errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded))
+				if err != nil {
+					if ignoreCanceled {
+						pr.noteCanceledShard(done, index)
+					} else {
+						pr.noteUnavailable(done, index)
 					}
-					return
 				}
-				runner.Wait()
-				if runner.Status() == StatusFailed {
-					failedMu.Lock()
-					failed = true
-					failedMu.Unlock()
+				captured := runner.Done()
+				<-captured
+				status := runner.Status()
+				if !ignoreCanceled && (status == StatusFailed || status == StatusRunning || status == StatusDraining) {
+					pr.noteUnavailable(done, index)
 				}
 			}(i, inst)
 		}
 		wg.Wait()
-
-		status := StatusCompleted
-		if ctx.Err() != nil {
-			status = StatusStopped
-		} else if failed {
-			status = StatusFailed
-		}
-		pr.finishRun(done, status)
+		pr.finishLocalShards(ctx, done)
 	}()
 }
 
 func (pr *ParallelRunner) waitForInstances(done chan struct{}, instances []*Runner, completed Status) {
+	status := completed
 	for _, inst := range instances {
 		inst.Wait()
+		if inst.Status() == StatusFailed {
+			status = StatusFailed
+		}
 	}
-	status := completed
 	pr.mu.RLock()
 	current := pr.status
 	pr.mu.RUnlock()
-	if current == StatusStopped {
+	if current == StatusStopped && status != StatusFailed {
 		status = StatusStopped
 	}
 	pr.finishRun(done, status)
@@ -313,13 +361,16 @@ func (pr *ParallelRunner) finishRun(done chan struct{}, terminal Status) {
 		pr.mu.Unlock()
 		return
 	}
-	if pr.status == StatusRunning {
+	if pr.status == StatusRunning || terminal == StatusFailed {
 		pr.freezeDurationLocked()
 		pr.status = terminal
 	}
 	pr.runActive = false
-	pr.mu.Unlock()
+	if pr.completion != nil && pr.completion.done == done && pr.status == StatusFailed {
+		pr.completion.err = &DrainError{Code: "shard_failed"}
+	}
 	close(done)
+	pr.mu.Unlock()
 }
 
 // startDistributed is the distributed-mode entry point (A11-redo). It creates
@@ -384,23 +435,22 @@ func (pr *ParallelRunner) startDistributed(ctx context.Context, done chan struct
 }
 
 func (pr *ParallelRunner) Stop() error {
-	pr.mu.Lock()
-	defer pr.mu.Unlock()
-	if pr.status != StatusRunning {
-		return nil
+	err := pr.StopContext(context.Background())
+	if errors.Is(err, ErrRemoteDrainUnproven) {
+		return nil // legacy SDK Stop only cancels master-side dispatch
 	}
-	pr.freezeDurationLocked()
-	pr.status = StatusStopped
-	pr.stopAll()
-	return nil
+	return err
 }
 
 func (pr *ParallelRunner) stopAll() {
-	for _, inst := range pr.instances {
-		_ = inst.Stop()
+	pr.mu.RLock()
+	instances, cancel := append([]*Runner(nil), pr.instances...), pr.cancel
+	pr.mu.RUnlock()
+	for _, inst := range instances {
+		_, _, _, _ = inst.requestQuiesce(StatusStopped)
 	}
-	if pr.cancel != nil {
-		pr.cancel()
+	if cancel != nil {
+		cancel()
 	}
 }
 
@@ -410,7 +460,14 @@ func (pr *ParallelRunner) Done() <-chan struct{} {
 	defer pr.mu.RUnlock()
 	return pr.done
 }
-func (pr *ParallelRunner) Status() Status           { pr.mu.RLock(); defer pr.mu.RUnlock(); return pr.status }
+func (pr *ParallelRunner) Status() Status {
+	pr.mu.RLock()
+	defer pr.mu.RUnlock()
+	if pr.thresholdExceeded && pr.runActive {
+		return StatusDraining
+	}
+	return drainStatus(pr.status, pr.done, pr.runActive)
+}
 func (pr *ParallelRunner) InstanceCount() int       { return pr.logicalShards }
 func (pr *ParallelRunner) MaxActiveShardCount() int { return pr.maxActiveShards }
 
@@ -443,7 +500,10 @@ func (pr *ParallelRunner) AggregatedStats() Stats {
 	} else {
 		total.Uptime = pr.frozenDuration.Truncate(time.Second).String()
 	}
-	for _, inst := range pr.instances {
+	for index, inst := range pr.instances {
+		if len(pr.attemptedShards) > index && !pr.attemptedShards[index] {
+			continue
+		}
 		s := inst.Stats()
 		total.RecordsRead += s.RecordsRead
 		total.RecordsWritten += s.RecordsWritten
@@ -457,6 +517,19 @@ func (pr *ParallelRunner) AggregatedStats() Stats {
 		if s.LastCheckpoint.After(total.LastCheckpoint) {
 			total.LastCheckpoint = s.LastCheckpoint
 		}
+	}
+	state := pr.availabilityLocked()
+	total.ShardAvailability = &state
+	if state.Unavailable > 0 {
+		total.LastError = fmt.Sprintf("%d of %d shards unavailable in generation %d", state.Unavailable, state.LogicalShards, state.Generation)
+		total.LastErrorCode = "shard_unavailable"
+		if state.ThresholdExceeded {
+			total.LastErrorCode = "shard_unavailable_threshold_exceeded"
+		}
+		if state.DrainTimedOut {
+			total.LastErrorCode = "shard_threshold_drain_timeout"
+		}
+		total.LastErrorRemediation = "Repair failed shards and retry from retained checkpoints; partial batch results are incomplete."
 	}
 	return total
 }

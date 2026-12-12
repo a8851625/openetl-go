@@ -61,7 +61,7 @@ func TestVerificationStorage(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if snap.FormatVersion != 6 || len(snap.VerificationSummaries) != 1 || snap.Counts.VerificationSummaries != 1 {
+			if snap.FormatVersion != 7 || len(snap.VerificationSummaries) != 1 || snap.Counts.VerificationSummaries != 1 {
 				t.Fatal("backup lost summary")
 			}
 			if err := backup.Restore(ctx, s, snap, backup.Options{ClearBeforeRestore: true}); err != nil {

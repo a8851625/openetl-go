@@ -4,6 +4,14 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Pause/stop waits for the captured runtime's sink acknowledgement, durable checkpoint/DLQ and resource closure. Expose `draining`, bounded timeout and visible persistence/Close failures; prevent restart/reset while drain remains active.
+
+- Atomically commit drained spec/target rollouts and restore historical cutover checkpoints on rollback, including lifecycle fencing and private encrypted backup material. Preserve both targets; migration 41 and backup format 7 read legacy formats 1–6.
+
+- Add zero-default unavailable-shard tolerance for local parallel runs. Share generation-safe decisions across drain, health, metrics and alerts; partial batches remain failed. Preserve failed shutdown state and handle concurrent alert queue closure.
+
+- Validate each direct MySQL CDC/ClickHouse table target before a rollout drains the old run. Preserve shard availability through UI normalization and make PostgreSQL cutover checkpoint migration safe to resume.
+
 ## [0.2.12-beta.26] - 2026-12-06
 
 - Require actual authenticated TCP SQL results and completed MySQL bootstrap grants before admitting release fixtures. PostgreSQL readiness excludes its temporary socket-only initialization server.

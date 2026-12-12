@@ -42,8 +42,14 @@ func (s *Server) startManagedPipeline(ctx context.Context, id string, runner pip
 }
 
 func (s *Server) startManagedPipelineLocked(ctx context.Context, id string, runner pipeline.RunnerInterface) error {
+	if err := s.checkCurrentRuntime(id, runner); err != nil {
+		return err
+	}
 	if runner.Status() == pipeline.StatusRunning {
 		return fmt.Errorf("pipeline %s is already running", id)
+	}
+	if !runtimeIsQuiescent(runner) {
+		return fmt.Errorf("pipeline %s: %w", id, pipeline.ErrRunnerStopping)
 	}
 	if err := s.prepareRunHistory(ctx, id); err != nil {
 		return err
@@ -200,6 +206,12 @@ func (s *Server) requestPipelineStart(ctx context.Context, id string, runner pip
 	lock := s.lifecycleLock(id)
 	lock.Lock()
 	defer lock.Unlock()
+	if err := s.checkCurrentRuntime(id, runner); err != nil {
+		return err
+	}
+	if runner.Status() != pipeline.StatusRunning && !runtimeIsQuiescent(runner) {
+		return fmt.Errorf("pipeline %s: %w", id, pipeline.ErrRunnerStopping)
+	}
 	if err := s.lifecycleStore.UpdatePipelineDesiredState(ctx, id, storage.PipelineDesiredRunning); err != nil {
 		return fmt.Errorf("persist desired_state=running: %w", err)
 	}
@@ -207,43 +219,57 @@ func (s *Server) requestPipelineStart(ctx context.Context, id string, runner pip
 }
 
 func (s *Server) requestPipelineQuiesce(ctx context.Context, id, desired string, runner pipeline.RunnerInterface) error {
+	_, err := s.quiescePipeline(ctx, id, desired, runner)
+	return err
+}
+
+func (s *Server) quiescePipeline(ctx context.Context, id, desired string, runner pipeline.RunnerInterface) (*pipelineQuiesceResult, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	if desired != storage.PipelineDesiredStopped && desired != storage.PipelineDesiredPaused {
-		return fmt.Errorf("invalid quiescent desired state %q", desired)
+		return nil, fmt.Errorf("invalid quiescent desired state %q", desired)
 	}
 	lock := s.lifecycleLock(id)
 	lock.Lock()
 	defer lock.Unlock()
-	if err := s.lifecycleStore.UpdatePipelineDesiredState(ctx, id, desired); err != nil {
-		return fmt.Errorf("persist desired_state=%s: %w", desired, err)
+	if err := s.checkCurrentRuntime(id, runner); err != nil {
+		return nil, err
 	}
-	var err error
-	if desired == storage.PipelineDesiredPaused {
-		err = runner.Pause()
-	} else {
-		err = runner.Stop()
-	}
+	row, err := s.pipelineLifecycle(ctx, id)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	if err := s.lifecycleStore.UpdatePipelineObservedState(ctx, id, 0, desired); err != nil {
-		return fmt.Errorf("persist observed_state=%s: %w", desired, err)
+	result := &pipelineQuiesceResult{ID: id, Status: desired, DesiredState: desired, ObservedState: desired}
+	if row != nil {
+		result.Name, result.Generation = row.Name, row.Generation
+	}
+	if err := s.lifecycleStore.UpdatePipelineDesiredState(ctx, id, desired); err != nil {
+		return nil, fmt.Errorf("persist desired_state=%s: %w", desired, err)
+	}
+	if err := quiesceRuntime(ctx, desired, runner); err != nil {
+		return nil, err
+	}
+	if err := s.lifecycleStore.UpdatePipelineObservedState(ctx, id, result.Generation, desired); err != nil {
+		return nil, fmt.Errorf("persist observed_state=%s: %w", desired, err)
 	}
 	kind := "stop"
 	if desired == storage.PipelineDesiredPaused {
 		kind = "pause"
 	}
 	s.diagnosticBinding(id).Emit(ctx, kind, "success", desired, 0, 0, "", "", "")
-	return nil
+	result.Drained = true
+	return result, nil
 }
 
 func (s *Server) resetManagedCheckpoint(ctx context.Context, id string, runner pipeline.RunnerInterface) (int64, error) {
 	lock := s.lifecycleLock(id)
 	lock.Lock()
 	defer lock.Unlock()
-	if runner != nil && runner.Status() == pipeline.StatusRunning {
+	if err := s.checkCurrentRuntime(id, runner); err != nil {
+		return 0, err
+	}
+	if !runtimeIsQuiescent(runner) {
 		return 0, fmt.Errorf("%w: pipeline %s observed_state=running", storage.ErrPipelineNotQuiescent, id)
 	}
 	generation, err := s.lifecycleStore.ResetPipelineCheckpoint(ctx, id)
@@ -257,7 +283,10 @@ func (s *Server) setManagedCheckpoint(ctx context.Context, id string, runner pip
 	lock := s.lifecycleLock(id)
 	lock.Lock()
 	defer lock.Unlock()
-	if runner != nil && runner.Status() == pipeline.StatusRunning {
+	if err := s.checkCurrentRuntime(id, runner); err != nil {
+		return 0, err
+	}
+	if !runtimeIsQuiescent(runner) {
 		return 0, fmt.Errorf("%w: pipeline %s observed_state=running", storage.ErrPipelineNotQuiescent, id)
 	}
 	return s.lifecycleStore.SetPipelineCheckpoint(ctx, id, cp)

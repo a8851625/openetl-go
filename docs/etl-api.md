@@ -197,6 +197,48 @@ fencing token. Start/resume persists `desired_state=running` before opening a
 source. Stop/pause persists the quiescent intent before changing the runner;
 if that persistence fails, the request is non-2xx and the runner is unchanged.
 
+Pause/stop waits for the captured generation to stop new reads and finish sink
+acknowledgement, durable DLQ/checkpoint work, and resource closure. While waiting,
+`status=draining`; HTTP 200 includes `drained:true` and `generation`. The API waits
+at most 20 seconds. HTTP 504 `pipeline_draining` includes `drained:false`: wait and
+retry the same operation. Start and checkpoint changes remain blocked until the
+old runtime is quiescent. HTTP 409 `pipeline_drain_failed` reports a runtime
+failure; HTTP 500 reports metadata persistence failure. A resource Close failure
+requires repairing resources and restarting the process with checkpoint/DLQ
+retained. Remote worker cancellation without drain proof cannot return success.
+
+Pipeline PUT, spec import, version rollback and schedule changes prepare the
+candidate before draining the old runtime and settling its run history. Current
+spec, historical version, lifecycle generation and checkpoint reset/restore
+commit atomically in metadata. A failed commit retains the old configuration and
+position; the old runtime can remain stopped, so read its state before retrying
+start or update. Source coordinate/logical shard ownership changes reset into
+replay. Sink-only changes preserve the source position. A replacement is started
+explicitly or by its configured schedule.
+
+Historical rollback restores the checkpoint saved when leaving that version;
+records written after the switch replay into the old target. It does not delete
+or copy either target's business data. Source logs and transform state snapshots
+must still be retained and sinks must absorb duplicates. Missing/corrupt proof
+returns 409 `cutover_checkpoint_unavailable`; never substitute the newer target's
+advanced position. Private snapshots are limited to 4 MiB without truncation,
+follow the existing spec encryption policy and are omitted from public
+versions/diff/export. Migration 41 and backup format 7 retain them; formats 1–6
+remain readable. Keep the original key and metadata backup when rolling back
+binaries; older binaries are not promised to read the new backup format.
+
+Local parallel stats include `shard_availability` with generation, actual failed
+shard count/ratio, configured maximum, threshold decision and drain-timeout flag.
+Metrics expose `shard_generation`, `unavailable_shards`,
+`unavailable_shard_ratio`, `max_unavailable_shard_ratio`,
+`shard_threshold_exceeded` and `shard_drain_timed_out`. Prometheus uses the
+corresponding `etl_*` gauges. Below the threshold the run remains running with
+degraded health; above it physical status is `draining` until Done and health
+is failed. Alerts carry the same generation and decision. Partial batch runs
+end failed, and a new generation resets these facts. Queued shards expose
+`status=queued` and `unavailable=false`. Shutdown preserves failed observed
+state instead of overwriting it with a successful stopped claim.
+
 Checkpoint `set` and `reset` are administrative operations and are accepted
 only while the pipeline is stopped or paused. A running pipeline receives HTTP
 `409`, code `pipeline_not_quiescent`, and remediation. A successful operation
@@ -496,7 +538,7 @@ When preflight has enough context, the response also includes
 `sink.config.auto_create_topic=true`, `batch_size=500`, or `dlq.enable=true`.
 The Web wizard can apply these patches to the draft spec before creation.
 
-For explicit multi-table `mysql_snapshot_cdc -> clickhouse` direct sync,
+For explicit multi-table `mysql_snapshot_cdc -> clickhouse` and `mysql_cdc -> clickhouse` direct sync,
 `preflight.tables` contains `source_table`, `target_table`, `primary_keys`,
 `sink_keys`, `snapshot` (runtime cursor kind/key), `version_mode`,
 `version_column`, `delete_column`, `status`, `schema_status`, per-table
@@ -505,7 +547,9 @@ For explicit multi-table `mysql_snapshot_cdc -> clickhouse` direct sync,
 `incompatible` or `unknown`. DDL is previewed, never executed. Generic target
 outages remain non-blocking warnings but their table checks stay `unknown`.
 Advanced transform/routing scopes remain unverified; global source/connector
-checks still apply even when a particular table's schema is compatible.
+checks still apply even when a particular table's schema is compatible. CDC-only
+rows expose `snapshot.kind=none` and the actual source primary key; snapshot
+key requirements do not apply to their historical coverage.
 
 ## Connection Test
 

@@ -1,0 +1,239 @@
+# github.com/a8851625/openetl-go/internal/etl/pipeline.test
+ld: warning: '/private/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/go-link-1917805913/000030.o' has malformed LC_DYSYMTAB, expected 98 undefined symbols to start at index 1626, found 95 undefined symbols starting at index 1626
+=== RUN   TestShardAvailabilityEqualThresholdContinuesThenOverDrains
+2026-12-11T23:32:27.629+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.629+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.629+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestShardAvailabilityEqualThresholdContinuesThenOverDrains
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:144
+
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.630+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestShardAvailabilityEqualThresholdContinuesThenOverDrains
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:144
+
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.630+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.632+08:00 [ERRO] [test-runner] readLoop panic: controlled source failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1006
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*availabilityReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:51
+4.  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/core/sharding.go:123
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).readLoop
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1096
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1009
+
+2026-12-11T23:32:27.632+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.632+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestShardAvailabilityEqualThresholdContinuesThenOverDrains (0.01s)
+=== RUN   TestShardAvailabilityDefaultZeroStopsQueuedWork
+=== RUN   TestShardAvailabilityDefaultZeroStopsQueuedWork/1
+2026-12-11T23:32:27.634+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.634+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.634+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).startInlineBounded.func1.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:319
+
+=== RUN   TestShardAvailabilityDefaultZeroStopsQueuedWork/4
+2026-12-11T23:32:27.635+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.635+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.635+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestShardAvailabilityDefaultZeroStopsQueuedWork.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:193
+
+--- PASS: TestShardAvailabilityDefaultZeroStopsQueuedWork (0.00s)
+    --- PASS: TestShardAvailabilityDefaultZeroStopsQueuedWork/1 (0.00s)
+    --- PASS: TestShardAvailabilityDefaultZeroStopsQueuedWork/4 (0.00s)
+=== RUN   TestShardAvailabilityPartialBatchNeverCompletesSuccessfully
+=== RUN   TestShardAvailabilityPartialBatchNeverCompletesSuccessfully/1
+2026-12-11T23:32:27.636+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.636+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.636+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.636+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.637+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.638+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.639+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).startInlineBounded.func1.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:319
+
+=== RUN   TestShardAvailabilityPartialBatchNeverCompletesSuccessfully/4
+2026-12-11T23:32:27.639+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.639+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.640+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.640+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:277
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.TestShardAvailabilityPartialBatchNeverCompletesSuccessfully.func1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:219
+
+2026-12-11T23:32:27.641+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestShardAvailabilityPartialBatchNeverCompletesSuccessfully (0.01s)
+    --- PASS: TestShardAvailabilityPartialBatchNeverCompletesSuccessfully/1 (0.00s)
+    --- PASS: TestShardAvailabilityPartialBatchNeverCompletesSuccessfully/4 (0.00s)
+=== RUN   TestShardAvailabilityRestartIgnoresQueuedOldFailureAndCallbacks
+2026-12-11T23:32:27.641+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.641+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.642+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Source exhausted (EOF). written=0 read=1
+2026-12-11T23:32:27.643+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.644+08:00 [ERRO] [test-runner] Failed to open source: controlled shard startup failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:796
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*ParallelRunner).startInlineBounded.func1.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel.go:319
+
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Resuming from checkpoint
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.644+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.645+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestShardAvailabilityRestartIgnoresQueuedOldFailureAndCallbacks (0.00s)
+=== RUN   TestShardAvailabilityThresholdWaitsForHealthyAckAndCheckpoint
+2026-12-11T23:32:27.646+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.646+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.646+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.646+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.646+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.647+08:00 [ERRO] [test-runner] readLoop panic: controlled source failure 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:457
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2.1
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1006
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*availabilityReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/parallel_availability_test.go:51
+4.  github.com/a8851625/openetl-go/internal/etl/core.(*ShardedReader).Read
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/core/sharding.go:123
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).readLoop
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1096
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func2
+    /Users/Admin/Documents/workspace/sync-canal-go/internal/etl/pipeline/pipeline.go:1009
+
+2026-12-11T23:32:27.647+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.648+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.648+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.649+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestShardAvailabilityThresholdWaitsForHealthyAckAndCheckpoint (0.00s)
+=== RUN   TestShardAvailabilityConfigBounds
+--- PASS: TestShardAvailabilityConfigBounds (0.00s)
+=== RUN   TestParallelPauseStopsAllReadersBeforeWaiting
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.652+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.656+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.656+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestParallelPauseStopsAllReadersBeforeWaiting (0.01s)
+=== RUN   TestParallelPauseKeepsLateResourceFailureVisible
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Opening sink...
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Opening source...
+2026-12-11T23:32:27.657+08:00 [INFO] [test-runner] Pipeline started (demo → file_sink)
+2026-12-11T23:32:27.681+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+2026-12-11T23:32:27.681+08:00 [INFO] [test-runner] Pipeline finished. written=1 read=1 failed=0
+--- PASS: TestParallelPauseKeepsLateResourceFailureVisible (0.02s)
+=== RUN   TestParallelPauseClaimsStateBeforeLastChildFinishes
+--- PASS: TestParallelPauseClaimsStateBeforeLastChildFinishes (0.00s)
+=== RUN   TestParallelPauseDoesNotCancelReplacementGeneration
+--- PASS: TestParallelPauseDoesNotCancelReplacementGeneration (0.00s)
+=== RUN   TestParallelPausePreservesFailedChildAndCancelsRun
+--- PASS: TestParallelPausePreservesFailedChildAndCancelsRun (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	2.491s

@@ -165,6 +165,8 @@ type PipelineVersion struct {
 	Version   int       `json:"version"`
 	SpecYAML  string    `json:"spec_yaml"`
 	CreatedAt time.Time `json:"created_at"`
+	// Stored recovery material; clear it in public API responses, keep in backups.
+	CutoverCheckpoint string `json:"cutover_checkpoint,omitempty"`
 }
 
 // RunRecord captures the history of a single pipeline execution.
