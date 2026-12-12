@@ -1,7 +1,7 @@
 {
   "path_id": "schema_contract_enforcement",
-  "commit": "29eba934737ba58b53217ae728cabe67ea06d442",
-  "run_started_at": "2026-12-12T03:33:48Z",
+  "commit": "148fccb07a9a5cd67e8f064ebb130cb1ef4b651f",
+  "run_started_at": "2026-12-12T06:09:30Z",
   "runner": "github-actions",
   "deps": {
     "harness": "e2e",
@@ -30,9 +30,9 @@
     }
   ],
   "result": "passed",
-  "finished_at": "2026-12-12T03:33:49Z",
+  "finished_at": "2026-12-12T06:09:31Z",
   "asset": {
     "kind": "binary",
-    "binary_sha256": "326eaa397a772d9b17da1b47d5f00db055dbef213cab959613b263498aadf4df"
+    "binary_sha256": "9a2ceaa2bef5f124aedc85f20b6f703ff2e6b416807851be39d8c4225166d066"
   }
 }

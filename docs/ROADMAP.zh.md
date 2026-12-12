@@ -1,5 +1,7 @@
 # OpenETL-Go Roadmap
 
+> beta.27 发布准备：PR #20/#21 已合并；`148fccb` 的 [run48938864492](https://github.com/a8851625/openetl-go/actions/runs/48938864492) 完成25-case/7-path/16-record候选认证，135份证据独立核对通过，真实证据已回填。最终main38/38、完整资产包复核、tag发布和Podman清理仍待完成；C7-R1保持`active`。
+
 > 2026-12-12 用户明确授权合并 PR20/21、发布新 beta、清理 Podman 无用资源。领取有界交付后续 **C7-R1 beta.27 publication**，Round:1/5，状态`active`；C7开发验收仍delivered，不领取CH-C8/UI-E或升级maturity。最终main/tag完整门禁、真实17资产/两个GHCR别名和存储清理证据见 [beta.27交付记录](./release-checklist.md#v0212-beta27-publication)。
 
 > 当前交付（2026-12-12）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。

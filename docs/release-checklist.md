@@ -172,6 +172,35 @@ it requested the absent attempt2 build artifact. A fresh full workflow is
 required to distinguish the original recovery failure from an intermittent
 failure, with every case and gate unchanged. Both failed attempts remain visible.
 
+Fresh full preparation [run48938864492](https://github.com/a8851625/openetl-go/actions/runs/48938864492)
+at `148fccb07a9a5cd67e8f064ebb130cb1ef4b651f` passed35/38, including all source
+checks except the old embedded certificate, all25 candidate cases,7 tagged paths,
+16 connector records, runtime readiness and complete collection. The Kafka
+broker restart/rebalance/offset replay case passed on the unchanged runtime.
+The three failures are the old-certificate gate and its source/Delivery aggregates.
+
+Independent metadata/case/probe audit read135 files from certified artifact
+`16602735774` and passed. Candidate SHA256:
+`73e5b02c88a0a9429defc8037da2d0edce5694ece60e5cfb4e597c2e480f3cbf`;
+certification SHA256:
+`f5cd28123e75cc6d6c74ae25fc554d9794f5e83e7f15f6a207e5dabeea1ac213`;
+connector manifest SHA256:
+`688a73f8bbfa51b16847bb3331acd9c701798b4619dc7766b0a251f3335ac523`.
+Image config:
+`sha256:d24523898f2462276619d17d899fc6396f33c97aad2152d7a94c50d232eb4d36`;
+image/archive executable:
+`9a2ceaa2bef5f124aedc85f20b6f703ff2e6b416807851be39d8c4225166d066`.
+Certification window:2026-12-12 06:06:23–06:12:52 UTC.
+The complete1,538,641,455-byte artifact download and platform/image/bundle
+verification continue separately and must pass before tagging. Its provider
+SHA256 is `dac376daaa02c6abc754e0d0687f8095397ff494a9a7e8be8a09c47452e66d4f`.
+
+The embedded manifest and seven root path JSON files are exact copies of that
+certified artifact, with no rewritten commit/digest/time fields. This descendant
+changes only existing allowed bookkeeping paths. Final main38/38, the immutable
+beta.27 tag, independent non-snapshot certification, actual published-byte
+verification and subsequent Podman cleanup remain pending.
+
 The new source/npm/example version is0.2.12-beta.27. Snapshot preparation may
 retain GoReleaser's prior-tag SNAPSHOT version; it is not the beta.27 release.
 The immutable beta.27 tag must build/certify its own non-snapshot artifacts and
