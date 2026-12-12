@@ -1,0 +1,16 @@
+{
+  "before": {
+    "file": "mysql-bin.000003",
+    "pos": 11771
+  },
+  "server": {
+    "phase": "cdc",
+    "file": "mysql-bin.000003",
+    "pos": 12461
+  },
+  "committed": {
+    "phase": "cdc",
+    "file": "mysql-bin.000003",
+    "pos": 12116
+  }
+}

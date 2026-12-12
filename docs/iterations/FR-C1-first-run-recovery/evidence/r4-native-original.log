@@ -1,0 +1,48 @@
+==> Skip image build (E2E_SKIP_BUILD=1, using localhost/openetl-go:fr-c1-r4-a1-20261209)
+==> Start MySQL and ClickHouse
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mb7e118f56c5963e079252e0d6e2978c9c010eb7fc7aaaec100e367796b5dd08f
+91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0
+415077be0e14a9a79952e803faa12afa27031acfb334dc5398e1ddf769a84847
+eef08af0c49759841702a39ac4e10735c2e594b356dde5c79eaf70dd4c71b809
+da248126edb82e182cd44a777e52736e17b1ba4325139728de4a984073432866
+etl-mysql-source
+etl-clickhouse
+==> Wait MySQL healthy
+==> Wait ClickHouse HTTP
+==> Prepare MySQL source table
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Prepare ClickHouse target
+==> Reset ETL data
+==> Run snapshot+CDC to ClickHouse pipeline
+==> Verify initial snapshot copied
+==> Verify CDC update/insert/delete
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Verify schema drift add-column
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Verify restart recovery from checkpoint
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Verify checkpoint reset re-snapshot supersedes prior CDC versions
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Advance the reset run to durable CDC with an acknowledged event
+mysql: [Warning] Using a password on the command line interface can be insecure.
+==> Verify ClickHouse outage routes to DLQ and replay succeeds
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0mmysql: [Warning] Using a password on the command line interface can be insecure.
+{"items":[{"row_id":"1","id":1,"job_name":"f43bdd59-35a1-4028-a88f-d488c2b1d334","record":{"operation":"INSERT","data":{"amount":"900.10","id":9001,"loyalty":"replay","name":"DLQ CH 9001","status":"active","updated_at":"2026-12-10 00:05:43"},"before":null,"metadata":{"source":"f43bdd59-35a1-4028-a88f-d488c2b1d334","database":"dzh3136_go","table":"snap_cdc_clickhouse","key":"{\"id\":9001}","timestamp":"2026-12-09T16:05:43.319544969Z","binlog_file":"mysql-bin.000003","binlog_pos":4268,"source_type":"mysql_snapshot_cdc","source_phase":"cdc","primary_key_columns":["id"],"column_types":{"amount":"decimal(12,2)","id":"int","loyalty":"varchar(32)","name":"varchar(128)","status":"varchar(32)","updated_at":"datetime"}}},"error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","error_class":"unknown","identity_context":{"raw_payload":"{\"amount\":\"900.10\",\"id\":9001,\"loyalty\":\"replay\",\"name\":\"DLQ CH 9001\",\"status\":\"active\",\"updated_at\":\"2026-12-10 00:05:43\"}","payload_encoding":"normalized_data_json","primary_key_columns":["id"],"failure_reason":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","source_database":"dzh3136_go","source_table":"snap_cdc_clickhouse","target_database":"dzh3136_go","target_table":"snap_cdc_clickhouse","replay_provenance":"normal_flow","replay_state":"pending"},"timestamp":"2026-12-09T16:05:44.388746102Z","attempt":1,"record_hash":"603d1dd8f786dee06c8292e80a520e0d641f030b2a3535c53d752cd7f07ad15e","recovery_event_id":"e847e24d-7232-4fb4-bbcc-2e6255efc3b4","recovery_context":{"endpoint":"sink","connection_known":true},"recovery_association_known":true}],"total":1,"total_known":true}
+{"items":[{"row_id":"1","id":1,"job_name":"f43bdd59-35a1-4028-a88f-d488c2b1d334","record":{"operation":"INSERT","data":{"amount":"900.10","id":9001,"loyalty":"replay","name":"DLQ CH 9001","status":"active","updated_at":"2026-12-10 00:05:43"},"before":null,"metadata":{"source":"f43bdd59-35a1-4028-a88f-d488c2b1d334","database":"dzh3136_go","table":"snap_cdc_clickhouse","key":"{\"id\":9001}","timestamp":"2026-12-09T16:05:43.319544969Z","binlog_file":"mysql-bin.000003","binlog_pos":4268,"source_type":"mysql_snapshot_cdc","source_phase":"cdc","primary_key_columns":["id"],"column_types":{"amount":"decimal(12,2)","id":"int","loyalty":"varchar(32)","name":"varchar(128)","status":"varchar(32)","updated_at":"datetime"}}},"error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","error_class":"unknown","identity_context":{"raw_payload":"{\"amount\":\"900.10\",\"id\":9001,\"loyalty\":\"replay\",\"name\":\"DLQ CH 9001\",\"status\":\"active\",\"updated_at\":\"2026-12-10 00:05:43\"}","payload_encoding":"normalized_data_json","primary_key_columns":["id"],"failure_reason":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","source_database":"dzh3136_go","source_table":"snap_cdc_clickhouse","target_database":"dzh3136_go","target_table":"snap_cdc_clickhouse","replay_provenance":"normal_flow","replay_state":"pending"},"timestamp":"2026-12-09T16:05:44.388746102Z","attempt":1,"record_hash":"603d1dd8f786dee06c8292e80a520e0d641f030b2a3535c53d752cd7f07ad15e","recovery_event_id":"e847e24d-7232-4fb4-bbcc-2e6255efc3b4","recovery_context":{"endpoint":"sink","connection_known":true},"recovery_association_known":true}],"total":1,"total_known":true}
+{"items":[{"row_id":"1","id":1,"job_name":"f43bdd59-35a1-4028-a88f-d488c2b1d334","record":{"operation":"INSERT","data":{"amount":"900.10","id":9001,"loyalty":"replay","name":"DLQ CH 9001","status":"active","updated_at":"2026-12-10 00:05:43"},"before":null,"metadata":{"source":"f43bdd59-35a1-4028-a88f-d488c2b1d334","database":"dzh3136_go","table":"snap_cdc_clickhouse","key":"{\"id\":9001}","timestamp":"2026-12-09T16:05:43.319544969Z","binlog_file":"mysql-bin.000003","binlog_pos":4268,"source_type":"mysql_snapshot_cdc","source_phase":"cdc","primary_key_columns":["id"],"column_types":{"amount":"decimal(12,2)","id":"int","loyalty":"varchar(32)","name":"varchar(128)","status":"varchar(32)","updated_at":"datetime"}}},"error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","error_class":"unknown","identity_context":{"raw_payload":"{\"amount\":\"900.10\",\"id\":9001,\"loyalty\":\"replay\",\"name\":\"DLQ CH 9001\",\"status\":\"active\",\"updated_at\":\"2026-12-10 00:05:43\"}","payload_encoding":"normalized_data_json","primary_key_columns":["id"],"failure_reason":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","source_database":"dzh3136_go","source_table":"snap_cdc_clickhouse","target_database":"dzh3136_go","target_table":"snap_cdc_clickhouse","replay_provenance":"normal_flow","replay_state":"pending"},"timestamp":"2026-12-09T16:05:44.388746102Z","attempt":1,"record_hash":"603d1dd8f786dee06c8292e80a520e0d641f030b2a3535c53d752cd7f07ad15e","recovery_event_id":"e847e24d-7232-4fb4-bbcc-2e6255efc3b4","recovery_context":{"endpoint":"sink","connection_known":true},"recovery_association_known":true}],"total":1,"total_known":true}
+[4m>>>> Executing external compose provider "/opt/homebrew/bin/podman-compose". Please see podman-compose(1) for how to disable this message. <<<<
+
+[0m91f418e5b0a12707aaf3e2cb71fcda602e0658b768a5bb233d7b050f41c696d0
+etl-clickhouse
+{"replayed":1}
+{"replayed":1}
+{"items":[],"total":0,"total_known":true}
+{"pipelines":[{"dag":false,"desired_state":"stopped","dlq_backlog":0,"dlq_backlog_known":true,"generation":4,"id":"f43bdd59-35a1-4028-a88f-d488c2b1d334","name":"mysql-snapshot-cdc-to-clickhouse","observed_state":"stopped","shard_count":1,"shards":[{"index":0,"status":"stopped","stats":{"records_read":9,"records_written":8,"records_failed":1,"records_dlq":1,"bytes_read":0,"bytes_written":0,"dlq_replay_count":1,"dlq_delete_count":0,"last_error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","last_checkpoint":"2026-12-09T16:05:44.397066696Z","uptime":"12s"}}],"spec_summary":{"source":"mysql_snapshot_cdc","source_mode":"cdc","transforms":["identity"],"sink":"clickhouse","schedule":"streaming","has_dlq":true},"stats":{"records_read":9,"records_written":8,"records_failed":1,"records_dlq":1,"bytes_read":0,"bytes_written":0,"dlq_replay_count":1,"dlq_delete_count":0,"last_error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","last_checkpoint":"2026-12-09T16:05:44.397066696Z","uptime":"12s"},"status":"stopped","tags":null}]}
+{"pipelines":[{"dag":false,"desired_state":"stopped","dlq_backlog":0,"dlq_backlog_known":true,"generation":4,"id":"f43bdd59-35a1-4028-a88f-d488c2b1d334","name":"mysql-snapshot-cdc-to-clickhouse","observed_state":"stopped","shard_count":1,"shards":[{"index":0,"status":"stopped","stats":{"records_read":9,"records_written":8,"records_failed":1,"records_dlq":1,"bytes_read":0,"bytes_written":0,"dlq_replay_count":1,"dlq_delete_count":0,"last_error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","last_checkpoint":"2026-12-09T16:05:44.397066696Z","uptime":"12s"}}],"spec_summary":{"source":"mysql_snapshot_cdc","source_mode":"cdc","transforms":["identity"],"sink":"clickhouse","schedule":"streaming","has_dlq":true},"stats":{"records_read":9,"records_written":8,"records_failed":1,"records_dlq":1,"bytes_read":0,"bytes_written":0,"dlq_replay_count":1,"dlq_delete_count":0,"last_error":"ack unknown: prepare batch: dial tcp 192.168.127.254:9000: connect: connection refused","last_checkpoint":"2026-12-09T16:05:44.397066696Z","uptime":"12s"},"status":"stopped","tags":null}]}
+Snapshot+CDC ClickHouse E2E passed
+
+[exit code: 0]

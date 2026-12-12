@@ -82,7 +82,7 @@ func TestBackupRestoreConformance(t *testing.T) {
 					t.Fatal(err)
 				}
 				snap, err := backup.Export(ctx, s, backup.Options{})
-				if err != nil || snap.FormatVersion != 4 || snap.Counts.DiagnosticEvents != 1 {
+				if err != nil || snap.FormatVersion != backup.FormatVersion || snap.Counts.DiagnosticEvents != 1 {
 					t.Fatalf("export=%+v err=%v", snap, err)
 				}
 				var out strings.Builder
@@ -129,6 +129,23 @@ func TestBackupRestoreConformance(t *testing.T) {
 				after, err = backup.Export(ctx, s, backup.Options{})
 				if err != nil || len(after.DiagnosticEvents) != 0 {
 					t.Fatal("legacy backup compatibility")
+				}
+				legacy4 := *snap
+				legacy4.FormatVersion = 4
+				blob, err := json.Marshal(&legacy4)
+				if err != nil {
+					t.Fatal(err)
+				}
+				decoded, err = backup.ReadJSON(strings.NewReader(string(blob)))
+				if err != nil {
+					t.Fatal("format 4 cannot be read", err)
+				}
+				if err := backup.Restore(ctx, s, decoded, backup.Options{ClearBeforeRestore: true}); err != nil {
+					t.Fatal(err)
+				}
+				after, err = backup.Export(ctx, s, backup.Options{})
+				if err != nil || !reflect.DeepEqual(after.DiagnosticEvents, snap.DiagnosticEvents) {
+					t.Fatal("format 4 diagnostic fidelity")
 				}
 			})
 

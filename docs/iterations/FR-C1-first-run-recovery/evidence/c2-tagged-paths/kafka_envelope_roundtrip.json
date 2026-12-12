@@ -1,0 +1,26 @@
+{
+  "path_id": "kafka_envelope_roundtrip",
+  "commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+  "run_started_at": "2026-12-09T17:58:06Z",
+  "runner": "local",
+  "deps": {
+    "harness": "e2e",
+    "redpanda": "docker.io/redpandadata/redpanda:v24.1.1"
+  },
+  "checks": [
+    {
+      "name": "hop_round_trip",
+      "result": "passed"
+    },
+    {
+      "name": "dlq_envelope_headers",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "finished_at": "2026-12-09T17:58:13Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11"
+  }
+}

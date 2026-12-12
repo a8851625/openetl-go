@@ -1,0 +1,32 @@
+{
+  "r4-first-ui-a1-final": {
+    "result": "passed",
+    "checks": 119,
+    "cleanup": true,
+    "missing_original_mandatory_checks": []
+  },
+  "r4-ui-a1-final": {
+    "result": "passed",
+    "checks": 136,
+    "cleanup": true,
+    "missing_original_mandatory_checks": []
+  },
+  "ch_dedup_crash_window.json": {
+    "result": "passed",
+    "checks": 4,
+    "actual_binary_and_source_match": true
+  },
+  "ch_dedup_crash_window_multitable.json": {
+    "result": "passed",
+    "checks": 4,
+    "actual_binary_and_source_match": true
+  },
+  "diff_and_links": {
+    "result": "passed",
+    "exit_code": 0
+  },
+  "full_aggregate_gates": {
+    "result": "not_passed",
+    "reason": "Independent Docker engine and formal full candidate certification missing; no whitelist changed"
+  }
+}

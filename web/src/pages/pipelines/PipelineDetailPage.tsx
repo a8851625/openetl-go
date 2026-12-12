@@ -27,6 +27,7 @@ import { ArrowLeft, CalendarClock, Check, Copy, Play, RotateCcw, ScrollText, Squ
 import { PipelineRowMeta } from '@/lib/uptime';
 import { cn } from '@/lib/utils';
 import { PipelineIntegrityPanel } from './pipeline-integrity';
+import { FirstRunStatus } from './first-run-status';
 import { PipelineLogDrawer } from './pipeline-logs';
 import { PipelineDagReadonly } from './pipeline-dag-readonly';
 import {
@@ -363,6 +364,7 @@ export function PipelineDetailPage({
             </TabsList>
 
             <TabsContent value="overview" className="mt-4 space-y-4">
+              <FirstRunStatus key={pipeline.id || pipeline.name} pipelineId={pipeline.id || pipeline.name} t={t} onVerify={() => onTabChange('integrity')} onDLQ={() => onOpenDLQ(pipeline.id || pipeline.name)} />
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3" data-testid="detail-verification-entry">
                 <div>
                   <p className="text-sm font-medium">{t('integrity.verifyResult')}</p>

@@ -1,0 +1,217 @@
+{
+  "format": "openetl-candidate/v1",
+  "source": {
+    "commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "dirty": false,
+    "input_sha256": "8e176fa7c0fa600399826221b871d5ca928cf1134e305ddea06f03175f80c0da"
+  },
+  "version": "0.2.12-beta.26-SNAPSHOT-f105597",
+  "build": {
+    "started_at": "2026-12-09T17:09:28Z",
+    "finished_at": "2026-12-09T17:14:20Z",
+    "go": "go version go1.24.13 darwin/arm64",
+    "goreleaser": "____       ____      _\n / ___| ___ |  _ \\ ___| | ___  __ _ ___  ___ _ __\n| |  _ / _ \\| |_) / _ \\ |/ _ \\/ _` / __|/ _ \\ '__|\n| |_| | (_) |  _ <  __/ |  __/ (_| \\__ \\  __/ |\n \\____|\\___/|_| \\_\\___|_|\\___|\\__,_|___/\\___|_|\ngoreleaser: Deliver Go Binaries as fast and easily as possible\nhttps://goreleaser.com\n\nGitVersion:    1.26.2\nGitCommit:     d7c23c168fa61d738cd6fba03a645071e174bba5\nGitTreeState:  false\nBuildDate:     2024-05-23T12:15:05Z\nBuiltBy:       goreleaser\nGoVersion:     go1.22.3\nCompiler:      gc\nModuleSum:     h1:1iY1HaXtRiMTrwy6KE1sNjkRjsjMi+9l0k6WUX8GpWw=\nPlatform:      darwin/arm64"
+  },
+  "image": {
+    "id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.revision": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+      "org.opencontainers.image.version": "0.2.12-beta.26-SNAPSHOT-f105597"
+    },
+    "archive": "candidate-image.tar",
+    "binary_path": "/app/openetl-go",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "engine_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "reference": "openetl-candidate:146df8f49035417f",
+    "archive_sha256": "a5a2f4ad776b376f7c3d1c829ff0423b112a2918da316a69babab2d13712732a"
+  },
+  "binaries": [
+    {
+      "variant": "default",
+      "goos": "linux",
+      "goarch": "arm64",
+      "path": "dist/default_linux_arm64/openetl-go",
+      "sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+      "name": "openetl-go",
+      "archive": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz",
+      "member": "openetl-go"
+    },
+    {
+      "variant": "default",
+      "goos": "linux",
+      "goarch": "amd64",
+      "path": "dist/default_linux_amd64_v1/openetl-go",
+      "sha256": "2f27d0755537ccd1c1100b94be82cf9f44416bba8d4c31fb92211bbb2da86329",
+      "name": "openetl-go",
+      "archive": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz",
+      "member": "openetl-go"
+    },
+    {
+      "variant": "default",
+      "goos": "darwin",
+      "goarch": "amd64",
+      "path": "dist/default_darwin_amd64_v1/openetl-go",
+      "sha256": "a2fdbdbfbabac5e6ab613b61fcceb157dcfa088dbc77e369b007e10ef4074b34",
+      "name": "openetl-go",
+      "archive": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz",
+      "member": "openetl-go"
+    },
+    {
+      "variant": "default",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "path": "dist/default_darwin_arm64/openetl-go",
+      "sha256": "825fcca80cf2dceb4aee1ceed34e96c0645a1b702c6503001f407f35e1b51d8e",
+      "name": "openetl-go",
+      "archive": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz",
+      "member": "openetl-go"
+    },
+    {
+      "variant": "default",
+      "goos": "windows",
+      "goarch": "amd64",
+      "path": "dist/default_windows_amd64_v1/openetl-go.exe",
+      "sha256": "eed217150ca8c04bf58baa6253b0b603521ee63195d5fb26f796dddd27c878dd",
+      "name": "openetl-go.exe",
+      "archive": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip",
+      "member": "openetl-go.exe"
+    },
+    {
+      "variant": "extism",
+      "goos": "linux",
+      "goarch": "arm64",
+      "path": "dist/extism_linux_arm64/openetl-go-extism",
+      "sha256": "ca155f8bd327bd24e119035a2b2406924d452f2278489da8e56116074210909e",
+      "name": "openetl-go-extism",
+      "archive": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz",
+      "member": "openetl-go-extism"
+    },
+    {
+      "variant": "extism",
+      "goos": "linux",
+      "goarch": "amd64",
+      "path": "dist/extism_linux_amd64_v1/openetl-go-extism",
+      "sha256": "d2092995b336b6701ef7cb0c9a78b50f390d762b9c5b59d63b060ed579c4cf7b",
+      "name": "openetl-go-extism",
+      "archive": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz",
+      "member": "openetl-go-extism"
+    },
+    {
+      "variant": "extism",
+      "goos": "darwin",
+      "goarch": "amd64",
+      "path": "dist/extism_darwin_amd64_v1/openetl-go-extism",
+      "sha256": "e0875cab12962663552b0b54e7d7125d13301fd83506e77592c9515d7bdf8b94",
+      "name": "openetl-go-extism",
+      "archive": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz",
+      "member": "openetl-go-extism"
+    },
+    {
+      "variant": "extism",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "path": "dist/extism_darwin_arm64/openetl-go-extism",
+      "sha256": "8c53e7572f74fdcbf1f88aad9fd11f71023b16b6c5fb4dfcaf629b1dbe3f402e",
+      "name": "openetl-go-extism",
+      "archive": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz",
+      "member": "openetl-go-extism"
+    },
+    {
+      "variant": "extism",
+      "goos": "windows",
+      "goarch": "amd64",
+      "path": "dist/extism_windows_amd64_v1/openetl-go-extism.exe",
+      "sha256": "b72d3eb52b99a6b200891d835b92144771ca4a8099f75b652d16de74853ea80c",
+      "name": "openetl-go-extism.exe",
+      "archive": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip",
+      "member": "openetl-go-extism.exe"
+    }
+  ],
+  "archives": [
+    {
+      "variant": "default",
+      "goos": "linux",
+      "goarch": "arm64",
+      "path": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz",
+      "sha256": "9e6f926bf9c27b14aafd8e423cc8363687de5ad649512f810d5996be7f46abd4",
+      "name": "openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz"
+    },
+    {
+      "variant": "default",
+      "goos": "linux",
+      "goarch": "amd64",
+      "path": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz",
+      "sha256": "8149107fbf28cba57984a4663d1f88aca0f5185c2314f7aea89cf0448830ff3e",
+      "name": "openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz"
+    },
+    {
+      "variant": "default",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "path": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz",
+      "sha256": "0bbef454b1252d08d4ecfb2f2df234adb91f66b22661e69d614426dc1c203aa8",
+      "name": "openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz"
+    },
+    {
+      "variant": "default",
+      "goos": "darwin",
+      "goarch": "amd64",
+      "path": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz",
+      "sha256": "119c93559283610db9e8d952f9d140fe2b25e7f435413729f81687a1ae1b66d1",
+      "name": "openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz"
+    },
+    {
+      "variant": "default",
+      "goos": "windows",
+      "goarch": "amd64",
+      "path": "dist/openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip",
+      "sha256": "5437870890cfe848ae3156b59a8383faf02963e6364ce0aad7706ba84ec65527",
+      "name": "openetl-go_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip"
+    },
+    {
+      "variant": "extism",
+      "goos": "windows",
+      "goarch": "amd64",
+      "path": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip",
+      "sha256": "a5c1abd669edb86916e8079be69b89f5ac905ea8bbd99e766ea67dc7d520af70",
+      "name": "openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_windows_amd64.zip"
+    },
+    {
+      "variant": "extism",
+      "goos": "linux",
+      "goarch": "arm64",
+      "path": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz",
+      "sha256": "cb6e75f677dbe82d21a565bffc4799670e50bd03954da1f1f518db8777b740f8",
+      "name": "openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_arm64.tar.gz"
+    },
+    {
+      "variant": "extism",
+      "goos": "linux",
+      "goarch": "amd64",
+      "path": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz",
+      "sha256": "2a7817977aa243c8816cc1e4a89feb7ac0d101fbb5395fdff951b17322da88e6",
+      "name": "openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_linux_amd64.tar.gz"
+    },
+    {
+      "variant": "extism",
+      "goos": "darwin",
+      "goarch": "amd64",
+      "path": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz",
+      "sha256": "3de36acbfdb6a77c2f828e3cd6d4f18037a275c4c0e5e691fdba5bc0a88918cc",
+      "name": "openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_amd64.tar.gz"
+    },
+    {
+      "variant": "extism",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "path": "dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz",
+      "sha256": "48b24047b8737375a4457aa58f097809c0a654c2e403dc3d07ff1f78777baa2b",
+      "name": "openetl-go-extism_0.2.12-beta.26-SNAPSHOT-f105597_darwin_arm64.tar.gz"
+    }
+  ],
+  "checksum_file": {
+    "path": "dist/checksums.txt",
+    "sha256": "5aae636afc1b3b36bf96326d2b90be76dc19eab845f9c689ce7df732bfa12d78"
+  }
+}

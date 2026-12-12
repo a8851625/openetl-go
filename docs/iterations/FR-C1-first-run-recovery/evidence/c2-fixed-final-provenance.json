@@ -1,0 +1,31 @@
+{
+  "source_commit": "37b3254d5ea86ab83355836af0cb1cb7caf32023",
+  "main_head": "7665e68fa84974fef72bae09b6b64cda6c9922e6",
+  "runtime_source_drift": [],
+  "document_updates": [
+    "docs/iterations/FR-C1-first-run-recovery/evidence/r3.md"
+  ],
+  "public_assets_match": [
+    {
+      "path": "resource/public/index.html",
+      "sha256": "cf5879a0b01a8d98336c85d75e0d83131a82d3e991dbe2998d2b6216f5353547"
+    },
+    {
+      "path": "resource/public/assets/index-ByvisTDF.css",
+      "sha256": "46e285bd296febcf9283335293d98485ecd88c2947143477f4dbf1695ffaf5ac"
+    },
+    {
+      "path": "resource/public/assets/index-CUzfoDXE.js",
+      "sha256": "019d84a0d08efc6d98bab6f58755e3407d2d41c93da532c5ed6bf60f4a370bc0"
+    }
+  ],
+  "protected_policy_unchanged": [
+    "hack/release_candidate.py",
+    "hack/bench_baseline.py",
+    "hack/bench-budgets.json",
+    ".github/workflows/_gate.yml",
+    ".github/workflows/_candidate.yml",
+    ".github/workflows/test.yml"
+  ],
+  "main_commits_created": false
+}

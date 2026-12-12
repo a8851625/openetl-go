@@ -1,0 +1,217 @@
+=== RUN   TestPathClickHouseDedupCrashWindow
+2026/12/09 16:16:07 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 5.8.4
+  API Version: 1.44
+  Operating System: fedora
+  Total Memory: 48062 MB
+  Testcontainers for Go Version: v0.34.0
+  Resolved Docker Host: unix:///var/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: 33f682437065c3f40504071ab5ce56cf83d0bf74b0f28f3d0255b9fea235d3fb
+  Test ProcessID: 035beb34-4751-4628-b128-db9a8e01fc48
+2026/12/09 16:16:07 🐳 Creating container for image docker.io/library/mysql:8.0
+2026/12/09 16:16:10 ✅ Container created: 564b5fe3c071
+2026/12/09 16:16:10 🐳 Starting container: 564b5fe3c071
+2026/12/09 16:16:10 ✅ Container started: 564b5fe3c071
+2026/12/09 16:16:10 🔔 Container is ready: 564b5fe3c071
+2026/12/09 16:16:23 🐳 Creating container for image docker.io/clickhouse/clickhouse-server:24.3
+2026/12/09 16:16:25 ✅ Container created: 11d7fefb8abd
+2026/12/09 16:16:25 🐳 Starting container: 11d7fefb8abd
+2026/12/09 16:16:25 ✅ Container started: 11d7fefb8abd
+2026/12/09 16:16:25 🔔 Container is ready: 11d7fefb8abd
+=== RUN   TestPathClickHouseDedupCrashWindow/native
+    path_ch_dedup_crash_test.go:134: start server: server not healthy after 1m30s; log tail:
+        ine
+            github.com/a8851625/openetl-go/internal/etl/server/lifecycle.go:41
+        5.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartAll
+            github.com/a8851625/openetl-go/internal/etl/server/server.go:909
+        6.  github.com/a8851625/openetl-go/internal/logic/app.(*sApp).StartETLAsync
+            github.com/a8851625/openetl-go/internal/logic/app/app.go:248
+        7.  github.com/a8851625/openetl-go/internal/cmd.init.func2
+            github.com/a8851625/openetl-go/internal/cmd/cmd.go:52
+        8.  main.main
+            github.com/a8851625/openetl-go/main.go:14
+        9.  runtime.main
+            runtime/proc.go:283
+        10. runtime.goexit
+            runtime/asm_arm64.s:1223
+        
+        2026-12-09T16:16:27.427Z [WARN] {0931c0fa14a2ef18f8f3f01f54341b70} Failed to start pipeline e2e-testpathclickhousededupcrashwindow (966ebe69-aa49-4dca-96e0-250a4c81eb7c): open sink: ping clickhouse (host 127.0.0.1:35977, db e2e_testpathclickhousededupcrashwindow_ch): dial tcp 127.0.0.1:35977: connect: connection refused
+        2026-12-09T16:16:27.427Z [INFO] {0931c0fa14a2ef18f8f3f01f54341b70} ETL service started: role=standalone specs=/tmp/e2e-testpathclickhousededupcrashwindow-3072357725/pipes api=:37799
+        2026-12-09T16:16:27.427Z [WARN] ⚠️  ETL_API_TOKEN is NOT set — all API endpoints are unauthenticated! Set ETL_API_TOKEN environment variable before production deployment.
+        2026-12-09T16:16:27.428Z [INFO] Hot reload watching /tmp/e2e-testpathclickhousededupcrashwindow-3072357725/pipes
+        2026-12-09T16:16:27.428Z [INFO] ETL server listening on :37799
+        2026-12-09T16:16:27.428Z [INFO] Standalone worker started: id=standalone-worker slots=4
+        2026-12-09T16:16:27.429Z [INFO] Master node started, monitoring worker health
+        2026-12-09T16:16:27.428Z [INFO] {0931c0fa14a2ef18f8f3f01f54341b70} Scheduler started
+        2026-12-09T16:16:27.430Z [INFO] pid[78]: http server started listening on [:33551]
+        2026-12-09T16:16:27.430Z [INFO] swagger ui is serving at address: http://127.0.0.1:33551/swagger/
+        2026-12-09T16:16:27.430Z [INFO] openapi specification is serving at address: http://127.0.0.1:33551/api.json
+        
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33551  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        
+=== RUN   TestPathClickHouseDedupCrashWindow/http
+    path_ch_dedup_crash_test.go:134: start server: server not healthy after 1m30s; log tail:
+        l/server.(*Server).StartAll
+            github.com/a8851625/openetl-go/internal/etl/server/server.go:909
+        6.  github.com/a8851625/openetl-go/internal/logic/app.(*sApp).StartETLAsync
+            github.com/a8851625/openetl-go/internal/logic/app/app.go:248
+        7.  github.com/a8851625/openetl-go/internal/cmd.init.func2
+            github.com/a8851625/openetl-go/internal/cmd/cmd.go:52
+        8.  main.main
+            github.com/a8851625/openetl-go/main.go:14
+        9.  runtime.main
+            runtime/proc.go:283
+        10. runtime.goexit
+            runtime/asm_arm64.s:1223
+        
+        2026-12-09T16:17:58.436Z [WARN] {d00716282aa2ef1812b2f577fad881cc} Failed to start pipeline e2e-testpathclickhousededupcrashwindow (870a7df1-7be7-42c5-8375-3f1e5ddf2d25): open sink: ping clickhouse http (host 127.0.0.1:38933, db e2e_testpathclickhousededupcrashwindow_ch): Post "http://default:***@127.0.0.1:38933?database=e2e_testpathclickhousededupcrashwindow_ch&default_format=Native": dial tcp 127.0.0.1:38933: connect: connection refused
+        2026-12-09T16:17:58.436Z [INFO] {d00716282aa2ef1812b2f577fad881cc} ETL service started: role=standalone specs=/tmp/e2e-testpathclickhousededupcrashwindow-2357045813/pipes api=:34709
+        2026-12-09T16:17:58.436Z [WARN] ⚠️  ETL_API_TOKEN is NOT set — all API endpoints are unauthenticated! Set ETL_API_TOKEN environment variable before production deployment.
+        2026-12-09T16:17:58.437Z [INFO] Hot reload watching /tmp/e2e-testpathclickhousededupcrashwindow-2357045813/pipes
+        2026-12-09T16:17:58.437Z [INFO] ETL server listening on :34709
+        2026-12-09T16:17:58.436Z [INFO] {d00716282aa2ef1812b2f577fad881cc} Scheduler started
+        2026-12-09T16:17:58.437Z [INFO] Master node started, monitoring worker health
+        2026-12-09T16:17:58.437Z [INFO] Standalone worker started: id=standalone-worker slots=4
+        2026-12-09T16:17:58.441Z [INFO] pid[90]: http server started listening on [:33205]
+        2026-12-09T16:17:58.442Z [INFO] swagger ui is serving at address: http://127.0.0.1:33205/swagger/
+        2026-12-09T16:17:58.442Z [INFO] openapi specification is serving at address: http://127.0.0.1:33205/api.json
+        
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :33205  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        
+=== NAME  TestPathClickHouseDedupCrashWindow
+    evidence.go:123: evidence written: /workspace/docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window.json
+--- FAIL: TestPathClickHouseDedupCrashWindow (201.33s)
+    --- FAIL: TestPathClickHouseDedupCrashWindow/native (90.84s)
+    --- FAIL: TestPathClickHouseDedupCrashWindow/http (90.89s)
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/native
+    path_ch_dedup_multitable_test.go:138: start server: server not healthy after 1m30s; log tail:
+        fecycle.go:41
+        5.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartAll
+            github.com/a8851625/openetl-go/internal/etl/server/server.go:909
+        6.  github.com/a8851625/openetl-go/internal/logic/app.(*sApp).StartETLAsync
+            github.com/a8851625/openetl-go/internal/logic/app/app.go:248
+        7.  github.com/a8851625/openetl-go/internal/cmd.init.func2
+            github.com/a8851625/openetl-go/internal/cmd/cmd.go:52
+        8.  main.main
+            github.com/a8851625/openetl-go/main.go:14
+        9.  runtime.main
+            runtime/proc.go:283
+        10. runtime.goexit
+            runtime/asm_arm64.s:1223
+        
+        2026-12-09T16:19:29.452Z [WARN] {5472895d3fa2ef1885074f0ed40b9d14} Failed to start pipeline e2e-testpathclickhousededupcrashwindowmultit_f9d24010 (0359b6e4-11bf-4fec-bed8-ab132b428869): open sink: ping clickhouse (host 127.0.0.1:35977, db e2e_testpathclickhousededupcrashwindowmultit_f9d24010_ch): dial tcp 127.0.0.1:35977: connect: connection refused
+        2026-12-09T16:19:29.452Z [INFO] {5472895d3fa2ef1885074f0ed40b9d14} ETL service started: role=standalone specs=/tmp/e2e-testpathclickhousededupcrashwindowmultit_f9d24010-1858141986/pipes api=:42249
+        2026-12-09T16:19:29.452Z [WARN] ⚠️  ETL_API_TOKEN is NOT set — all API endpoints are unauthenticated! Set ETL_API_TOKEN environment variable before production deployment.
+        2026-12-09T16:19:29.452Z [INFO] {5472895d3fa2ef1885074f0ed40b9d14} Scheduler started
+        2026-12-09T16:19:29.452Z [INFO] Hot reload watching /tmp/e2e-testpathclickhousededupcrashwindowmultit_f9d24010-1858141986/pipes
+        2026-12-09T16:19:29.452Z [INFO] ETL server listening on :42249
+        2026-12-09T16:19:29.452Z [INFO] Master node started, monitoring worker health
+        2026-12-09T16:19:29.452Z [INFO] Standalone worker started: id=standalone-worker slots=4
+        2026-12-09T16:19:29.454Z [INFO] pid[104]: http server started listening on [:41947]
+        2026-12-09T16:19:29.454Z [INFO] swagger ui is serving at address: http://127.0.0.1:41947/swagger/
+        2026-12-09T16:19:29.454Z [INFO] openapi specification is serving at address: http://127.0.0.1:41947/api.json
+        
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :41947  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/http
+    path_ch_dedup_multitable_test.go:138: start server: server not healthy after 1m30s; log tail:
+        server/server.go:909
+        6.  github.com/a8851625/openetl-go/internal/logic/app.(*sApp).StartETLAsync
+            github.com/a8851625/openetl-go/internal/logic/app/app.go:248
+        7.  github.com/a8851625/openetl-go/internal/cmd.init.func2
+            github.com/a8851625/openetl-go/internal/cmd/cmd.go:52
+        8.  main.main
+            github.com/a8851625/openetl-go/main.go:14
+        9.  runtime.main
+            runtime/proc.go:283
+        10. runtime.goexit
+            runtime/asm_arm64.s:1223
+        
+        2026-12-09T16:21:00.431Z [WARN] {71a0178c54a2ef188a47e23c39fd1ade} Failed to start pipeline e2e-testpathclickhousededupcrashwindowmultit_18374463 (28d0cc63-bc26-4a92-99d5-b8fbc08f1835): open sink: ping clickhouse http (host 127.0.0.1:38933, db e2e_testpathclickhousededupcrashwindowmultit_18374463_ch): Post "http://default:***@127.0.0.1:38933?database=e2e_testpathclickhousededupcrashwindowmultit_18374463_ch&default_format=Native": dial tcp 127.0.0.1:38933: connect: connection refused
+        2026-12-09T16:21:00.431Z [INFO] {71a0178c54a2ef188a47e23c39fd1ade} ETL service started: role=standalone specs=/tmp/e2e-testpathclickhousededupcrashwindowmultit_18374463-1763997207/pipes api=:38363
+        2026-12-09T16:21:00.431Z [WARN] ⚠️  ETL_API_TOKEN is NOT set — all API endpoints are unauthenticated! Set ETL_API_TOKEN environment variable before production deployment.
+        2026-12-09T16:21:00.431Z [INFO] Hot reload watching /tmp/e2e-testpathclickhousededupcrashwindowmultit_18374463-1763997207/pipes
+        2026-12-09T16:21:00.431Z [INFO] ETL server listening on :38363
+        2026-12-09T16:21:00.431Z [INFO] {71a0178c54a2ef188a47e23c39fd1ade} Scheduler started
+        2026-12-09T16:21:00.431Z [INFO] Master node started, monitoring worker health
+        2026-12-09T16:21:00.431Z [INFO] Standalone worker started: id=standalone-worker slots=4
+        2026-12-09T16:21:00.434Z [INFO] pid[117]: http server started listening on [:39109]
+        2026-12-09T16:21:00.434Z [INFO] swagger ui is serving at address: http://127.0.0.1:39109/swagger/
+        2026-12-09T16:21:00.434Z [INFO] openapi specification is serving at address: http://127.0.0.1:39109/api.json
+        
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        | :39109  | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+        ----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+        
+=== NAME  TestPathClickHouseDedupCrashWindowMultiTable
+    evidence.go:123: evidence written: /workspace/docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window_multitable.json
+--- FAIL: TestPathClickHouseDedupCrashWindowMultiTable (182.10s)
+    --- FAIL: TestPathClickHouseDedupCrashWindowMultiTable/native (90.97s)
+    --- FAIL: TestPathClickHouseDedupCrashWindowMultiTable/http (91.01s)
+FAIL
+2026/12/09 16:22:30 🐳 Stopping container: 564b5fe3c071
+2026/12/09 16:22:32 ✅ Container stopped: 564b5fe3c071
+2026/12/09 16:22:32 🐳 Terminating container: 564b5fe3c071
+2026/12/09 16:22:32 🚫 Container terminated: 564b5fe3c071
+2026/12/09 16:22:32 🐳 Stopping container: 11d7fefb8abd
+2026/12/09 16:22:34 ✅ Container stopped: 11d7fefb8abd
+2026/12/09 16:22:34 🐳 Terminating container: 11d7fefb8abd
+2026/12/09 16:22:34 🚫 Container terminated: 11d7fefb8abd
+FAIL	github.com/a8851625/openetl-go/internal/etl/e2e	387.092s
+FAIL

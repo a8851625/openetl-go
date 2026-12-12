@@ -1,0 +1,5 @@
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	62.517s
+ok  	github.com/a8851625/openetl-go/internal/etl/source	1.698s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	201.170s
+
+[exit code: 0]

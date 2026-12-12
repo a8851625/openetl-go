@@ -1,0 +1,4 @@
+p1-recovery failed mandatory case exited 1
+Candidate gate failed: candidate certification failed: p1-recovery
+
+[exit code: 1]

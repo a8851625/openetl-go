@@ -1,0 +1,11 @@
+{
+  "source_snapshot_commit": "d471b9cd16662850732e87401c0237b45d7e0ece",
+  "image": "localhost/openetl-go:fr-c1-r4-a1-20261209",
+  "binary_sha256": "6456e6e9cf60e93220d47fe2df5e6ca03cfc06263c16084c543630b34223d048",
+  "proxy_sha256": "8bb8825f9c756e5ebff53d69947655469554080dc50bcac16725e6210e7b4b9a",
+  "packed_sha256": "b8ef7ed4cdeb876f42e9f0b4838f8e270c310dbe90bb8e33bba0ac64d313cb43",
+  "image_engine_id": "98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283",
+  "architecture": "arm64",
+  "variant": "default, CGO_ENABLED=0",
+  "scope": "local standalone candidate, not a release"
+}

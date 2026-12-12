@@ -1,0 +1,49 @@
+PASS main HEAD unchanged
+PASS isolated final source commit exists
+PASS current non-document source matches final commit (921 files, drift 0)
+PASS recorded final provenance matches
+PASS public asset resource/public/index.html
+PASS public asset resource/public/assets/index-ByvisTDF.css
+PASS public asset resource/public/assets/index-CUzfoDXE.js
+PASS protected gate/policy unchanged hack/release_candidate.py
+PASS protected gate/policy unchanged hack/bench_baseline.py
+PASS protected gate/policy unchanged hack/bench-budgets.json
+PASS protected gate/policy unchanged .github/workflows/_gate.yml
+PASS protected gate/policy unchanged .github/workflows/_candidate.yml
+PASS protected gate/policy unchanged .github/workflows/test.yml
+PASS clean final candidate source
+PASS candidate/certification identity
+PASS 25 original candidate cases passed on final image/binary
+PASS 10 archives
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip
+PASS 10 binaries
+PASS binaries bytes dist/default_linux_arm64/openetl-go
+PASS binaries bytes dist/default_linux_amd64_v1/openetl-go
+PASS binaries bytes dist/default_darwin_amd64_v1/openetl-go
+PASS binaries bytes dist/default_darwin_arm64/openetl-go
+PASS binaries bytes dist/extism_linux_amd64_v1/openetl-go-extism
+PASS binaries bytes dist/extism_linux_arm64/openetl-go-extism
+PASS binaries bytes dist/default_windows_amd64_v1/openetl-go.exe
+PASS binaries bytes dist/extism_darwin_amd64_v1/openetl-go-extism
+PASS binaries bytes dist/extism_darwin_arm64/openetl-go-extism
+PASS binaries bytes dist/extism_windows_amd64_v1/openetl-go-extism.exe
+PASS candidate image archive bytes
+PASS candidate bundle bytes
+PASS source bundle retained
+PASS 7 tagged paths on final commit/binary
+PASS 16 final strict connector records
+PASS final first-sync UI 119/119 and cleanup
+PASS final multi-table UI 136/136 and cleanup
+PASS readiness passed
+FAIL 'log'
+Final offline checks: failed; 46 checks
+[exit code: 1]

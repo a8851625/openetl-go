@@ -1,0 +1,18 @@
+/entrypoint.sh: create new user 'default' instead 'default'
+
+/entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
+
+
+/entrypoint.sh: running /docker-entrypoint-initdb.d/02-db_order.sql
+
+
+Processing configuration file '/etc/clickhouse-server/config.xml'.
+Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+Cannot set max size of core file to 1073741824
+Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log
+Processing configuration file '/etc/clickhouse-server/config.xml'.
+Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+Cannot set max size of core file to 1073741824
+Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log

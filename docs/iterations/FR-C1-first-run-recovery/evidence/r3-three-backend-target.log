@@ -1,0 +1,11 @@
+go version go1.24.13 linux/arm64
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	2.023s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	1.029s [no tests to run]
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.018s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.025s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	1.021s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	1.022s [no tests to run]
+ok  	github.com/a8851625/openetl-go/internal/etl/server	2.434s
+
+[exit code: 0]

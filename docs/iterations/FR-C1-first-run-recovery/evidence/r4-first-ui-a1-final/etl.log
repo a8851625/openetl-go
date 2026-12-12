@@ -1,0 +1,887 @@
+2026-12-09T16:13:23.176Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} OpenETL-Go Version: 0.2.12-beta.26
+2026-12-09T16:13:23.179Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:./data/checkpoint dlq_dir:./data/dlq etl_address::8001 insecure_dev:false log_dir:./logs plugins_dir:./data/plugins profile:development restore_strict:true role:standalone server_address::8000 specs_dir:./pipes storage:sqlite tls_enabled:false worker_labels:]
+2026-12-09T16:13:23.438Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Storage backend initialized: type=sqlite
+2026-12-09T16:13:23.469Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Loaded pipeline: quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092)
+2026-12-09T16:13:23.509Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [39d759aa-55e8-48c0-a81f-e49562b25092] Opening sink...
+2026-12-09T16:13:23.529Z [INFO] [39d759aa-55e8-48c0-a81f-e49562b25092] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:13:23.529Z [INFO] [39d759aa-55e8-48c0-a81f-e49562b25092] Schema validated: 5 columns
+2026-12-09T16:13:23.529Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [39d759aa-55e8-48c0-a81f-e49562b25092] Opening source...
+[2026/12/09 16:13:23] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:11011 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000b1c300 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:13:23.537Z [INFO] [39d759aa-55e8-48c0-a81f-e49562b25092] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:13:23.539Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Started pipeline: quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092)
+2026-12-09T16:13:23.539Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} ETL service started: role=standalone specs=./pipes api=:8001
+2026-12-09T16:13:23.539Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Scheduler started
+2026-12-09T16:13:23.542Z [INFO] pid[1]: http server started listening on [:8000]
+2026-12-09T16:13:23.542Z [INFO] Hot reload watching ./pipes
+2026-12-09T16:13:23.542Z [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-12-09T16:13:23.542Z [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
+2026-12-09T16:13:23.542Z [INFO] ETL server listening on :8001
+2026-12-09T16:13:23.542Z [INFO] Master node started, monitoring worker health
+
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+
+2026-12-09T16:13:23.545Z [INFO] Standalone worker started: id=standalone-worker slots=4
+[2026/12/09 16:13:23] [info] canal.go:256 closing canal
+[2026/12/09 16:13:23] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:13:23] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:13:23.547Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:197
+[2026/12/09 16:13:23] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:11011 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000b1ca80 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:13:23] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 197) or GTID set <nil>
+[2026/12/09 16:13:23] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 197)
+[2026/12/09 16:13:23] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 197)
+[2026/12/09 16:13:23] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 197)
+[2026/12/09 16:13:23] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:13:26.348Z [INFO] [39d759aa-55e8-48c0-a81f-e49562b25092] Pipeline stopped. written=100 read=100
+[2026/12/09 16:13:26] [info] canal.go:256 closing canal
+[2026/12/09 16:13:26] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:13:26] [info] canal.go:256 closing canal
+[2026/12/09 16:13:26] [info] binlogsyncer.go:919 kill last connection id 13
+[2026/12/09 16:13:26] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:13:26.350Z [INFO] [39d759aa-55e8-48c0-a81f-e49562b25092] Pipeline finished. written=100 read=100 failed=0
+2026-12-09T16:13:41.137Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:13:41.141Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:13:42.017Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:13:42.020Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:13:42.418Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:13:42.422Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:13:42.692Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:13:42.695Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:13:42.913Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:13:42.934Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:13:42.934Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:13:42.938Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:13:42] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x400095a1e0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:13:42.955Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+[2026/12/09 16:13:42] [info] canal.go:256 closing canal
+[2026/12/09 16:13:42] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:13:42] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:13:42.975Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:8536
+[2026/12/09 16:13:42] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000da6f00 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:13:42] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 8536) or GTID set <nil>
+[2026/12/09 16:13:42] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 8536)
+2026-12-09T16:13:42.988Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:13:43] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 8536)
+[2026/12/09 16:13:43] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 8536)
+[2026/12/09 16:13:43] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:14:00.257Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:00.259Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:00.433Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:00.434Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:00.615Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f9387265-f28d-49c3-b34f-150a0745e63f] Opening sink...
+2026-12-09T16:14:00.626Z [INFO] [f9387265-f28d-49c3-b34f-150a0745e63f] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:14:00.626Z [INFO] [f9387265-f28d-49c3-b34f-150a0745e63f] Schema validated: 5 columns
+2026-12-09T16:14:00.627Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f9387265-f28d-49c3-b34f-150a0745e63f] Opening source...
+[2026/12/09 16:14:00] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12007 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000b1c3c0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:14:00.636Z [INFO] [f9387265-f28d-49c3-b34f-150a0745e63f] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:14:00.639Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-roundtrip (f9387265-f28d-49c3-b34f-150a0745e63f)
+[2026/12/09 16:14:00] [info] canal.go:256 closing canal
+[2026/12/09 16:14:00] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:00] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:00.643Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:8536
+[2026/12/09 16:14:00] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12007 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40011f4120 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:14:00] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 8536) or GTID set <nil>
+[2026/12/09 16:14:00] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 8536)
+[2026/12/09 16:14:00] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 8536)
+[2026/12/09 16:14:00] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 8536)
+[2026/12/09 16:14:00] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:14:01.832Z [INFO] [f9387265-f28d-49c3-b34f-150a0745e63f] Pipeline stopped. written=100 read=100
+[2026/12/09 16:14:01] [info] canal.go:256 closing canal
+[2026/12/09 16:14:01] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:01] [info] canal.go:256 closing canal
+[2026/12/09 16:14:01] [info] binlogsyncer.go:919 kill last connection id 44
+[2026/12/09 16:14:01] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:01.837Z [INFO] [f9387265-f28d-49c3-b34f-150a0745e63f] Pipeline finished. written=100 read=100 failed=0
+2026-12-09T16:14:04.383Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:04.385Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:04.794Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:04.795Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:05.159Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:05.161Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:05.530Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:05.743Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:05.745Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:09.657Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:09.659Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:12.353Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:12.355Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:12.562Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:12.565Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:20.469Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Opening sink...
+2026-12-09T16:14:20.485Z [ERRO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Source schema description failed: ping mysql for schema: Error 1045 (28000): Access denied for user 'etl'@'10.89.2.4' (using password: YES) 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).Start
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:717
+3.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).startManagedPipelineLocked
+    github.com/a8851625/openetl-go/internal/etl/server/lifecycle.go:89
+4.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).requestPipelineStart
+    github.com/a8851625/openetl-go/internal/etl/server/lifecycle.go:206
+5.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).handlePipelineAction
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:3579
+6.  net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+7.  net/http.(*ServeMux).ServeHTTP
+    net/http/server.go:2822
+8.  github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartHTTP.(*Server).bodyLimitMiddleware.func1
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:5884
+9.  net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+10. github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartHTTP.(*Server).panicRecoveryMiddleware.func2
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:6003
+11. net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+12. github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartHTTP.(*Server).authMiddleware.func3
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:6027
+13. net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+14. github.com/a8851625/openetl-go/internal/etl/server.(*Server).rateLimitMiddleware.func2
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:5989
+15. net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+16. github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartHTTP.(*Server).corsMiddleware.func4
+    github.com/a8851625/openetl-go/internal/etl/server/server.go:5931
+17. net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+18. github.com/a8851625/openetl-go/internal/etl/server.(*Server).StartHTTP.(*Server).securityHeadersMiddleware.func5
+    github.com/a8851625/openetl-go/internal/etl/server/security.go:143
+19. net/http.HandlerFunc.ServeHTTP
+    net/http/server.go:2294
+20. net/http.serverHandler.ServeHTTP
+    net/http/server.go:3301
+21. net/http.(*conn).serve
+    net/http/server.go:2102
+22. runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:14:23.574Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Opening sink...
+2026-12-09T16:14:23.616Z [INFO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:14:23.616Z [INFO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Schema validated: 5 columns
+2026-12-09T16:14:23.618Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Opening source...
+[2026/12/09 16:14:23] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000da7e00 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:14:23.633Z [INFO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:14:23.641Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-start-failed (d55f010f-6fe4-41ff-aa8c-9d47b6a66dda)
+[2026/12/09 16:14:23] [info] canal.go:256 closing canal
+[2026/12/09 16:14:23] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:23] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:23.643Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:9736
+[2026/12/09 16:14:23] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40011f4180 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:14:23] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 9736) or GTID set <nil>
+[2026/12/09 16:14:23] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 9736)
+[2026/12/09 16:14:23] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 9736)
+[2026/12/09 16:14:23] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 9736)
+[2026/12/09 16:14:23] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:14:25.823Z [INFO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Pipeline stopped. written=100 read=100
+[2026/12/09 16:14:25] [info] canal.go:256 closing canal
+[2026/12/09 16:14:25] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:25] [info] canal.go:256 closing canal
+[2026/12/09 16:14:25] [info] binlogsyncer.go:919 kill last connection id 69
+[2026/12/09 16:14:25] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:25.829Z [INFO] [d55f010f-6fe4-41ff-aa8c-9d47b6a66dda] Pipeline finished. written=100 read=100 failed=0
+2026-12-09T16:14:44.847Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline stopped. written=103 read=103
+[2026/12/09 16:14:44] [info] canal.go:256 closing canal
+[2026/12/09 16:14:44] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:44] [info] canal.go:256 closing canal
+[2026/12/09 16:14:44] [info] binlogsyncer.go:919 kill last connection id 32
+[2026/12/09 16:14:44] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:44.851Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline finished. written=103 read=103 failed=0
+2026-12-09T16:14:44.859Z [WARN] Pipeline f202ab9e-ccea-47fe-9c90-e76c8bad5db2 generation 1 terminal state stopped fenced by newer generation
+2026-12-09T16:14:44.911Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:14:44.932Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:14:44.932Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:14:44.933Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:14:44] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40018b6840 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:14:44.943Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:14:44.949Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:14:44] [info] canal.go:256 closing canal
+[2026/12/09 16:14:44] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:44] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:44.951Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:10762
+[2026/12/09 16:14:44] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40018b6780 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:14:44] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 10762) or GTID set <nil>
+[2026/12/09 16:14:44] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 10762)
+[2026/12/09 16:14:44] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 10762)
+[2026/12/09 16:14:44] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 10762)
+[2026/12/09 16:14:44] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:14:45.574Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline stopped. written=0 read=100
+[2026/12/09 16:14:45] [info] canal.go:256 closing canal
+[2026/12/09 16:14:45] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:45] [info] canal.go:256 closing canal
+[2026/12/09 16:14:45] [info] binlogsyncer.go:919 kill last connection id 87
+[2026/12/09 16:14:45] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:45.590Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline finished. written=100 read=100 failed=0
+2026-12-09T16:14:48.172Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:14:48.184Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:14:48.185Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:14:48.187Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:14:48] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40011f4000 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:14:48.195Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:14:48.199Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:14:48] [info] canal.go:256 closing canal
+[2026/12/09 16:14:48] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:48] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:48.203Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:10762
+[2026/12/09 16:14:48] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40011f40c0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:14:48] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 10762) or GTID set <nil>
+[2026/12/09 16:14:48] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 10762)
+[2026/12/09 16:14:48] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 10762)
+[2026/12/09 16:14:48] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 10762)
+[2026/12/09 16:14:48] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:14:49.420Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline stopped. written=100 read=100
+[2026/12/09 16:14:49] [info] canal.go:256 closing canal
+[2026/12/09 16:14:49] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:14:49] [info] canal.go:256 closing canal
+[2026/12/09 16:14:49] [info] binlogsyncer.go:919 kill last connection id 97
+[2026/12/09 16:14:49] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:14:49.426Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline finished. written=100 read=100 failed=0
+2026-12-09T16:14:51.241Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:51.244Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:51.755Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:51.756Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:55.885Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:55.888Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:56.412Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:56.413Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:14:56.848Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:14:56.849Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:15:12.668Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-missing-column (6b1ac02d-dbad-4b81-b21d-6ec983dfea47)
+2026-12-09T16:15:12.694Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-missing-target (f23e65e5-142f-46d2-bf6b-57580ed2fdc5)
+2026-12-09T16:15:12.714Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-mysql-read-regression (9d6b882b-6680-42de-a913-43e947678373)
+2026-12-09T16:15:12.733Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-native-read-regression (a76c5f2c-e00b-4305-8018-329774cdc243)
+2026-12-09T16:15:12.757Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-roundtrip (f9387265-f28d-49c3-b34f-150a0745e63f)
+2026-12-09T16:15:12.774Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-start-failed (d55f010f-6fe4-41ff-aa8c-9d47b6a66dda)
+2026-12-09T16:15:12.792Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline deleted via API: it10-unsupported-content (6ed8a8e4-b85e-44bb-90e1-ba2f047b2d1e)
+2026-12-09T16:15:17.432Z [INFO] MySQL preflight passed: binlog_format=ROW, binlog_row_image=FULL, grants OK
+2026-12-09T16:15:17.434Z [DEBU] mysql_snapshot_cdc coverage probe: 1 tables, 1 snapshotted, 0 skipped (no usable key)
+2026-12-09T16:15:17.590Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:15:17.609Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:15:17.609Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:15:17.609Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Resuming from checkpoint
+2026-12-09T16:15:17.609Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:15:17] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40018b6300 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:15:17.623Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+2026-12-09T16:15:17.630Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:15:17] [info] canal.go:256 closing canal
+[2026/12/09 16:15:17] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:15:17] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:15:17.637Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:10762
+[2026/12/09 16:15:17] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40013030e0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 16:15:17] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 10762) or GTID set <nil>
+[2026/12/09 16:15:17] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 10762)
+[2026/12/09 16:15:17] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 10762)
+[2026/12/09 16:15:17] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 10762)
+[2026/12/09 16:15:17] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+[2026/12/09 16:15:17] [info] sync.go:248 table structure changed, clear table cache: dzh3136_go.orders_legacy_target
+[2026/12/09 16:15:17] [info] sync.go:248 table structure changed, clear table cache: dzh3136_go.unsupported_scalar
+[ALERT] {"level":"error","title":"Circuit breaker tripped","message":"Pipeline f202ab9e-ccea-47fe-9c90-e76c8bad5db2: sink circuit breaker tripped after 1 failures in 60s: ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post \"http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow\": EOF","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:15:20.942509051Z"}
+2026-12-09T16:15:20.942Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+[ALERT] {"level":"error","title":"Pipeline write error","message":"Batch write failed (1 records, 0 recovered individually, 1 to DLQ): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post \"http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow\": EOF","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:15:22.18803953Z"}
+2026-12-09T16:15:22.197Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:24.166Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:25.371Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:27.387Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:28.669Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:30.600Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:31.958Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:33.851Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:35.130Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:37.145Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:38.407Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:40.521Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:41.773Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:43.753Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:44.983Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:46.949Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:48.166Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:50.163Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:51.387Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:53.376Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:54.614Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:56.597Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:15:57.807Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:15:59.824Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:01.073Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:03.045Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:04.300Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:06.282Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:07.508Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:09.792Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:11.017Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:13.097Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:14.566Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:16.354Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:17.644Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:19.570Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:20.814Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Circuit breaker open, waiting for cooldown before sink write...
+2026-12-09T16:16:22.796Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:24.043Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline stopped. written=1 read=21
+[2026/12/09 16:16:24] [info] canal.go:256 closing canal
+[2026/12/09 16:16:24] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:24] [info] canal.go:256 closing canal
+[2026/12/09 16:16:24] [info] binlogsyncer.go:919 kill last connection id 138
+[2026/12/09 16:16:24] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:24.048Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline finished. written=1 read=21 failed=20
+2026-12-09T16:16:40.145Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:16:40.161Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:16:40.161Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:16:40.162Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Resuming from checkpoint
+2026-12-09T16:16:40.162Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:16:40] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4001302300 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:40.176Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+[2026/12/09 16:16:40] [info] canal.go:256 closing canal
+[2026/12/09 16:16:40] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:40] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:40.176Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Starting snapshot+CDC stream from mysql-bin.000003:16369
+[2026/12/09 16:16:40] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000da6cc0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:40.179Z [INFO] {77fd0b1aeaa1ef1883fbb33e8c2a6701} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:16:40] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 16369) or GTID set <nil>
+[2026/12/09 16:16:40] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 16369)
+[2026/12/09 16:16:40] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 16369)
+[2026/12/09 16:16:40] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 16369)
+[2026/12/09 16:16:40] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:16:43.452Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} OpenETL-Go Version: 0.2.12-beta.26
+2026-12-09T16:16:43.452Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:./data/checkpoint dlq_dir:./data/dlq etl_address::8001 insecure_dev:false log_dir:./logs plugins_dir:./data/plugins profile:development restore_strict:true role:standalone server_address::8000 specs_dir:./pipes storage:sqlite tls_enabled:false worker_labels:]
+2026-12-09T16:16:43.473Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Storage backend initialized: type=sqlite
+2026-12-09T16:16:43.551Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Restored pipeline from DB: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+2026-12-09T16:16:43.552Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Restored pipeline from DB: quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092)
+2026-12-09T16:16:43.618Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:16:43.651Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:16:43.651Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:16:43.652Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Resuming from checkpoint
+2026-12-09T16:16:43.652Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:16:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40005f0000 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:43.667Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+[2026/12/09 16:16:43] [info] canal.go:256 closing canal
+[2026/12/09 16:16:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:43] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:43.667Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Starting snapshot+CDC stream from mysql-bin.000003:17483
+[2026/12/09 16:16:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000a48900 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:43.669Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Started pipeline: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+2026-12-09T16:16:43.672Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Pipeline quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092) not started because desired_state=stopped
+2026-12-09T16:16:43.672Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} ETL service started: role=standalone specs=./pipes api=:8001
+2026-12-09T16:16:43.672Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Scheduler started
+2026-12-09T16:16:43.673Z [INFO] Hot reload watching ./pipes
+2026-12-09T16:16:43.674Z [INFO] ETL server listening on :8001
+2026-12-09T16:16:43.674Z [INFO] Master node started, monitoring worker health
+2026-12-09T16:16:43.675Z [INFO] Standalone worker started: id=standalone-worker slots=4
+[2026/12/09 16:16:43] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 17483) or GTID set <nil>
+[2026/12/09 16:16:43] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 17483)
+2026-12-09T16:16:43.677Z [INFO] pid[1]: http server started listening on [:8000]
+2026-12-09T16:16:43.677Z [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-12-09T16:16:43.677Z [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
+
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+
+[2026/12/09 16:16:43] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 17483)
+[2026/12/09 16:16:43] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 17483)
+[2026/12/09 16:16:43] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:16:45.095Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline stopped. written=2 read=2
+[2026/12/09 16:16:45] [info] canal.go:256 closing canal
+[2026/12/09 16:16:45] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:45] [info] canal.go:256 closing canal
+[2026/12/09 16:16:45] [info] binlogsyncer.go:919 kill last connection id 162
+[2026/12/09 16:16:45] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:45.099Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline finished. written=2 read=2 failed=0
+2026-12-09T16:16:45.151Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:16:45.173Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:16:45.173Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:16:45.173Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Resuming from checkpoint
+2026-12-09T16:16:45.173Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:16:45] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40009946c0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:45.185Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+[2026/12/09 16:16:45] [info] canal.go:256 closing canal
+[2026/12/09 16:16:45] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:45] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:45.185Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Starting snapshot+CDC stream from mysql-bin.000003:17827
+[2026/12/09 16:16:45] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40000a6960 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:45.189Z [INFO] {c21068bb18a2ef180d0c6b7421206f60} Pipeline started via API: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+[2026/12/09 16:16:45] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 17827) or GTID set <nil>
+[2026/12/09 16:16:45] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 17827)
+[2026/12/09 16:16:45] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 17827)
+[2026/12/09 16:16:45] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 17827)
+[2026/12/09 16:16:45] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026-12-09T16:16:47.204Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Write error (batch=1): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1527
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+6.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+[ALERT] {"level":"error","title":"Circuit breaker tripped","message":"Pipeline f202ab9e-ccea-47fe-9c90-e76c8bad5db2: sink circuit breaker tripped after 1 failures in 60s: ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post \"http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow\": EOF","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:16:47.204449578Z"}
+2026-12-09T16:16:48.421Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] DLQ write FAILED for record (table=orders): constraint failed: controlled durable DLQ failure (1811) | original error: ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post "http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow": EOF 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleFailedRecordAt
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1997
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1566
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+[ALERT] {"level":"error","title":"DLQ write failure — record queued for retry","message":"Pipeline f202ab9e-ccea-47fe-9c90-e76c8bad5db2: DLQ write failed: constraint failed: controlled durable DLQ failure (1811). Original record error: ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post \"http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow\": EOF. The checkpoint is blocked until the queued records are persisted, so the source range replays on restart if the DLQ stays unavailable.","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:16:48.422111368Z"}
+[ALERT] {"level":"error","title":"Pipeline write error","message":"Batch write failed (1 records, 0 recovered individually, 1 to DLQ): ack unknown (transport failure after possible server commit): http insert via clickhouse:8123: Post \"http://clickhouse:8123/?query=INSERT+INTO+dzh3136_go.orders_synced+FORMAT+JSONEachRow\": EOF","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:16:48.422125577Z"}
+2026-12-09T16:16:48.425Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] DLQ persistence failed; checkpoint not advanced so the source range will replay — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeBatch
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1604
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop.func2
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1227
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1282
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+[ALERT] {"level":"error","title":"Checkpoint boundary failure — pipeline at risk","message":"[f202ab9e-ccea-47fe-9c90-e76c8bad5db2] DLQ persistence failed; checkpoint not advanced so the source range will replay. Source checkpoint was not advanced because state could not be bound to it.","job_name":"f202ab9e-ccea-47fe-9c90-e76c8bad5db2","timestamp":"2026-12-09T16:16:48.425061593Z"}
+2026-12-09T16:16:48.425Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] checkpoint blocked until restart: DLQ persistence failed: constraint failed: controlled durable DLQ failure (1811) — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1289
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:48.486Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] checkpoint blocked until restart: DLQ persistence failed: constraint failed: controlled durable DLQ failure (1811) — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1289
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:48.587Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] checkpoint blocked until restart: DLQ persistence failed: constraint failed: controlled durable DLQ failure (1811) — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1289
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:48.687Z [ERRO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] checkpoint blocked until restart: DLQ persistence failed: constraint failed: controlled durable DLQ failure (1811) — checkpoint not saved 
+Stack:
+1.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).logError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:453
+2.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).handleCheckpointBoundaryError
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2365
+3.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).saveCommittedCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:2215
+4.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).flushPendingCheckpoint
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1688
+5.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).writeLoop
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1289
+6.  github.com/a8851625/openetl-go/internal/etl/pipeline.(*Runner).runLoop.func3
+    github.com/a8851625/openetl-go/internal/etl/pipeline/pipeline.go:1029
+7.  runtime.goexit
+    runtime/asm_arm64.s:1223
+
+2026-12-09T16:16:50.181Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} OpenETL-Go Version: 0.2.12-beta.26
+2026-12-09T16:16:50.181Z [INFO] Runtime config: map[api_auth:true checkpoint_dir:./data/checkpoint dlq_dir:./data/dlq etl_address::8001 insecure_dev:false log_dir:./logs plugins_dir:./data/plugins profile:development restore_strict:true role:standalone server_address::8000 specs_dir:./pipes storage:sqlite tls_enabled:false worker_labels:]
+2026-12-09T16:16:50.277Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Storage backend initialized: type=sqlite
+2026-12-09T16:16:50.345Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Restored pipeline from DB: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+2026-12-09T16:16:50.346Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Restored pipeline from DB: quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092)
+2026-12-09T16:16:50.398Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening sink...
+2026-12-09T16:16:50.426Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Source schema applied to sink for typed auto_create: 5 columns
+2026-12-09T16:16:50.426Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Schema validated: 5 columns
+2026-12-09T16:16:50.427Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Resuming from checkpoint
+2026-12-09T16:16:50.427Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Opening source...
+[2026/12/09 16:16:50] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40001445a0 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:50.443Z [INFO] [f202ab9e-ccea-47fe-9c90-e76c8bad5db2] Pipeline started (mysql_snapshot_cdc → clickhouse)
+[2026/12/09 16:16:50] [info] canal.go:256 closing canal
+[2026/12/09 16:16:50] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 16:16:50] [info] binlogsyncer.go:244 syncer is closed
+2026-12-09T16:16:50.443Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Starting snapshot+CDC stream from mysql-bin.000003:17827
+[2026/12/09 16:16:50] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:12001 Flavor:mysql Host:mysql Port:3306 User:etl Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x40000a6300 Dialer:0x493430 RowsEventDecodeFunc:0x16981b0 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+2026-12-09T16:16:50.445Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Started pipeline: it10-orders-live (f202ab9e-ccea-47fe-9c90-e76c8bad5db2)
+2026-12-09T16:16:50.446Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Pipeline quickstart-orders-live (39d759aa-55e8-48c0-a81f-e49562b25092) not started because desired_state=stopped
+2026-12-09T16:16:50.447Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} ETL service started: role=standalone specs=./pipes api=:8001
+2026-12-09T16:16:50.447Z [INFO] {bf397f4c1aa2ef185372f4738aa777c5} Scheduler started
+2026-12-09T16:16:50.448Z [INFO] Hot reload watching ./pipes
+2026-12-09T16:16:50.448Z [INFO] ETL server listening on :8001
+2026-12-09T16:16:50.448Z [INFO] Master node started, monitoring worker health
+[2026/12/09 16:16:50] [info] dump.go:198 skip dump, use last binlog replication pos (mysql-bin.000003, 17827) or GTID set <nil>
+[2026/12/09 16:16:50] [info] binlogsyncer.go:418 begin to sync binlog from position (mysql-bin.000003, 17827)
+2026-12-09T16:16:50.451Z [INFO] Standalone worker started: id=standalone-worker slots=4
+2026-12-09T16:16:50.452Z [INFO] pid[1]: http server started listening on [:8000]
+2026-12-09T16:16:50.452Z [INFO] swagger ui is serving at address: http://127.0.0.1:8000/swagger/
+2026-12-09T16:16:50.452Z [INFO] openapi specification is serving at address: http://127.0.0.1:8000/api.json
+
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| ADDRESS | METHOD |   ROUTE    |                                      HANDLER                                      |    MIDDLEWARE     |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).frontendSecurityHeaders | GLOBAL MIDDLEWARE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /*         | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).SetupStaticFiles.func1  |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api.json  | github.com/gogf/gf/v2/net/ghttp.(*Server).openapiSpec                             |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /api/v2/*  | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /metrics   | github.com/a8851625/openetl-go/internal/logic/app.(*sApp).etlReverseProxy         |                   |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+| :8000   | ALL    | /swagger/* | github.com/gogf/gf/v2/net/ghttp.(*Server).swaggerUI                               | HOOK_BEFORE_SERVE |
+----------|--------|------------|-----------------------------------------------------------------------------------|--------------------
+
+[2026/12/09 16:16:50] [info] sync.go:22 start sync binlog at binlog file (mysql-bin.000003, 17827)
+[2026/12/09 16:16:50] [info] binlogsyncer.go:821 rotate to (mysql-bin.000003, 17827)
+[2026/12/09 16:16:50] [info] sync.go:59 received fake rotate event, next log name is mysql-bin.000003
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)
+2026/12/09 16:16:48 recovery capture metadata unavailable; durable DLQ fallback pipeline=f202ab9e-ccea-47fe-9c90-e76c8bad5db2: constraint failed: controlled durable DLQ failure (1811)

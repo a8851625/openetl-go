@@ -1,0 +1,23 @@
+test_first_sync_smoke (unittest.loader._FailedTest.test_first_sync_smoke) ... ERROR
+
+======================================================================
+ERROR: test_first_sync_smoke (unittest.loader._FailedTest.test_first_sync_smoke)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_first_sync_smoke
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/test_first_sync_smoke.py", line 18, in <module>
+    from first_sync_smoke import FirstSync, ROOT, absolute_bind, literal_model, encrypted_specs, snapshot_cdc_position, normalize_compose_commands
+  File "/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py", line 28, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

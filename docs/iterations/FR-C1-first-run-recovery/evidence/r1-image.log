@@ -1,0 +1,40 @@
+STEP 1/11: FROM alpine:3.19
+STEP 2/11: WORKDIR /app
+--> d579c11d03f8
+STEP 3/11: RUN apk add --no-cache ca-certificates tzdata wget     && addgroup -g 1001 etl     && adduser -D -u 1001 -G etl etl
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/main/aarch64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/community/aarch64/APKINDEX.tar.gz
+(1/6) Installing ca-certificates (20261020-r0)
+(2/6) Installing tzdata (2025b-r0)
+(3/6) Installing libunistring (1.1-r2)
+(4/6) Installing libidn2 (2.3.4-r4)
+(5/6) Installing pcre2 (10.42-r2)
+(6/6) Installing wget (1.21.4-r0)
+Executing busybox-1.36.1-r20.trigger
+Executing ca-certificates-20261020-r0.trigger
+OK: 14 MiB in 21 packages
+--> ed2da694a2a1
+STEP 4/11: COPY openetl-go ./openetl-go
+--> 677e3b38d926
+STEP 5/11: COPY manifest ./manifest
+--> fa37031f507b
+STEP 6/11: RUN chmod +x ./openetl-go     && mkdir -p pipes data/checkpoint data/dlq data/output     && chown -R etl:etl /app
+--> eaea815ecb7b
+STEP 7/11: USER etl
+--> 93bb0050231e
+STEP 8/11: EXPOSE 8000 8001
+--> 75d16c0c34ce
+STEP 9/11: HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:8000/api/v2/health || exit 1
+time="2026-12-09T22:16:40+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 0a5d4269e9b8
+STEP 10/11: CMD ["./openetl-go"]
+time="2026-12-09T22:16:40+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> ed4ce62b57e8
+STEP 11/11: LABEL "org.opencontainers.image.revision"="74c876e3fae9de0c2e346f295a4f41a3a325b333"
+COMMIT localhost/openetl-go:fr-c1-r1-20261209
+time="2026-12-09T22:16:40+08:00" level=warning msg="HEALTHCHECK is not supported for OCI image format and will be ignored. Must use `docker` format"
+--> 96fe137535ff
+Successfully tagged localhost/openetl-go:fr-c1-r1-20261209
+96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0
+
+[exit code: 0]

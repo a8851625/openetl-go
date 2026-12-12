@@ -1,0 +1,158 @@
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -p openetl-first-sync-bcc9de144884 -f /Users/Admin/Documents/workspace/sync-canal-go/docker-compose.quickstart.yml config -> exit 0
+podman compose version -> exit 0
+podman image inspect --format {{.Id}} localhost/openetl-go:fr-c1-r1-safe-20261209 -> exit 0
+podman save -o /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/complete-app-image.tar --format docker-archive localhost/openetl-go:fr-c1-r1-safe-20261209 -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 up -d mysql clickhouse -> exit 0
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-mysql -> exit 0
+podman healthcheck run openetl-first-sync-bcc9de144884-clickhouse -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 up -d -> exit 0
+podman inspect --format {{.State.Status}} openetl-first-sync-bcc9de144884-etl -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at
+                   FROM dzh3136_go.orders_current FINAL WHERE _is_deleted=0
+                   ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+podman cp openetl-first-sync-bcc9de144884-etl:/app/openetl-go /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/complete-app-executable -> exit 0
+podman exec openetl-first-sync-bcc9de144884-etl sha256sum /proc/1/exe -> exit 0
+GET /api/v2/pipelines -> 200
+POST /api/v2/pipelines/66c27673-8566-4d94-b7a5-3d90b0087e94/stop -> 200
+POST /api/v2/connections -> 200
+POST /api/v2/connections -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e CREATE TABLE dzh3136_go.orders_named_key LIKE dzh3136_go.orders; ALTER TABLE dzh3136_go.orders_named_key CHANGE COLUMN id order_no BIGINT NOT NULL; INSERT INTO dzh3136_go.orders_named_key SELECT * FROM dzh3136_go.orders; CREATE TABLE dzh3136_go.orders_without_key AS SELECT * FROM dzh3136_go.orders; -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw open http://127.0.0.1:63580/#/settings -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw localstorage-set etl_lang en -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/actual_token_login.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/remove_previous_response_faults.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw goto http://127.0.0.1:63580/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/select_real_connections_fr-c1-double.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/install_real_response_fault_gates.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/begin_single_submission.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/submit_mutex_validating.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/release_real_request.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/submit_mutex_saving.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/release_real_request.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/submit_mutex_starting.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/release_real_request.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/same_task_detail_identity.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_c1_double FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+GET /api/v2/pipelines/ab21f722-a783-4946-8b86-1f515a8c35ae/versions -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/remove_previous_response_faults.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw goto http://127.0.0.1:63580/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/select_real_connections_fr-c1-lost-create.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/install_real_response_fault_lost-create.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/discard_successful_create_response.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/unfinished_submission_can_be_retried.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 restart etl -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/unfinished_submission_can_be_retried.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/refresh_recovers_same_saved_submission.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/same_task_detail_identity.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_c1_lost_create FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+GET /api/v2/pipelines/fb68a946-1e30-426d-a60b-a52bd36e7fae/versions -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/remove_previous_response_faults.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw goto http://127.0.0.1:63580/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/select_real_connections_fr-c1-start-failure.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/install_real_response_fault_start-failure.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/begin_task_before_permission_failure.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/submit_mutex_starting.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e ALTER USER 'etl'@'%' IDENTIFIED BY '[REDACTED]'; -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/release_real_request.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/unfinished_submission_can_be_retried.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+GET /api/v2/pipelines -> 200
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e ALTER USER 'etl'@'%' IDENTIFIED BY '[REDACTED]'; -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/retry_only_same_task_start.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/same_task_detail_identity.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_c1_start_failure FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+GET /api/v2/pipelines/551567c9-b32b-4fc9-acf7-87b76f777e30/versions -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/remove_previous_response_faults.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw goto http://127.0.0.1:63580/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/select_real_connections_fr-c1-lost-start.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/install_real_response_fault_lost-start.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/discard_actual_start_response.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/unfinished_submission_can_be_retried.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw reload -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/lost_start_reads_state_before_retry.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/same_task_detail_identity.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_c1_lost_start FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+GET /api/v2/pipelines/a4fae23e-a701-4598-9028-39ff5b096177/versions -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 stop clickhouse -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/remove_previous_response_faults.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw goto http://127.0.0.1:63580/#/pipelines/new?step=scenario -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/select_real_connections_fr-c1-save-only-choice.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/install_real_response_fault_lost-create.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/save_only_during_real_sink_outage.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/unfinished_submission_can_be_retried.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+GET /api/v2/pipelines -> 200
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 start clickhouse -> exit 0
+podman healthcheck run openetl-first-sync-bcc9de144884-clickhouse -> exit 1
+
+podman healthcheck run openetl-first-sync-bcc9de144884-clickhouse -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/explicit_start_choice_keeps_same_submission.js -> exit 0
+GET /api/v2/pipelines -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/same_task_detail_identity.js -> exit 0
+podman exec -e MYSQL_PWD=[REDACTED] openetl-first-sync-bcc9de144884-mysql mysql -u root --batch --raw --skip-column-names -e SELECT JSON_OBJECT('id',id,'revision',revision,
+                   'amount_cents',amount_cents,'note',note,
+                   'updated_at',DATE_FORMAT(updated_at,'%Y-%m-%d %H:%i:%s.%f'))
+                   FROM dzh3136_go.orders ORDER BY id -> exit 0
+podman exec openetl-first-sync-bcc9de144884-clickhouse clickhouse-client --user default --password [REDACTED] --query SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.fr_c1_save_only_choice FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow -> exit 0
+GET /api/v2/pipelines/3d6620a6-156d-49df-b969-c5a935741963/versions -> 200
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw run-code --filename /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/read_submission_request_identity.js -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw screenshot --filename /Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/same-task-result.png -> exit 0
+playwright-cli -s=openetl-first-sync-bcc9de144884-browser --raw close -> exit 0
+podman logs openetl-first-sync-bcc9de144884-mysql -> exit 0
+podman logs openetl-first-sync-bcc9de144884-clickhouse -> exit 0
+podman logs openetl-first-sync-bcc9de144884-etl -> exit 0
+podman compose --env-file /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/.env -f /var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-w85kf0se/compose.yaml -p openetl-first-sync-bcc9de144884 down -v --remove-orphans -> exit 0

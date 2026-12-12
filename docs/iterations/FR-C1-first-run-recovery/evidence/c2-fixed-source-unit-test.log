@@ -1,0 +1,46 @@
+["go", "test", "-race", "-count=1", "./internal/etl/...", "./internal/logic/..."]
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.022s
+ok  	github.com/a8851625/openetl-go/internal/etl/checkpoint	1.036s
+ok  	github.com/a8851625/openetl-go/internal/etl/core	1.161s
+?   	github.com/a8851625/openetl-go/internal/etl/core/contracttest	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/diagnostics	1.051s
+?   	github.com/a8851625/openetl-go/internal/etl/e2e	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e/harness	1.106s
+ok  	github.com/a8851625/openetl-go/internal/etl/master	3.257s
+ok  	github.com/a8851625/openetl-go/internal/etl/orchestrator	6.804s
+ok  	github.com/a8851625/openetl-go/internal/etl/pipeline	62.600s
+ok  	github.com/a8851625/openetl-go/internal/etl/plugin/pluginsystem	1.043s
+?   	github.com/a8851625/openetl-go/internal/etl/registry	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/resourcebudget	1.020s
+ok  	github.com/a8851625/openetl-go/internal/etl/retry	1.023s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	218.228s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink	16.344s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/ddl	1.036s
+ok  	github.com/a8851625/openetl-go/internal/etl/sink/typing	1.021s
+ok  	github.com/a8851625/openetl-go/internal/etl/source	1.784s
+ok  	github.com/a8851625/openetl-go/internal/etl/state	1.122s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	28.456s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	39.346s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	3.307s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	2.196s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	19.008s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	6.040s
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.021s
+ok  	github.com/a8851625/openetl-go/internal/etl/transform	5.492s
+ok  	github.com/a8851625/openetl-go/internal/etl/worker	7.377s
+?   	github.com/a8851625/openetl-go/internal/logic	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/logic/app	1.222s
+[exit code: 0]
+["python3", "hack/test-plaintext-secrets.py"]
+test_chunk_boundary (__main__.SecretScannerTest.test_chunk_boundary) ... ok
+test_clean_artifact (__main__.SecretScannerTest.test_clean_artifact) ... ok
+test_control_character_in_legacy_cli_argument (__main__.SecretScannerTest.test_control_character_in_legacy_cli_argument) ... ok
+test_invalid_inputs_fail_instead_of_passing (__main__.SecretScannerTest.test_invalid_inputs_fail_instead_of_passing) ... ok
+test_literal_and_serialized_credentials (__main__.SecretScannerTest.test_literal_and_serialized_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.390s
+
+OK
+[exit code: 0]

@@ -65,6 +65,9 @@ type Server struct {
 	alertManager          *alert.Manager
 	httpServer            *http.Server
 	mu                    sync.RWMutex
+	submissionLocks       [64]sync.Mutex
+	verificationOnce      sync.Once
+	verificationKey       [32]byte
 	lifecycleLocksMu      sync.Mutex
 	lifecycleLocks        map[string]*sync.Mutex
 	// dlqReplayLocks serialises DLQ replay per pipeline instance so two
@@ -1227,6 +1230,7 @@ func (s *Server) StopAll() {
 }
 
 func (s *Server) RegisterHTTPRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("/api/v2/submissions/lookup", s.handleSubmissionLookup)
 	mux.HandleFunc("/api/v2/pipelines", s.handlePipelines)
 	mux.HandleFunc("/api/v2/pipelines/", s.handlePipelineAction)
 	mux.HandleFunc("/api/v2/specs/validate", s.handleSpecValidate)
@@ -1967,11 +1971,25 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 
 	case http.MethodPost:
 		var req struct {
-			Spec json.RawMessage `json:"spec"`
+			Spec          json.RawMessage `json:"spec"`
+			SubmissionKey string          `json:"submission_key"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, `{"error":"invalid body"}`, 400)
 			return
+		}
+
+		var submission *storage.SubmissionReceipt
+		if req.SubmissionKey != "" {
+			digest := storage.SubmissionHash([]byte(req.SubmissionKey))
+			lock := &s.submissionLocks[int(digest[0])%len(s.submissionLocks)]
+			lock.Lock()
+			defer lock.Unlock()
+			var handled bool
+			submission, handled = s.submissionForRequest(w, r, req.SubmissionKey, req.Spec)
+			if handled {
+				return
+			}
 		}
 
 		// Detect DAG format vs linear format
@@ -2047,13 +2065,24 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 				json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal DAG spec: %v", err)})
 				return
 			}
-			if err := s.specStore.SaveWithID(r.Context(), id, dagSpec.Name, string(yamlBytes), "created"); err != nil {
+			receipt, replayed, saveErr := s.persistCreatedSubmission(r, id, dagSpec.Name, string(yamlBytes), submission)
+			if saveErr != nil {
+				err := saveErr
 				s.rollbackRuntimeSchedule(activation, runner)
+				if writeSubmissionSaveError(w, err) {
+					return
+				}
 				if writeConnectionReferenceConflict(w, err) {
 					return
 				}
 				w.WriteHeader(http.StatusInternalServerError)
 				json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist DAG pipeline: %v", err)})
+				return
+			}
+
+			if replayed {
+				s.rollbackRuntimeSchedule(activation, runner)
+				s.writeSubmissionReceipt(w, r, receipt, http.StatusOK)
 				return
 			}
 
@@ -2132,13 +2161,24 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("marshal pipeline spec: %v", err)})
 			return
 		}
-		if err := s.specStore.SaveWithID(r.Context(), id, spec.Name, string(yamlBytes), "created"); err != nil {
+		receipt, replayed, saveErr := s.persistCreatedSubmission(r, id, spec.Name, string(yamlBytes), submission)
+		if saveErr != nil {
+			err := saveErr
 			s.rollbackRuntimeSchedule(activation, runner)
+			if writeSubmissionSaveError(w, err) {
+				return
+			}
 			if writeConnectionReferenceConflict(w, err) {
 				return
 			}
 			w.WriteHeader(http.StatusInternalServerError)
 			json.NewEncoder(w).Encode(map[string]any{"error": fmt.Sprintf("persist pipeline: %v", err)})
+			return
+		}
+
+		if replayed {
+			s.rollbackRuntimeSchedule(activation, runner)
+			s.writeSubmissionReceipt(w, r, receipt, http.StatusOK)
 			return
 		}
 
@@ -3506,7 +3546,7 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	standaloneActions := map[string]bool{
 		"": true, "spec": true, "checkpoint": true, "checkpoint/reset": true, "checkpoint/set": true,
 		"history": true, "export": true, "dag": true, "delete": true, "schedule": true,
-		"reconcile": true, "resync": true, "output/compact": true,
+		"reconcile": true, "reconcile/latest": true, "first-run": true, "resync": true, "output/compact": true,
 	}
 	if !ok && !standaloneActions[action] {
 		if restoreFailed {
@@ -3530,6 +3570,10 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	}
 
 	switch action {
+	case "first-run":
+		s.handleFirstRun(w, r, id, spec, runner)
+	case "reconcile/latest":
+		s.handleLatestVerification(w, r, id, runner)
 	case "start":
 		if r.Method == http.MethodPost {
 			if err := s.requestPipelineStart(s.ctx, id, runner); err != nil {

@@ -1,0 +1,183 @@
+go: downloading github.com/IBM/sarama v1.43.3
+go: downloading github.com/docker/docker v27.1.1+incompatible
+go: downloading github.com/docker/go-connections v0.5.0
+go: downloading github.com/testcontainers/testcontainers-go v0.34.0
+go: downloading github.com/go-mysql-org/go-mysql v1.9.1
+go: downloading github.com/go-sql-driver/mysql v1.9.3
+go: downloading github.com/gogf/gf/v2 v2.10.0
+go: downloading github.com/jackc/pglogrepl v0.0.0-20250509230407-a9884f6bd75a
+go: downloading github.com/jackc/pgx/v5 v5.7.4
+go: downloading github.com/redis/go-redis/v9 v9.20.1
+go: downloading github.com/google/uuid v1.6.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/ClickHouse/clickhouse-go/v2 v2.23.0
+go: downloading github.com/aliyun/aliyun-odps-go-sdk v0.4.23
+go: downloading github.com/minio/minio-go/v7 v7.0.74
+go: downloading github.com/parquet-go/parquet-go v0.30.1
+go: downloading github.com/shopspring/decimal v1.3.1
+go: downloading golang.org/x/crypto v0.38.0
+go: downloading github.com/BurntSushi/toml v1.5.0
+go: downloading github.com/pingcap/errors v0.11.5-0.20221009092201-b66cddb77c32
+go: downloading github.com/pingcap/tidb/pkg/parser v0.0.0-20231103042308-035ad5ccbe67
+go: downloading github.com/siddontang/go-log v0.0.0-20180807004314-8d05993dda07
+go: downloading github.com/Masterminds/semver v1.5.0
+go: downloading github.com/siddontang/go v0.0.0-20180604090527-bdc77568d726
+go: downloading github.com/goccy/go-json v0.10.3
+go: downloading github.com/klauspost/compress v1.17.9
+go: downloading github.com/jackc/pgio v1.0.0
+go: downloading filippo.io/edwards25519 v1.2.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/eapache/go-resiliency v1.7.0
+go: downloading github.com/eapache/go-xerial-snappy v0.0.0-20230731223053-c322873962e3
+go: downloading github.com/eapache/queue v1.1.0
+go: downloading github.com/hashicorp/go-multierror v1.1.1
+go: downloading github.com/jcmturner/gofork v1.7.6
+go: downloading github.com/jcmturner/gokrb5/v8 v8.4.4
+go: downloading github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
+go: downloading github.com/pierrec/lz4/v4 v4.1.21
+go: downloading golang.org/x/net v0.40.0
+go: downloading github.com/jackc/pgpassfile v1.0.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/text v0.25.0
+go: downloading github.com/yuin/gopher-lua v1.1.2
+go: downloading github.com/ClickHouse/ch-go v0.61.5
+go: downloading github.com/andybalholm/brotli v1.1.1
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading go.opentelemetry.io/otel/trace v1.38.0
+go: downloading go.opentelemetry.io/otel v1.38.0
+go: downloading gopkg.in/ini.v1 v1.67.0
+go: downloading github.com/aliyun/credentials-go v1.3.10
+go: downloading github.com/golang/snappy v0.0.4
+go: downloading golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b
+go: downloading google.golang.org/protobuf v1.34.2
+go: downloading github.com/jackc/puddle/v2 v2.2.2
+go: downloading github.com/minio/md5-simd v1.1.2
+go: downloading github.com/go-ini/ini v1.67.0
+go: downloading go.uber.org/atomic v1.11.0
+go: downloading github.com/pingcap/failpoint v0.0.0-20220801062533-2eaa32854a6c
+go: downloading github.com/pingcap/log v1.1.1-0.20230317032135-a0d097d16e22
+go: downloading go.uber.org/zap v1.27.0
+go: downloading github.com/hashicorp/errwrap v1.1.0
+go: downloading github.com/parquet-go/bitpack v1.0.0
+go: downloading github.com/parquet-go/jsonlite v1.0.0
+go: downloading github.com/twpayne/go-geom v1.6.1
+go: downloading golang.org/x/sys v0.38.0
+go: downloading github.com/jcmturner/dnsutils/v2 v2.0.0
+go: downloading github.com/hashicorp/go-uuid v1.0.3
+go: downloading dario.cat/mergo v1.0.0
+go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+go: downloading github.com/containerd/platforms v0.2.1
+go: downloading github.com/cpuguy83/dockercfg v0.3.2
+go: downloading github.com/opencontainers/image-spec v1.1.0
+go: downloading github.com/moby/patternmatcher v0.6.0
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading github.com/moby/term v0.5.0
+go: downloading modernc.org/sqlite v1.38.2
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/paulmach/orb v0.11.1
+go: downloading golang.org/x/xerrors v0.0.0-20220907171357-04be3eba64a2
+go: downloading github.com/alibabacloud-go/debug v1.0.1
+go: downloading github.com/alibabacloud-go/tea v1.2.2
+go: downloading github.com/google/flatbuffers v23.5.26+incompatible
+go: downloading github.com/go-faster/city v1.0.1
+go: downloading github.com/go-faster/errors v0.7.1
+go: downloading github.com/segmentio/asm v1.2.0
+go: downloading golang.org/x/sync v0.15.0
+go: downloading github.com/rs/xid v1.5.0
+go: downloading github.com/cznic/mathutil v0.0.0-20181122101859-297441e03548
+go: downloading gopkg.in/natefinch/lumberjack.v2 v2.2.1
+go: downloading github.com/gorilla/websocket v1.5.3
+go: downloading github.com/olekukonko/tablewriter v1.1.0
+go: downloading github.com/fatih/color v1.18.0
+go: downloading go.uber.org/multierr v1.11.0
+go: downloading github.com/jcmturner/rpc/v2 v2.0.3
+go: downloading github.com/containerd/log v0.1.0
+go: downloading github.com/moby/docker-image-spec v1.3.1
+go: downloading github.com/docker/go-units v0.5.0
+go: downloading github.com/containerd/containerd v1.7.18
+go: downloading github.com/moby/sys/sequential v0.5.0
+go: downloading github.com/morikuni/aec v1.0.0
+go: downloading github.com/distribution/reference v0.6.0
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.49.0
+go: downloading github.com/magiconair/properties v1.8.10
+go: downloading github.com/shirou/gopsutil/v3 v3.23.12
+go: downloading github.com/json-iterator/go v1.1.12
+go: downloading github.com/modern-go/reflect2 v1.0.2
+go: downloading github.com/go-logr/logr v1.4.3
+go: downloading go.opentelemetry.io/otel/metric v1.38.0
+go: downloading github.com/fsnotify/fsnotify v1.9.0
+go: downloading github.com/grokify/html-strip-tags-go v0.1.0
+go: downloading github.com/clbanning/mxj/v2 v2.7.0
+go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+go: downloading github.com/emirpasic/gods/v2 v2.0.0-alpha
+go: downloading github.com/mattn/go-colorable v0.1.13
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading github.com/jcmturner/aescts/v2 v2.0.0
+go: downloading github.com/mattn/go-runewidth v0.0.16
+go: downloading github.com/olekukonko/ll v0.0.9
+go: downloading github.com/olekukonko/errors v1.1.0
+go: downloading github.com/moby/sys/user v0.1.0
+go: downloading github.com/sirupsen/logrus v1.9.3
+go: downloading go.opentelemetry.io/otel/sdk v1.38.0
+go: downloading github.com/felixge/httpsnoop v1.0.4
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading go.opentelemetry.io/auto/sdk v1.1.0
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+go: downloading github.com/rivo/uniseg v0.2.0
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading github.com/tklauser/go-sysconf v0.3.12
+go: downloading github.com/tklauser/numcpus v0.6.1
+go: downloading modernc.org/libc v1.66.3
+go: downloading modernc.org/memory v1.11.0
+go: downloading modernc.org/mathutil v1.7.1
+go: downloading github.com/dustin/go-humanize v1.0.1
+=== RUN   TestPathClickHouseDedupCrashWindow
+--- FAIL: TestPathClickHouseDedupCrashWindow (0.00s)
+panic: check host "unix:///var/run/docker.sock": docker info: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.46/info": dial unix /var/run/docker.sock: connect: permission denied
+	rootless Docker not found [recovered]
+	panic: check host "unix:///var/run/docker.sock": docker info: permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.46/info": dial unix /var/run/docker.sock: connect: permission denied
+	rootless Docker not found
+
+goroutine 50 [running]:
+testing.tRunner.func1.2({0x1a7bd20, 0x400000e2a0})
+	/usr/local/go/src/testing/testing.go:1734 +0x1ac
+testing.tRunner.func1()
+	/usr/local/go/src/testing/testing.go:1737 +0x334
+panic({0x1a7bd20?, 0x400000e2a0?})
+	/usr/local/go/src/runtime/panic.go:792 +0x124
+github.com/testcontainers/testcontainers-go/internal/core.MustExtractDockerHost.func1()
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/docker_host.go:91 +0x70
+sync.(*Once).doSlow(0x1?, 0x0?)
+	/usr/local/go/src/sync/once.go:78 +0xf0
+sync.(*Once).Do(...)
+	/usr/local/go/src/sync/once.go:69
+github.com/testcontainers/testcontainers-go/internal/core.MustExtractDockerHost({0x2216230?, 0x3c75000?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/docker_host.go:88 +0x54
+github.com/testcontainers/testcontainers-go/internal/core.NewClient({0x2216230, 0x3c75000}, {0x0, 0x0, 0x0?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/internal/core/client.go:17 +0x9c
+github.com/testcontainers/testcontainers-go.NewDockerClientWithOpts({0x2216230, 0x3c75000}, {0x0, 0x0, 0x0})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/docker_client.go:117 +0x4c
+github.com/testcontainers/testcontainers-go.NewDockerProvider({0x400098a0c0, 0x2, 0x1dab56c?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/provider.go:143 +0xf0
+github.com/testcontainers/testcontainers-go.ProviderType.GetProvider(0x0, {0x40009e0f08, 0x1, 0x0?})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/provider.go:114 +0x380
+github.com/testcontainers/testcontainers-go.GenericContainer({_, _}, {{{{0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, ...}, ...}, ...})
+	/go/pkg/mod/github.com/testcontainers/testcontainers-go@v0.34.0/generic.go:59 +0xf0
+github.com/a8851625/openetl-go/internal/etl/e2e/harness.MySQL.func1()
+	/workspace/internal/etl/e2e/harness/containers.go:117 +0x3a0
+sync.(*Once).doSlow(0x40009dae38?, 0x15fbb8?)
+	/usr/local/go/src/sync/once.go:78 +0xf0
+sync.(*Once).Do(...)
+	/usr/local/go/src/sync/once.go:69
+github.com/a8851625/openetl-go/internal/etl/e2e/harness.MySQL({0x2216230?, 0x3c75000?})
+	/workspace/internal/etl/e2e/harness/containers.go:91 +0x54
+github.com/a8851625/openetl-go/internal/etl/e2e.TestPathClickHouseDedupCrashWindow(0x4000682540)
+	/workspace/internal/etl/e2e/path_ch_dedup_crash_test.go:33 +0x38
+testing.tRunner(0x4000682540, 0x1f306b0)
+	/usr/local/go/src/testing/testing.go:1792 +0xe4
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:1851 +0x374
+FAIL	github.com/a8851625/openetl-go/internal/etl/e2e	0.032s
+FAIL

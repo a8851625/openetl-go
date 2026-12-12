@@ -1,0 +1,4 @@
+Size policy 2026-11-27.1 sha256:428718897d185407fb745dc9b58b85ec099373b5488acb8e853ba8cfae7ae7d0; mode=enforce; selected=2; status=passed
+Measurements valid; size budgets passed; observation warnings: 0
+
+[exit code: 0]

@@ -38,6 +38,8 @@ import type {
 import { ArrowLeft, ArrowRight, Check, GitBranch, Save } from 'lucide-react';
 import { connectionBehaviorConfig, isWizardSecretReference, mergeWizardSpec, multiTableClickHouseConfig, scrubWizardSpec, selectedSnapshotTables, snapshotTableConfig, snapshotTablesConfig, sourceConnectionConfig } from './wizard-spec';
 
+import { readPendingSubmission, prepareSubmission, runSubmission, SUBMISSION_STORAGE_KEY, type PendingSubmission, type SubmissionResult } from './submission-flow';
+
 const WIZARD_DRAFT_KEY = 'etl_wizard_draft_v1';
 const WIZARD_SECRET_SENTINEL = '__secret_omitted__';
 // UI-A.2 (P1-14): connectors whose writer is disabled / maturity is
@@ -399,6 +401,16 @@ export function FirstTaskWizard({
   const [error, setError] = useState('');
   const [errorDetails, setErrorDetails] = useState<ApiErrorDetails | null>(null);
   const [busy, setBusy] = useState('');
+  const submitting = useRef(false);
+  const [submissionStage, setSubmissionStage] = useState('');
+  const [savedSubmission, setSavedSubmission] = useState<SubmissionResult | null>(null);
+  const [pendingSubmission, setPendingSubmission] = useState<PendingSubmission | null>(() => {
+    try { return readPendingSubmission(localStorage); } catch { return null; }
+  });
+  const [pendingNewSubmission, setPendingNewSubmission] = useState(false);
+  const [submissionIdentityError, setSubmissionIdentityError] = useState(() => {
+    try { readPendingSubmission(localStorage); return false; } catch { return true; }
+  });
   const [connections, setConnections] = useState<ConnectionEntry[]>([]);
   const [sourceConnection, setSourceConnection] = useState(restored?.sourceConnection || '');
   const [sinkConnection, setSinkConnection] = useState(restored?.sinkConnection || '');
@@ -1044,7 +1056,7 @@ export function FirstTaskWizard({
   }, [restored]);
 
   const validate = async (throwOnInvalid = false) => {
-    setBusy('validate'); clearError(); setResult(null);
+    if (!submitting.current) setBusy('validate'); clearError(); setResult(null);
     let reported = false;
     if (wizardBlocked) {
       // UI-A.1: never post a spec whose JSON/YAML text failed to parse.
@@ -1055,7 +1067,7 @@ export function FirstTaskWizard({
         : !sampleParse.ok ? `sample: ${sampleParse.error}`
         : `YAML: ${yamlParse.error}`;
       reportError(new Error(`Invalid configuration text (${detail})`), 'Validation blocked');
-      setBusy('');
+      if (!submitting.current) setBusy('');
       if (throwOnInvalid) throw new Error('invalid configuration text');
       return undefined;
     }
@@ -1079,7 +1091,7 @@ export function FirstTaskWizard({
       if (!reported) reportError(e, 'Validation failed');
       throw e;
     } finally {
-      setBusy('');
+      if (!submitting.current) setBusy('');
     }
   };
 
@@ -1111,34 +1123,36 @@ export function FirstTaskWizard({
   const validatedNotReady = result?.valid !== false && result != null && reachabilityWarnings.length > 0;
 
   const createPipeline = async (start: boolean) => {
+    if (submitting.current || busy) return;
+    submitting.current = true;
     setBusy('create'); clearError();
-    if (wizardBlocked) {
-      reportError(new Error('Fix the highlighted configuration errors before creating the pipeline.'), 'Pipeline creation blocked');
-      setBusy('');
-      return;
-    }
     try {
-      const checked = await validate(true);
-      if (!checked || checked.valid === false) return;
-      const spec = YAML.parse(yamlText);
-      const created = await api<{ id?: string; name: string }>('/api/v2/pipelines', { method: 'POST', body: JSON.stringify({ spec }) });
-      if (start) {
-        try {
-          await api(`/api/v2/pipelines/${encodeURIComponent(created.id || created.name || spec.name)}/start`, { method: 'POST' });
-        } catch (e) {
-          // UI-A.2 (P1-12): creation succeeded — report start failure separately.
-          onShowToast?.('error', `${t('wizard.createdStartFailed')}: ${apiErrorSummary(e)}`);
-          clearDraft();
-          onCreated(created.id || created.name || spec.name, created.name || spec.name);
-          return;
-        }
-      }
+      // Read again so malformed/inaccessible stored identity cannot silently
+      // become a fresh submission. Persist synchronously before any request.
+      const pending = prepareSubmission(localStorage, start);
+      setPendingSubmission(pending);
+      const saved = await runSubmission({
+        request: api,
+        pending,
+        onStage: setSubmissionStage,
+        onSaved: setSavedSubmission,
+        getSpec: async () => {
+          const checked = await validate(true);
+          if (!checked || checked.valid === false) throw new Error('Fix the highlighted configuration before submitting.');
+          return YAML.parse(yamlText);
+        },
+      });
+      localStorage.removeItem(SUBMISSION_STORAGE_KEY);
+      setPendingSubmission(null);
       clearDraft();
-      onCreated(created.id || created.name || spec.name, created.name || spec.name);
+      onCreated(saved.id, saved.name || savedSubmission?.name || name);
     } catch (e) {
-      reportError(e, 'Pipeline creation failed');
+      try { readPendingSubmission(localStorage); } catch { setSubmissionIdentityError(true); }
+      reportError(e, t('wizard.submissionRecoveryFailed'));
     } finally {
+      submitting.current = false;
       setBusy('');
+      setSubmissionStage('');
     }
   };
 
@@ -1801,6 +1815,31 @@ export function FirstTaskWizard({
           setWizardTouched(false);
         }}
       />
+      <ConfirmDialog
+        open={pendingNewSubmission}
+        onOpenChange={setPendingNewSubmission}
+        title={t('wizard.newSubmission')}
+        description={t('wizard.newSubmissionWarning')}
+        confirmLabel={t('wizard.newSubmission')}
+        onConfirm={() => {
+          try {
+            localStorage.removeItem(SUBMISSION_STORAGE_KEY);
+            setPendingSubmission(null); setSavedSubmission(null); setSubmissionIdentityError(false); clearError();
+          } catch (e) { reportError(e, t('wizard.submissionRecoveryFailed')); }
+          setPendingNewSubmission(false);
+        }}
+      />
+      {(pendingSubmission || savedSubmission || submissionIdentityError) && (
+        <div data-testid="wizard-submission-recovery" className="rounded-lg border border-border bg-muted/30 p-3 text-sm" role="status">
+          <p>{submissionIdentityError ? t('wizard.submissionIdentityError') : savedSubmission ? t('wizard.submissionSaved').replace('{id}', savedSubmission.id) : t('wizard.submissionPending')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button data-testid="wizard-resume-submission" disabled={Boolean(busy)} onClick={() => createPipeline(pendingSubmission?.start ?? true)}>{t('wizard.resumeSubmission')}</Button>
+            {savedSubmission && <Button variant="outline" disabled={Boolean(busy)} onClick={() => onCreated(savedSubmission.id, savedSubmission.name)}>{t('wizard.openSavedSubmission')}</Button>}
+            <Button variant="ghost" disabled={Boolean(busy)} onClick={() => setPendingNewSubmission(true)}>{t('wizard.newSubmission')}</Button>
+          </div>
+        </div>
+      )}
+      {submissionStage && <p data-testid="wizard-submission-stage" aria-live="polite" className="text-sm text-muted-foreground">{t(`wizard.submissionStage.${submissionStage}`)}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={onClose} aria-label={t('wizard.back')}>
@@ -2599,7 +2638,7 @@ export function FirstTaskWizard({
                 <Button
                   data-testid="wizard-validate"
                   variant="secondary"
-                  disabled={busy === 'validate'}
+                  disabled={Boolean(busy)}
                   onClick={() => validate().catch(() => {})}
                 >
                   Validate + preflight
@@ -2811,14 +2850,14 @@ export function FirstTaskWizard({
                   <>
                     <Button
                       data-testid="wizard-create-no-start"
-                      disabled={busy === 'create' || wizardBlocked}
+                      disabled={Boolean(busy) || (!pendingSubmission && wizardBlocked) || submissionIdentityError}
                       onClick={() => createPipeline(false)}
                     >
                       {t('wizard.createWithoutStarting')}
                     </Button>
                     <Button
                       data-testid="wizard-create-start"
-                      disabled={busy === 'create' || wizardBlocked || !startDespiteWarnings}
+                      disabled={Boolean(busy) || (!pendingSubmission && wizardBlocked) || !startDespiteWarnings}
                       onClick={createAndStart}
                     >
                       Start despite warnings
@@ -2835,7 +2874,7 @@ export function FirstTaskWizard({
                 ) : (
                   <Button
                     data-testid="wizard-create-start"
-                    disabled={busy === 'create' || wizardBlocked}
+                    disabled={Boolean(busy) || (!pendingSubmission && wizardBlocked) || submissionIdentityError}
                     onClick={createAndStart}
                   >
                     Create and start

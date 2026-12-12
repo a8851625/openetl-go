@@ -1,0 +1,33 @@
+=== RUN   TestSubmissionReceipts
+=== RUN   TestSubmissionReceipts/sqlite
+=== RUN   TestSubmissionReceipts/mysql
+=== RUN   TestSubmissionReceipts/postgres
+--- PASS: TestSubmissionReceipts (0.47s)
+    --- PASS: TestSubmissionReceipts/sqlite (0.25s)
+    --- PASS: TestSubmissionReceipts/mysql (0.07s)
+    --- PASS: TestSubmissionReceipts/postgres (0.15s)
+=== RUN   TestSubmissionMigrationAndReopen
+--- PASS: TestSubmissionMigrationAndReopen (0.27s)
+=== RUN   TestSubmissionEncryptedDigestAndRotation
+=== RUN   TestSubmissionEncryptedDigestAndRotation/sqlite
+=== RUN   TestSubmissionEncryptedDigestAndRotation/mysql
+=== RUN   TestSubmissionEncryptedDigestAndRotation/postgres
+--- PASS: TestSubmissionEncryptedDigestAndRotation (0.35s)
+    --- PASS: TestSubmissionEncryptedDigestAndRotation/sqlite (0.22s)
+    --- PASS: TestSubmissionEncryptedDigestAndRotation/mysql (0.04s)
+    --- PASS: TestSubmissionEncryptedDigestAndRotation/postgres (0.09s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	2.116s
+=== RUN   TestSubmissionAPI
+2026-12-09T14:55:09.871Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:55:10.671Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+2026-12-09T14:55:10.679Z [INFO] Restored pipeline from DB: same-name (3da155c4-4877-4486-adb1-88a8738a10a3)
+2026-12-09T14:55:10.681Z [INFO] Restored pipeline from DB: same-name (5cc1d762-b8fe-47d4-bcca-bcfa91b5d11a)
+--- PASS: TestSubmissionAPI (1.21s)
+=== RUN   TestSubmissionAPISaveAndReadFailures
+2026-12-09T14:55:11.041Z [WARN] ETL_SPEC_ENCRYPTION_KEY is not set — new pipeline specs and connection/settings secrets will be stored in plaintext; encrypted rows will fail to load until their key is configured
+--- PASS: TestSubmissionAPISaveAndReadFailures (0.98s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/server	3.249s
+
+[exit code: 0]

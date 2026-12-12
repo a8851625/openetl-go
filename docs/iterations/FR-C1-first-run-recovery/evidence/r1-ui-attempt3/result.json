@@ -1,0 +1,25 @@
+{
+  "format": "openetl-submission-ui/v1",
+  "scope": "standalone/sqlite MySQL snapshot+CDC -> ClickHouse HTTP",
+  "project": "openetl-first-sync-0b88c74e2f39",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "submission",
+  "image": "localhost/openetl-go:fr-c1-r1-20261209",
+  "started_at": "2026-12-09T14:25:31Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "image_config_digest": "sha256:96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "result": "failed",
+  "error": "Command '['podman', 'compose', '--env-file', '/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-a2tz_fv0/.env', '-f', '/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-a2tz_fv0/compose.yaml', '-p', 'openetl-first-sync-0b88c74e2f39', 'up', '-d']' timed out after 240 seconds",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py\", line 177, in main\n    try: probe.run()\n         ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py\", line 110, in run\n    self.prepare();self.started=True;self.compose('up','-d');self.wait_ready()\n                                     ~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py\", line 183, in compose\n    return self.command([self.cli, \"compose\", \"--env-file\", str(self.env_file),\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         \"-f\", str(self.stack_file), \"-p\", self.project, *args], check)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_smoke.py\", line 171, in command\n    result = subprocess.run(argv, cwd=ROOT, env=self.env, capture_output=True,\n                            text=True, timeout=240)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1221, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 2154, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1268, in _check_timeout\n    raise TimeoutExpired(\n    ...<2 lines>...\n            stderr=b''.join(stderr_seq) if stderr_seq else None)\nsubprocess.TimeoutExpired: Command '['podman', 'compose', '--env-file', '/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-a2tz_fv0/.env', '-f', '/var/folders/8g/vzwt595j07q_3mvm7g2xj_340000gp/T/openetl-first-sync-a2tz_fv0/compose.yaml', '-p', 'openetl-first-sync-0b88c74e2f39', 'up', '-d']' timed out after 240 seconds\n",
+  "finished_at": "2026-12-09T14:29:32Z",
+  "cleanup_passed": true
+}

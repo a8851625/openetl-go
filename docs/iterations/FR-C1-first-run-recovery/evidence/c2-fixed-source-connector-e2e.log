@@ -1,0 +1,186 @@
+["go", "vet", "-tags=e2e", "./internal/etl/e2e/..."]
+[exit code: 0]
+["go", "test", "-tags=e2e", "-count=1", "-timeout=40m", "./internal/etl/e2e/...", "-e2e.strict", "-v"]
+=== RUN   TestPathClickHouseDedupCrashWindow
+2026/12/09 20:03:44 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 27.5.1
+  API Version: 1.46
+  Operating System: Fedora CoreOS 44.20260607.3.1
+  Total Memory: 48062 MB
+  Testcontainers for Go Version: v0.34.0
+  Resolved Docker Host: unix:///var/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: b031735fce4d96ae11ba8bfaa53c0013f8d3e671a97661cc9a401ebac477208a
+  Test ProcessID: 8b8f5dad-8cc7-4487-aa7c-e5c3de4fbac2
+2026/12/09 20:03:44 🐳 Creating container for image docker.io/library/mysql:8.0
+2026/12/09 20:03:44 ✅ Container created: 59f54bf0ee38
+2026/12/09 20:03:44 🐳 Starting container: 59f54bf0ee38
+2026/12/09 20:03:44 ✅ Container started: 59f54bf0ee38
+2026/12/09 20:03:44 🔔 Container is ready: 59f54bf0ee38
+2026/12/09 20:03:52 🐳 Creating container for image docker.io/clickhouse/clickhouse-server:24.3
+2026/12/09 20:03:53 ✅ Container created: 8d459765981d
+2026/12/09 20:03:53 🐳 Starting container: 8d459765981d
+2026/12/09 20:03:53 ✅ Container started: 8d459765981d
+2026/12/09 20:03:53 🔔 Container is ready: 8d459765981d
+=== RUN   TestPathClickHouseDedupCrashWindow/native
+    path_ch_dedup_crash_test.go:166: case ack_token_in_checkpoint OK: protocol=native token=87b5a23201a2… mode=record_only
+    path_ch_dedup_crash_test.go:201: case crash_window_replay OK: protocol=native FINAL=4 replay_duplicates_absorbed=true
+=== RUN   TestPathClickHouseDedupCrashWindow/http
+    path_ch_dedup_crash_test.go:166: case ack_token_in_checkpoint OK: protocol=http token=530db80ebcdb… mode=record_only
+    path_ch_dedup_crash_test.go:201: case crash_window_replay OK: protocol=http FINAL=4 replay_duplicates_absorbed=true
+=== NAME  TestPathClickHouseDedupCrashWindow
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/ch_dedup_crash_window.json
+--- PASS: TestPathClickHouseDedupCrashWindow (25.64s)
+    --- PASS: TestPathClickHouseDedupCrashWindow/native (9.40s)
+    --- PASS: TestPathClickHouseDedupCrashWindow/http (6.06s)
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/native
+    path_ch_dedup_multitable_test.go:179: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:209: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+=== RUN   TestPathClickHouseDedupCrashWindowMultiTable/http
+    path_ch_dedup_multitable_test.go:179: case ack_token_covers_tables OK: tables=[ods_mt_users]
+    path_ch_dedup_multitable_test.go:209: case crash_window_replay OK: both tables FINAL=3, per-key duplicates absorbed
+=== NAME  TestPathClickHouseDedupCrashWindowMultiTable
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/ch_dedup_crash_window_multitable.json
+--- PASS: TestPathClickHouseDedupCrashWindowMultiTable (8.87s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/native (4.42s)
+    --- PASS: TestPathClickHouseDedupCrashWindowMultiTable/http (4.45s)
+=== RUN   TestPathCompositePKSnapshotCDCToClickHouse
+    path_composite_pk_snapcdc_clickhouse_test.go:226: case preflight_snapshot_coverage OK: composite plan visible before start
+    path_composite_pk_snapcdc_clickhouse_test.go:253: case snapshot_composite OK: 6 rows FINAL, ORDER BY (entity_id, language_id)
+    path_composite_pk_snapcdc_clickhouse_test.go:268: case cdc_update_delete OK: UPDATE merged, DELETE tombstoned
+    path_composite_pk_snapcdc_clickhouse_test.go:286: case restart_recovery OK: resumed from checkpoint, entity 4 captured
+    path_composite_pk_snapcdc_clickhouse_test.go:308: case checkpoint_reset OK: composite replay absorbed by ReplacingMergeTree
+    path_composite_pk_snapcdc_clickhouse_test.go:315: path composite-PK mysql_snapshot_cdc__clickhouse PASS (at-least-once; RMT absorbs replay)
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/mysql_snap_cdc__ch_rmt_composite_pk.json
+--- PASS: TestPathCompositePKSnapshotCDCToClickHouse (2.82s)
+=== RUN   TestPathKafkaEnvelopeRoundTrip
+2026/12/09 20:04:21 🐳 Creating container for image docker.io/redpandadata/redpanda:v24.1.1
+2026/12/09 20:04:21 ✅ Container created: df640e1194c2
+2026/12/09 20:04:21 🐳 Starting container: df640e1194c2
+2026/12/09 20:04:21 ✅ Container started: df640e1194c2
+2026/12/09 20:04:21 🔔 Container is ready: df640e1194c2
+    path_kafka_envelope_test.go:174: case hop_round_trip OK: headers/timestamps/key byte-preserved for 2 messages
+    path_kafka_envelope_test.go:222: case dlq_envelope_headers OK: byte-exact header persistence
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/kafka_envelope_roundtrip.json
+--- PASS: TestPathKafkaEnvelopeRoundTrip (8.31s)
+=== RUN   TestPathMySQLCDCMySQLUpsert
+    path_mysql_cdc_mysql_test.go:137: case happy OK: source_count=3 sink_count=3 silent_loss=0
+    path_mysql_cdc_mysql_test.go:156: case crash_restart OK: replay_duplicates_absorbed=true silent_loss=0
+    path_mysql_cdc_mysql_test.go:173: case checkpoint_reset OK: replay_duplicates_absorbed=true silent_loss=0
+    path_mysql_cdc_mysql_test.go:183: dlq body: {"items":[{"row_id":"1","id":1,"job_name":"cd605432-c094-4bb8-9169-13372fbfc8e7","record":{"operation":"INSERT","data":{"amount":"99.99","email":"path-outage@example.com","id":9201,"name":"Path Outage","status":"active"},"before":null,"metadata":{"source":"cd605432-c094-4bb8-9169-13372fbfc8e7","database":"e2e_testpathmysqlcdcmysqlupsert_src","table":"path_matrix_customers","key":"{\"id\":9201}","timestamp":"2026-12-09T20:04:32.039264924Z","binlog_file":"mysql-bin.000003","binlog_pos":19396,"source_type":"mysql_cdc","source_phase":"cdc","primary_key_columns":["id"],"column_types":{"amount":"decimal(10,2)","email":"varchar(255)","id":"int","name":"varchar(255)","status":"varchar(50)"}}},"error":"batch insert path_matrix_customers (rows=1): Error 1146 (42S02): Table 'e2e_testpathmysqlcdcmysqlupsert_tgt.path_matrix_customers' doesn't exist","error_class":"schema","identity_context":{"raw_payload":"{\"amount\":\"99.99\",\"email\":\"path-outage@example.com\",\"id\":9201,\"name\":\"Path Outage\",\"status\":\"active\"}","payload_encoding":"normalized_data_json","primary_key_columns":["id"],"failure_reason":"batch insert path_matrix_customers (rows=1): Error 1146 (42S02): Table 'e2e_testpathmysqlcdcmysqlupsert_tgt.path_matrix_customers' doesn't exist","source_database":"e2e_testpathmysqlcdcmysqlupsert_src","source_table":"path_matrix_customers","target_database":"e2e_testpathmysqlcdcmysqlupsert_tgt","target_table":"path_matrix_customers","replay_provenance":"normal_flow","replay_state":"pending"},"timestamp":"2026-12-09T20:04:32.043557099Z","attempt":1,"record_hash":"144a1608ff098369c3fabee445e3cecf61716e1a11159e1ccd4097cc5e91d066","recovery_event_id":"6acc62a2-2110-4ec4-bec7-72e89ab3be24","recovery_context":{"endpoint":"sink","connection_known":true},"recovery_association_known":true}],"total":1,"total_known":true}
+    path_mysql_cdc_mysql_test.go:193: replay body: {"replayed":1}
+    path_mysql_cdc_mysql_test.go:199: case sink_outage_dlq_replay OK: silent_loss=0
+    path_mysql_cdc_mysql_test.go:206: path matrix mysql_cdc__mysql_upsert PASS (rpo=last durable checkpoint; at-least-once)
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/mysql_cdc__mysql_upsert.json
+--- PASS: TestPathMySQLCDCMySQLUpsert (2.67s)
+=== RUN   TestPathMySQLSnapshotCDCToClickHouse
+    path_mysql_snapcdc_clickhouse_test.go:175: case snapshot OK: 5 rows via FINAL
+    path_mysql_snapcdc_clickhouse_test.go:188: case cdc_update_insert_delete OK
+    path_mysql_snapcdc_clickhouse_test.go:202: case schema_drift OK: loyalty add-column propagated
+    path_mysql_snapcdc_clickhouse_test.go:220: case restart_recovery OK: id=8 resumed from checkpoint
+    path_mysql_snapcdc_clickhouse_test.go:271: case checkpoint_reset OK: FINAL absorbed replay, advanced to durable CDC
+    path_mysql_snapcdc_clickhouse_test.go:290: dlq body: {"items":[{"row_id":"1","id":1,"job_name":"dce13334-a963-42bb-b65d-237a8104c911","record":{"operation":"INSERT","data":{"amount":"900.10","id":9001,"loyalty":"replay","name":"DLQ CH 9001","status":"active","updated_at":"2026-12-10 04:04:40"},"before":null,"metadata":{"source":"dce13334-a963-42bb-b65d-237a8104c911","database":"e2e_testpathmysqlsnapshotcdctoclickhouse_src","table":"snap_cdc_clickhouse","key":"{\"id\":9001}","timestamp":"2026-12-09T20:04:40.516363344Z","binlog_file":"mysql-bin.000003","binlog_pos":24759,"source_type":"mysql_snapshot_cdc","source_phase":"cdc","primary_key_columns":["id"],"column_types":{"amount":"decimal(12,2)","id":"int","loyalty":"varchar(32)","name":"varchar(128)","status":"varchar(32)","updated_at":"datetime"}}},"error":"context deadline exceeded","error_class":"transient","identity_context":{"raw_payload":"{\"amount\":\"900.10\",\"id\":9001,\"loyalty\":\"replay\",\"name\":\"DLQ CH 9001\",\"status\":\"active\",\"updated_at\":\"2026-12-10 04:04:40\"}","payload_encoding":"normalized_data_json","primary_key_columns":["id"],"failure_reason":"context deadline exceeded","source_database":"e2e_testpathmysqlsnapshotcdctoclickhouse_src","source_table":"snap_cdc_clickhouse","target_database":"e2e_testpathmysqlsnapshotcdctoclickhouse_ch","target_table":"snap_cdc_clickhouse","replay_provenance":"normal_flow","replay_state":"pending"},"timestamp":"2026-12-09T20:05:41.409191967Z","attempt":1,"record_hash":"163b991338005b81d9a801c8bf612c85133913d3d89635544806e4a6c6ad8bd3","recovery_event_id":"021fca10-a1c0-454c-8d1c-f1226d456ef1","recovery_context":{"endpoint":"sink","connection_known":true},"recovery_association_known":true}],"total":1,"total_known":true}
+    path_mysql_snapcdc_clickhouse_test.go:306: replay body: {"replayed":1}
+    path_mysql_snapcdc_clickhouse_test.go:310: case clickhouse_outage_dlq_replay OK
+    path_mysql_snapcdc_clickhouse_test.go:317: path matrix mysql_snapshot_cdc__clickhouse PASS (rpo=last durable checkpoint; at-least-once)
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/mysql_snap_cdc__ch_rmt.json
+--- PASS: TestPathMySQLSnapshotCDCToClickHouse (69.58s)
+=== RUN   TestSchemaContractEnforcement
+    schema_contract_test.go:128: case capture OK: baseline contract captured on first validation
+    schema_contract_test.go:142: case additive_pass OK: loyalty allowed with warning
+    schema_contract_test.go:163: case destructive_block OK: DROP COLUMN blocked with diff + remediation
+    schema_contract_test.go:177: case type_conflict_block OK: DECIMAL->BIGINT blocked
+    schema_contract_test.go:194: case replay_diff OK: restore reconciles with the stored contract
+    evidence.go:123: evidence written: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/fixed-gate-tree/docs/evidence/schema_contract_enforcement.json
+--- PASS: TestSchemaContractEnforcement (1.34s)
+=== RUN   TestSourceCompositePKSnapshotPaging
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:541819842 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000cb91a0 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:2670426470 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000cb9380 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:3966219596 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000c275c0 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:1860094603 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000cb9500 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:747265158 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x400004ea80 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+[2026/12/09 20:05:43] [info] binlogsyncer.go:180 create BinlogSyncer with config {ServerID:1876872222 Flavor:mysql Host:127.0.0.1 Port:32786 User:sync_user Password: Localhost: Charset:utf8 SemiSyncEnabled:false RawModeEnabled:false TLSConfig:<nil> ParseTime:false TimestampStringLocation:UTC UseDecimal:false RecvBufferSize:0 HeartbeatPeriod:0s ReadTimeout:0s MaxReconnectAttempts:0 DisableRetrySync:false VerifyChecksum:false DumpCommandFlag:0 Option:<nil> Logger:0x4000a94900 Dialer:0x3b7030 RowsEventDecodeFunc:0x1780130 TableMapOptionalMetaDecodeFunc:<nil> DiscardGTIDSet:false EventCacheCount:10240}
+[2026/12/09 20:05:43] [info] canal.go:256 closing canal
+[2026/12/09 20:05:43] [info] binlogsyncer.go:214 syncer is closing...
+[2026/12/09 20:05:43] [info] binlogsyncer.go:244 syncer is closed
+--- PASS: TestSourceCompositePKSnapshotPaging (0.48s)
+PASS
+2026/12/09 20:05:43 🐳 Stopping container: 59f54bf0ee38
+2026/12/09 20:05:45 ✅ Container stopped: 59f54bf0ee38
+2026/12/09 20:05:45 🐳 Terminating container: 59f54bf0ee38
+2026/12/09 20:05:45 🚫 Container terminated: 59f54bf0ee38
+2026/12/09 20:05:45 🐳 Stopping container: 8d459765981d
+2026/12/09 20:05:46 ✅ Container stopped: 8d459765981d
+2026/12/09 20:05:46 🐳 Terminating container: 8d459765981d
+2026/12/09 20:05:46 🚫 Container terminated: 8d459765981d
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e	122.661s
+=== RUN   TestRequiredCandidateCannotBuildASubstitute
+--- PASS: TestRequiredCandidateCannotBuildASubstitute (0.00s)
+=== RUN   TestCandidateEvidenceRejectsMismatchAndMutation
+--- PASS: TestCandidateEvidenceRejectsMismatchAndMutation (0.01s)
+=== RUN   TestDeriveResult
+=== RUN   TestDeriveResult/empty_is_skipped
+=== RUN   TestDeriveResult/all_passed_certifies
+=== RUN   TestDeriveResult/one_failed_fails_all
+=== RUN   TestDeriveResult/any_skipped_uncertified
+=== RUN   TestDeriveResult/only_skipped
+--- PASS: TestDeriveResult (0.00s)
+    --- PASS: TestDeriveResult/empty_is_skipped (0.00s)
+    --- PASS: TestDeriveResult/all_passed_certifies (0.00s)
+    --- PASS: TestDeriveResult/one_failed_fails_all (0.00s)
+    --- PASS: TestDeriveResult/any_skipped_uncertified (0.00s)
+    --- PASS: TestDeriveResult/only_skipped (0.00s)
+=== RUN   TestRunnerName
+--- PASS: TestRunnerName (0.00s)
+=== RUN   TestGitCommitResolvesInRepo
+--- PASS: TestGitCommitResolvesInRepo (0.00s)
+=== RUN   TestWriteAndLoadEvidenceRoundTrip
+--- PASS: TestWriteAndLoadEvidenceRoundTrip (0.00s)
+=== RUN   TestRecorderCleanupWritesAndDerives
+--- PASS: TestRecorderCleanupWritesAndDerives (0.02s)
+=== RUN   TestEvidenceFileFormatMatchesContract
+--- PASS: TestEvidenceFileFormatMatchesContract (0.00s)
+=== RUN   TestMySQLBootstrapRequiresActualSQLResult
+--- PASS: TestMySQLBootstrapRequiresActualSQLResult (0.00s)
+=== RUN   TestMySQLBootstrapRetriesConnectionFailure
+--- PASS: TestMySQLBootstrapRetriesConnectionFailure (0.00s)
+=== RUN   TestMySQLBootstrapTimeoutPreservesSQLFailure
+--- PASS: TestMySQLBootstrapTimeoutPreservesSQLFailure (0.01s)
+=== RUN   TestMySQLBootstrapCancellationPreservesCause
+--- PASS: TestMySQLBootstrapCancellationPreservesCause (0.00s)
+=== RUN   TestNamespaceForNameSanitizes
+--- PASS: TestNamespaceForNameSanitizes (0.00s)
+=== RUN   TestNamespaceForNameTruncatesAndDisambiguates
+--- PASS: TestNamespaceForNameTruncatesAndDisambiguates (0.00s)
+=== RUN   TestNamespaceUsesTestName
+=== RUN   TestNamespaceUsesTestName/with/sub_case
+--- PASS: TestNamespaceUsesTestName (0.00s)
+    --- PASS: TestNamespaceUsesTestName/with/sub_case (0.00s)
+=== RUN   TestDBNameAndObjectPrefix
+--- PASS: TestDBNameAndObjectPrefix (0.00s)
+=== RUN   TestRecordSkipAppendsEvidence
+--- PASS: TestRecordSkipAppendsEvidence (0.00s)
+=== RUN   TestSkipMarksTestSkippedAndRecords
+    skip_test.go:38: strict mode: skip semantics inverted; nothing to assert here
+--- PASS: TestSkipMarksTestSkippedAndRecords (0.00s)
+=== RUN   TestSkipFatalDecisionFollowsStrictFlag
+--- PASS: TestSkipFatalDecisionFollowsStrictFlag (0.00s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/e2e/harness	0.054s
+[exit code: 0]

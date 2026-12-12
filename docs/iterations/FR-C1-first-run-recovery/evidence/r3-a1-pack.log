@@ -1,0 +1,3 @@
+path 'internal/packed/packed.go' is not empty, files might be overwrote, continue? [y/n]: done!
+
+[exit code: 0]

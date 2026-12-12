@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
+	"gopkg.in/yaml.v3"
 )
 
 func TestReconcileCapabilitiesBindExplicitTablesToPipelineAndRuntimeTargets(t *testing.T) {
@@ -538,6 +539,15 @@ func TestReconcileHTTPHandler(t *testing.T) {
 	s.mu.Lock()
 	s.specs["recon-http"] = spec
 	s.mu.Unlock()
+	// The HTTP operation now saves its latest verification against the actual
+	// durable task, so the fixture must supply that identity as production does.
+	specYAML, err := yaml.Marshal(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.specStore.SaveWithID(context.Background(), "recon-http", spec.Name, string(specYAML), "stopped"); err != nil {
+		t.Fatal(err)
+	}
 
 	// GET documents the supported matrix without touching any database.
 	resp, err := http.Get(ts.URL + "/api/v2/pipelines/recon-http/reconcile")

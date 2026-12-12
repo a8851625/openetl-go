@@ -1,0 +1,48 @@
+
+> sync-canal-etl-ui@0.2.12-beta.26 test
+> node --test tests/*.test.cjs
+
+✔ remaining backlog comes from the complete filtered SQL count (0.88575ms)
+✔ partial HTTP failure retains completed rows and does not invent failed zero (0.092666ms)
+✔ dry-run counts eligibility independently of actual writes (0.070041ms)
+✔ missing, failed and invalid measurements remain unknown (0.100666ms)
+✔ count-only and older results cannot become verified content (0.522083ms)
+✔ a mixed or empty report cannot certify all table content (0.08775ms)
+✔ unknown read scope stays explicit for older or unsupported backends (0.069833ms)
+✔ deselecting all tables cannot silently request all pipeline tables (0.854333ms)
+✔ a partial, duplicate or different-table report cannot certify the selection (0.149417ms)
+✔ an open write circuit is actionable and recovers after it closes (0.766875ms)
+✔ failed restoration appears in issues and the failed health count (0.137458ms)
+✔ an unreadable DLQ backlog remains unknown and actionable (0.104334ms)
+✔ confirmed degradation remains visible when another signal is unknown (0.061542ms)
+✔ server health applies configured thresholds in both directions (0.073625ms)
+✔ legacy metrics retain default thresholds and cumulative errors stay diagnostic (0.073ms)
+✔ issue classification uses the same threshold snapshot as server health (0.483292ms)
+✔ missing or stale metrics cannot confirm healthy delivery (0.058375ms)
+✔ stable IDs keep metrics separate for pipelines with the same display name (0.094833ms)
+✔ task identity and filter context survives route serialization on existing pages (4.016709ms)
+✔ invalid, duplicate and sensitive identity parameters yield explicit safe state (0.364958ms)
+✔ a task cannot silently select a different pipeline in a detail route (0.092375ms)
+✔ legacy navigation stays usable without inventing recovery identity (0.143166ms)
+✔ row identity uses the exact server string and refuses rounded legacy numbers (0.084458ms)
+✔ known association comes from the stored record and mismatches are visible (0.106458ms)
+✔ lost create response resumes the same saved ID without validation or another create (0.872042ms)
+✔ lost start response checks current generation and never starts an already running task again (0.1575ms)
+✔ start failure retries only start on the original task, while unknown and expired receipts block create (0.202417ms)
+✔ unreadable or unwritable identity never becomes an implicit new submission; storage contains only key and intent (2.311625ms)
+✔ an explicit save-only or start choice retains the original creation key (0.234875ms)
+✔ wizard keeps unexposed spec fields while structured edits and removals remain authoritative (1.027833ms)
+✔ real table selection emits a per-table snapshot key map and synchronizes table selectors (0.127916ms)
+✔ connection refresh keeps advanced behavior fields while connection credentials stay in the catalog (0.084917ms)
+✔ multi-table snapshot preserves different real keys and does not spread a scalar cursor to other tables (0.200167ms)
+✔ multi-table routing defaults cannot replace an imported target or explicitly edited keys (1.379333ms)
+✔ source refresh preserves the chosen database and cannot invent a global cursor for multi-table data (0.941459ms)
+✔ retained spec drafts redact secrets and preserve catalog/environment references (0.466375ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 459.315042

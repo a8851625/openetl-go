@@ -1,0 +1,33 @@
+{
+  "format": "openetl-candidate/v1",
+  "source": {
+    "commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+    "dirty": false,
+    "input_sha256": "8e176fa7c0fa600399826221b871d5ca928cf1134e305ddea06f03175f80c0da"
+  },
+  "version": "0.2.12-beta.26-SNAPSHOT-f105597",
+  "build": {
+    "started_at": "2026-12-09T17:09:28Z",
+    "finished_at": "2026-12-09T17:14:20Z",
+    "go": "go version go1.24.13 darwin/arm64",
+    "goreleaser": "____       ____      _\n / ___| ___ |  _ \\ ___| | ___  __ _ ___  ___ _ __\n| |  _ / _ \\| |_) / _ \\ |/ _ \\/ _` / __|/ _ \\ '__|\n| |_| | (_) |  _ <  __/ |  __/ (_| \\__ \\  __/ |\n \\____|\\___/|_| \\_\\___|_|\\___|\\__,_|___/\\___|_|\ngoreleaser: Deliver Go Binaries as fast and easily as possible\nhttps://goreleaser.com\n\nGitVersion:    1.26.2\nGitCommit:     d7c23c168fa61d738cd6fba03a645071e174bba5\nGitTreeState:  false\nBuildDate:     2024-05-23T12:15:05Z\nBuiltBy:       goreleaser\nGoVersion:     go1.22.3\nCompiler:      gc\nModuleSum:     h1:1iY1HaXtRiMTrwy6KE1sNjkRjsjMi+9l0k6WUX8GpWw=\nPlatform:      darwin/arm64"
+  },
+  "image": {
+    "id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.revision": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+      "org.opencontainers.image.version": "0.2.12-beta.26-SNAPSHOT-f105597"
+    },
+    "archive": "candidate-image.tar",
+    "binary_path": "/app/openetl-go",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11",
+    "engine_id": "sha256:cafcb2181f709361bbf77c67a310701cf31030e16871a735d8b4362163f8e086",
+    "reference": "openetl-candidate:146df8f49035417f",
+    "archive_sha256": "a5a2f4ad776b376f7c3d1c829ff0423b112a2918da316a69babab2d13712732a"
+  },
+  "checksum_file": {
+    "path": "dist/checksums.txt",
+    "sha256": "5aae636afc1b3b36bf96326d2b90be76dc19eab845f9c689ce7df732bfa12d78"
+  }
+}

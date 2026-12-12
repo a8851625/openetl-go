@@ -1,0 +1,144 @@
+{
+  "content": {
+    "architecture": "arm64",
+    "image_config_sha256": "127131500794afc28762c0b555bac0b33c0ef93499e4cdac4a3d0360119b4f8e",
+    "image_uncompressed_layer_bytes": 142063104,
+    "layers": [
+      {
+        "diff_id": "sha256:8ff721756ec0097ba331876f1502858f8849716bdf720516fafa96c72a8d7dac",
+        "ordinal": 0,
+        "uncompressed_bytes": 8023552
+      },
+      {
+        "diff_id": "sha256:a544120d8da4cd00027b8f85fd90e1ce7810c2628bc2a780612493240e904e4f",
+        "ordinal": 1,
+        "uncompressed_bytes": 1536
+      },
+      {
+        "diff_id": "sha256:defae5fc8db68d907fe8d33111cd02b24a149e1b9fa360545533de458972e23f",
+        "ordinal": 2,
+        "uncompressed_bytes": 2671104
+      },
+      {
+        "diff_id": "sha256:e2d298fef2270551bbec9db579af268538c58df16376d39d73d9363913438aec",
+        "ordinal": 3,
+        "uncompressed_bytes": 11776
+      },
+      {
+        "diff_id": "sha256:a5890fa095bf0f0e284d32c2b62930f40708732d939b47eb2f6b7493b4b54120",
+        "ordinal": 4,
+        "uncompressed_bytes": 64424448
+      },
+      {
+        "diff_id": "sha256:888f8fc94b6beaaad9bae05c0e781be1cef3a004ac15b286c94c8d4f7e4ef494",
+        "ordinal": 5,
+        "uncompressed_bytes": 1240576
+      },
+      {
+        "diff_id": "sha256:f30225e2406f6c7902a7a085ac808dc302822b0b43b8e70d572002f347c04a0b",
+        "ordinal": 6,
+        "uncompressed_bytes": 12800
+      },
+      {
+        "diff_id": "sha256:51a8a3c9d87ec5694196fdcb37bd77287b53e8fdfbe679b1c1907174f3f6ef36",
+        "ordinal": 7,
+        "uncompressed_bytes": 65677312
+      }
+    ],
+    "method": "uncompressed-layer-bytes/v1",
+    "os": "linux",
+    "unit": "bytes"
+  },
+  "format": "openetl-image-conformance/v1",
+  "harness_sha256": "c087e098b8ca6609c14e05c092fc9dd8b9b6f4ae8c715659baf9b49fce2b9848",
+  "input_archive_sha256": "baa67e79621aa769c9219f7cdc6a62965e40d75371a08fe43a583e043f8f5add",
+  "limitations": [
+    "Image-only conformance; neither image is started by this probe.",
+    "Archive bytes, encodings and engine-reported sizes are diagnostic, not equal-size criteria."
+  ],
+  "providers": [
+    {
+      "engine_diagnostics": {
+        "architecture": "arm64",
+        "engine_reported_image_bytes": 140698376,
+        "image_id": "sha256:127131500794afc28762c0b555bac0b33c0ef93499e4cdac4a3d0360119b4f8e",
+        "os": "linux"
+      },
+      "image_archive_bytes": 142092800,
+      "image_archive_sha256": "57946903610d3b62094f39ad002d3592d457c57b9ae1cff884061c643c7fb03e",
+      "provider": {
+        "client": {
+          "ApiVersion": "1.47",
+          "Arch": "arm64",
+          "GitCommit": "9f9e405",
+          "Os": "linux",
+          "Version": "27.5.1"
+        },
+        "connection": "engine-api",
+        "id": "docker",
+        "instance": "9bf7eaf6-741d-411f-befc-cda38603a3cc",
+        "server": {
+          "ApiVersion": "1.47",
+          "Arch": "arm64",
+          "Components": [
+            {
+              "Name": "Engine",
+              "Version": "27.5.1"
+            },
+            {
+              "Name": "containerd",
+              "Version": "v1.7.25"
+            },
+            {
+              "Name": "runc",
+              "Version": "1.2.4"
+            },
+            {
+              "Name": "docker-init",
+              "Version": "0.19.0"
+            }
+          ],
+          "GitCommit": "4c9b3b0",
+          "Os": "linux",
+          "Platform": {
+            "Name": "Docker Engine - Community"
+          },
+          "Version": "27.5.1"
+        },
+        "server_version": "27.5.1"
+      }
+    },
+    {
+      "engine_diagnostics": {
+        "architecture": "arm64",
+        "engine_reported_image_bytes": 142070674,
+        "image_id": "sha256:127131500794afc28762c0b555bac0b33c0ef93499e4cdac4a3d0360119b4f8e",
+        "os": "linux"
+      },
+      "image_archive_bytes": 142097920,
+      "image_archive_sha256": "804f5c511cb3c0028820fa8a3dbbc8def83ef293ea73a9448b5d1896d3af20a2",
+      "provider": {
+        "client": {
+          "APIVersion": "5.8.2",
+          "GitCommit": "",
+          "Os": "darwin",
+          "OsArch": "darwin/arm64",
+          "Version": "5.8.2"
+        },
+        "connection": "remote-api",
+        "id": "podman",
+        "instance": "localhost.localdomain",
+        "server": {
+          "APIVersion": "5.8.4",
+          "GitCommit": "5431df23c742e5edea35bef34eed696f4db0106b",
+          "Os": "linux",
+          "OsArch": "linux/arm64",
+          "Version": "5.8.4"
+        },
+        "server_version": "5.8.4"
+      }
+    }
+  ],
+  "scope": "image-only",
+  "status": "passed"
+}

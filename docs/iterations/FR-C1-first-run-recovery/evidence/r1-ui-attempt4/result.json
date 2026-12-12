@@ -1,0 +1,222 @@
+{
+  "format": "openetl-submission-ui/v1",
+  "scope": "standalone/sqlite MySQL snapshot+CDC -> ClickHouse HTTP",
+  "project": "openetl-first-sync-5fcf91233b7a",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_real_snapshot",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_token_login",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submission_lookup_requires_auth",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-double",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_gates",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "begin_single_submission",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_validating",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_saving",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_starting",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-double_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-double_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "double_click_one_create_and_start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-lost-create",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_lost-create",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "discard_successful_create_response",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_create_saved_once_without_start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restart_does_not_implicitly_start_created_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "refresh_recovers_same_saved_submission",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-create_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-create_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_create_refresh_restart_same_id",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-start-failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_start-failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "begin_task_before_permission_failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_starting",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "submission",
+  "image": "localhost/openetl-go:fr-c1-r1-20261209",
+  "started_at": "2026-12-09T14:31:42Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "image_config_digest": "sha256:96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "manual_compose_health_probes": true,
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "2f22f8475a96bdb8ad653c560a509faadfafecf6f29d58f99502b33179a15792",
+  "result": "failed",
+  "error": "### Error\nTimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('wizard-submission-recovery') to be visible\u001b[22m\n\n",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py\", line 187, in main\n    try: probe.run()\n         ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py\", line 160, in run\n    self.release();self.wait_recovery()\n                   ~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/submission_ui_e2e.py\", line 91, in wait_recovery\n            self.ui('unfinished_submission_can_be_retried', \"\"\"\n            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    await page.getByTestId('wizard-submission-recovery').waitFor();\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n    if (!(await page.evaluate(() => Boolean(localStorage.getItem('etl_wizard_submission_v1'))))) throw new Error('pending identity lost');\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    \"\"\")\n    ^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 64, in ui\n    result, _ = self.browser(\"run-code\", \"--filename\", str(script))\n                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 56, in browser\n    raise RuntimeError(self.safe(result.stdout + result.stderr))\nRuntimeError: ### Error\nTimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('wizard-submission-recovery') to be visible\u001b[22m\n\n\n",
+  "finished_at": "2026-12-09T14:33:22Z",
+  "cleanup_passed": true
+}

@@ -1,0 +1,120 @@
+{
+  "scope": "local execution of original _gate.yml commands and aggregate; no GitHub run claimed",
+  "result": "passed",
+  "exit_code": 0,
+  "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+  "jobs": [
+    {
+      "name": "lint",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-lint.log",
+      "log_sha256": "b0366f1e6512688a8cc36fe5d4b69a16c7ca2b205fab021de12baea6a572a25f"
+    },
+    {
+      "name": "unit-test",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-unit-test.log",
+      "log_sha256": "ef748226ed7484d1168f685828175b1dac0839922b81b77e343de312cf73651c"
+    },
+    {
+      "name": "frontend-test",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-frontend-test.log",
+      "log_sha256": "79aa268ed2eec0f648eedfb939af22c5eeae23382839521b4586842f5945bf6f"
+    },
+    {
+      "name": "production-gate",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-production-gate-a3.log",
+      "log_sha256": "d4dc0fb342613c915fe647df605d166f01d8ae600c77197c5c1461be3ea3e3fc"
+    },
+    {
+      "name": "storage-mysql",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-storage-mysql.log",
+      "log_sha256": "eee6191fb163eccd3950914c47a570de1fb8dc6b7f28c2af75b22d07deb5d62d"
+    },
+    {
+      "name": "storage-postgres",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-storage-postgres.log",
+      "log_sha256": "8dd402ed48135da7f1a38439f41ed13605ff52c2d1105ffafc76ab5e7179778d"
+    },
+    {
+      "name": "integration-test",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-integration-test.log",
+      "log_sha256": "691d199e98a972cea9e9b9f5dbe6a844bb9b4743395948965fc818797a072f5e"
+    },
+    {
+      "name": "connector-e2e",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-connector-e2e.log",
+      "log_sha256": "622273178e947ec368d725837ef571bde8aad77690182390dc09c9c39a81730b"
+    },
+    {
+      "name": "connector-evidence",
+      "result": "passed",
+      "exit_code": 0,
+      "log": "/Users/Admin/Documents/workspace/sync-canal-go/docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-connector-evidence.log",
+      "log_sha256": "eae0dfbb35af1bd79be00bfba490da9493378539726d9885f3c3bfb3a4e9bb78"
+    },
+    {
+      "name": "bench-baseline",
+      "result": "passed",
+      "exit_code": 0,
+      "commands": {
+        "c2-bench-baseline-a2.log": "c0b32214e654e9cfa397281de6f860b41cfb0241a7a2f4ee925945c932e0179a",
+        "c2-bench-recompute.log": "da9b8b41073db3fc62f880462332aff7c9aa001f0cfb4af0c2778a191c1e87be",
+        "c2-docker-image-probe.log": "5ce94e35a19ce2ed21f3db6610b6cd768e4419fe119c2bad4455ef5ccbfb5630",
+        "c2-podman-image-probe.log": "a4b54318dc85374fa425d7b83616d4f7f30c4c3484e0fb8e6c66b37e2d9e4f89",
+        "c2-engine-conformance.log": "c561e8e30ed6287c14c456d35ba8cb3739cd79d49c08b84055cbb864e5828113",
+        "c2-bench-negative.log": "9bd9e60fe4ff43c6c180df5f89ebdf111fb840b081ca98310fba0e84278da961",
+        "c2-source-bench-boundaries.log": "ff800db971d27fef40674582b6d254da61683300690f66c42e8d0713d8d90bec"
+      },
+      "source_commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+      "measurement_sha256": "7199488864070ba73e7b24c0140c68e1e25a2211e319dfa8ceaeeea65ea51e07"
+    }
+  ],
+  "needs": {
+    "lint": {
+      "result": "success"
+    },
+    "unit-test": {
+      "result": "success"
+    },
+    "frontend-test": {
+      "result": "success"
+    },
+    "production-gate": {
+      "result": "success"
+    },
+    "storage-mysql": {
+      "result": "success"
+    },
+    "storage-postgres": {
+      "result": "success"
+    },
+    "integration-test": {
+      "result": "success"
+    },
+    "connector-e2e": {
+      "result": "success"
+    },
+    "connector-evidence": {
+      "result": "success"
+    },
+    "bench-baseline": {
+      "result": "success"
+    }
+  },
+  "allowlist": ""
+}

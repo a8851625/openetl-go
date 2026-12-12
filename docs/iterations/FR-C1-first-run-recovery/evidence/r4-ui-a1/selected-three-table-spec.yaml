@@ -1,0 +1,49 @@
+name: it11-three-tables
+source:
+  type: mysql_snapshot_cdc
+  config:
+    skip_no_pk_tables: false
+    no_pk_snapshot: skip
+    limit: 1000
+    server_id: 12001
+    consistent_snapshot_lock: true
+    cdc_on_binlog_purged: fail
+    tables:
+    - orders
+    - order_items
+    - users
+    pk_columns:
+      orders: order_id
+      order_items: item_id
+      users: user_id
+  connection: it11-source
+transforms: []
+sink:
+  type: clickhouse
+  config:
+    pk_columns_from_metadata: true
+    version_mode: source_order
+    version_column: _version
+    delete_column: _is_deleted
+    auto_create: true
+    schema_drift: ignore
+    ddl_policy: apply
+    optimize_interval_sec: 0
+    use_final: false
+    compression: LZ4
+    async_insert: false
+    async_insert_wait: true
+    table_template: '{table}_synced'
+  connection: it11-sink
+batch_size: 500
+checkpoint_interval_sec: 10
+backpressure_buffer: 100
+retry:
+  max_attempts: 3
+  initial_interval_ms: 100
+  max_interval_ms: 1000
+dlq:
+  enable: true
+tags:
+- ui-wizard
+- database-sync

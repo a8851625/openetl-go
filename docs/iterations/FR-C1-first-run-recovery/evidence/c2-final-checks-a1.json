@@ -1,0 +1,191 @@
+{
+  "result": "failed",
+  "exit_code": 1,
+  "error": "'log'",
+  "checks": [
+    {
+      "name": "main HEAD unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "isolated final source commit exists",
+      "result": "passed"
+    },
+    {
+      "name": "current non-document source matches final commit (921 files, drift 0)",
+      "result": "passed"
+    },
+    {
+      "name": "recorded final provenance matches",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/index.html",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/assets/index-ByvisTDF.css",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/assets/index-CUzfoDXE.js",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/release_candidate.py",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/bench_baseline.py",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/bench-budgets.json",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/_gate.yml",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/_candidate.yml",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/test.yml",
+      "result": "passed"
+    },
+    {
+      "name": "clean final candidate source",
+      "result": "passed"
+    },
+    {
+      "name": "candidate/certification identity",
+      "result": "passed"
+    },
+    {
+      "name": "25 original candidate cases passed on final image/binary",
+      "result": "passed"
+    },
+    {
+      "name": "10 archives",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip",
+      "result": "passed"
+    },
+    {
+      "name": "10 binaries",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_linux_arm64/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_linux_amd64_v1/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_darwin_amd64_v1/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_darwin_arm64/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_linux_amd64_v1/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_linux_arm64/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_windows_amd64_v1/openetl-go.exe",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_darwin_amd64_v1/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_darwin_arm64/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_windows_amd64_v1/openetl-go-extism.exe",
+      "result": "passed"
+    },
+    {
+      "name": "candidate image archive bytes",
+      "result": "passed"
+    },
+    {
+      "name": "candidate bundle bytes",
+      "result": "passed"
+    },
+    {
+      "name": "source bundle retained",
+      "result": "passed"
+    },
+    {
+      "name": "7 tagged paths on final commit/binary",
+      "result": "passed"
+    },
+    {
+      "name": "16 final strict connector records",
+      "result": "passed"
+    },
+    {
+      "name": "final first-sync UI 119/119 and cleanup",
+      "result": "passed"
+    },
+    {
+      "name": "final multi-table UI 136/136 and cleanup",
+      "result": "passed"
+    },
+    {
+      "name": "readiness passed",
+      "result": "passed"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+6. DB::InterpreterSelectQueryAnalyzer::InterpreterSelectQueryAnalyzer(std::shared_ptr<DB::IAST> const&, std::shared_ptr<DB::Context const> const&, DB::SelectQueryOptions const&, std::vector<String, std::allocator<String>> const&) @ 0x000000000f7a2d9c
+7. std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> std::__function::__policy_invoker<std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>::__call_impl<std::__function::__default_alloc_func<DB::registerInterpreterSelectQueryAnalyzer(DB::InterpreterFactory&)::$_0, std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>>(std::__function::__policy_storage const*, DB::InterpreterFactory::Arguments const&) (.llvm.4638740339085085320) @ 0x000000000f7a6868
+8. DB::InterpreterFactory::get(std::shared_ptr<DB::IAST>&, std::shared_ptr<DB::Context>, DB::SelectQueryOptions const&) @ 0x000000000f747c20
+9. DB::executeQueryImpl(char const*, char const*, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum, DB::ReadBuffer*) @ 0x000000000fb148a4
+10. DB::executeQuery(String const&, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum) @ 0x000000000fb11310
+11. DB::TCPHandler::runImpl() @ 0x000000001098e73c
+12. DB::TCPHandler::run() @ 0x00000000109a5588
+13. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+14. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+15. Poco::PooledThread::run() @ 0x0000000012e58a74
+16. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+17. start_thread @ 0x0000000000007624
+18. ? @ 0x00000000000d162c
+
+2026.12.09 16:07:44.270371 [ 722 ] {3a529226-b91d-4c6e-93c5-99d0b93471ae} <Error> TCPHandler: Code: 60. DB::Exception: Unknown table expression identifier 'dzh3136_go.orders_roundtrip' in scope SELECT id, revision, amount_cents, note, toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted = 0 ORDER BY id ASC SETTINGS optimize_move_to_prewhere = 0. (UNKNOWN_TABLE), Stack trace (when copying this message, always include the lines below):
+
+0. DB::Exception::Exception(DB::Exception::MessageMasked&&, int, bool) @ 0x000000000bd45ee8
+1. DB::Exception::Exception<String const&, String>(int, FormatStringHelperImpl<std::type_identity<String const&>::type, std::type_identity<String>::type>, String const&, String&&) @ 0x0000000007c1926c
+2. DB::(anonymous namespace)::QueryAnalyzer::resolveQuery(std::shared_ptr<DB::IQueryTreeNode> const&, DB::(anonymous namespace)::IdentifierResolveScope&) @ 0x000000000f578b24
+3. DB::QueryAnalysisPass::run(std::shared_ptr<DB::IQueryTreeNode>&, std::shared_ptr<DB::Context const>) @ 0x000000000f57426c
+4. DB::QueryTreePassManager::run(std::shared_ptr<DB::IQueryTreeNode>) @ 0x000000000f572ae4
+5. DB::(anonymous namespace)::buildQueryTreeAndRunPasses(std::shared_ptr<DB::IAST> const&, DB::SelectQueryOptions const&, std::shared_ptr<DB::Context const> const&, std::shared_ptr<DB::IStorage> const&) (.llvm.4638740339085085320) @ 0x000000000f7a4d84
+6. DB::InterpreterSelectQueryAnalyzer::InterpreterSelectQueryAnalyzer(std::shared_ptr<DB::IAST> const&, std::shared_ptr<DB::Context const> const&, DB::SelectQueryOptions const&, std::vector<String, std::allocator<String>> const&) @ 0x000000000f7a2d9c
+7. std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> std::__function::__policy_invoker<std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>::__call_impl<std::__function::__default_alloc_func<DB::registerInterpreterSelectQueryAnalyzer(DB::InterpreterFactory&)::$_0, std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>>(std::__function::__policy_storage const*, DB::InterpreterFactory::Arguments const&) (.llvm.4638740339085085320) @ 0x000000000f7a6868
+8. DB::InterpreterFactory::get(std::shared_ptr<DB::IAST>&, std::shared_ptr<DB::Context>, DB::SelectQueryOptions const&) @ 0x000000000f747c20
+9. DB::executeQueryImpl(char const*, char const*, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum, DB::ReadBuffer*) @ 0x000000000fb148a4
+10. DB::executeQuery(String const&, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum) @ 0x000000000fb11310
+11. DB::TCPHandler::runImpl() @ 0x000000001098e73c
+12. DB::TCPHandler::run() @ 0x00000000109a5588
+13. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+14. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+15. Poco::PooledThread::run() @ 0x0000000012e58a74
+16. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+17. start_thread @ 0x0000000000007624
+18. ? @ 0x00000000000d162c
+
+2026.12.09 16:07:44.917868 [ 722 ] {22bedc99-fc3b-4a3f-97ce-a577b392bec9} <Error> executeQuery: Code: 60. DB::Exception: Unknown table expression identifier 'dzh3136_go.orders_roundtrip' in scope SELECT id, revision, amount_cents, note, toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted = 0 ORDER BY id ASC SETTINGS optimize_move_to_prewhere = 0. (UNKNOWN_TABLE) (version 24.3.18.7 (official build)) (from [::1]:41726) (in query: SELECT id,revision,amount_cents,note,toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted=0 ORDER BY id SETTINGS optimize_move_to_prewhere=0 FORMAT JSONEachRow), Stack trace (when copying this message, always include the lines below):
+
+0. DB::Exception::Exception(DB::Exception::MessageMasked&&, int, bool) @ 0x000000000bd45ee8
+1. DB::Exception::Exception<String const&, String>(int, FormatStringHelperImpl<std::type_identity<String const&>::type, std::type_identity<String>::type>, String const&, String&&) @ 0x0000000007c1926c
+2. DB::(anonymous namespace)::QueryAnalyzer::resolveQuery(std::shared_ptr<DB::IQueryTreeNode> const&, DB::(anonymous namespace)::IdentifierResolveScope&) @ 0x000000000f578b24
+3. DB::QueryAnalysisPass::run(std::shared_ptr<DB::IQueryTreeNode>&, std::shared_ptr<DB::Context const>) @ 0x000000000f57426c
+4. DB::QueryTreePassManager::run(std::shared_ptr<DB::IQueryTreeNode>) @ 0x000000000f572ae4
+5. DB::(anonymous namespace)::buildQueryTreeAndRunPasses(std::shared_ptr<DB::IAST> const&, DB::SelectQueryOptions const&, std::shared_ptr<DB::Context const> const&, std::shared_ptr<DB::IStorage> const&) (.llvm.4638740339085085320) @ 0x000000000f7a4d84
+6. DB::InterpreterSelectQueryAnalyzer::InterpreterSelectQueryAnalyzer(std::shared_ptr<DB::IAST> const&, std::shared_ptr<DB::Context const> const&, DB::SelectQueryOptions const&, std::vector<String, std::allocator<String>> const&) @ 0x000000000f7a2d9c
+7. std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> std::__function::__policy_invoker<std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>::__call_impl<std::__function::__default_alloc_func<DB::registerInterpreterSelectQueryAnalyzer(DB::InterpreterFactory&)::$_0, std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>>(std::__function::__policy_storage const*, DB::InterpreterFactory::Arguments const&) (.llvm.4638740339085085320) @ 0x000000000f7a6868
+8. DB::InterpreterFactory::get(std::shared_ptr<DB::IAST>&, std::shared_ptr<DB::Context>, DB::SelectQueryOptions const&) @ 0x000000000f747c20
+9. DB::executeQueryImpl(char const*, char const*, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum, DB::ReadBuffer*) @ 0x000000000fb148a4
+10. DB::executeQuery(String const&, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum) @ 0x000000000fb11310
+11. DB::TCPHandler::runImpl() @ 0x000000001098e73c
+12. DB::TCPHandler::run() @ 0x00000000109a5588
+13. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+14. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+15. Poco::PooledThread::run() @ 0x0000000012e58a74
+16. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+17. start_thread @ 0x0000000000007624
+18. ? @ 0x00000000000d162c
+
+2026.12.09 16:07:44.917929 [ 722 ] {22bedc99-fc3b-4a3f-97ce-a577b392bec9} <Error> TCPHandler: Code: 60. DB::Exception: Unknown table expression identifier 'dzh3136_go.orders_roundtrip' in scope SELECT id, revision, amount_cents, note, toString(updated_at) AS updated_at FROM dzh3136_go.orders_roundtrip FINAL WHERE _is_deleted = 0 ORDER BY id ASC SETTINGS optimize_move_to_prewhere = 0. (UNKNOWN_TABLE), Stack trace (when copying this message, always include the lines below):
+
+0. DB::Exception::Exception(DB::Exception::MessageMasked&&, int, bool) @ 0x000000000bd45ee8
+1. DB::Exception::Exception<String const&, String>(int, FormatStringHelperImpl<std::type_identity<String const&>::type, std::type_identity<String>::type>, String const&, String&&) @ 0x0000000007c1926c
+2. DB::(anonymous namespace)::QueryAnalyzer::resolveQuery(std::shared_ptr<DB::IQueryTreeNode> const&, DB::(anonymous namespace)::IdentifierResolveScope&) @ 0x000000000f578b24
+3. DB::QueryAnalysisPass::run(std::shared_ptr<DB::IQueryTreeNode>&, std::shared_ptr<DB::Context const>) @ 0x000000000f57426c
+4. DB::QueryTreePassManager::run(std::shared_ptr<DB::IQueryTreeNode>) @ 0x000000000f572ae4
+5. DB::(anonymous namespace)::buildQueryTreeAndRunPasses(std::shared_ptr<DB::IAST> const&, DB::SelectQueryOptions const&, std::shared_ptr<DB::Context const> const&, std::shared_ptr<DB::IStorage> const&) (.llvm.4638740339085085320) @ 0x000000000f7a4d84
+6. DB::InterpreterSelectQueryAnalyzer::InterpreterSelectQueryAnalyzer(std::shared_ptr<DB::IAST> const&, std::shared_ptr<DB::Context const> const&, DB::SelectQueryOptions const&, std::vector<String, std::allocator<String>> const&) @ 0x000000000f7a2d9c
+7. std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> std::__function::__policy_invoker<std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>::__call_impl<std::__function::__default_alloc_func<DB::registerInterpreterSelectQueryAnalyzer(DB::InterpreterFactory&)::$_0, std::unique_ptr<DB::IInterpreter, std::default_delete<DB::IInterpreter>> (DB::InterpreterFactory::Arguments const&)>>(std::__function::__policy_storage const*, DB::InterpreterFactory::Arguments const&) (.llvm.4638740339085085320) @ 0x000000000f7a6868
+8. DB::InterpreterFactory::get(std::shared_ptr<DB::IAST>&, std::shared_ptr<DB::Context>, DB::SelectQueryOptions const&) @ 0x000000000f747c20
+9. DB::executeQueryImpl(char const*, char const*, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum, DB::ReadBuffer*) @ 0x000000000fb148a4
+10. DB::executeQuery(String const&, std::shared_ptr<DB::Context>, DB::QueryFlags, DB::QueryProcessingStage::Enum) @ 0x000000000fb11310
+11. DB::TCPHandler::runImpl() @ 0x000000001098e73c
+12. DB::TCPHandler::run() @ 0x00000000109a5588
+13. Poco::Net::TCPServerConnection::start() @ 0x0000000012d37dc4
+14. Poco::Net::TCPServerDispatcher::run() @ 0x0000000012d38d90
+15. Poco::PooledThread::run() @ 0x0000000012e58a74
+16. Poco::ThreadImpl::runnableEntry(void*) @ 0x0000000012e56e2c
+17. start_thread @ 0x0000000000007624
+18. ? @ 0x00000000000d162c
+

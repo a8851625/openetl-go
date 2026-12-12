@@ -82,6 +82,9 @@ func (s *Server) startManagedPipelineLocked(ctx context.Context, id string, runn
 	}
 	resumed := runner.Status() == pipeline.StatusPaused
 	binding.Emit(ctx, "start", "success", "", 0, 0, "", "", "")
+	if observer, ok := runner.(interface{ SetRunGeneration(int64) }); ok {
+		observer.SetRunGeneration(generation)
+	}
 	runCtx := storage.WithCheckpointFence(ctx, id, generation)
 	if err := runner.Start(runCtx); err != nil {
 

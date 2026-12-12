@@ -1,0 +1,104 @@
+{
+  "format": "openetl-first-run-status-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http multi-table",
+  "project": "openetl-first-sync-932af8c047dd",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_baseline",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "login_actual_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_current_generation_ack_is_not_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_100_rows_match",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "overview_explains_first_ack_and_verification",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-empty",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-empty",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_source_missing_target_is_not_failure_or_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_missing_target_visible",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_target_uses_real_preflight_ddl",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "empty_existing_target_can_verify_zero_zero",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "first-run",
+  "image": "localhost/openetl-go:fr-c1-r2-a3-20261209",
+  "started_at": "2026-12-09T15:47:43Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "7de3d34984e9effa3ad1d063fafd76d63db1d7d6547e3b29d3df5e8521d81967",
+  "image_config_digest": "sha256:7de3d34984e9effa3ad1d063fafd76d63db1d7d6547e3b29d3df5e8521d81967",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "fixture_admin_for_permission_negatives": true,
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "ddb30cc9eb010fb91bb007a19a669e4d614a619dd85959085c744209b3ba9f64",
+  "result": "failed",
+  "error": "'networks'",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_run_status_e2e.py\", line 114, in main\n    try:probe.run()\n        ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_run_status_e2e.py\", line 80, in run\n    network=next(iter(self.model['networks'].values()))['name']\n                      ~~~~~~~~~~^^^^^^^^^^^^\nKeyError: 'networks'\n",
+  "finished_at": "2026-12-09T15:48:13Z",
+  "cleanup_passed": true
+}

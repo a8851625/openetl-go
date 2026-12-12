@@ -1,0 +1,370 @@
+["go", "test", "-race", "-count=1", "./internal/etl/telemetry/...", "./internal/etl/alert/..."]
+ok  	github.com/a8851625/openetl-go/internal/etl/telemetry	1.031s
+ok  	github.com/a8851625/openetl-go/internal/etl/alert	1.030s
+[exit code: 0]
+["bash", "hack/check-release-assets.sh"]
+==> production compose / deploy assets must pin image and require secrets
+NOTE: .goreleaser.yml still publishes :latest as a secondary tag (allowed); production consumers must pin version/digest.
+==> docs release checklist present
+release asset check passed
+[exit code: 0]
+["bash", "hack/e2e-production-profile.sh"]
+==> runtime profile unit gate
+ok  	github.com/a8851625/openetl-go/internal/etl/server	0.406s
+ok  	github.com/a8851625/openetl-go/internal/cmd	0.078s
+==> HTTP security boundary unit gate
+ok  	github.com/a8851625/openetl-go/internal/etl/server	0.056s
+==> TLS topology unit gate
+ok  	github.com/a8851625/openetl-go/internal/logic/app	0.083s
+==> compose must reject missing production secrets
+==> compose accepts complete pinned production inputs
+Production profile smoke passed
+[exit code: 0]
+["env", "CGO_ENABLED=0", "go", "build", "-o", "openetl-go", "."]
+[exit code: 0]
+["/opt/fr-bin/docker", "build", "--pull=false", "-t", "openetl-go-etl:dev", "."]
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  32.71MB
+Step 1/30 : FROM node:20-alpine AS frontend
+ ---> cd266ddf7e80
+Step 2/30 : WORKDIR /src/web
+ ---> Running in 5900996f7630
+ ---> Removed intermediate container 5900996f7630
+ ---> 250eae9ce974
+Step 3/30 : COPY web/package.json web/package-lock.json ./
+ ---> 218157027bf8
+Step 4/30 : RUN npm ci --no-audit --no-fund
+ ---> Running in 13798ed91387
+
+added 308 packages in 15s
+[91mnpm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[0m ---> Removed intermediate container 13798ed91387
+ ---> 72c92d3519d3
+Step 5/30 : COPY web/ ./
+ ---> dd70adbcbd4a
+Step 6/30 : RUN npm run build
+ ---> Running in 6d8578d3d1e6
+
+> sync-canal-etl-ui@0.2.12-beta.26 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+[91mBrowserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[0m✓ 2184 modules transformed.
+rendering chunks...
+computing gzip size...
+../resource/public/index.html                     0.90 kB │ gzip:   0.48 kB
+../resource/public/assets/index-ByvisTDF.css     79.18 kB │ gzip:  13.87 kB
+../resource/public/assets/index-CUzfoDXE.js   1,137.63 kB │ gzip: 343.44 kB
+[91m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[0m✓ built in 3.73s
+ ---> Removed intermediate container 6d8578d3d1e6
+ ---> cb3a5f0dfcfb
+Step 7/30 : FROM golang:1.24-alpine AS builder
+ ---> fa0811e6d279
+Step 8/30 : WORKDIR /app
+ ---> Running in dfbdf9bc36d3
+ ---> Removed intermediate container dfbdf9bc36d3
+ ---> 45d8d262f2b3
+Step 9/30 : RUN apk add --no-cache bash curl git ca-certificates tzdata
+ ---> Running in 3c6719d36620
+( 1/18) Installing ncurses-terminfo-base (6.5_p20251123-r0)
+( 2/18) Installing libncursesw (6.5_p20251123-r0)
+( 3/18) Installing readline (8.3.1-r0)
+( 4/18) Installing bash (5.3.3-r1)
+  Executing bash-5.3.3-r1.post-install
+( 5/18) Installing brotli-libs (1.2.1-r0)
+( 6/18) Installing c-ares (1.34.9-r0)
+( 7/18) Installing libunistring (1.4.1-r0)
+( 8/18) Installing libidn2 (2.3.8-r0)
+( 9/18) Installing nghttp2-libs (1.69.0-r0)
+(10/18) Installing libpsl (0.21.5-r3)
+(11/18) Installing zstd-libs (1.6.0-r1)
+(12/18) Installing libcurl (8.23.0-r0)
+(13/18) Installing curl (8.23.0-r0)
+(14/18) Installing libexpat (2.11.0-r0)
+(15/18) Installing pcre2 (10.49-r0)
+(16/18) Installing git (2.52.1-r0)
+(17/18) Installing git-init-template (2.52.1-r0)
+(18/18) Installing tzdata (2026f-r0)
+Executing busybox-1.37.0-r30.trigger
+OK: 26.3 MiB in 35 packages
+ ---> Removed intermediate container 3c6719d36620
+ ---> 34f2481dcd35
+Step 10/30 : COPY go.mod go.sum ./
+ ---> af6c50bbfe38
+Step 11/30 : ARG GOPROXY=https://proxy.golang.org,direct
+ ---> Running in 119eab4d68e3
+ ---> Removed intermediate container 119eab4d68e3
+ ---> 7e88e77d93d0
+Step 12/30 : ENV GOPROXY=${GOPROXY}
+ ---> Running in f70961afc378
+ ---> Removed intermediate container f70961afc378
+ ---> 057ee7cb2cb7
+Step 13/30 : RUN go mod download
+ ---> Running in cea5413b5558
+ ---> Removed intermediate container cea5413b5558
+ ---> 3235a8076331
+Step 14/30 : COPY . .
+ ---> 6ab35129a13a
+Step 15/30 : COPY --from=frontend /src/resource/public ./resource/public
+ ---> c8e3ef81e48d
+Step 16/30 : RUN SKIP_UI=1 ./hack/pack.sh
+ ---> Running in 96daaafbbe0f
+Downloading gf CLI: https://github.com/gogf/gf/releases/download/v2.10.0/gf_linux_arm64
+v2.10.0
+Welcome to GoFrame!
+Env Detail:
+  Go Version: go1.24.13 linux/arm64
+  GF Version(go.mod): 
+    github.com/gogf/gf/v2@v2.10.0
+CLI Detail:
+  Installed At: /tmp/gf-1
+  Built Go Version: go1.25.6
+  Built GF Version: v2.10.0
+  Git Commit: 2026-01-26 20:37:48 8c8c7c8c71ce428b8d81cd3967c1912fb4ce727b
+  Built Time: 2026-01-26 20:39:57
+Others Detail:
+  Docs: https://goframe.org
+  Now : 2026-12-09T19:01:04Z
+a3272581fedb244e31bef376f5eefe4c7c5fb9905dfa26cf7add06753091ddc5  /tmp/gf-1
+Packing resource -> internal/packed/packed.go via /tmp/gf-1
+path 'internal/packed/packed.go' is not empty, files might be overwrote, continue? [y/n]: done!
+OK: internal/packed/packed.go (483046 bytes, gres.Add present)
+ ---> Removed intermediate container 96daaafbbe0f
+ ---> 72061149a8d2
+Step 17/30 : ARG GO_BUILD_TAGS=""
+ ---> Running in 8a17c4601914
+ ---> Removed intermediate container 8a17c4601914
+ ---> 69cda28e0e31
+Step 18/30 : RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -tags="${GO_BUILD_TAGS}" -ldflags="-s -w" -o /app/main .
+ ---> Running in 70ca54529252
+ ---> Removed intermediate container 70ca54529252
+ ---> a5149cd1e260
+Step 19/30 : FROM alpine:3.19
+ ---> 6cf065f724d5
+Step 20/30 : WORKDIR /app
+ ---> Using cache
+ ---> 38329c0dbbcc
+Step 21/30 : RUN apk add --no-cache ca-certificates tzdata
+ ---> Running in dddaa690ece4
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/main/aarch64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.19/community/aarch64/APKINDEX.tar.gz
+(1/2) Installing ca-certificates (20261020-r0)
+(2/2) Installing tzdata (2025b-r0)
+Executing busybox-1.36.1-r20.trigger
+Executing ca-certificates-20261020-r0.trigger
+OK: 11 MiB in 17 packages
+ ---> Removed intermediate container dddaa690ece4
+ ---> b4bcb9009008
+Step 22/30 : RUN addgroup -g 1001 etl && adduser -D -u 1001 -G etl etl
+ ---> Running in 4130f1637705
+ ---> Removed intermediate container 4130f1637705
+ ---> e3ba35243dbc
+Step 23/30 : COPY --from=builder /app/main .
+ ---> 141688d08b8e
+Step 24/30 : COPY --from=builder /app/resource ./resource
+ ---> 6661abb9937a
+Step 25/30 : COPY --from=builder /app/manifest ./manifest
+ ---> 28ecf79710b0
+Step 26/30 : RUN mkdir -p pipes data/checkpoint data/dlq data/output && chown -R etl:etl /app
+ ---> Running in c1721b00af0a
+ ---> Removed intermediate container c1721b00af0a
+ ---> 65b5957f080c
+Step 27/30 : USER etl
+ ---> Running in 51e05ed4b25c
+ ---> Removed intermediate container 51e05ed4b25c
+ ---> f620a9968690
+Step 28/30 : EXPOSE 8000 8001
+ ---> Running in 0c3989918aa9
+ ---> Removed intermediate container 0c3989918aa9
+ ---> 95a0d6a8943d
+Step 29/30 : HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:8000/api/v2/health >/dev/null 2>&1 ||       wget --no-check-certificate -qO- https://localhost:8000/api/v2/health >/dev/null 2>&1 || exit 1
+ ---> Running in 4f9fc3d50796
+ ---> Removed intermediate container 4f9fc3d50796
+ ---> 78e864079c3a
+Step 30/30 : CMD ["./main"]
+ ---> Running in 01ed6c83c6e4
+ ---> Removed intermediate container 01ed6c83c6e4
+ ---> 7d425dfc4409
+Successfully built 7d425dfc4409
+Successfully tagged openetl-go-etl:dev
+[exit code: 0]
+["bash", "hack/e2e-runtime-smoke.sh"]
+== OpenETL-Go runtime smoke ==
+ok  	github.com/a8851625/openetl-go/internal/cmd	1.304s
+PASS: cmd package runtime flags
+PASS: binary --help exits 0
+PASS: binary --help documents priority
+PASS: binary rejects invalid --role
+PASS: invalid role message
+PASS: standalone compose present
+PASS: distributed compose present
+PASS: runtime modes doc present
+PASS: runbook mentions backup
+PASS: runbook mentions worker scale
+PASS: container --help
+PASS: container rejects invalid role
+== summary: 12 passed, 0 failed ==
+[exit code: 0]
+["bash", "hack/e2e-backup-restore-sqlite.sh"]
+==> sqlite: exact row fidelity, v1/v2, SQL failure rollback, artifact relocation, next IDs
+=== RUN   TestBackupRestoreConformance
+=== RUN   TestBackupRestoreConformance/sqlite
+=== RUN   TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore
+=== RUN   TestBackupRestoreConformance/sqlite/recovery_sql_null_and_json_shape_fidelity
+=== RUN   TestBackupRestoreConformance/sqlite/recovery_v3_streaming_fidelity_and_failure_atomicity
+=== RUN   TestBackupRestoreConformance/sqlite/encrypted_connection_references_after_restore
+=== RUN   TestBackupRestoreConformance/sqlite/id_keyed_and_legacy_history_export
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.wipe.pipelines
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.checkpoints
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.connections
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.wipe.pipelines
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.checkpoints
+=== RUN   TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.connections
+=== RUN   TestBackupRestoreConformance/sqlite/legacy_v1_and_unversioned
+--- PASS: TestBackupRestoreConformance (1.51s)
+    --- PASS: TestBackupRestoreConformance/sqlite (1.51s)
+        --- PASS: TestBackupRestoreConformance/sqlite/diagnostic_fidelity_and_atomic_restore (0.20s)
+        --- PASS: TestBackupRestoreConformance/sqlite/recovery_sql_null_and_json_shape_fidelity (0.09s)
+        --- PASS: TestBackupRestoreConformance/sqlite/recovery_v3_streaming_fidelity_and_failure_atomicity (0.18s)
+        --- PASS: TestBackupRestoreConformance/sqlite/encrypted_connection_references_after_restore (0.09s)
+        --- PASS: TestBackupRestoreConformance/sqlite/id_keyed_and_legacy_history_export (0.09s)
+        --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false (0.26s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.wipe.pipelines (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.checkpoints (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=false/backup.restore.connections (0.03s)
+        --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true (0.26s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.wipe.pipelines (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.checkpoints (0.03s)
+            --- PASS: TestBackupRestoreConformance/sqlite/fidelity_and_rollback/wrapped=true/backup.restore.connections (0.03s)
+        --- PASS: TestBackupRestoreConformance/sqlite/legacy_v1_and_unversioned (0.11s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	2.553s
+==> sqlite: fresh executable offline backup/restore and failed restore recovery
+=== RUN   TestBackupMaintenanceCLI
+--- PASS: TestBackupMaintenanceCLI (1.12s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/cmd	1.177s
+==> sqlite: existing backup/restore and retention regression
+=== RUN   TestBackupRestoreUpgradePath
+=== RUN   TestBackupRestoreUpgradePath/sqlite
+--- PASS: TestBackupRestoreUpgradePath (0.14s)
+    --- PASS: TestBackupRestoreUpgradePath/sqlite (0.14s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	0.155s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	0.145s
+PR-1.3 sqlite backup/restore e2e PASS
+[exit code: 0]
+["bash", "hack/e2e-secret-artifacts.sh", "sqlite"]
+==> sqlite: plaintext detection and missing-key failure
+2026-12-09T19:02:45.521Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+LEGACY_SEEDED: four DSNs, nested password, settings; existing ciphertext old key; portable preflight rejected without mutation
+EXPECTED_REJECTION: real legacy SQL dump contains plaintext
+EXPECTED_REJECTION: readonly secret check detects legacy rows
+EXPECTED_REJECTION: migration cannot succeed without a key
+2026-12-09T19:02:45.830Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="dbt" field="password"
+2026-12-09T19:02:45.830Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="enricher" field="password"
+2026-12-09T19:02:45.830Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+2026-12-09T19:02:45.830Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="transform" type="lookup" field="password"
+2026-12-09T19:02:45.830Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+{"connections":[{"name":"fixture-dbt","field":"dsn"},{"name":"fixture-dbt","field":"nested.password"},{"name":"fixture-enricher","field":"dsn"},{"name":"fixture-enricher","field":"nested.password"},{"name":"fixture-jdbc","field":"dsn"},{"name":"fixture-jdbc","field":"nested.password"},{"name":"fixture-lookup","field":"nested.password"},{"name":"fixture-lookup","field":"dsn"}],"settings":[{"name":"alert.smtp_password"}]}
+{}
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+{}
+SEALED_STATE_UNCHANGED
+==> sqlite: actual portable backup, JSONL export and vendor SQL dump
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:2}
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/portable.json
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean.sql
+REAL_JSONL_EXPORT_SCAN_PASS
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/audit_logs.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/checkpoints.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/connections.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/dead_letters.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/pipeline_versions.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/pipelines.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/plugins.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/recovery_events.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/recovery_operations.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/run_history.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/settings.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/submission_receipts.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/task_assignments.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/verification_summaries.jsonl
+OK: no known plaintext credentials in /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/clean-jsonl/openetl-backup-20261209T190246Z/workers.jsonl
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/dirty-portable.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:0 DeadLetters:0 AuditLogs:0 RunHistory:0 Workers:0 Tasks:0 Plugins:0 Connections:5 Settings:3}
+EXPECTED_REJECTION: real generated portable product with an injected value leak
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-secret-sqlite.geHgPn/portable.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=0 got=0
+dead_letters: want=0 got=0
+audit_logs: want=0 got=0
+run_history: want=0 got=0
+workers: want=0 got=0
+task_assignments: want=0 got=0
+plugins: want=0 got=0
+connections: want=5 got=5
+settings: want=2 got=2
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+SEALED_STATE_UNCHANGED
+SECRET_FIDELITY_PASS: four DSNs and nested values readable; old ciphertext retained; new key used; no plaintext findings
+RA-5 sqlite real secret-artifact e2e PASS
+[exit code: 0]
+["bash", "hack/e2e-backup-volume.sh", "sqlite"]
+==> sqlite: small streaming export (10003 rows per history table)
+SEEDED: each of DLQ/audit/run=10003; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-sqlite.MOlJIJ/small.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:10003 AuditLogs:10003 RunHistory:10003 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 0.353588, "peak_rss_bytes": 62873600, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 10003 DLQ + 10003 audit + 10003 run rows, counts and 2003 retained tasks
+==> sqlite: full-content acceptance (100037 rows EACH DLQ/audit/run)
+SEEDED: each of DLQ/audit/run=100037; terminal/orphan tasks=2003
+backup complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-sqlite.MOlJIJ/large.json
+counts: {VerificationSummaries:0 SubmissionReceipts:0 DiagnosticEvents:0 RecoveryEvents:0 RecoveryOperations:0 Pipelines:1 PipelineVersions:1 Checkpoints:1 DeadLetters:100037 AuditLogs:100037 RunHistory:100037 Workers:0 Tasks:2003 Plugins:0 Connections:0 Settings:1}
+{"operation": "--backup-file", "elapsed_seconds": 2.683697, "peak_rss_bytes": 65310720, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+VERIFIED_FILE: all fields of 100037 DLQ + 100037 audit + 100037 run rows, counts and 2003 retained tasks
+restore complete: /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/tmp/openetl-volume-sqlite.MOlJIJ/large.json
+pipelines: want=1 got=1
+pipeline_versions: want=1 got=1
+checkpoints: want=1 got=1
+dead_letters: want=100037 got=100037
+audit_logs: want=100037 got=100037
+run_history: want=100037 got=100037
+workers: want=0 got=0
+task_assignments: want=2003 got=2003
+plugins: want=0 got=0
+connections: want=0 got=0
+settings: want=1 got=1
+verification_summaries: want=0 got=0
+submission_receipts: want=0 got=0
+diagnostic_events: want=0 got=0
+recovery_events: want=0 got=0
+recovery_operations: want=0 got=0
+{"operation": "--restore-file", "elapsed_seconds": 21.268636, "peak_rss_bytes": 764948480, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}
+{"backend": "sqlite", "result": "passed", "rows_per_history_table": 100037, "small_rows_per_history_table": 10003, "export_small": {"operation": "--backup-file", "elapsed_seconds": 0.353588, "peak_rss_bytes": 62873600, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "export_large": {"operation": "--backup-file", "elapsed_seconds": 2.683697, "peak_rss_bytes": 65310720, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "restore_large": {"operation": "--restore-file", "elapsed_seconds": 21.268636, "peak_rss_bytes": 764948480, "measurement": "child process getrusage ru_maxrss (not Go heap)", "exit_code": 0}, "backup_bytes": 159788076, "content_verification": "every DLQ/audit/run field versus generated input; independent raw SQL hashes before/after restore; 2003 terminal/orphan tasks", "sql_inventory": {"audit_logs": {"rows": 100037, "sha256": "03330b0654429bb709d24e63fd7995e798126dd62dbcb058ea9c4ba08a2e8e0a"}, "checkpoints": {"rows": 1, "sha256": "4bea285bc50f1275b2d70a1cfb4a025962ccbcd6fd50e19f87f1c7bcdf83835b"}, "counts": {"verification_summaries": 0, "submission_receipts": 0, "diagnostic_events": 0, "recovery_events": 0, "recovery_operations": 0, "pipelines": 1, "pipeline_versions": 1, "checkpoints": 1, "dead_letters": 100037, "audit_logs": 100037, "run_history": 100037, "workers": 0, "task_assignments": 2003, "plugins": 0, "connections": 0, "settings": 1}, "dead_letters": {"rows": 100037, "sha256": "cecee3b8a49a118abae4c5780fc5fefe833fb99ca39d84e8da66bceb88af63f2"}, "pipeline_versions": {"rows": 1, "sha256": "4405a420574c9d79dd56d665ce89c4f21423ee8e31576f9ce3d67c3002bff9b2"}, "pipelines": {"rows": 1, "sha256": "0162e35114e981855be8321b660a0ee32fb2b24a17ce483119f2a8c185f33f4e"}, "run_history": {"rows": 100037, "sha256": "dca8cb5fa5fdf7d70a64e67e866a2eb73b4c181b321ee78f2c22394a1f6530c4"}, "settings": {"rows": 1, "sha256": "0b00390463da88536900ae02ada8a1903f1463f9f9be87db1fc0d890c29e98a9"}, "task_assignments": {"rows": 2003, "sha256": "2b4b7626814327ef1552ce8c1409c7a8ccda77e572be077c46ea24b8c3bba815"}}, "backup_sha256": "47f824427435b53f69ddc7bcf52b747802fe36fb6abc931f1fff8b98efc0a9f4"}
+RA-6 sqlite volume backup/restore e2e PASS
+[exit code: 0]

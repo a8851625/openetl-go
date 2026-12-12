@@ -1,0 +1,351 @@
+=== RUN   TestSafeRunErrorCredentialsAndBound
+--- PASS: TestSafeRunErrorCredentialsAndBound (0.01s)
+=== RUN   TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure
+--- PASS: TestPipelineSpecStoreAtomicSaveRollsBackCurrentOnVersionFailure (0.21s)
+=== RUN   TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether
+--- PASS: TestPipelineSpecStoreAtomicSaveCommitsCurrentAndVersionTogether (0.22s)
+=== RUN   TestPipelineSpecStoreAtomicCheckpointResetRollsBackSpecOnFailure
+--- PASS: TestPipelineSpecStoreAtomicCheckpointResetRollsBackSpecOnFailure (0.20s)
+=== RUN   TestBackupSQLStoreAndSecretScan
+--- PASS: TestBackupSQLStoreAndSecretScan (0.21s)
+=== RUN   TestApplyRetentionDeletesAgedRows
+--- PASS: TestApplyRetentionDeletesAgedRows (0.20s)
+=== RUN   TestLegacyJSONLBackupIncludesRecoveryFacts
+--- PASS: TestLegacyJSONLBackupIncludesRecoveryFacts (0.21s)
+=== RUN   TestSQLiteConformance
+=== RUN   TestSQLiteConformance/PipelineCRUD
+=== RUN   TestSQLiteConformance/PipelineDuplicateNamesUseID
+=== RUN   TestSQLiteConformance/PipelineStatus
+=== RUN   TestSQLiteConformance/PipelineRestoreState
+=== RUN   TestSQLiteConformance/PipelineLifecycleFence
+=== RUN   TestSQLiteConformance/PipelineVersions
+=== RUN   TestSQLiteConformance/PipelineAtomicLifecycle
+=== RUN   TestSQLiteConformance/CheckpointCRUD
+=== RUN   TestSQLiteConformance/CheckpointConcurrent
+=== RUN   TestSQLiteConformance/DLQ
+=== RUN   TestSQLiteConformance/DLQFilteredCount
+=== RUN   TestSQLiteConformance/DLQTTLPurge
+=== RUN   TestSQLiteConformance/Audit
+=== RUN   TestSQLiteConformance/Diagnostics
+=== RUN   TestSQLiteConformance/RunHistory
+=== RUN   TestSQLiteConformance/RunHistoryLegacyMigration
+=== RUN   TestSQLiteConformance/WorkerRegistry
+=== RUN   TestSQLiteConformance/Tasks
+=== RUN   TestSQLiteConformance/Plugins
+=== RUN   TestSQLiteConformance/Connections
+=== RUN   TestSQLiteConformance/ConnectionReferences
+=== RUN   TestSQLiteConformance/Recovery
+2026/12/09 14:25:43 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestSQLiteConformance/RecoveryLegacyMigration
+=== RUN   TestSQLiteConformance/Settings
+=== RUN   TestSQLiteConformance/SecretFields
+2026-12-09T14:25:44.051Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="kafka" field="password"
+--- PASS: TestSQLiteConformance (6.10s)
+    --- PASS: TestSQLiteConformance/PipelineCRUD (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineDuplicateNamesUseID (0.20s)
+    --- PASS: TestSQLiteConformance/PipelineStatus (0.20s)
+    --- PASS: TestSQLiteConformance/PipelineRestoreState (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineLifecycleFence (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineVersions (0.21s)
+    --- PASS: TestSQLiteConformance/PipelineAtomicLifecycle (0.20s)
+    --- PASS: TestSQLiteConformance/CheckpointCRUD (0.20s)
+    --- PASS: TestSQLiteConformance/CheckpointConcurrent (0.30s)
+    --- PASS: TestSQLiteConformance/DLQ (0.23s)
+    --- PASS: TestSQLiteConformance/DLQFilteredCount (0.40s)
+    --- PASS: TestSQLiteConformance/DLQTTLPurge (0.20s)
+    --- PASS: TestSQLiteConformance/Audit (0.20s)
+    --- PASS: TestSQLiteConformance/Diagnostics (0.38s)
+    --- PASS: TestSQLiteConformance/RunHistory (0.20s)
+    --- PASS: TestSQLiteConformance/RunHistoryLegacyMigration (0.39s)
+    --- PASS: TestSQLiteConformance/WorkerRegistry (0.20s)
+    --- PASS: TestSQLiteConformance/Tasks (0.20s)
+    --- PASS: TestSQLiteConformance/Plugins (0.20s)
+    --- PASS: TestSQLiteConformance/Connections (0.20s)
+    --- PASS: TestSQLiteConformance/ConnectionReferences (0.23s)
+    --- PASS: TestSQLiteConformance/Recovery (0.28s)
+    --- PASS: TestSQLiteConformance/RecoveryLegacyMigration (0.44s)
+    --- PASS: TestSQLiteConformance/Settings (0.19s)
+    --- PASS: TestSQLiteConformance/SecretFields (0.22s)
+=== RUN   TestMySQLConformance
+=== RUN   TestMySQLConformance/PipelineCRUD
+=== RUN   TestMySQLConformance/PipelineDuplicateNamesUseID
+=== RUN   TestMySQLConformance/PipelineStatus
+=== RUN   TestMySQLConformance/PipelineRestoreState
+=== RUN   TestMySQLConformance/PipelineLifecycleFence
+=== RUN   TestMySQLConformance/PipelineVersions
+=== RUN   TestMySQLConformance/PipelineAtomicLifecycle
+=== RUN   TestMySQLConformance/CheckpointCRUD
+=== RUN   TestMySQLConformance/CheckpointConcurrent
+=== RUN   TestMySQLConformance/DLQ
+=== RUN   TestMySQLConformance/DLQFilteredCount
+=== RUN   TestMySQLConformance/DLQTTLPurge
+=== RUN   TestMySQLConformance/Audit
+=== RUN   TestMySQLConformance/Diagnostics
+=== RUN   TestMySQLConformance/RunHistory
+=== RUN   TestMySQLConformance/RunHistoryLegacyMigration
+=== RUN   TestMySQLConformance/WorkerRegistry
+=== RUN   TestMySQLConformance/Tasks
+=== RUN   TestMySQLConformance/Plugins
+=== RUN   TestMySQLConformance/Connections
+=== RUN   TestMySQLConformance/ConnectionReferences
+=== RUN   TestMySQLConformance/Recovery
+2026/12/09 14:25:44 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestMySQLConformance/RecoveryLegacyMigration
+=== RUN   TestMySQLConformance/Settings
+=== RUN   TestMySQLConformance/SecretFields
+--- PASS: TestMySQLConformance (0.98s)
+    --- PASS: TestMySQLConformance/PipelineCRUD (0.03s)
+    --- PASS: TestMySQLConformance/PipelineDuplicateNamesUseID (0.02s)
+    --- PASS: TestMySQLConformance/PipelineStatus (0.02s)
+    --- PASS: TestMySQLConformance/PipelineRestoreState (0.03s)
+    --- PASS: TestMySQLConformance/PipelineLifecycleFence (0.03s)
+    --- PASS: TestMySQLConformance/PipelineVersions (0.02s)
+    --- PASS: TestMySQLConformance/PipelineAtomicLifecycle (0.02s)
+    --- PASS: TestMySQLConformance/CheckpointCRUD (0.02s)
+    --- PASS: TestMySQLConformance/CheckpointConcurrent (0.06s)
+    --- PASS: TestMySQLConformance/DLQ (0.03s)
+    --- PASS: TestMySQLConformance/DLQFilteredCount (0.08s)
+    --- PASS: TestMySQLConformance/DLQTTLPurge (0.02s)
+    --- PASS: TestMySQLConformance/Audit (0.02s)
+    --- PASS: TestMySQLConformance/Diagnostics (0.14s)
+    --- PASS: TestMySQLConformance/RunHistory (0.02s)
+    --- PASS: TestMySQLConformance/RunHistoryLegacyMigration (0.08s)
+    --- PASS: TestMySQLConformance/WorkerRegistry (0.02s)
+    --- PASS: TestMySQLConformance/Tasks (0.02s)
+    --- PASS: TestMySQLConformance/Plugins (0.02s)
+    --- PASS: TestMySQLConformance/Connections (0.02s)
+    --- PASS: TestMySQLConformance/ConnectionReferences (0.04s)
+    --- PASS: TestMySQLConformance/Recovery (0.07s)
+    --- PASS: TestMySQLConformance/RecoveryLegacyMigration (0.12s)
+    --- PASS: TestMySQLConformance/Settings (0.02s)
+    --- PASS: TestMySQLConformance/SecretFields (0.02s)
+=== RUN   TestPostgresConformance
+=== RUN   TestPostgresConformance/PipelineCRUD
+=== RUN   TestPostgresConformance/PipelineDuplicateNamesUseID
+=== RUN   TestPostgresConformance/PipelineStatus
+=== RUN   TestPostgresConformance/PipelineRestoreState
+=== RUN   TestPostgresConformance/PipelineLifecycleFence
+=== RUN   TestPostgresConformance/PipelineVersions
+=== RUN   TestPostgresConformance/PipelineAtomicLifecycle
+=== RUN   TestPostgresConformance/CheckpointCRUD
+=== RUN   TestPostgresConformance/CheckpointConcurrent
+=== RUN   TestPostgresConformance/DLQ
+=== RUN   TestPostgresConformance/DLQFilteredCount
+=== RUN   TestPostgresConformance/DLQTTLPurge
+=== RUN   TestPostgresConformance/Audit
+=== RUN   TestPostgresConformance/Diagnostics
+=== RUN   TestPostgresConformance/RunHistory
+=== RUN   TestPostgresConformance/RunHistoryLegacyMigration
+=== RUN   TestPostgresConformance/WorkerRegistry
+=== RUN   TestPostgresConformance/Tasks
+=== RUN   TestPostgresConformance/Plugins
+=== RUN   TestPostgresConformance/Connections
+=== RUN   TestPostgresConformance/ConnectionReferences
+=== RUN   TestPostgresConformance/Recovery
+2026/12/09 14:25:47 recovery capture metadata unavailable; durable DLQ fallback pipeline=3aedc812-3f46-4740-9946-035cc2dac1d9: fixture capture metadata failure
+=== RUN   TestPostgresConformance/RecoveryLegacyMigration
+=== RUN   TestPostgresConformance/Settings
+=== RUN   TestPostgresConformance/SecretFields
+--- PASS: TestPostgresConformance (2.36s)
+    --- PASS: TestPostgresConformance/PipelineCRUD (0.07s)
+    --- PASS: TestPostgresConformance/PipelineDuplicateNamesUseID (0.07s)
+    --- PASS: TestPostgresConformance/PipelineStatus (0.06s)
+    --- PASS: TestPostgresConformance/PipelineRestoreState (0.06s)
+    --- PASS: TestPostgresConformance/PipelineLifecycleFence (0.07s)
+    --- PASS: TestPostgresConformance/PipelineVersions (0.06s)
+    --- PASS: TestPostgresConformance/PipelineAtomicLifecycle (0.08s)
+    --- PASS: TestPostgresConformance/CheckpointCRUD (0.06s)
+    --- PASS: TestPostgresConformance/CheckpointConcurrent (0.10s)
+    --- PASS: TestPostgresConformance/DLQ (0.07s)
+    --- PASS: TestPostgresConformance/DLQFilteredCount (0.10s)
+    --- PASS: TestPostgresConformance/DLQTTLPurge (0.07s)
+    --- PASS: TestPostgresConformance/Audit (0.06s)
+    --- PASS: TestPostgresConformance/Diagnostics (0.36s)
+    --- PASS: TestPostgresConformance/RunHistory (0.06s)
+    --- PASS: TestPostgresConformance/RunHistoryLegacyMigration (0.18s)
+    --- PASS: TestPostgresConformance/WorkerRegistry (0.06s)
+    --- PASS: TestPostgresConformance/Tasks (0.08s)
+    --- PASS: TestPostgresConformance/Plugins (0.06s)
+    --- PASS: TestPostgresConformance/Connections (0.07s)
+    --- PASS: TestPostgresConformance/ConnectionReferences (0.09s)
+    --- PASS: TestPostgresConformance/Recovery (0.11s)
+    --- PASS: TestPostgresConformance/RecoveryLegacyMigration (0.22s)
+    --- PASS: TestPostgresConformance/Settings (0.06s)
+    --- PASS: TestPostgresConformance/SecretFields (0.06s)
+=== RUN   TestMigrationParitySQLiteToMySQL
+--- PASS: TestMigrationParitySQLiteToMySQL (0.22s)
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/sqlite
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/mysql
+=== RUN   TestConnectionReferenceTransactionsAcrossBackends/postgres
+--- PASS: TestConnectionReferenceTransactionsAcrossBackends (0.69s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/sqlite (0.36s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/mysql (0.12s)
+    --- PASS: TestConnectionReferenceTransactionsAcrossBackends/postgres (0.22s)
+=== RUN   TestSecretFieldStoreEncryptsConnectionAndSettings
+2026-12-09T14:25:48.506Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="password"
+2026-12-09T14:25:48.507Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql_batch" field="api_token"
+--- PASS: TestSecretFieldStoreEncryptsConnectionAndSettings (0.20s)
+=== RUN   TestSecretFieldStoreLegacyPlaintextReadableAndReencrypted
+2026-12-09T14:25:48.706Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="mysql" field="password"
+--- PASS: TestSecretFieldStoreLegacyPlaintextReadableAndReencrypted (0.20s)
+=== RUN   TestSecretFieldStoreRotationAndWrongKey
+--- PASS: TestSecretFieldStoreRotationAndWrongKey (0.20s)
+=== RUN   TestSecretFieldStoreMalformedCiphertext
+--- PASS: TestSecretFieldStoreMalformedCiphertext (0.19s)
+=== RUN   TestEncryptConfigSecretsDisabledCipherKeepsPlaintext
+--- PASS: TestEncryptConfigSecretsDisabledCipherKeepsPlaintext (0.00s)
+=== RUN   TestConfigContainsPlaintextSecret
+--- PASS: TestConfigContainsPlaintextSecret (0.00s)
+=== RUN   TestPlaintextMigrationRequiresKeyAndResumes
+--- PASS: TestPlaintextMigrationRequiresKeyAndResumes (0.21s)
+=== RUN   TestSecretScanReportDoesNotEchoCredential
+--- PASS: TestSecretScanReportDoesNotEchoCredential (0.00s)
+=== RUN   TestDetectPlaintextSecretsIsReadOnly
+--- PASS: TestDetectPlaintextSecretsIsReadOnly (0.20s)
+=== RUN   TestDetectPlaintextSettings
+2026-12-09T14:25:49.709Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="" type="" field="alert.smtp_password"
+--- PASS: TestDetectPlaintextSettings (0.20s)
+=== RUN   TestDescriptorResolverIsSecretSourceOfTruth
+2026-12-09T14:25:49.907Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="sink" type="jdbc" field="password"
+--- PASS: TestDescriptorResolverIsSecretSourceOfTruth (0.20s)
+=== RUN   TestResolverFalseNegativeIsNotReintroducedByPatterns
+--- PASS: TestResolverFalseNegativeIsNotReintroducedByPatterns (0.19s)
+=== RUN   TestFallbackSecretWritesCounterIsObservable
+2026-12-09T14:25:50.296Z [WARN] Secret field uses legacy name fallback; add a descriptor: kind="source" type="custom" field="api_token"
+--- PASS: TestFallbackSecretWritesCounterIsObservable (0.19s)
+=== RUN   TestSubmissionReceipts
+=== RUN   TestSubmissionReceipts/sqlite
+=== RUN   TestSubmissionReceipts/mysql
+=== RUN   TestSubmissionReceipts/postgres
+--- PASS: TestSubmissionReceipts (0.42s)
+    --- PASS: TestSubmissionReceipts/sqlite (0.24s)
+    --- PASS: TestSubmissionReceipts/mysql (0.05s)
+    --- PASS: TestSubmissionReceipts/postgres (0.13s)
+=== RUN   TestSubmissionMigrationAndReopen
+--- PASS: TestSubmissionMigrationAndReopen (0.28s)
+=== RUN   TestSQLiteForwardUpgradeFromLegacySchema
+--- PASS: TestSQLiteForwardUpgradeFromLegacySchema (0.31s)
+=== RUN   TestSQLiteUpgradeFailureBlocksStartup
+--- PASS: TestSQLiteUpgradeFailureBlocksStartup (0.24s)
+=== RUN   TestBackupRestoreUpgradePath
+=== RUN   TestBackupRestoreUpgradePath/sqlite
+=== RUN   TestBackupRestoreUpgradePath/mysql
+=== RUN   TestBackupRestoreUpgradePath/postgres
+--- PASS: TestBackupRestoreUpgradePath (0.66s)
+    --- PASS: TestBackupRestoreUpgradePath/sqlite (0.43s)
+    --- PASS: TestBackupRestoreUpgradePath/mysql (0.07s)
+    --- PASS: TestBackupRestoreUpgradePath/postgres (0.16s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	16.526s
+# github.com/a8851625/openetl-go/internal/etl/storage/backup_test [github.com/a8851625/openetl-go/internal/etl/storage/backup.test]
+internal/etl/storage/backup/conformance_test.go:139:18: no new variables on left side of :=
+FAIL	github.com/a8851625/openetl-go/internal/etl/storage/backup [build failed]
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+=== RUN   TestPipelineCRUD
+--- PASS: TestPipelineCRUD (0.02s)
+=== RUN   TestPipelineVersion
+--- PASS: TestPipelineVersion (0.02s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.02s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.03s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.02s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.02s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.02s)
+=== RUN   TestPluginCRUD
+--- PASS: TestPluginCRUD (0.02s)
+=== RUN   TestSettings
+--- PASS: TestSettings (0.02s)
+=== RUN   TestTasks
+--- PASS: TestTasks (0.02s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.206s
+=== RUN   TestPipelineCRUD
+--- PASS: TestPipelineCRUD (0.06s)
+=== RUN   TestPipelineVersion
+--- PASS: TestPipelineVersion (0.06s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.06s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.07s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.07s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.07s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.06s)
+=== RUN   TestPluginCRUD
+--- PASS: TestPluginCRUD (0.07s)
+=== RUN   TestSettings
+--- PASS: TestSettings (0.07s)
+=== RUN   TestTasks
+--- PASS: TestTasks (0.06s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.654s
+=== RUN   TestBenchmarkSQLiteCheckpointStoreContention
+    checkpoint_contention_bench_test.go:76: curve: concurrency=1 p50=0.48ms p95=0.58ms max=0.75ms ops_per_sec=2025
+    checkpoint_contention_bench_test.go:76: curve: concurrency=2 p50=1.01ms p95=1.14ms max=1.41ms ops_per_sec=1940
+    checkpoint_contention_bench_test.go:76: curve: concurrency=4 p50=1.62ms p95=4.97ms max=10.53ms ops_per_sec=1877
+    checkpoint_contention_bench_test.go:76: curve: concurrency=8 p50=3.05ms p95=10.65ms max=24.92ms ops_per_sec=1890
+    checkpoint_contention_bench_test.go:76: curve: concurrency=16 p50=5.93ms p95=22.95ms max=69.52ms ops_per_sec=1876
+    checkpoint_contention_bench_test.go:76: curve: concurrency=32 p50=11.70ms p95=49.09ms max=136.67ms ops_per_sec=1856
+--- PASS: TestBenchmarkSQLiteCheckpointStoreContention (8.27s)
+=== RUN   TestCheckpointCRUD
+--- PASS: TestCheckpointCRUD (0.20s)
+=== RUN   TestDLQCRUD
+--- PASS: TestDLQCRUD (0.21s)
+=== RUN   TestPipelineSpecPersistence
+--- PASS: TestPipelineSpecPersistence (0.20s)
+=== RUN   TestAuditLog
+--- PASS: TestAuditLog (0.20s)
+=== RUN   TestWorkerRegistry
+--- PASS: TestWorkerRegistry (0.20s)
+=== RUN   TestRunHistory
+--- PASS: TestRunHistory (0.20s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.479s
+=== RUN   TestStoreReadDBRoutesReads
+--- PASS: TestStoreReadDBRoutesReads (0.00s)
+=== RUN   TestStoreExecUsesWriteConn
+--- PASS: TestStoreExecUsesWriteConn (0.00s)
+=== RUN   TestSchemaContractStoreRoundTrip
+--- PASS: TestSchemaContractStoreRoundTrip (0.18s)
+=== RUN   TestSchemaContractStoreValidation
+--- PASS: TestSchemaContractStoreValidation (0.17s)
+=== RUN   TestMigrationDeduplicatesLegacyDeadLetters
+--- PASS: TestMigrationDeduplicatesLegacyDeadLetters (0.19s)
+=== RUN   TestDeletePipelineWithCheckpointPurgesDeadLetters
+--- PASS: TestDeletePipelineWithCheckpointPurgesDeadLetters (0.20s)
+=== RUN   TestListDeadLettersAscendingOrdersOldestFirst
+--- PASS: TestListDeadLettersAscendingOrdersOldestFirst (0.20s)
+=== RUN   TestPurgeOldestDeadLettersIsDeterministic
+--- PASS: TestPurgeOldestDeadLettersIsDeterministic (0.20s)
+=== RUN   TestSQLiteMigrationLockSerializesCallbacks
+--- PASS: TestSQLiteMigrationLockSerializesCallbacks (0.18s)
+=== RUN   TestSQLiteMigrationLockPropagatesFailure
+--- PASS: TestSQLiteMigrationLockPropagatesFailure (0.01s)
+=== RUN   TestSQLiteMigrationFailureDoesNotRecordSchemaVersion
+--- PASS: TestSQLiteMigrationFailureDoesNotRecordSchemaVersion (0.01s)
+=== RUN   TestConcurrentSQLiteStoreOpenMigratesOnce
+--- PASS: TestConcurrentSQLiteStoreOpenMigratesOnce (0.45s)
+=== RUN   TestClaimAndCASFence
+--- PASS: TestClaimAndCASFence (0.20s)
+=== RUN   TestReclaimAfterRequeueBumpsGeneration
+--- PASS: TestReclaimAfterRequeueBumpsGeneration (0.20s)
+=== RUN   TestTransactionReadsAndRollback
+--- PASS: TestTransactionReadsAndRollback (0.20s)
+=== RUN   TestTransactionContextIsScopedToStore
+--- PASS: TestTransactionContextIsScopedToStore (0.39s)
+=== RUN   TestTransactionPanicReleasesWriter
+--- PASS: TestTransactionPanicReleasesWriter (0.20s)
+=== RUN   TestConcurrentPipelineVersionAllocationIsUnique
+--- PASS: TestConcurrentPipelineVersionAllocationIsUnique (0.23s)
+PASS
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.234s
+FAIL
+
+[exit code: 1]

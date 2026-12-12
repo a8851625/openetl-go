@@ -1,0 +1,10 @@
+ok  	github.com/a8851625/openetl-go/internal/etl/storage	17.724s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/backup	35.710s
+?   	github.com/a8851625/openetl-go/internal/etl/storage/factory	[no test files]
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/mysql	1.185s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/postgres	1.683s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlite	10.687s
+ok  	github.com/a8851625/openetl-go/internal/etl/storage/sqlstore	4.282s
+ok  	github.com/a8851625/openetl-go/internal/etl/server	234.138s
+
+[exit code: 0]

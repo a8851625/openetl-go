@@ -1,0 +1,69 @@
+{
+  "format": "openetl-first-run-status-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http multi-table",
+  "project": "openetl-first-sync-24a4056f0c3b",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_baseline",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "login_actual_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "choose_real_tables_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_selected_task_fr-first-normal",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_current_generation_ack_is_not_match",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "normal_100_rows_match",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    }
+  ],
+  "phase": "first-run",
+  "image": "localhost/openetl-go:fr-c1-r2-a2-20261209",
+  "started_at": "2026-12-09T15:43:26Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "f713584e3a77d2ea9acf5df1f884aa28db2ff8f259c1ad67919d4e99f5345eae",
+  "image_config_digest": "sha256:f713584e3a77d2ea9acf5df1f884aa28db2ff8f259c1ad67919d4e99f5345eae",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "fixture_admin_for_permission_negatives": true,
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "03d3e842d23c6ad792d83d728097df4709f3bec59c784ae70f1bc365c7724524",
+  "result": "failed",
+  "error": "### Error\nError: ack state missing\n",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_run_status_e2e.py\", line 114, in main\n    try:probe.run()\n        ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_run_status_e2e.py\", line 60, in run\n    self.ui('overview_explains_first_ack_and_verification',\"await page.getByTestId('first-run-status').waitFor();\\n\"\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"if (!(await page.getByTestId('first-run-stage').innerText()).includes('acknowledged writes')) throw new Error('ack state missing');\\n\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"await page.getByTestId('first-run-verify').click();\\n\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"await page.getByTestId('detail-integrity-panel').waitFor();\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 64, in ui\n    result, _ = self.browser(\"run-code\", \"--filename\", str(script))\n                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 56, in browser\n    raise RuntimeError(self.safe(result.stdout + result.stderr))\nRuntimeError: ### Error\nError: ack state missing\n\n",
+  "finished_at": "2026-12-09T15:43:49Z",
+  "cleanup_passed": true
+}

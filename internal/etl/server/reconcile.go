@@ -164,6 +164,7 @@ type reconcileSideInfo struct {
 }
 
 type reconcileReport struct {
+	Verification *verificationMetadata  `json:"verification,omitempty"`
 	PipelineID   string                 `json:"pipeline_id"`
 	PipelineName string                 `json:"pipeline_name,omitempty"`
 	PipelineStat string                 `json:"pipeline_status,omitempty"`
@@ -1253,10 +1254,29 @@ func (s *Server) handlePipelineReconcile(w http.ResponseWriter, r *http.Request,
 			return
 		}
 	}
-	report, err := s.RunPipelineReconcile(r.Context(), id, spec, req)
+	before, currentSpec, err := s.verificationContext(r.Context(), id, runner)
 	if err != nil {
+		writeSubmissionFailure(w, 503, "verification_context_unavailable", "cannot read current verification context")
+		return
+	}
+	started := time.Now().UTC()
+	report, runErr := s.RunPipelineReconcile(r.Context(), id, currentSpec, req)
+	if report == nil {
+		verdict := reconcileVerdictError
+		if reconcileDialectForSource(currentSpec.Source.Type) == "" || reconcileDialectForSink(currentSpec.Sink.Type) == "" || len(currentSpec.Transforms) > 0 {
+			verdict = reconcileVerdictUnsupported
+		}
+		report = &reconcileReport{PipelineID: id, PipelineName: currentSpec.Name, Deep: req.DeepOrDefault(),
+			Source: reconcileSideInfo{Type: currentSpec.Source.Type}, Target: reconcileSideInfo{Type: currentSpec.Sink.Type},
+			Verdict: verdict, Tables: []reconcileTableReport{}, StartedAt: started, FinishedAt: time.Now().UTC(), Limits: reconcileLimits()}
+	}
+	if err := s.persistVerification(r.Context(), report, before, runner); err != nil {
+		writeSubmissionFailure(w, 503, "verification_save_failed", "comparison result could not be saved; run verification again")
+		return
+	}
+	if runErr != nil {
 		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
+		json.NewEncoder(w).Encode(map[string]any{"error": runErr.Error(), "verification": report.Verification})
 		return
 	}
 	if runner != nil {

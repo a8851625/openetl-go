@@ -275,6 +275,9 @@ func (s *Store) runVersionedMigrations() error {
 		{35, "persist run last_error_remediation", "ALTER TABLE run_history ADD COLUMN last_error_remediation TEXT NOT NULL DEFAULT ('')"},
 		{36, "persist diagnostic events", sqlstore.DiagnosticTableDDL("BIGINT AUTO_INCREMENT PRIMARY KEY")},
 		{37, "index diagnostic events", "SELECT 1"},
+		{38, "persist submission receipts", sqlstore.SubmissionTableDDL()},
+		{39, "allow encrypted submission digests", "ALTER TABLE submission_receipts MODIFY COLUMN spec_hash TEXT NOT NULL"},
+		{40, "persist latest verification summary", strings.Replace(sqlstore.VerificationTableDDL(), "summary_json TEXT", "summary_json MEDIUMTEXT", 1)},
 	}
 
 	for _, m := range migrations {

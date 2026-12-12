@@ -1,0 +1,1083 @@
+{
+  "source_commit": "37b3254d5ea86ab83355836af0cb1cb7caf32023",
+  "main_head": "7665e68fa84974fef72bae09b6b64cda6c9922e6",
+  "runtime_source_drift": [],
+  "changed_paths": 570,
+  "result": "passed",
+  "exit_code": 0,
+  "checks": [
+    {
+      "name": "main HEAD unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "isolated final source commit exists",
+      "result": "passed"
+    },
+    {
+      "name": "current non-document source matches final commit (921 files, drift 0)",
+      "result": "passed"
+    },
+    {
+      "name": "recorded final provenance matches",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/index.html",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/assets/index-ByvisTDF.css",
+      "result": "passed"
+    },
+    {
+      "name": "public asset resource/public/assets/index-CUzfoDXE.js",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/release_candidate.py",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/bench_baseline.py",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged hack/bench-budgets.json",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/_gate.yml",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/_candidate.yml",
+      "result": "passed"
+    },
+    {
+      "name": "protected gate/policy unchanged .github/workflows/test.yml",
+      "result": "passed"
+    },
+    {
+      "name": "clean final candidate source",
+      "result": "passed"
+    },
+    {
+      "name": "candidate/certification identity",
+      "result": "passed"
+    },
+    {
+      "name": "25 original candidate cases passed on final image/binary",
+      "result": "passed"
+    },
+    {
+      "name": "10 archives",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz",
+      "result": "passed"
+    },
+    {
+      "name": "archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip",
+      "result": "passed"
+    },
+    {
+      "name": "10 binaries",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_linux_arm64/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_linux_amd64_v1/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_darwin_amd64_v1/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_darwin_arm64/openetl-go",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_linux_amd64_v1/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_linux_arm64/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/default_windows_amd64_v1/openetl-go.exe",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_darwin_amd64_v1/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_darwin_arm64/openetl-go-extism",
+      "result": "passed"
+    },
+    {
+      "name": "binaries bytes dist/extism_windows_amd64_v1/openetl-go-extism.exe",
+      "result": "passed"
+    },
+    {
+      "name": "candidate image archive bytes",
+      "result": "passed"
+    },
+    {
+      "name": "candidate bundle bytes",
+      "result": "passed"
+    },
+    {
+      "name": "source bundle retained",
+      "result": "passed"
+    },
+    {
+      "name": "7 tagged paths on final commit/binary",
+      "result": "passed"
+    },
+    {
+      "name": "16 final strict connector records",
+      "result": "passed"
+    },
+    {
+      "name": "final first-sync UI 119/119 and cleanup",
+      "result": "passed"
+    },
+    {
+      "name": "final multi-table UI 136/136 and cleanup",
+      "result": "passed"
+    },
+    {
+      "name": "readiness passed",
+      "result": "passed"
+    },
+    {
+      "name": "10 source jobs passed, empty allowlist",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash lint",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash unit-test",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash frontend-test",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash production-gate",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash storage-mysql",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash storage-postgres",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash integration-test",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash connector-e2e",
+      "result": "passed"
+    },
+    {
+      "name": "source job log hash connector-evidence",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark measurement hash",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-bench-baseline.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-bench-recompute.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-docker-image-probe.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-podman-image-probe.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-engine-conformance.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-bench-negative.log",
+      "result": "passed"
+    },
+    {
+      "name": "source benchmark command hash c2-fixed-source-bench-boundaries.log",
+      "result": "passed"
+    },
+    {
+      "name": "original local Delivery and evidence hashes passed",
+      "result": "passed"
+    },
+    {
+      "name": "real full backup and secret artifacts sqlite",
+      "result": "passed"
+    },
+    {
+      "name": "real full backup and secret artifacts mysql",
+      "result": "passed"
+    },
+    {
+      "name": "real full backup and secret artifacts postgres",
+      "result": "passed"
+    },
+    {
+      "name": "valid resource baseline, four variants, three startup/restore trials",
+      "result": "passed"
+    },
+    {
+      "name": "original policy and controlled negative budget outcomes",
+      "result": "passed"
+    },
+    {
+      "name": "real independent Docker/Podman image-only conformance",
+      "result": "passed"
+    },
+    {
+      "name": "owned resources stopped; offline assets and user volumes retained",
+      "result": "passed"
+    },
+    {
+      "name": "legacy-v5 decoder red/green regression retained",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/README.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/contract-preflight.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/research-protocol.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md#v0212-beta26-publication-handoff-2026-12-06-asiashanghai",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/release-beta24.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r1.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r3.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r5.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/continuation-closeout.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/h1-evidence.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/c1-evidence.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/r1-evidence.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/ga-evidence.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/t10.1-first-run.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/evidence/t11.1.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md#actual-beta23-publication-2026-12-05-asiashanghai",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r5.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r3.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r4.md#2026-12-02-c3-saved-candidate-snapshot",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r5-pg-fixture.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md#rr15-delivery-record",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./positioning.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./etl-idempotency.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-5-ch-write-contract/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/findings.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/plan.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./ui-product-design-review-2026-09-24.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-D-interaction-mobile-hardening/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./ui-product-design-review-2026-09-24.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/research-protocol.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./ui-playwright-supplemental-review-2026-09-25.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-F-control-plane-truthfulness/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-F-control-plane-truthfulness/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/UI-A-frontend-hardening/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./runtime-modes.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./runtime-modes.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-3-integrity-capacity/revalidation-2026-09-06.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./reliability-certification.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./etl-idempotency.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./PRODUCTION-READINESS-AUDIT-2026-07-26.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./etl-idempotency.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./reliability-certification.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./path-contract.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./runtime-modes.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./etl-api.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./evidence/it3-secrets-20260907/manifest.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-3-integrity-capacity/revalidation-2026-09-06.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./evidence/it3-backup-volume-20260908/manifest.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./ops-runbook.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./connector-certification.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./evidence/it3-baseline-20260909/manifest.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-5-ch-write-contract/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/budget-decision.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/archive-fixtures.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/image-conformance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/budget-decision.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./connector-certification.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./plugin-abi-v1.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./reliability-certification.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./runtime-modes.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./release-checklist.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./ops-runbook.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/ROADMAP.zh.md -> ./etl-config-schema.md#mysql_snapshot_cdc",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-12-runtime-operations/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-12-runtime-operations/evidence/r5.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ROADMAP.zh.md#2026-12-06-it-12-发布验收delivered",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ROADMAP.zh.md#2026-12-07-下一轮建议从连接已有库表到首次成功运行",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ROADMAP.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../../AGENTS.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-12-runtime-operations/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-12-runtime-operations/evidence/r5.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./PR-2-recovery-regression-20261201/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ROADMAP.zh.md#rr15-发布验收与当前剩余项",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-11-multi-table-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-10-core-task-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./P1-technical-closure-20261126/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./P1-technical-closure-20261126/tasks.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-9-resource-metrics/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-1-verification-substrate/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-2-correctness/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-3-integrity-capacity/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-4-ga-closeout/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ga-assessment-2026-09-16.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-5-ch-write-contract/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-C-wizard-interaction/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-6-composite-pk-snapshot/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-D-interaction-mobile-hardening/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-E-task-flow-recovery/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-F-control-plane-truthfulness/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-G-restart-policy-ux/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-7-doris-source-order/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-8-data-integrity-closure/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-A-frontend-hardening/",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./IT-10-core-task-usability/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../ROADMAP.zh.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../resource-baseline.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ../../AGENTS.md#roadmap-to-delivery-workflow",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/README.md -> ./UI-E-task-flow-recovery/contract-preflight.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/spec.md -> evidence/c2-acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/spec.md -> ../../ROADMAP.zh.md#候选-spec可观察结果与验收",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/tasks.md -> evidence/acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-candidate.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-build.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-matrix.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-certification.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-candidate-bundle.sha256",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r1.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-unit-test.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-storage-mysql.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-storage-postgres.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-first-sync-result.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r2.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r3.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-multi-table-result.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-integration-test.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r4.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-aggregate.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-certification.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-strict-evidence.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-connector-evidence.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-readiness-result.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-baseline-result.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-normal.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-low-enforce.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-low-observe.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-engine-conformance-result.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-delivery.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-delivery.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-final-provenance.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-final-checks.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-final-checks.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-change-inventory.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-safe-cleanup.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-sqlite.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-mysql.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-postgres.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-sqlite.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-mysql.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-postgres.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-legacy-v5-red.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-legacy-v5-green.log",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> acceptance.md",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-safe-cleanup.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-engine-shutdown.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-mount-cleanup.json",
+      "result": "passed"
+    },
+    {
+      "name": "document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> ../../UI-E-task-flow-recovery/research-protocol.md",
+      "result": "passed"
+    },
+    {
+      "name": "F1–F6 trace and final verdict present",
+      "result": "passed"
+    },
+    {
+      "name": "current delivered statuses and five-round closeout agree",
+      "result": "passed"
+    },
+    {
+      "name": "all changed paths explained (570)",
+      "result": "passed"
+    },
+    {
+      "name": "git diff --check after final document edits [exit code: 0]",
+      "result": "passed"
+    }
+  ],
+  "scope": "offline final evidence/worktree/document verification; original full runtime gates retained, no GitHub run claimed"
+}

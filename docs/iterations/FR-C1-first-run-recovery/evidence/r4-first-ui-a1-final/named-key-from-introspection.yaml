@@ -1,0 +1,46 @@
+name: it10-orders-live
+source:
+  type: mysql_snapshot_cdc
+  config:
+    pk_column: order_no
+    skip_no_pk_tables: false
+    no_pk_snapshot: skip
+    limit: 1000
+    server_id: 12001
+    consistent_snapshot_lock: true
+    cdc_on_binlog_purged: fail
+    table: orders_named_key
+    tables:
+    - orders_named_key
+    pk_columns:
+      orders_named_key: order_no
+  connection: it10-orders-source
+transforms: []
+sink:
+  type: clickhouse
+  config:
+    host: ''
+    port: 8123
+    protocol: http
+    database: ''
+    table: orders_synced
+    user: default
+    password: __secret_omitted__
+    pk_columns:
+    - order_no
+    auto_create: true
+    version_mode: source_order
+    version_column: _version
+    delete_column: _is_deleted
+batch_size: 500
+checkpoint_interval_sec: 10
+backpressure_buffer: 100
+retry:
+  max_attempts: 3
+  initial_interval_ms: 100
+  max_interval_ms: 1000
+dlq:
+  enable: true
+tags:
+- ui-wizard
+- database-sync

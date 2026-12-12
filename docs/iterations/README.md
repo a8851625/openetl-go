@@ -1,6 +1,14 @@
-> 2026-12-05 当前执行结果：[IT-12 运行历史/资源预算/诊断事件](./IT-12-runtime-operations/spec.md) 的 P5-RH1、CH-C5、CH-C6 均 delivered，Round 5/5 closed；验收与限制见 [最终证据](./IT-12-runtime-operations/evidence/r5.md)。CH-C7/C8 未晋级，UI-E 外部研究仍 blocked_external。历史候选状态以下方原记录日期为准。
+> 2026-12-07 历史快照：main `7665e68`，v0.2.12-beta.26 已发布；[IT-12 运行历史/资源预算/诊断事件](./IT-12-runtime-operations/spec.md) 的 P5-RH1、CH-C5、CH-C6 均 delivered，Round 5/5 closed；验收与限制见 [最终证据](./IT-12-runtime-operations/evidence/r5.md) 和 [发布记录](../ROADMAP.zh.md#2026-12-06-it-12-发布验收delivered)。
+> 用户下一轮重点为“从连接已有库表到首次成功运行”；[FR-C1 候选建议](../ROADMAP.zh.md#2026-12-07-下一轮建议从连接已有库表到首次成功运行)已记录真实提交故障、首次核验/空表边界、F1–F6 与有界 plan/tasks。建议先做提交回执与启动重试，尚未领取新实现或建立正式迭代；不计入执行看板。
+> CH-C7/C8 未晋级，UI-E 外部研究仍 blocked_external。历史记录以下方原记录日期为准。
 
 # 迭代规划总览（SDD）
+
+> 2026-12-11 GitHub 交付入口：[FR-C1 PR #20](https://github.com/a8851625/openetl-go/pull/20)，源码提交 `0ed183c`。
+> 首轮 GitHub 完整候选认证及 35/38 检查通过，旧路径证书检查与两个汇总失败；真实证据已回填，当前 exact-head 结果以 PR 的原 Test / Delivery 检查为准。用户授权在 CI 通过后确定下一主项，本轮不发布或 merge。
+
+> 2026-12-10 当前状态：[FR-C1](./FR-C1-first-run-recovery/spec.md) `delivered`（本地工程验收），用户继续后的窗口Round: 5/5 closed；最终源码`37b3254`的25必需case、10源码gate、三backend、双engine与原Delivery全部通过，[最终矩阵](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)。旧窗口[PARTIAL交接](./FR-C1-first-run-recovery/evidence/acceptance.md)保留；本次未运行GitHub CI、发布或merge，UI-E研究仍独立blocked_external，不领取第六轮或其他条目。
+> 2026-12-07 候选记录以下均为历史快照；当前正式执行以 FR-C1 spec/plan/tasks 与 ROADMAP 顶部为准。
 
 > 规划基线：`2fc2ae3`（IT-9 交付后的规划，2026-11-28，非新增发布版本）；历史基线 `e28a740`（v0.2.12-beta.21）与 `c2ac396`（v0.2.12-beta.17）
 >
@@ -28,6 +36,7 @@
 
 | 迭代 | 主题 | 归属 roadmap 条目 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- |
+| [FR-C1](./FR-C1-first-run-recovery/spec.md) | 首次提交可恢复，首次运行结果可确认 | FR-C1.1–1.4；F1–F6 | IT-10/11/12既有契约；三SQL backend与真实MySQL/ClickHouse | `delivered`（2026-12-10，本地工程验收；c2 Round5/5 closed；[最终矩阵](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)，GitHub CI/发布/merge及UI-E研究另列） |
 | [IT-12](./IT-12-runtime-operations/spec.md) | 运行历史错误持久化、资源预算与背压、诊断事件流 | P5-RH1、CH-C5、CH-C6 | H1 → C5 → C6；standalone 与三 SQL metadata backend | `delivered`（Round 5/5 closed；[验收矩阵](./IT-12-runtime-operations/evidence/r5.md)，保留 at-least-once 与 best-effort 事件边界） |
 | [PR-2-RR1](./PR-2-recovery-regression-20261201/spec.md) | 恢复边界回归与 beta.23 | PR-2/PR-2.4 有界后续 | IT-11 closeout、审查复现；用户授权 merge/release | `delivered`（2026-12-05，RR1.1–.5/A1–A7闭合；继续窗口Round1/5 closed；main/tag各38/38、实际prerelease/17资产/registry hash通过；[验收](../ROADMAP.zh.md#rr15-发布验收与当前剩余项)） |
 | [IT-11](./IT-11-multi-table-usability/spec.md) | 多表选择、逐表预检/核验与恢复 | IT-11；T11.1–T11.4 | IT-10 delivered；native MySQL/CH/完整 app | `delivered`（Round 4/5 closed；A1–A10、CI38/38及25 mandatory cases通过） |
@@ -114,7 +123,8 @@ IT-3 集中在 `storage`/`backup`/CI 基准），在满足「同一时间只推�
 | schema evolution：additive-only 单独排期 | 2026-09-06 用户确认 | IT-3 |
 | 待决策：ClickHouse 写入吞吐是否立项 | 未决 | IT-3（与 RA-8 合并测定） |
 | 项目级发布门槛 / 移除 beta 判定 | — | IT-4 |
-| ClickHouse 迭代启发候选 `CH-C1`–`CH-C8` | `CH-C1`/`CH-C3`/`CH-C2` 于 2026-09-17 晋级第一批立项并已由 IT-5 交付；`CH-C4` 主体由 IT-8 交付；`CH-C5`–`CH-C8` 保持候选池 | IT-5（第一批，delivered）；其余未晋级 |
+| ClickHouse 迭代启发候选 `CH-C1`–`CH-C8` | `CH-C1`/`CH-C3`/`CH-C2` 已由 IT-5 交付；`CH-C4` 主体由 IT-8 交付；`CH-C5`/`CH-C6` 已由 IT-12 交付；`CH-C7`/`CH-C8` 保持候选池 | IT-5/IT-8/IT-12；C7/C8 未晋级 |
+| FR-C1：首次提交可恢复、首次运行结果可确认 | `delivered`（2026-12-10，本地F1–F6验收；c2 Round5/5 closed） | [正式 spec/plan/tasks](./FR-C1-first-run-recovery/spec.md)，[最终验收](./FR-C1-first-run-recovery/evidence/c2-acceptance.md)；未运行GitHub CI或发布，UI-E研究仍独立blocked_external |
 | EV-1：connector evidence manifest provenance | `delivered`（2026-11-09 同日补齐；当前清单 16 条，发布候选绑定归 GA-C1） | 见 ROADMAP EV-1 与 P1 技术修复窗口 |
 | EV-3：resource-baseline 度量口径与预算灰度 | `delivered`（2026-11-28：freeze8dfbf84 / run46032636182 全部通过；A1–A9 与第5轮关闭） | IT-9（./IT-9-resource-metrics/） |
 | UI-D：实测交互可信度与小屏可用性 | `delivered`（2026-09-26：UI-D.1–D.6；真实 app 容器 209/209） | UI-D |
@@ -124,7 +134,7 @@ IT-3 集中在 `storage`/`backup`/CI 基准），在满足「同一时间只推�
 | IT-7：Doris sink 源序写入（sequence column + delete sign） | `delivered`（2026-11-03 关闭：写侧序列注入 + preflight 门禁 + 排序 e2e + 认证回写） | IT-7（./IT-7-doris-source-order/） |
 | IT-8：数据完整性闭环（对账/对象提交清单/单表重同步/无主键表快照） | `delivered`（2026-11-01；T8.1–T8.5 全部完成，含真实容器 e2e） | IT-8（./IT-8-data-integrity-closure/） |
 
-**显式不纳入本轮**：ROADMAP「有界后续」及仍未晋级的 ClickHouse `CH-C5`–`CH-C8` 候选项（包括
+**显式不纳入本轮**：ROADMAP「有界后续」、ClickHouse `CH-C7`/`CH-C8` 候选项（包括
 ODPS lookup/source 方向、Feishu 真实环境证据、JS/TS/WASM
 parser 示例扩展、复杂多事实 merge）与「明确暂缓或不做」全部条目。它们保持原状态，需要
 显式重新排序并补齐迭代三件套才进入执行。

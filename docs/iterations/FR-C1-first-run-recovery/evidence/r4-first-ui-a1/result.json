@@ -1,0 +1,557 @@
+{
+  "format": "openetl-first-sync-ui/v1",
+  "scope": "complete-app standalone/sqlite mysql_snapshot_cdc->clickhouse-http",
+  "project": "openetl-first-sync-fb11ba8203be",
+  "checks": [
+    {
+      "name": "same_candidate_complete_first_run_smoke",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_initial_snapshot",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_demo_stops_before_user_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_ui_token_login",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_single_table_full_cdc_path",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_named_primary_key_map_and_target_key",
+      "passed": true,
+      "source_tables": [
+        "orders_named_key"
+      ],
+      "source_key_map": {
+        "orders_named_key": "order_no"
+      },
+      "target_keys": [
+        "order_no"
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "keyless_table_has_clear_remediation",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "keyless_default_cannot_claim_replay_safe_sync",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        },
+        {
+          "field": "source.config.pk_column",
+          "check": "mysql-snapshot-cdc-source-pk-column",
+          "level": "error"
+        },
+        {
+          "field": "sink.config.pk_columns",
+          "check": "clickhouse-sink-primary-key",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "select_real_orders_and_clickhouse_connections",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "default_empty_transforms_and_real_reference_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_default_spec_preflight",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "preview_exposes_keys_versions_deletes_and_nullable_note",
+      "passed": true,
+      "ddl_preview": "CREATE TABLE IF NOT EXISTS `dzh3136_go`.`orders_synced` (\n  `amount_cents` Int64,\n  `id` Int64,\n  `note` Nullable(String),\n  `revision` Int64,\n  `updated_at` DateTime64(3),\n  `_version` UInt64,\n  `_is_deleted` UInt8\n) ENGINE = ReplacingMergeTree(`_version`, `_is_deleted`) ORDER BY (`id`);",
+      "result": "passed"
+    },
+    {
+      "name": "default_create_and_start_without_json_yaml_input",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "created_task_route_uses_server_id",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "wizard_started_pipeline_delivers_all_100_rows",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "apply_existing_advanced_yaml",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_yaml_keeps_schedule_retry_restart_transforms_and_refs",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "draft_refresh_restores_same_connection_metadata",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_draft_values_survive_refresh",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "reselect_connection_keeps_user_runtime_values",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "runtime_recommendations_do_not_replace_restored_edits",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "edited_target_key_not_overwritten_by_table_selection",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "explicit_target_keys_retained",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restore_roundtrip_spec",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "transforms_are_kept_with_scope_explanation",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_roundtrip_spec_is_actually_valid",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "advanced_spec_api_roundtrip_preserves_edited_fields",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "advanced_pipeline_delivers_all_100_rows",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "inline_credential_yaml_applied_privately",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "retained_draft_never_contains_inline_credential",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "existing_target_cannot_silently_drop_source_nullability",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "source-nullability",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "sink.config.table",
+          "check": "source-nullability",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "legacy_target_engine_rejected_before_start",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-target-contract",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "target_missing_columns_are_actionable",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "schema-compatibility",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "schema-compatibility",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "amount_cents",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "note",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "revision",
+          "check": "schema-field-missing",
+          "level": "error"
+        },
+        {
+          "field": "updated_at",
+          "check": "schema-field-missing",
+          "level": "error"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "missing_snapshot_cdc_permissions_reported",
+      "passed": true,
+      "valid": false,
+      "issues": [
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": null,
+          "check": "mysql-replication-grant",
+          "level": "error"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "sink_outage_is_an_explicit_warning",
+      "passed": true,
+      "valid": true,
+      "issues": [
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        },
+        {
+          "field": null,
+          "check": "sink-reachable",
+          "level": "warning"
+        },
+        {
+          "field": "source.config.tables",
+          "check": "snapshot_coverage",
+          "level": "info"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "name": "configure_unavailable_sink",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "all",
+  "image": "localhost/openetl-go:fr-c1-r4-a1-20261209",
+  "started_at": "2026-12-09T16:06:23Z",
+  "core_smoke_sha256": "c68e682b217424a0720d655946ccdb45c2a300ceb3bc0c0d7b6e11c0c157670e",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283",
+  "image_config_digest": "sha256:98773bea0fac5c127472019e3b8fa76f8770ac8ab13d6789f18380fcab053283",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "dependencies": {
+    "mysql_version": "8.0.46",
+    "clickhouse_version": "24.3.18.7"
+  },
+  "source_fixture_sha256": "5c6721038a93d3f019d528ca7f8463a1d741ad0c8403ba122df02f1bc4904310",
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "6456e6e9cf60e93220d47fe2df5e6ca03cfc06263c16084c543630b34223d048",
+  "pipeline_id": "c82f195d-2e38-4ffa-a076-8405337e5b25",
+  "result": "failed",
+  "error": "### Error\nTimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Pipeline created, but start failed').first() to be visible\u001b[22m\n\n",
+  "error_trace": "Traceback (most recent call last):\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/fr_c1_acceptance_e2e.py\", line 32, in main\n    try:probe.run()\n        ~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 738, in run\n    self.check(\"initial_demo_stops_before_user_task\", self.pipeline_named(PIPELINE)[\"status\"] == \"stopped\")\n    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 229, in verify_config\n    self.verify_negative_preflight()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 324, in verify_negative_preflight\n    self.ui(\"ui_reports_creation_and_start_failure_separately\", \"await page.getByTestId('wizard-validate').click();\\n\"\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"await page.getByTestId('wizard-preflight-result').waitFor();\\n\"\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n            \"await page.getByTestId('wizard-create-start').click();\\n\"\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"await page.getByText('Pipeline created, but start failed', {exact:false}).first().waitFor();\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 64, in ui\n    result, _ = self.browser(\"run-code\", \"--filename\", str(script))\n                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/Admin/Documents/workspace/sync-canal-go/hack/first_sync_ui_e2e.py\", line 56, in browser\n    raise RuntimeError(self.safe(result.stdout + result.stderr))\nRuntimeError: ### Error\nTimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Pipeline created, but start failed').first() to be visible\u001b[22m\n\n\n",
+  "finished_at": "2026-12-09T16:08:20Z",
+  "cleanup_passed": true
+}

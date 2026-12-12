@@ -1,0 +1,2852 @@
+[
+  {
+    "status": " M",
+    "path": "CHANGELOG.zh.md",
+    "purpose": "F1–F5 API/runtime/runbook and unreleased behavior documentation with conservative delivery semantics"
+  },
+  {
+    "status": " M",
+    "path": "docs/ROADMAP.zh.md",
+    "purpose": "FR-C1 roadmap priority/status/evidence reconciliation; preserve pre-existing user planning and historical snapshots"
+  },
+  {
+    "status": " M",
+    "path": "docs/etl-api.md",
+    "purpose": "F1–F5 API/runtime/runbook and unreleased behavior documentation with conservative delivery semantics"
+  },
+  {
+    "status": " M",
+    "path": "docs/etl-api.zh.md",
+    "purpose": "F1–F5 API/runtime/runbook and unreleased behavior documentation with conservative delivery semantics"
+  },
+  {
+    "status": " M",
+    "path": "docs/iterations/README.md",
+    "purpose": "FR-C1 roadmap priority/status/evidence reconciliation; preserve pre-existing user planning and historical snapshots"
+  },
+  {
+    "status": " M",
+    "path": "docs/quickstart.zh.md",
+    "purpose": "F1–F5 API/runtime/runbook and unreleased behavior documentation with conservative delivery semantics"
+  },
+  {
+    "status": " M",
+    "path": "hack/first_sync_smoke.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": " M",
+    "path": "hack/first_sync_ui_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": " M",
+    "path": "hack/multi_table_ui_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/pipeline/pipeline.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/server/lifecycle.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/server/reconcile.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/server/reconcile_test.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/server/server.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/source/mysql_snapshot_cdc.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup/backup.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup/backup_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup/conformance_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup/export.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/backup/restore.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/conformance_backends_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/mysql/mysql.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/postgres/postgres.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/sqlstore/backup_reader.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/sqlstore/store.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/storage.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " M",
+    "path": "internal/etl/storage/upgrade_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": " D",
+    "path": "resource/public/assets/index-BgDikA4_.css",
+    "purpose": "F5/F6 regenerated embedded frontend matching final source and candidate; replace old asset filenames"
+  },
+  {
+    "status": " D",
+    "path": "resource/public/assets/index-Doye7LC1.js",
+    "purpose": "F5/F6 regenerated embedded frontend matching final source and candidate; replace old asset filenames"
+  },
+  {
+    "status": " M",
+    "path": "resource/public/index.html",
+    "purpose": "F5/F6 regenerated embedded frontend matching final source and candidate; replace old asset filenames"
+  },
+  {
+    "status": " M",
+    "path": "web/src/i18n.ts",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": " M",
+    "path": "web/src/lib/api.ts",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": " M",
+    "path": "web/src/lib/types.ts",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": " M",
+    "path": "web/src/pages/pipelines/PipelineDetailPage.tsx",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": " M",
+    "path": "web/src/pages/pipelines/first-task-wizard.tsx",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": " M",
+    "path": "web/src/pages/pipelines/pipeline-integrity.tsx",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/acceptance.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-apk-probe.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-backup-volume-mysql.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-backup-volume-postgres.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-backup-volume-sqlite.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-baseline-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-baseline-source-files.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-bench-baseline-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-bench-baseline.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-bench-negative.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-bench-recompute.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-budget-low-enforce.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-budget-low-observe.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-budget-normal.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-build-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-bundle.sha256",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-case-results.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-collect-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-collect.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-finalize.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-identity.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate-rejection.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-candidate.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-case-hack__e2e.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-certification.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-change-inventory.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-connector-evidence.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-delivery.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-delivery.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-docker-image-probe.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-docker-probe-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-emit-evidence.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-engine-conformance-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-engine-conformance.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-engine-shutdown.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-checks-a1.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-checks-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-checks.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-checks.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-checks.py",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-final-provenance.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-first-sync-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-backup-volume-mysql.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-backup-volume-postgres.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-backup-volume-sqlite.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-baseline-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-baseline-source-files.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-bench-baseline.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-bench-negative.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-bench-recompute.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-budget-low-enforce.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-budget-low-observe.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-budget-normal.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-bundle-bundle-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-candidate-bundle.sha256",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-candidate-rejection.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-candidate.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-certification.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-collect-certification-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-connector-evidence.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-delivery.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-delivery.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-docker-image-probe.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-docker-probe-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-emit-evidence-manifest-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-engine-conformance-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-engine-conformance.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-final-provenance.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-first-sync-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-matrix.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-multi-table-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-p1-health-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-p1-recovery-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-p1-references-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-podman-image-probe.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-podman-probe-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-readiness-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-first-sync-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-cdc-mysql.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-cdc-postgres.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-clickhouse-replay-ordering.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-clickhouse.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-debezium-mysql.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-doris-source-order.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-doris.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-http-source.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-kafka-multitable-clickhouse.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-kafka-raw-ods.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-kafka.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-mysql-postgres.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-path-mysql-cdc-mysql.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-postgres-cdc.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-s3-minio.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-snapshot-cdc-clickhouse.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e-snapshot-cdc.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-hack__e2e.sh-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-multi-table-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-p1-health-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-p1-recovery-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-p1-references-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-p1-references-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-p1-references-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-readiness-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-run-tagged-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-secret-artifacts-mysql.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-secret-artifacts-postgres.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-secret-artifacts-sqlite.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-aggregate.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-aggregate.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-bench-boundaries.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-connector-e2e.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-connector-evidence.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-frontend-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-integration-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-lint.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-production-gate.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-selected-jobs.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-storage-mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-storage-postgres.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-suite.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-source-unit-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-strict-evidence.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/kafka_envelope_roundtrip.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/mysql_cdc__mysql_upsert.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/mysql_snap_cdc__ch_rmt.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/mysql_snap_cdc__ch_rmt_composite_pk.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-tagged-paths/schema_contract_enforcement.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixed-verify-final-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixture-ipam-check-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixture-ipam-check-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixture-ipam-check-a4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-fixture-ipam-check.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-goreleaser-config.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-legacy-v5-green.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-legacy-v5-red.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry5.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry6.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry7.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-first-sync-retry8.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-ui-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync-candidate-a2-ui-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-first-sync.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-cdc-mysql.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-cdc-postgres.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-clickhouse-replay-ordering.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-clickhouse.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-debezium-mysql.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-doris-source-order.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-doris.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-http-source.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-kafka-multitable-clickhouse.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-kafka-raw-ods.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-kafka.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-mysql-postgres.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-path-mysql-cdc-mysql.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-postgres-cdc.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-s3-minio.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-snapshot-cdc-clickhouse.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-hack__e2e-snapshot-cdc.sh.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry5.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry6.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry7.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-multi-retry8.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-ui-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table-candidate-a2-ui-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-multi-table.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-health-candidate-a2-ui-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-health-candidate-a2-ui-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-health.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-recovery-candidate-a2-ui-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-recovery-candidate-a2-ui-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-recovery.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-references-candidate-a2-ui-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-references-candidate-a2-ui-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-p1-references.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-readiness.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-tagged-candidate-a2-retry1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-tagged-candidate-a2-retry2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-tagged-candidate-a2-retry3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-tagged-candidate-a2-retry4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-linux-case-tagged.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-matrix-run.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-mount-cleanup.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-multi-table-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-native-go-preflight.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-p1-health-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-p1-recovery-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-p1-references-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-podman-image-probe.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-podman-probe-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-production-retry-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-production-retry.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-r1-environment.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-r1.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-r2.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-r3.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-r4.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-readiness-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-safe-cleanup.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-mysql-go-version.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-mysql-head.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-mysql-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-postgres-go-version.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-postgres-head.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-postgres-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-sqlite-go-version.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-sqlite-head.txt",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-secret-artifacts-sqlite-result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-aggregate.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-aggregate.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-bench-boundaries.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-connector-e2e.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-connector-evidence.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-frontend-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-integration-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-lint.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-preflight-cleanup.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-production-gate-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-production-gate-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-production-gate.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-selected-jobs.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-storage-mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-storage-postgres.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-suite.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-source-unit-test.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-sqlite-fixture-diagnostics.jsonl",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-strict-evidence.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/kafka_envelope_roundtrip.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/mysql_cdc__mysql_upsert.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/mysql_snap_cdc__ch_rmt.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/mysql_snap_cdc__ch_rmt_composite_pk.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-tagged-paths/schema_contract_enforcement.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-transport-preflight-a2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-transport-preflight-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-transport-preflight-a4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-transport-preflight.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-ui-retry-run.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/c2-ui-retry2-run.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/candidate-gate-contract-tests.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/change-inventory.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/final-check.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/final-provenance.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/first-sync-harness-tests-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/first-sync-harness-tests.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/frontend-lint.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/full-candidate-verify.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/gate-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-build-attempt2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-final-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-frontend.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-race-attempt2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-race-attempt3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-full-storage-server-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-protected-digest-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-full-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-safe-ui/same-task-result.png",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race-attempt2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race-attempt3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-storage-api-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt2/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt3/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt4/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1-ui-attempt5/same-task-result.png",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r1.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-frontend-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a1-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-frontend-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a2-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-frontend-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-a3-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-frontend.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-pipeline-source-server-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3-retry/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-a3/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2-ui-attempt1/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r2.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-frontend-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-a1-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-connection-revision-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-full-storage-server-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-target-attempt1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-target-race-attempt1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-three-backend-target.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-final/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1-retry/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3-ui-a1/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r3.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-artifact.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-frontend-build.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-image.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-a1-pack.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/core/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/named-key-from-introspection.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/wizard-default.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-final/wizard-roundtrip.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/core/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1-retry/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/core/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/named-key-from-introspection.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/wizard-default.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-first-ui-a1/wizard-roundtrip.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-native-original.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash-retry.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-ch-crash.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/count_only_does_not_verify_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/mixed_supported_and_unsupported.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/multi_final_current_data_after_all_recovery.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/only_users_content_mismatch.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/quiet_resumed_run_current_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/restored_three_table_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/three_tables_current_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1-final/waiting-fixture-position.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse-errors.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/clickhouse.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/commands.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/count_only_does_not_verify_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/etl.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mixed_supported_and_unsupported.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mysql-health.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/mysql.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/only_users_content_mismatch.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/quiet_resumed_run_current_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/restored_three_table_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/result.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/selected-three-table-spec.yaml",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/table-preflight.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/three_tables_current_content.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4-ui-a1/waiting-fixture-position.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r4.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-frontend-lint.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-harness-tests.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-ch-crash.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-paths/ch_dedup_crash_window.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/r5-tagged-paths/ch_dedup_crash_window_multitable.json",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/release-assets.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/remaining-test-cleanup.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-evidence-structure.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-full-race.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-artifacts-final.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-artifacts.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-scan.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-secret-scanner-tests.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/evidence/source-vet.log",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/plan.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/spec.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "docs/iterations/FR-C1-first-run-recovery/tasks.md",
+    "purpose": "F1–F6 bounded claims, requirement trace, retained raw success/failure evidence, acceptance and final closeout checks"
+  },
+  {
+    "status": "??",
+    "path": "hack/first_run_status_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": "??",
+    "path": "hack/fr_c1_acceptance_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": "??",
+    "path": "hack/submission_ui_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": "??",
+    "path": "hack/verification_status_e2e.py",
+    "purpose": "F1–F6 real app/UI/data failure and recovery fixtures; retain original mandatory cases"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/core/read_progress.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/pipeline/run_observation.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/pipeline/run_observation_test.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/first_run.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/first_run_test.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/submission.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/submission_test.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/verification.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/server/verification_test.go",
+    "purpose": "F1–F4 keyed submission/lifecycle, current-generation first run, safe persisted verification and API/race coverage"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/source/read_progress_test.go",
+    "purpose": "F3 current-generation read and actual sink ACK observations; lifecycle/source regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/sqlstore/submission.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/sqlstore/verification.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/submission.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/submission_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/verification.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "internal/etl/storage/verification_test.go",
+    "purpose": "F1/F4/F6 atomic receipts and summaries; migration40/backup6, legacy-v5 file decoder and three-backend regression"
+  },
+  {
+    "status": "??",
+    "path": "resource/public/assets/index-ByvisTDF.css",
+    "purpose": "F5/F6 regenerated embedded frontend matching final source and candidate; replace old asset filenames"
+  },
+  {
+    "status": "??",
+    "path": "resource/public/assets/index-CUzfoDXE.js",
+    "purpose": "F5/F6 regenerated embedded frontend matching final source and candidate; replace old asset filenames"
+  },
+  {
+    "status": "??",
+    "path": "web/src/pages/pipelines/first-run-status.tsx",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": "??",
+    "path": "web/src/pages/pipelines/submission-flow.ts",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  },
+  {
+    "status": "??",
+    "path": "web/tests/submission-flow.test.cjs",
+    "purpose": "F1–F5 same-ID wizard recovery, milestones, latest verification, API/types/i18n and meaningful frontend coverage"
+  }
+]

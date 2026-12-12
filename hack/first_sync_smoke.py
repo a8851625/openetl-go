@@ -406,6 +406,14 @@ class FirstSync:
     def run(self):
         self.prepare()
         self.started = True
+        if Path(self.cli).name == "podman":
+            self.compose("up", "-d", "mysql", "clickhouse")
+            for name in ("mysql", "clickhouse"):
+                deadline = time.monotonic() + 120
+                while self.command([self.cli, "healthcheck", "run", self.project + "-" + name], check=False).returncode != 0:
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("actual " + name + " healthcheck did not pass")
+                    time.sleep(.5)
         self.compose("up", "-d")
         self.wait_ready()
         unauth, _ = self.api("pipelines", None)

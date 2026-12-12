@@ -1,0 +1,51 @@
+Running hack/e2e-mysql-postgres.sh
+hack/e2e-mysql-postgres.sh exit 0
+Running hack/e2e-cdc-mysql.sh
+hack/e2e-cdc-mysql.sh exit 0
+Running hack/e2e-cdc-postgres.sh
+hack/e2e-cdc-postgres.sh exit 0
+Running hack/e2e-snapshot-cdc.sh
+hack/e2e-snapshot-cdc.sh exit 0
+Running hack/e2e-clickhouse.sh
+hack/e2e-clickhouse.sh exit 0
+Running hack/e2e-snapshot-cdc-clickhouse.sh
+hack/e2e-snapshot-cdc-clickhouse.sh exit 0
+Running hack/e2e-kafka.sh
+hack/e2e-kafka.sh exit 0
+Running hack/e2e-kafka-raw-ods.sh
+hack/e2e-kafka-raw-ods.sh exit 0
+Running hack/e2e-kafka-multitable-clickhouse.sh
+hack/e2e-kafka-multitable-clickhouse.sh exit 0
+Running hack/e2e-debezium-mysql.sh
+hack/e2e-debezium-mysql.sh exit 0
+Running hack/e2e-postgres-cdc.sh
+hack/e2e-postgres-cdc.sh exit 0
+Running hack/e2e-s3-minio.sh
+hack/e2e-s3-minio.sh exit 0
+Running hack/e2e-doris.sh
+hack/e2e-doris.sh exit 0
+Running hack/e2e-doris-source-order.sh
+hack/e2e-doris-source-order.sh exit 0
+Running hack/e2e-path-mysql-cdc-mysql.sh
+hack/e2e-path-mysql-cdc-mysql.sh exit 0
+Running hack/e2e-clickhouse-replay-ordering.sh
+hack/e2e-clickhouse-replay-ordering.sh exit 0
+Running tagged
+tagged exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Running p1-health
+p1-health exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Running p1-references
+p1-references exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Running p1-recovery
+p1-recovery exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Running first-sync
+first-sync exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Running multi-table
+multi-table exit 1
+Case failed; preserved evidence; continue independent mandatory checks
+Finished mandatory matrix (readiness follows post-build evidence): 16/22

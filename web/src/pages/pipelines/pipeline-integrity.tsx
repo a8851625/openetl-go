@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,7 +7,7 @@ import { MiniStat } from '@/components/shared/progress';
 import { ToneBadge } from '@/components/shared/status-badge';
 import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { apiErrorSummary } from '@/lib/api';
-import { fetchReconcileCapabilities, resyncPipelineTables, runReconcile } from '@/lib/api';
+import { fetchLatestReconcile, fetchReconcileCapabilities, resyncPipelineTables, runReconcile } from '@/lib/api';
 import { fmtTime } from '@/lib/format';
 import { integrityContentKnown, integrityCountsKnown, integrityScopeKey, integrityVerdictKey, integrityReportContentKnown, integrityReportCountsKnown, integrityReadKey, integritySelectedTables, integrityReportMatchesTables } from '@/lib/integrity-report';
 import type {
@@ -73,6 +73,39 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
   const [resyncResult, setResyncResult] = useState<ResyncResult | null>(null);
   const [resyncError, setResyncError] = useState('');
   const [confirmResync, setConfirmResync] = useState(false);
+  const reportRequest = useRef(0);
+  const reportBusy = useRef(false);
+  const savedHidden = useRef(false);
+  const activePipeline = useRef(pipelineId);
+  activePipeline.current = pipelineId;
+
+  useEffect(() => {
+    let cancelled = false;
+    setReport(null);
+    setCapabilities(null);
+    setError('');
+    setContextLoading(true);
+    savedHidden.current = false;
+    const load = async () => {
+      if (reportBusy.current || savedHidden.current) return;
+      const request = ++reportRequest.current;
+      try {
+        const saved = await fetchLatestReconcile(pipelineId);
+        if (cancelled || request !== reportRequest.current || reportBusy.current || savedHidden.current) return;
+        if (saved.pipeline_id !== pipelineId || (saved.report && saved.report.pipeline_id !== pipelineId)) throw new Error(t('integrity.wrongPipeline'));
+        setReport((current) => current?.finished_at === saved.report?.finished_at && current
+          ? { ...current, verification: saved.report?.verification } : saved.report);
+      } catch (err) {
+        if (!cancelled && request === reportRequest.current) {
+          setReport(null);
+          setError(apiErrorSummary(err, t('integrity.savedUnavailable')));
+        }
+      }
+    };
+    void load();
+    const timer = window.setInterval(() => void load(), 4000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [pipelineId, t]);
 
   const tableContext = capabilities?.pipeline_id === pipelineId && capabilities.table_scope === 'explicit_tables' ? capabilities.tables || [] : [];
   // Preserve the existing single-table/manual flow; multi-table tasks use their
@@ -109,6 +142,10 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
   }
 
   async function onReconcile() {
+    if (reportBusy.current) return;
+    reportBusy.current = true;
+    savedHidden.current = false;
+    ++reportRequest.current;
     setBusy(true);
     setError('');
     setReport(null);
@@ -118,15 +155,28 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
         deep,
         sample_rows: Number(sampleRows) || 0,
       });
+      if (activePipeline.current !== pipelineId) return;
       if (next.pipeline_id !== pipelineId) throw new Error(t('integrity.wrongPipeline'));
       if (!integrityReportMatchesTables(next, parsedTables)) throw new Error(t('integrity.wrongTableScope'));
       setReport(next);
       if (!capabilities) await loadCapabilities();
     } catch (err) {
+      if (activePipeline.current !== pipelineId) return;
       setError(apiErrorSummary(err, t('integrity.failed')));
+      try {
+        const saved = await fetchLatestReconcile(pipelineId);
+        if (activePipeline.current === pipelineId && saved.pipeline_id === pipelineId && saved.report?.pipeline_id === pipelineId) setReport(saved.report);
+      } catch { setReport(null); }
     } finally {
+      reportBusy.current = false;
       setBusy(false);
     }
+  }
+
+  function clearSelectedReport() {
+    savedHidden.current = true;
+    ++reportRequest.current;
+    setReport(null);
   }
 
   async function onResync() {
@@ -151,8 +201,8 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground">{t('integrity.hint')}</p>
-          {!report && !busy && !error ? <p className="text-xs text-muted-foreground" data-testid="integrity-not-verified">{t('integrity.notVerified')}</p> : null}
-          {!report && status === 'running' && recordsWritten === 0 && <p className="text-xs text-muted-foreground" data-testid="integrity-waiting-data">{t('integrity.waitingData')}</p>}
+          {(!report || report.verification?.state !== 'recent') && !busy && !error ? <p className="text-xs text-muted-foreground" data-testid="integrity-not-verified">{t('integrity.notVerified')}</p> : null}
+          {(!report || report.verification?.state !== 'recent') && status === 'running' && recordsWritten === 0 && <p className="text-xs text-muted-foreground" data-testid="integrity-waiting-data">{t('integrity.waitingData')}</p>}
           {contextLoading ? <p className="text-xs text-muted-foreground">{t('common.loading')}</p> : null}
           {selectableTables.length > 0 && <fieldset className="space-y-2" data-testid="integrity-table-selection">
             <legend className="mb-2 text-xs font-medium">{t('integrity.selectedTables')}</legend>
@@ -163,7 +213,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
                   const selected = manualTables ? parsedTables : current ?? selectableTables.map((entry) => entry.source_table);
                   return event.target.checked ? [...selected, table.source_table] : selected.filter((name) => name !== table.source_table);
                 });
-                setReport(null);
+                clearSelectedReport();
               }} />
               <span>{table.source_table} → {table.target_table || t('wizard.targetUnknown')}</span>
             </label>)}
@@ -173,7 +223,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
           <div className="flex flex-wrap items-end gap-2">
             <details open={!selectableTables.length} className="text-xs text-muted-foreground">
               <summary className="mb-2 cursor-pointer">{t('integrity.manualTableFilter')}</summary>
-              {selectableTables.length > 0 && <label className="mb-2 flex items-center gap-2"><input type="checkbox" checked={manualTables} onChange={(event) => { setManualTables(event.target.checked); setReport(null); }} />{t('integrity.useManualFilter')}</label>}
+              {selectableTables.length > 0 && <label className="mb-2 flex items-center gap-2"><input type="checkbox" checked={manualTables} onChange={(event) => { setManualTables(event.target.checked); clearSelectedReport(); }} />{t('integrity.useManualFilter')}</label>}
               <label className="flex flex-col gap-1">
               {t('integrity.tables')}
               <Input
@@ -182,7 +232,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
                 placeholder={t('integrity.tablesPlaceholder')}
                 value={tablesFilter}
                 disabled={selectableTables.length > 0 && !manualTables}
-                onChange={(event) => { setTablesFilter(event.target.value); setReport(null); }}
+                onChange={(event) => { setTablesFilter(event.target.value); clearSelectedReport(); }}
               />
               </label>
             </details>
@@ -192,7 +242,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
                 className="w-24"
                 data-testid="integrity-sample-rows"
                 value={sampleRows}
-                onChange={(event) => { setSampleRows(event.target.value.replace(/[^0-9]/g, '')); setReport(null); }}
+                onChange={(event) => { setSampleRows(event.target.value.replace(/[^0-9]/g, '')); clearSelectedReport(); }}
               />
             </label>
             <label className="flex items-center gap-2 pb-1 text-xs text-muted-foreground">
@@ -200,7 +250,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
                 type="checkbox"
                 data-testid="integrity-deep"
                 checked={deep}
-                onChange={(event) => { setDeep(event.target.checked); setReport(null); }}
+                onChange={(event) => { setDeep(event.target.checked); clearSelectedReport(); }}
               />
               {t('integrity.deep')}
             </label>
@@ -235,11 +285,16 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
         <Card data-testid="integrity-report">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <CardTitle className="text-sm">{t('integrity.report')}</CardTitle>
-            <ToneBadge tone={verdictTone(report.verdict, integrityReportContentKnown(report))} data-testid="integrity-verdict" data-verdict={report.verdict}>
+            <ToneBadge tone={verdictTone(report.verdict, report.verification?.state === 'recent' && integrityReportContentKnown(report))} data-testid="integrity-verdict" data-verdict={report.verdict}>
               {t(integrityVerdictKey(report.verdict, integrityReportContentKnown(report), integrityReportCountsKnown(report)))}
             </ToneBadge>
           </CardHeader>
           <CardContent className="space-y-3">
+            {report.verification && <div className="rounded-lg bg-muted/40 px-3 py-2 text-xs" data-testid="integrity-freshness" data-state={report.verification.state}>
+              <p className="font-medium">{t(`integrity.saved.${report.verification.state}`)} · {fmtTime(report.finished_at)}</p>
+              <p className="mt-1">{t('integrity.savedScope')} {report.tables.map((table) => table.source_table).join(', ') || '—'} · {t('integrity.generation')}: {report.verification.identity.generation} · v{report.verification.identity.spec_version}</p>
+              <p className="mt-1">{t('integrity.savedLimit')}</p>
+            </div>}
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <MiniStat label={t('integrity.source')} value={`${report.source.type} · ${report.source.database}`} />
               <MiniStat label={t('integrity.target')} value={`${report.target.type} · ${report.target.database}`} />
@@ -259,7 +314,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
             ) : (
               <div className="space-y-3">
                 {report.tables.map((table) => (
-                  <TableReport key={`${table.source_table}:${table.target_table}`} t={t} table={table} />
+                  <TableReport key={`${table.source_table}:${table.target_table}`} t={t} table={table} recent={report.verification?.state === 'recent'} />
                 ))}
               </div>
             )}
@@ -353,7 +408,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
   );
 }
 
-function TableReport({ t, table }: { t: TFunc; table: ReconcileTableReport }) {
+function TableReport({ t, table, recent }: { t: TFunc; table: ReconcileTableReport; recent: boolean }) {
   const [showDiffs, setShowDiffs] = useState(true);
   return (
     <div className="rounded-lg border border-border px-3 py-2" data-testid="integrity-table" data-source-table={table.source_table} data-target-table={table.target_table} data-verdict={table.verdict} data-content-known={integrityContentKnown(table)}>
@@ -364,7 +419,7 @@ function TableReport({ t, table }: { t: TFunc; table: ReconcileTableReport }) {
             <span className="text-muted-foreground"> → {table.target_table}</span>
           ) : null}
         </div>
-        <ToneBadge tone={verdictTone(table.verdict, integrityContentKnown(table))}>{t(integrityVerdictKey(table.verdict, integrityContentKnown(table), integrityCountsKnown(table)))}</ToneBadge>
+        <ToneBadge tone={verdictTone(table.verdict, recent && integrityContentKnown(table))}>{t(integrityVerdictKey(table.verdict, integrityContentKnown(table), integrityCountsKnown(table)))}</ToneBadge>
       </div>
       <div className="mt-2 grid gap-2 text-xs sm:grid-cols-3">
         <div>

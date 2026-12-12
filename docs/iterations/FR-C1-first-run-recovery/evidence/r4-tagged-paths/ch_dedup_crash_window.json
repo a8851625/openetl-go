@@ -1,0 +1,24 @@
+{
+  "path_id": "ch_dedup_crash_window",
+  "commit": "7665e68fa84974fef72bae09b6b64cda6c9922e6",
+  "run_started_at": "2026-12-09T16:16:26Z",
+  "runner": "local",
+  "deps": {
+    "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
+    "harness": "e2e",
+    "mysql": "docker.io/library/mysql:8.0"
+  },
+  "checks": [
+    {
+      "name": "test_lifecycle",
+      "result": "failed",
+      "reason": "go test reported failure"
+    }
+  ],
+  "result": "failed",
+  "finished_at": "2026-12-09T16:19:28Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "6456e6e9cf60e93220d47fe2df5e6ca03cfc06263c16084c543630b34223d048"
+  }
+}

@@ -101,9 +101,11 @@ type snapshotCDCPosition struct {
 }
 
 type snapshotCDCReader struct {
-	source *MySQLSnapshotCDCSource
-	db     *sql.DB
-	canal  *canal.Canal
+	readProgress      map[string]core.TableReadProgress
+	progressTruncated bool
+	source            *MySQLSnapshotCDCSource
+	db                *sql.DB
+	canal             *canal.Canal
 
 	records chan core.Record
 	errors  chan error
@@ -973,6 +975,17 @@ func (r *snapshotCDCReader) run(ctx context.Context) {
 // recording the binlog position BEFORE starting the snapshot, this guarantees
 // no duplicates or gaps at the snapshot→CDC handoff.
 func (r *snapshotCDCReader) runSnapshot(ctx context.Context) error {
+	r.mu.Lock()
+	r.readProgress = make(map[string]core.TableReadProgress)
+	r.progressTruncated = false
+	for _, table := range r.source.tables {
+		if len(r.readProgress) >= 256 {
+			r.progressTruncated = true
+			break
+		}
+		r.readProgress[table] = core.TableReadProgress{Resumed: r.tableLastIDs[table] != 0 || r.tableLastStr[table] != "" || len(r.tableLastComposite[table]) > 0}
+	}
+	r.mu.Unlock()
 	// Start a consistent snapshot transaction and anchor the CDC resume
 	// position while writes are blocked. FLUSH TABLES WITH READ LOCK is
 	// connection-scoped, so use a dedicated sql.Conn until UNLOCK.
@@ -1035,6 +1048,7 @@ func (r *snapshotCDCReader) runSnapshot(ctx context.Context) error {
 			// historical snapshot; the CDC phase still covers it (binlog is
 			// key-agnostic). Composite keys that DO form a stable cursor are no
 			// longer skipped — see the pkKindComposite branch in snapshotTable.
+			r.markReadComplete(tableName, true)
 			g.Log().Warningf(ctx, "mysql_snapshot_cdc: skipping snapshot for table %s (no primary key usable as snapshot cursor); CDC phase will still capture changes", tableName)
 			continue
 		}
@@ -1042,11 +1056,13 @@ func (r *snapshotCDCReader) runSnapshot(ctx context.Context) error {
 			if err := r.snapshotTableRowHash(ctx, tx, tableName); err != nil {
 				return err
 			}
+			r.markReadComplete(tableName, false)
 			continue
 		}
 		if err := r.snapshotTable(ctx, tx, tableName, rpk); err != nil {
 			return err
 		}
+		r.markReadComplete(tableName, false)
 	}
 	return nil
 }
@@ -1267,6 +1283,7 @@ func (r *snapshotCDCReader) snapshotTable(ctx context.Context, tx *sql.Tx, table
 			}
 			select {
 			case r.records <- rec:
+				r.markSnapshotEmitted(tableName)
 			case <-ctx.Done():
 				rows.Close()
 				return ctx.Err()
@@ -1356,6 +1373,7 @@ func (r *snapshotCDCReader) snapshotTableRowHash(ctx context.Context, tx *sql.Tx
 		}
 		select {
 		case r.records <- rec:
+			r.markSnapshotEmitted(tableName)
 		case <-ctx.Done():
 			return ctx.Err()
 		}
@@ -2407,3 +2425,35 @@ func (h *snapshotCDCHandler) OnDDL(header *replication.EventHeader, p mysql.Posi
 }
 
 func (h *snapshotCDCHandler) String() string { return "MySQLSnapshotCDCHandler" }
+
+// ReadProgress is a bounded copy of read-side facts, independent of checkpoint cursors.
+func (r *snapshotCDCReader) ReadProgress() core.ReadProgress {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	out := core.ReadProgress{Phase: r.phase, Tables: make(map[string]core.TableReadProgress, len(r.readProgress)), Truncated: r.progressTruncated}
+	for table, value := range r.readProgress {
+		out.Tables[table] = value
+	}
+	return out
+}
+func (r *snapshotCDCReader) markReadComplete(table string, skipped bool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	value, exists := r.readProgress[table]
+	if !exists {
+		return
+	}
+	value.Complete = !skipped
+	value.Skipped = skipped
+	r.readProgress[table] = value
+}
+func (r *snapshotCDCReader) markSnapshotEmitted(table string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	value, exists := r.readProgress[table]
+	if !exists {
+		return
+	}
+	value.RowsEmitted++
+	r.readProgress[table] = value
+}

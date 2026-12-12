@@ -1,0 +1,11 @@
+Running p1-health
+p1-health exit 0
+Running p1-references
+p1-references exit 0
+Running p1-recovery
+p1-recovery exit 0
+Running first-sync
+first-sync exit 1
+Running multi-table
+multi-table exit 1
+UI retry ended

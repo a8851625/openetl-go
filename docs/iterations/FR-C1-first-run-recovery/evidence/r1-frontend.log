@@ -1,0 +1,58 @@
+COMMAND: npm run typecheck
+
+> sync-canal-etl-ui@0.2.12-beta.26 typecheck
+> tsc --noEmit
+
+
+[exit code: 0]
+COMMAND: npm test
+
+> sync-canal-etl-ui@0.2.12-beta.26 test
+> node --test tests/*.test.cjs
+
+✔ remaining backlog comes from the complete filtered SQL count (0.632083ms)
+✔ partial HTTP failure retains completed rows and does not invent failed zero (0.090334ms)
+✔ dry-run counts eligibility independently of actual writes (0.069291ms)
+✔ missing, failed and invalid measurements remain unknown (0.098458ms)
+✔ count-only and older results cannot become verified content (0.489084ms)
+✔ a mixed or empty report cannot certify all table content (0.085334ms)
+✔ unknown read scope stays explicit for older or unsupported backends (0.065208ms)
+✔ deselecting all tables cannot silently request all pipeline tables (0.431125ms)
+✔ a partial, duplicate or different-table report cannot certify the selection (0.111709ms)
+✔ an open write circuit is actionable and recovers after it closes (0.7545ms)
+✔ failed restoration appears in issues and the failed health count (0.120875ms)
+✔ an unreadable DLQ backlog remains unknown and actionable (0.10025ms)
+✔ confirmed degradation remains visible when another signal is unknown (0.060584ms)
+✔ server health applies configured thresholds in both directions (0.067333ms)
+✔ legacy metrics retain default thresholds and cumulative errors stay diagnostic (0.06725ms)
+✔ issue classification uses the same threshold snapshot as server health (0.564791ms)
+✔ missing or stale metrics cannot confirm healthy delivery (0.077958ms)
+✔ stable IDs keep metrics separate for pipelines with the same display name (0.11625ms)
+✔ task identity and filter context survives route serialization on existing pages (2.2885ms)
+✔ invalid, duplicate and sensitive identity parameters yield explicit safe state (0.3ms)
+✔ a task cannot silently select a different pipeline in a detail route (0.083ms)
+✔ legacy navigation stays usable without inventing recovery identity (0.119833ms)
+✔ row identity uses the exact server string and refuses rounded legacy numbers (0.080542ms)
+✔ known association comes from the stored record and mismatches are visible (0.094875ms)
+✔ lost create response resumes the same saved ID without validation or another create (0.832417ms)
+✔ lost start response checks current generation and never starts an already running task again (0.159041ms)
+✔ start failure retries only start on the original task, while unknown and expired receipts block create (0.208125ms)
+✔ unreadable or unwritable identity never becomes an implicit new submission; storage contains only key and intent (0.587333ms)
+✔ an explicit save-only or start choice retains the original creation key (0.171917ms)
+✔ wizard keeps unexposed spec fields while structured edits and removals remain authoritative (0.889916ms)
+✔ real table selection emits a per-table snapshot key map and synchronizes table selectors (0.123417ms)
+✔ connection refresh keeps advanced behavior fields while connection credentials stay in the catalog (0.089084ms)
+✔ multi-table snapshot preserves different real keys and does not spread a scalar cursor to other tables (0.199541ms)
+✔ multi-table routing defaults cannot replace an imported target or explicitly edited keys (0.094375ms)
+✔ source refresh preserves the chosen database and cannot invent a global cursor for multi-table data (0.114083ms)
+✔ retained spec drafts redact secrets and preserve catalog/environment references (0.282959ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 322.000209
+
+[exit code: 0]

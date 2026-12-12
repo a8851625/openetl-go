@@ -1,0 +1,4 @@
+Candidate gate failed: candidate certification failed: tagged
+tagged failed [Errno 2] No such file or directory: 'go'
+
+[exit code: 1]

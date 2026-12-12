@@ -1,0 +1,18 @@
+### Browser `fr-c1-transport-check` opened with pid 93000.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:8001/api/v2/health');
+```
+### Page
+- Page URL: http://127.0.0.1:8001/api/v2/health
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-09T17-57-12-645Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-12-09T17-57-12-594Z.log#L1
+  exit 0
+### Error
+TypeError: Cannot read properties of undefined (reading 'goto')
+  exit 1
+
+[exit code: 1]

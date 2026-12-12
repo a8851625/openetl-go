@@ -1,0 +1,43 @@
+{
+  "path_id": "ch_dedup_crash_window",
+  "commit": "f10559769bb3ecced2559e7c5c8ca6cf03cac323",
+  "run_started_at": "2026-12-09T17:57:40Z",
+  "runner": "local",
+  "deps": {
+    "clickhouse": "docker.io/clickhouse/clickhouse-server:24.3",
+    "harness": "e2e",
+    "mysql": "docker.io/library/mysql:8.0"
+  },
+  "checks": [
+    {
+      "name": "native_ack_token_in_checkpoint",
+      "result": "passed"
+    },
+    {
+      "name": "native_crash_window_replay",
+      "result": "passed"
+    },
+    {
+      "name": "native_diagnostic_timeline",
+      "result": "passed"
+    },
+    {
+      "name": "http_ack_token_in_checkpoint",
+      "result": "passed"
+    },
+    {
+      "name": "http_crash_window_replay",
+      "result": "passed"
+    },
+    {
+      "name": "http_diagnostic_timeline",
+      "result": "passed"
+    }
+  ],
+  "result": "passed",
+  "finished_at": "2026-12-09T17:57:52Z",
+  "asset": {
+    "kind": "binary",
+    "binary_sha256": "08f9125ff7fd9b8e6ba3d60f0e169b7cc3efbc7b5c4d7f72b743f655187a2b11"
+  }
+}

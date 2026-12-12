@@ -1,0 +1,23 @@
+{
+  "native_task_services_remaining": [],
+  "docker_container_removed": "fr-c1-gate-runner",
+  "vm_engine_services": {
+    "stopped_pids": [
+      115872,
+      116402
+    ],
+    "remaining": []
+  },
+  "mounts": {
+    "unmounted": [
+      "/tmp/fr-c1-storage-20261209",
+      "/run/fr-c1-docker-data-20261210"
+    ],
+    "detached": "/dev/loop0",
+    "backing": "/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/docker-disk.img",
+    "offline_file_preserved": true
+  },
+  "offline_candidate_preserved": true,
+  "source_bundle_preserved": true,
+  "user_images_volumes_untouched": true
+}

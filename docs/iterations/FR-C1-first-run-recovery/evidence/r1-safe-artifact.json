@@ -1,0 +1,10 @@
+{
+  "source_snapshot_commit": "7d9fe2847dd75d0710b22b03e63b813052dd2cbd",
+  "binary_sha256": "422fc2c464ac41ec0f5d2663daaa2274c4570445bc9515e2f19bfde0c1cbf53a",
+  "packed_sha256": "3c99046974f687df7ff3a30d7c747f0e481913272bbc32b65ff2e4cedb5a8c39",
+  "image_engine_id": "0f12a7b0aedbe62dcb935ca85fbb77a94465f7e83db28f2f742d2f15dfd3c689",
+  "architecture": "arm64",
+  "variant": "default, CGO_ENABLED=0",
+  "runtime_dockerfile_sha256": "cdcc66f09f105f4e699d3f5605c5fb2c0f4ded3d556cfa6dbc3b6377c341066e",
+  "scope": "local standalone candidate; no release or Linux/amd64 certification"
+}

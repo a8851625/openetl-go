@@ -1,0 +1,270 @@
+PASS main HEAD unchanged
+PASS isolated final source commit exists
+PASS current non-document source matches final commit (921 files, drift 0)
+PASS recorded final provenance matches
+PASS public asset resource/public/index.html
+PASS public asset resource/public/assets/index-ByvisTDF.css
+PASS public asset resource/public/assets/index-CUzfoDXE.js
+PASS protected gate/policy unchanged hack/release_candidate.py
+PASS protected gate/policy unchanged hack/bench_baseline.py
+PASS protected gate/policy unchanged hack/bench-budgets.json
+PASS protected gate/policy unchanged .github/workflows/_gate.yml
+PASS protected gate/policy unchanged .github/workflows/_candidate.yml
+PASS protected gate/policy unchanged .github/workflows/test.yml
+PASS clean final candidate source
+PASS candidate/certification identity
+PASS 25 original candidate cases passed on final image/binary
+PASS 10 archives
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz
+PASS archives bytes dist/openetl-go_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_amd64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_linux_arm64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_amd64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_darwin_arm64.tar.gz
+PASS archives bytes dist/openetl-go-extism_0.2.12-beta.26-SNAPSHOT-37b3254_windows_amd64.zip
+PASS 10 binaries
+PASS binaries bytes dist/default_linux_arm64/openetl-go
+PASS binaries bytes dist/default_linux_amd64_v1/openetl-go
+PASS binaries bytes dist/default_darwin_amd64_v1/openetl-go
+PASS binaries bytes dist/default_darwin_arm64/openetl-go
+PASS binaries bytes dist/extism_linux_amd64_v1/openetl-go-extism
+PASS binaries bytes dist/extism_linux_arm64/openetl-go-extism
+PASS binaries bytes dist/default_windows_amd64_v1/openetl-go.exe
+PASS binaries bytes dist/extism_darwin_amd64_v1/openetl-go-extism
+PASS binaries bytes dist/extism_darwin_arm64/openetl-go-extism
+PASS binaries bytes dist/extism_windows_amd64_v1/openetl-go-extism.exe
+PASS candidate image archive bytes
+PASS candidate bundle bytes
+PASS source bundle retained
+PASS 7 tagged paths on final commit/binary
+PASS 16 final strict connector records
+PASS final first-sync UI 119/119 and cleanup
+PASS final multi-table UI 136/136 and cleanup
+PASS readiness passed
+PASS 10 source jobs passed, empty allowlist
+PASS source job log hash lint
+PASS source job log hash unit-test
+PASS source job log hash frontend-test
+PASS source job log hash production-gate
+PASS source job log hash storage-mysql
+PASS source job log hash storage-postgres
+PASS source job log hash integration-test
+PASS source job log hash connector-e2e
+PASS source job log hash connector-evidence
+PASS source benchmark measurement hash
+PASS source benchmark command hash c2-fixed-bench-baseline.log
+PASS source benchmark command hash c2-fixed-bench-recompute.log
+PASS source benchmark command hash c2-fixed-docker-image-probe.log
+PASS source benchmark command hash c2-fixed-podman-image-probe.log
+PASS source benchmark command hash c2-fixed-engine-conformance.log
+PASS source benchmark command hash c2-fixed-bench-negative.log
+PASS source benchmark command hash c2-fixed-source-bench-boundaries.log
+PASS original local Delivery and evidence hashes passed
+PASS real full backup and secret artifacts sqlite
+PASS real full backup and secret artifacts mysql
+PASS real full backup and secret artifacts postgres
+PASS valid resource baseline, four variants, three startup/restore trials
+PASS original policy and controlled negative budget outcomes
+PASS real independent Docker/Podman image-only conformance
+PASS owned resources stopped; offline assets and user volumes retained
+PASS legacy-v5 decoder red/green regression retained
+PASS document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/evidence/acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/FR-C1-first-run-recovery/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/README.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/contract-preflight.md
+PASS document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/research-protocol.md
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md#v0212-beta26-publication-handoff-2026-12-06-asiashanghai
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/release-beta24.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r1.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r3.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/r5.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-12-runtime-operations/evidence/continuation-closeout.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/h1-evidence.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/c1-evidence.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/r1-evidence.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/P1-technical-closure-20261126/ga-evidence.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/t10.1-first-run.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-10-core-task-usability/evidence/acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/evidence/t11.1.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-11-multi-table-usability/evidence/acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md#actual-beta23-publication-2026-12-05-asiashanghai
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r5.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r3.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r4.md#2026-12-02-c3-saved-candidate-snapshot
+PASS document link docs/ROADMAP.zh.md -> ./iterations/PR-2-recovery-regression-20261201/evidence/r5-pg-fixture.json
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md#rr15-delivery-record
+PASS document link docs/ROADMAP.zh.md -> ./positioning.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./etl-idempotency.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-5-ch-write-contract/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/findings.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-7-doris-source-order/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/plan.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-8-data-integrity-closure/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./ui-product-design-review-2026-09-24.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-D-interaction-mobile-hardening/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./ui-product-design-review-2026-09-24.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/research-protocol.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-E-task-flow-recovery/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./ui-playwright-supplemental-review-2026-09-25.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-F-control-plane-truthfulness/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-F-control-plane-truthfulness/tasks.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/UI-A-frontend-hardening/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./runtime-modes.md
+PASS document link docs/ROADMAP.zh.md -> ./runtime-modes.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-3-integrity-capacity/revalidation-2026-09-06.md
+PASS document link docs/ROADMAP.zh.md -> ./reliability-certification.md
+PASS document link docs/ROADMAP.zh.md -> ./etl-idempotency.md
+PASS document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./PRODUCTION-READINESS-AUDIT-2026-07-26.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./etl-idempotency.md
+PASS document link docs/ROADMAP.zh.md -> ./reliability-certification.md
+PASS document link docs/ROADMAP.zh.md -> ./path-contract.md
+PASS document link docs/ROADMAP.zh.md -> ./runtime-modes.md
+PASS document link docs/ROADMAP.zh.md -> ./etl-api.md
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md
+PASS document link docs/ROADMAP.zh.md -> ./evidence/it3-secrets-20260907/manifest.json
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-3-integrity-capacity/revalidation-2026-09-06.md
+PASS document link docs/ROADMAP.zh.md -> ./evidence/it3-backup-volume-20260908/manifest.json
+PASS document link docs/ROADMAP.zh.md -> ./ops-runbook.md
+PASS document link docs/ROADMAP.zh.md -> ./connector-certification.md
+PASS document link docs/ROADMAP.zh.md -> ./resource-baseline.md
+PASS document link docs/ROADMAP.zh.md -> ./resource-baseline.md
+PASS document link docs/ROADMAP.zh.md -> ./resource-baseline.md
+PASS document link docs/ROADMAP.zh.md -> ./resource-baseline.md
+PASS document link docs/ROADMAP.zh.md -> ./evidence/it3-baseline-20260909/manifest.json
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-5-ch-write-contract/spec.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/budget-decision.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/acceptance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/archive-fixtures.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/image-conformance.md
+PASS document link docs/ROADMAP.zh.md -> ./iterations/IT-9-resource-metrics/evidence/budget-decision.md
+PASS document link docs/ROADMAP.zh.md -> ../CHANGELOG.zh.md
+PASS document link docs/ROADMAP.zh.md -> ./connector-certification.md
+PASS document link docs/ROADMAP.zh.md -> ./plugin-abi-v1.md
+PASS document link docs/ROADMAP.zh.md -> ./reliability-certification.md
+PASS document link docs/ROADMAP.zh.md -> ./runtime-modes.md
+PASS document link docs/ROADMAP.zh.md -> ./release-checklist.md
+PASS document link docs/ROADMAP.zh.md -> ./ops-runbook.md
+PASS document link docs/ROADMAP.zh.md -> ./resource-baseline.md
+PASS document link docs/ROADMAP.zh.md -> ./etl-config-schema.md#mysql_snapshot_cdc
+PASS document link docs/iterations/README.md -> ./IT-12-runtime-operations/spec.md
+PASS document link docs/iterations/README.md -> ./IT-12-runtime-operations/evidence/r5.md
+PASS document link docs/iterations/README.md -> ../ROADMAP.zh.md#2026-12-06-it-12-发布验收delivered
+PASS document link docs/iterations/README.md -> ../ROADMAP.zh.md#2026-12-07-下一轮建议从连接已有库表到首次成功运行
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/acceptance.md
+PASS document link docs/iterations/README.md -> ../ROADMAP.zh.md
+PASS document link docs/iterations/README.md -> ../../AGENTS.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md
+PASS document link docs/iterations/README.md -> ./IT-12-runtime-operations/spec.md
+PASS document link docs/iterations/README.md -> ./IT-12-runtime-operations/evidence/r5.md
+PASS document link docs/iterations/README.md -> ./PR-2-recovery-regression-20261201/spec.md
+PASS document link docs/iterations/README.md -> ../ROADMAP.zh.md#rr15-发布验收与当前剩余项
+PASS document link docs/iterations/README.md -> ./IT-11-multi-table-usability/spec.md
+PASS document link docs/iterations/README.md -> ./IT-10-core-task-usability/spec.md
+PASS document link docs/iterations/README.md -> ./P1-technical-closure-20261126/
+PASS document link docs/iterations/README.md -> ./P1-technical-closure-20261126/tasks.md
+PASS document link docs/iterations/README.md -> ./IT-9-resource-metrics/
+PASS document link docs/iterations/README.md -> ./IT-1-verification-substrate/
+PASS document link docs/iterations/README.md -> ./IT-2-correctness/
+PASS document link docs/iterations/README.md -> ./IT-3-integrity-capacity/
+PASS document link docs/iterations/README.md -> ./IT-4-ga-closeout/
+PASS document link docs/iterations/README.md -> ../ga-assessment-2026-09-16.md
+PASS document link docs/iterations/README.md -> ./IT-5-ch-write-contract/
+PASS document link docs/iterations/README.md -> ./UI-C-wizard-interaction/
+PASS document link docs/iterations/README.md -> ./IT-6-composite-pk-snapshot/
+PASS document link docs/iterations/README.md -> ./UI-D-interaction-mobile-hardening/
+PASS document link docs/iterations/README.md -> ./UI-E-task-flow-recovery/
+PASS document link docs/iterations/README.md -> ./UI-F-control-plane-truthfulness/
+PASS document link docs/iterations/README.md -> ./UI-G-restart-policy-ux/
+PASS document link docs/iterations/README.md -> ./IT-7-doris-source-order/
+PASS document link docs/iterations/README.md -> ./IT-8-data-integrity-closure/
+PASS document link docs/iterations/README.md -> ./UI-A-frontend-hardening/
+PASS document link docs/iterations/README.md -> ./IT-10-core-task-usability/spec.md
+PASS document link docs/iterations/README.md -> ../ROADMAP.zh.md
+PASS document link docs/iterations/README.md -> ../resource-baseline.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/spec.md
+PASS document link docs/iterations/README.md -> ./FR-C1-first-run-recovery/evidence/c2-acceptance.md
+PASS document link docs/iterations/README.md -> ../../AGENTS.md#roadmap-to-delivery-workflow
+PASS document link docs/iterations/README.md -> ./UI-E-task-flow-recovery/contract-preflight.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/spec.md -> evidence/c2-acceptance.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/spec.md -> ../../ROADMAP.zh.md#候选-spec可观察结果与验收
+PASS document link docs/iterations/FR-C1-first-run-recovery/tasks.md -> evidence/acceptance.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-candidate.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-build.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-matrix.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-certification.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-candidate-bundle.sha256
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r1.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-unit-test.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-storage-mysql.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-storage-postgres.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-first-sync-result.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r2.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r3.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-multi-table-result.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-integration-test.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> r4.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-source-aggregate.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-certification.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-strict-evidence.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-connector-evidence.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-readiness-result.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-baseline-result.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-normal.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-low-enforce.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-budget-low-observe.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-engine-conformance-result.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-delivery.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-delivery.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-final-provenance.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-final-checks.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-final-checks.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-change-inventory.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-safe-cleanup.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-sqlite.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-mysql.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-backup-volume-postgres.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-sqlite.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-mysql.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-fixed-secret-artifacts-postgres.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-legacy-v5-red.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-legacy-v5-green.log
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> acceptance.md
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-safe-cleanup.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-engine-shutdown.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> c2-mount-cleanup.json
+PASS document link docs/iterations/FR-C1-first-run-recovery/evidence/c2-acceptance.md -> ../../UI-E-task-flow-recovery/research-protocol.md
+PASS F1–F6 trace and final verdict present
+PASS current delivered statuses and five-round closeout agree
+PASS all changed paths explained (570)
+PASS git diff --check after final document edits [exit code: 0]
+Final offline checks: passed; 268 checks
+[exit code: 0]

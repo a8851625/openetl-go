@@ -1,0 +1,311 @@
+{
+  "format": "openetl-submission-ui/v1",
+  "scope": "standalone/sqlite MySQL snapshot+CDC -> ClickHouse HTTP",
+  "project": "openetl-first-sync-cdd1559bb018",
+  "checks": [
+    {
+      "name": "resolved_token_key_and_restore_policy",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "initial_real_snapshot",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "running_process_matches_preserved_complete_app",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "actual_token_login",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submission_lookup_requires_auth",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-double",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_gates",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "begin_single_submission",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_validating",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_saving",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_starting",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-double_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-double_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "double_click_one_create_and_start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-lost-create",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_lost-create",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "discard_successful_create_response",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_create_saved_once_without_start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "restart_does_not_implicitly_start_created_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "refresh_recovers_same_saved_submission",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-create_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-create_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_create_refresh_restart_same_id",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-start-failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_start-failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "begin_task_before_permission_failure",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "submit_mutex_starting",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "release_real_request",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "real_start_failure_retains_saved_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "retry_only_same_task_start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-start-failure_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-start-failure_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "start_retry_does_not_create_another_task",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "remove_previous_response_faults",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "select_real_connections_fr-c1-lost-start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "install_real_response_fault_lost-start",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "discard_actual_start_response",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "unfinished_submission_can_be_retried",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_start_reads_state_before_retry",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "same_task_detail_identity",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-start_100_rows_match_by_key_and_fields",
+      "passed": true,
+      "rows": 100,
+      "source_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "target_sha256": "5ef66879b0508f9f247db88611da19b2544e6d403c13a285c83c75d43991dc36",
+      "result": "passed"
+    },
+    {
+      "name": "fr-c1-lost-start_one_saved_version",
+      "passed": true,
+      "result": "passed"
+    },
+    {
+      "name": "lost_start_no_second_generation_or_start",
+      "passed": true,
+      "result": "passed"
+    }
+  ],
+  "phase": "submission",
+  "image": "localhost/openetl-go:fr-c1-r1-20261209",
+  "started_at": "2026-12-09T14:34:56Z",
+  "compose_provider": "podman version 5.8.2\npodman-compose version 1.6.0",
+  "image_id": "96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "image_config_digest": "sha256:96fe137535ff51885ca0ac295f4e28b8358f569ed02d7229699e7b1120da57d0",
+  "compose_sha256": "c8e4e64ecdba099481fea3d2badf54fd6ad9b42767566ea42c739ae95fab7200",
+  "spec_sha256": "fbe4f52966c74f90438cd869c7172aee4cb633c2020237d1356c6a213e820a27",
+  "manual_compose_health_probes": true,
+  "executable_path": "/app/openetl-go",
+  "executable_sha256": "2f22f8475a96bdb8ad653c560a509faadfafecf6f29d58f99502b33179a15792",
+  "result": "passed",
+  "finished_at": "2026-12-09T14:36:20Z",
+  "cleanup_passed": true
+}

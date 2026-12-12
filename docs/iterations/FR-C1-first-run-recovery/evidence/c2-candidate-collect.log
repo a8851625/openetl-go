@@ -1,0 +1,3 @@
+Candidate gate failed: command failed (1): bash ['/Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/source-final/hack/check-connector-evidence.sh', '-strict'] (see /Users/Admin/Documents/workspace/sync-canal-go/.test/fr-c1-20261210/candidate-certified/strict-evidence.log)
+
+[exit code: 1]
