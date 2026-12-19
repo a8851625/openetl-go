@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Add optional Plugin ABI v1 determinism/function declarations and per-call guest timeout, memory-page and transform output-record limits. Preserve legacy uploads; reject invalid stored declarations and enforce opt-in deterministic admission after upgrades. Add real WASM limit/recovery tests and extend the plugin DLQ/replay fixture (CH-C8 validation slice; full certification pending).
+
 ## [0.2.12-beta.27] - 2026-12-12
 
 - Retain first-submission identity across retries and recover an existing task before retrying startup; serialize the complete submission flow.

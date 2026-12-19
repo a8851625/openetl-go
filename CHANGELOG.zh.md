@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Plugin ABI v1 增加可选确定性/函数声明及调用超时、guest 内存页、transform 输出记录数限额；兼容旧安装，拒绝非法持久化声明，升级后继续检查显式确定性准入。增加真实 WASM 限额/恢复测试和插件 DLQ/replay fixture（CH-C8 验证切片，完整认证待验证）。
+
 ## [0.2.12-beta.27] - 2026-12-12
 
 - 暂停/停止时保留 streaming source 会话，直到最后一个持久化 checkpoint 完成源端确认；启动取消/截止时间和真实保存/Close 错误仍明确可见。

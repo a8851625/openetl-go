@@ -41,58 +41,69 @@ func TestPluginsEndpointExposesABIContract(t *testing.T) {
 }
 
 func TestPluginInstallRejectsInvalidManifestBeforeWASMLoad(t *testing.T) {
-	_, ts := newTestHTTPServer(t)
-	defer ts.Close()
-
-	var body bytes.Buffer
-	writer := multipart.NewWriter(&body)
-	if err := writer.WriteField("name", "bad-manifest"); err != nil {
-		t.Fatalf("write name: %v", err)
-	}
-	if err := writer.WriteField("kind", "transform"); err != nil {
-		t.Fatalf("write kind: %v", err)
-	}
-	if err := writer.WriteField("version", "1.0.0"); err != nil {
-		t.Fatalf("write version: %v", err)
-	}
-	if err := writer.WriteField("manifest", `{
+	base := `{"name":"bad-manifest","kind":"transform","version":"1.0.0","abi":"openetl.plugin.abi/v1","min_runtime_version":"openetl-runtime/v1","entrypoints":["transform"]`
+	for _, tc := range []struct{ name, manifest, want string }{
+		{"missing runtime", `{
 		"name": "bad-manifest",
 		"kind": "transform",
 		"version": "1.0.0",
 		"abi": "openetl.plugin.abi/v1",
 		"entrypoints": ["transform"]
-	}`); err != nil {
-		t.Fatalf("write manifest: %v", err)
-	}
-	part, err := writer.CreateFormFile("wasm", "bad-manifest.wasm")
-	if err != nil {
-		t.Fatalf("create wasm field: %v", err)
-	}
-	if _, err := part.Write([]byte("not-a-real-wasm")); err != nil {
-		t.Fatalf("write wasm: %v", err)
-	}
-	if err := writer.Close(); err != nil {
-		t.Fatalf("close multipart writer: %v", err)
-	}
+	}`, "min_runtime_version is required"},
+		{"unknown limit", base + `,"limits":{"cpu":1}}`, "unknown field"},
+		{"zero limit", base + `,"limits":{"timeout_ms":0}}`, "timeout_ms must be"},
+		{"duplicate declaration", base + `,"deterministic":true,"deterministic":false}`, "duplicate manifest key"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, ts := newTestHTTPServer(t)
+			defer ts.Close()
 
-	req, err := http.NewRequest(http.MethodPost, ts.URL+"/api/v2/plugins/install", &body)
-	if err != nil {
-		t.Fatalf("new request: %v", err)
-	}
-	req.Header.Set("Content-Type", writer.FormDataContentType())
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		t.Fatalf("POST install: %v", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusBadRequest {
-		t.Fatalf("status = %d, want %d", resp.StatusCode, http.StatusBadRequest)
-	}
-	var got map[string]any
-	if err := json.NewDecoder(resp.Body).Decode(&got); err != nil {
-		t.Fatalf("decode response: %v", err)
-	}
-	if errText, _ := got["error"].(string); !strings.Contains(errText, "min_runtime_version is required") {
-		t.Fatalf("error = %q", errText)
+			var body bytes.Buffer
+			writer := multipart.NewWriter(&body)
+			if err := writer.WriteField("name", "bad-manifest"); err != nil {
+				t.Fatalf("write name: %v", err)
+			}
+			if err := writer.WriteField("kind", "transform"); err != nil {
+				t.Fatalf("write kind: %v", err)
+			}
+			if err := writer.WriteField("version", "1.0.0"); err != nil {
+				t.Fatalf("write version: %v", err)
+			}
+			if err := writer.WriteField("manifest", tc.manifest); err != nil {
+				t.Fatalf("write manifest: %v", err)
+			}
+			part, err := writer.CreateFormFile("wasm", "bad-manifest.wasm")
+			if err != nil {
+				t.Fatalf("create wasm field: %v", err)
+			}
+			if _, err := part.Write([]byte("not-a-real-wasm")); err != nil {
+				t.Fatalf("write wasm: %v", err)
+			}
+			if err := writer.Close(); err != nil {
+				t.Fatalf("close multipart writer: %v", err)
+			}
+
+			req, err := http.NewRequest(http.MethodPost, ts.URL+"/api/v2/plugins/install", &body)
+			if err != nil {
+				t.Fatalf("new request: %v", err)
+			}
+			req.Header.Set("Content-Type", writer.FormDataContentType())
+			resp, err := http.DefaultClient.Do(req)
+			if err != nil {
+				t.Fatalf("POST install: %v", err)
+			}
+			defer resp.Body.Close()
+			if resp.StatusCode != http.StatusBadRequest {
+				t.Fatalf("status = %d, want %d", resp.StatusCode, http.StatusBadRequest)
+			}
+			var got map[string]any
+			if err := json.NewDecoder(resp.Body).Decode(&got); err != nil {
+				t.Fatalf("decode response: %v", err)
+			}
+			if errText, _ := got["error"].(string); !strings.Contains(errText, tc.want) {
+				t.Fatalf("error = %q", errText)
+			}
+
+		})
 	}
 }

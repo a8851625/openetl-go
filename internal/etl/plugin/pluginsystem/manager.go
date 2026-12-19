@@ -3,9 +3,11 @@
 package pluginsystem
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sync"
@@ -21,15 +23,18 @@ import (
 type Manager struct {
 	store      storage.Storage
 	pluginsDir string
+	installMu  sync.Mutex
 	mu         sync.RWMutex
 	plugins    map[string]*loadedPlugin
 }
 
 type loadedPlugin struct {
-	meta   *PluginMeta
-	extism *extism.Plugin
-	hctx   *HostFunctionContext
-	callMu sync.Mutex
+	meta     *PluginMeta
+	extism   *extism.Plugin
+	hctx     *HostFunctionContext
+	callMu   sync.Mutex
+	recreate func(context.Context) (*extism.Plugin, error)
+	closed   bool
 }
 
 // NewManager creates a new plugin manager.
@@ -59,6 +64,8 @@ func (m *Manager) Install(ctx context.Context, name string, kind PluginKind, ver
 // metadata. Legacy uploads can pass manifestValidated=false with a default
 // manifest, but explicit manifests must have already passed ValidateManifest.
 func (m *Manager) InstallWithManifest(ctx context.Context, manifest PluginManifest, manifestValidated bool, wasmBytes []byte) error {
+	m.installMu.Lock()
+	defer m.installMu.Unlock()
 	if err := ValidateManifest(manifest); err != nil {
 		return err
 	}
@@ -66,6 +73,17 @@ func (m *Manager) InstallWithManifest(ctx context.Context, manifest PluginManife
 	if err != nil {
 		return err
 	}
+	// Validate executable and declared exports before touching persistent state.
+	probeEntry := &storage.PluginEntry{Name: manifest.Name, Kind: string(manifest.Kind), Version: manifest.Version, ManifestJSON: manifestJSON, ManifestValidated: manifestValidated}
+	probe, err := buildLoadedPlugin(ctx, probeEntry, wasmBytes)
+	if err != nil {
+		return fmt.Errorf("validate WASM: %w", err)
+	}
+	defer func() {
+		if probe != nil {
+			probe.extism.Close(context.Background())
+		}
+	}()
 	wasmPath := filepath.Join(m.pluginsDir, manifest.Name+".wasm")
 	if err := os.WriteFile(wasmPath, wasmBytes, 0644); err != nil {
 		return fmt.Errorf("write wasm file: %w", err)
@@ -86,9 +104,12 @@ func (m *Manager) InstallWithManifest(ctx context.Context, manifest PluginManife
 		return fmt.Errorf("save plugin to storage: %w", err)
 	}
 
-	if err := m.loadPlugin(ctx, entry); err != nil {
-		return fmt.Errorf("load plugin: %w", err)
-	}
+	// Publish the already validated instance, avoiding a second compilation
+	// or a reload failure after storage accepted the install.
+	probe.meta.Path = wasmPath
+	probe.meta.Enabled = true
+	m.publishPlugin(ctx, entry.Name, probe)
+	probe = nil
 
 	g.Log().Infof(ctx, "Plugin installed: %s (%s v%s)", manifest.Name, manifest.Kind, manifest.Version)
 	return nil
@@ -101,48 +122,26 @@ func (m *Manager) loadPlugin(ctx context.Context, entry *storage.PluginEntry) er
 		return fmt.Errorf("read wasm: %w", err)
 	}
 
-	manifest := extism.Manifest{
-		Wasm: []extism.Wasm{
-			extism.WasmData{Data: wasmBytes, Name: entry.Name},
-		},
-		Timeout:      30000,
-		AllowedHosts: []string{},
-	}
-
-	config := extism.PluginConfig{
-		// extism-js embeds a QuickJS runtime that requires WASI. No filesystem
-		// preopens or allowed network hosts are granted by this manifest.
-		EnableWasi: true,
-	}
-
-	// Build host functions for this plugin.
-	hctx := NewHostFunctionContext("", entry.Name, nil)
-	hostFuncs := buildHostFunctions(hctx)
-
-	extismPlugin, err := extism.NewPlugin(ctx, manifest, config, hostFuncs)
+	lp, err := buildLoadedPlugin(ctx, entry, wasmBytes)
 	if err != nil {
-		return fmt.Errorf("create extism plugin: %w", err)
-	}
-	meta, err := pluginMetaFromEntry(entry)
-	if err != nil {
-		extismPlugin.Close(ctx)
 		return err
 	}
 
+	m.publishPlugin(ctx, entry.Name, lp)
+	return nil
+}
+
+func (m *Manager) publishPlugin(ctx context.Context, name string, lp *loadedPlugin) {
 	m.mu.Lock()
-	previous := m.plugins[entry.Name]
-	m.plugins[entry.Name] = &loadedPlugin{
-		meta:   meta,
-		extism: extismPlugin,
-		hctx:   hctx,
-	}
+	previous := m.plugins[name]
+	m.plugins[name] = lp
 	m.mu.Unlock()
 	if previous != nil {
 		previous.callMu.Lock()
+		previous.closed = true
 		previous.extism.Close(ctx)
 		previous.callMu.Unlock()
 	}
-	return nil
 }
 
 func pluginMetaFromEntry(entry *storage.PluginEntry) (*PluginMeta, error) {
@@ -160,10 +159,11 @@ func pluginMetaFromEntry(entry *storage.PluginEntry) (*PluginMeta, error) {
 	if entry.ManifestJSON != "" {
 		parsed, err := ParseManifestJSON(entry.ManifestJSON)
 		if err != nil {
-			if manifestValidated {
-				return nil, fmt.Errorf("invalid stored plugin manifest for %s: %w", entry.Name, err)
-			}
+			return nil, fmt.Errorf("invalid stored plugin manifest for %s: %w", entry.Name, err)
 		} else {
+			if parsed.Name != entry.Name || parsed.Kind != kind || parsed.Version != version {
+				return nil, fmt.Errorf("stored plugin manifest identity mismatch for %s", entry.Name)
+			}
 			manifest = parsed
 		}
 	}
@@ -208,12 +208,15 @@ func (m *Manager) loadFromStorage(ctx context.Context) {
 
 // Uninstall removes a plugin from storage and memory.
 func (m *Manager) Uninstall(ctx context.Context, name string) error {
+	m.installMu.Lock()
+	defer m.installMu.Unlock()
 	m.mu.Lock()
 	lp := m.plugins[name]
 	delete(m.plugins, name)
 	m.mu.Unlock()
 	if lp != nil {
 		lp.callMu.Lock()
+		lp.closed = true
 		lp.extism.Close(ctx)
 		lp.callMu.Unlock()
 	}
@@ -235,7 +238,7 @@ func (m *Manager) List() []*PluginMeta {
 	defer m.mu.RUnlock()
 	result := make([]*PluginMeta, 0, len(m.plugins))
 	for _, lp := range m.plugins {
-		result = append(result, lp.meta)
+		result = append(result, clonePluginMeta(lp.meta))
 	}
 	return result
 }
@@ -248,7 +251,7 @@ func (m *Manager) Get(name string) (*PluginMeta, error) {
 	if !ok {
 		return nil, fmt.Errorf("plugin %s not found", name)
 	}
-	return lp.meta, nil
+	return clonePluginMeta(lp.meta), nil
 }
 
 // ExecTransform runs a transform plugin on a single record.
@@ -287,17 +290,44 @@ func (m *Manager) ExecTransformRecords(ctx context.Context, pluginName string, r
 
 func execTransformRecordsLocked(ctx context.Context, pluginName string, lp *loadedPlugin, rec core.Record) ([]core.Record, error) {
 
+	if lp.closed {
+		return nil, fmt.Errorf("plugin %s was unloaded; retry with current instance", pluginName)
+	}
 	input, err := json.Marshal(rec)
 	if err != nil {
 		return nil, fmt.Errorf("marshal record: %w", err)
 	}
 
-	_, output, err := lp.extism.CallWithContext(ctx, "transform", input)
+	callCtx, cancel := context.WithTimeout(ctx, lp.extism.Timeout)
+	defer cancel()
+	status, output, err := lp.extism.CallWithContext(callCtx, "transform", input)
+	if err == nil && status != 0 {
+		err = fmt.Errorf("guest returned status %d", status)
+	}
 	if err != nil {
-		return nil, fmt.Errorf("plugin %s call failed: %w", pluginName, err)
+		reason := "call_failed"
+		if callCtx.Err() != nil {
+			reason = "timeout_or_cancelled"
+		}
+		// Cancellation closes a wazero module. Replace the instance so the next
+		// input can run, preserving the limits and isolating guest state.
+		if lp.recreate != nil {
+			lp.extism.Close(context.Background())
+			next, resetErr := lp.recreate(context.Background())
+			if resetErr == nil {
+				lp.extism = next
+			} else {
+				return nil, fmt.Errorf("plugin %s call failed: %w; recreate failed: %v", pluginName, err, resetErr)
+			}
+		}
+		return nil, fmt.Errorf("plugin %s %s: %w", pluginName, reason, err)
 	}
 
-	records, err := pluginTransformOutputToRecords(output, rec)
+	var max uint32
+	if lp.meta.Manifest != nil && lp.meta.Manifest.Limits != nil && lp.meta.Manifest.Limits.OutputRecords != nil {
+		max = *lp.meta.Manifest.Limits.OutputRecords
+	}
+	records, err := pluginTransformOutputToRecordsLimited(output, rec, max)
 	if err != nil {
 		return nil, fmt.Errorf("parse plugin %s transform output: %w", pluginName, err)
 	}
@@ -333,6 +363,15 @@ func (m *Manager) ExecTransformRecordsWithConfig(ctx context.Context, pluginName
 	}
 	lp.callMu.Lock()
 	defer lp.callMu.Unlock()
+	if raw, exists := config["require_deterministic"]; exists {
+		required, ok := raw.(bool)
+		if !ok {
+			return nil, fmt.Errorf("require_deterministic must be boolean")
+		}
+		if required && (!lp.meta.ManifestValidated || lp.meta.Manifest == nil || !lp.meta.Manifest.DeterministicFor("transform")) {
+			return nil, fmt.Errorf("plugin %s requires an explicit validated deterministic transform declaration", pluginName)
+		}
+	}
 	setPluginConfigLocked(lp, config)
 	return execTransformRecordsLocked(ctx, pluginName, lp, rec)
 }
@@ -364,22 +403,39 @@ func setPluginConfigLocked(lp *loadedPlugin, config map[string]any) {
 }
 
 func pluginTransformOutputToRecords(output []byte, base core.Record) ([]core.Record, error) {
+	return pluginTransformOutputToRecordsLimited(output, base, 0)
+}
+
+func pluginTransformOutputToRecordsLimited(output []byte, base core.Record, max uint32) ([]core.Record, error) {
 	trimmed := string(bytesTrimSpace(output))
 	switch {
 	case trimmed == "", trimmed == "null", trimmed == "undefined", trimmed == "false":
 		return nil, nil
 	case len(trimmed) > 0 && trimmed[0] == '[':
-		var items []json.RawMessage
-		if err := json.Unmarshal([]byte(trimmed), &items); err != nil {
-			return nil, fmt.Errorf("array unmarshal: %w", err)
+		d := json.NewDecoder(bytes.NewReader([]byte(trimmed)))
+		if _, err := d.Token(); err != nil {
+			return nil, err
 		}
-		records := make([]core.Record, 0, len(items))
-		for i, item := range items {
+		var records []core.Record
+		for d.More() {
+			if max > 0 && uint32(len(records)) >= max {
+				return nil, fmt.Errorf("output_records limit exceeded (%d)", max)
+			}
+			var item json.RawMessage
+			if err := d.Decode(&item); err != nil {
+				return nil, fmt.Errorf("array unmarshal: %w", err)
+			}
 			rec, err := pluginTransformRecordFromJSON(item, base)
 			if err != nil {
-				return nil, fmt.Errorf("result[%d]: %w", i, err)
+				return nil, fmt.Errorf("result[%d]: %w", len(records), err)
 			}
 			records = append(records, rec)
+		}
+		if _, err := d.Token(); err != nil {
+			return nil, err
+		}
+		if _, err := d.Token(); err != io.EOF {
+			return nil, fmt.Errorf("trailing transform output")
 		}
 		return records, nil
 	case len(trimmed) > 0 && trimmed[0] == '{':
@@ -475,6 +531,8 @@ foundStart:
 
 // Close unloads all plugins.
 func (m *Manager) Close(ctx context.Context) {
+	m.installMu.Lock()
+	defer m.installMu.Unlock()
 	m.mu.Lock()
 	plugins := make([]*loadedPlugin, 0, len(m.plugins))
 	for _, lp := range m.plugins {
@@ -484,7 +542,68 @@ func (m *Manager) Close(ctx context.Context) {
 	m.mu.Unlock()
 	for _, lp := range plugins {
 		lp.callMu.Lock()
+		lp.closed = true
 		lp.extism.Close(ctx)
 		lp.callMu.Unlock()
 	}
+}
+
+func clonePluginMeta(meta *PluginMeta) *PluginMeta {
+	raw, _ := json.Marshal(meta)
+	var result PluginMeta
+	_ = json.Unmarshal(raw, &result)
+	return &result
+}
+
+func buildLoadedPlugin(ctx context.Context, entry *storage.PluginEntry, wasmBytes []byte) (*loadedPlugin, error) {
+	meta, err := pluginMetaFromEntry(entry)
+	if err != nil {
+		return nil, err
+	}
+	manifest := extism.Manifest{
+		Wasm: []extism.Wasm{
+			extism.WasmData{Data: wasmBytes, Name: entry.Name},
+		},
+		Timeout:      30000,
+		AllowedHosts: []string{},
+	}
+
+	if meta.Manifest.Limits != nil {
+		limits := meta.Manifest.Limits
+		if limits.TimeoutMS != nil {
+			manifest.Timeout = uint64(*limits.TimeoutMS)
+		}
+		if limits.MemoryPages != nil {
+			manifest.Memory = &extism.ManifestMemory{MaxPages: *limits.MemoryPages}
+		}
+	}
+	config := extism.PluginConfig{
+		// extism-js embeds a QuickJS runtime that requires WASI. No filesystem
+		// preopens or allowed network hosts are granted by this manifest.
+		EnableWasi: true,
+	}
+
+	// Build host functions for this plugin.
+	hctx := NewHostFunctionContext("", entry.Name, nil)
+	hostFuncs := buildHostFunctions(hctx)
+
+	extismPlugin, err := extism.NewPlugin(ctx, manifest, config, hostFuncs)
+	if err != nil {
+		return nil, fmt.Errorf("create extism plugin: %w", err)
+	}
+
+	for _, name := range meta.Manifest.Entrypoints {
+		if !extismPlugin.FunctionExists(name) {
+			extismPlugin.Close(ctx)
+			return nil, fmt.Errorf("plugin %s does not export declared entrypoint %q", entry.Name, name)
+		}
+	}
+	return &loadedPlugin{
+		meta:   meta,
+		extism: extismPlugin,
+		hctx:   hctx,
+		recreate: func(ctx context.Context) (*extism.Plugin, error) {
+			return extism.NewPlugin(ctx, manifest, config, hostFuncs)
+		},
+	}, nil
 }

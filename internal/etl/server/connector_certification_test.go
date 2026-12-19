@@ -233,7 +233,9 @@ func TestWASMPluginCertificationFixture(t *testing.T) {
 	e2e := readCertificationDoc(t, repoRoot, "hack/e2e-wasm-plugin.sh")
 	for _, want := range []string{
 		"extism-js /workspace/data-wasm-plugin/build/replay-matrix-v1.js",
-		"wait_pipeline_stats 3 1",
+		"wait_pipeline_stats 3 2",
+		"output_records limit exceeded",
+		"require_deterministic",
 		"split-1-a",
 		"secret_was_configured",
 		"/api/v2/dlq/wasm-replay-matrix/replay",

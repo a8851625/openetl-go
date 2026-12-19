@@ -24,6 +24,10 @@ const plugin = createExtismTransformPlugin({
     const mode = String(record.data.mode ?? 'single');
     if (mode === 'drop') return null;
     if (mode === 'fail') throw new Error('injected wasm transform failure');
+    if (mode === 'overflow') {
+      return ['a', 'b', 'c'].map(suffix =>
+        output(record, `${record.data.id}-${suffix}`, '1.0.0', ctx));
+    }
     if (mode === 'split') {
       return [
         output(record, `${record.data.id}-a`, '1.0.0', ctx),

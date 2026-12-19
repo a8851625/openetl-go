@@ -41,6 +41,12 @@ jobs:
 
   connector-evidence:
     name: Connector Evidence Manifest
+    timeout-minutes: 55
+    env:
+      CONTAINER_CLI: docker
+      TESTCONTAINERS_RYUK_DISABLED: "true"
+      E2E_DIAGNOSTICS: "1"
+      ETL_DIAGNOSTICS_SAMPLE_EVERY: "1"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +56,30 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+      # Source changes invalidate committed path evidence. Re-execute the
+      # real strict suite on this checkout; never rebind historical pass data.
+      - name: Refresh path evidence on the exact head
+        run: |
+          go test -tags=e2e -count=1 -p=1 -timeout=40m ./internal/etl/e2e/... -e2e.strict -v
+          python3 - <<'PYTHON'
+          import json, pathlib, subprocess
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tracked = subprocess.check_output(["git", "ls-files", "docs/evidence"], text=True).splitlines()
+          paths = [p for p in tracked if pathlib.Path(p).parent == pathlib.Path("docs/evidence") and p.endswith(".json")]
+          assert paths, "no tracked path evidence"
+          for path in paths:
+              evidence = json.loads(pathlib.Path(path).read_text())
+              assert evidence["commit"] == head, f"{path}: not executed on current head"
+              assert evidence["result"] == "passed" and evidence["checks"], f"{path}: not certified"
+              assert all(c["result"] == "passed" for c in evidence["checks"]), f"{path}: incomplete checks"
+          PYTHON
+      - name: Preserve exact-head path evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-path-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: docs/evidence/*.json
+          if-no-files-found: error
       - name: Structural evidence check
         run: bash ./hack/check-connector-evidence.sh
       - name: Strict evidence gate on main
@@ -68,6 +98,8 @@ jobs:
           go-version: "1.24"
       - name: Run unit tests
         run: go test -race -count=1 ./internal/etl/... ./internal/logic/...
+      - name: Plugin limits and lifecycle with the real WASM runtime
+        run: go test -race -count=1 -tags=extism ./internal/etl/plugin/pluginsystem ./internal/etl/server
       - name: Plaintext-secret scanner escaping and failure cases
         run: python3 hack/test-plaintext-secrets.py
 
