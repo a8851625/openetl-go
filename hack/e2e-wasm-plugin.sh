@@ -109,6 +109,7 @@ cat > "$DATA_DIR/input/records.jsonl" <<'JSON'
 {"id":"single-1","mode":"single"}
 {"id":"split-1","mode":"split"}
 {"id":"fail-1","mode":"fail"}
+{"id":"overflow-1","mode":"overflow"}
 JSON
 
 echo "==> Start extism-enabled OpenETL-Go"
@@ -118,18 +119,20 @@ echo "==> Install ABI v1 plugin with typed secret config"
 install_plugin "1.0.0" "$BUILD_DIR/replay-matrix-v1.wasm" "$EXAMPLE_DIR/manifest-v1.json"
 plugin_json="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/plugins/$PLUGIN_NAME")"
 echo "$plugin_json" | grep '"manifest_validated":true'
+echo "$plugin_json" | grep '"deterministic":true'
+echo "$plugin_json" | grep '"output_records":2'
 echo "$plugin_json" | grep '"secret":true'
 
 echo "==> Create ordinary pipeline using plugin_$PLUGIN_NAME"
 curl -fsS -X POST \
   -H 'Content-Type: application/json' \
-  -d '{"spec":{"name":"wasm-replay-matrix","source":{"type":"file","config":{"path":"/app/data/input/records.jsonl","format":"json"}},"transforms":[{"type":"plugin_replay-matrix-transform","config":{"label":"certified","api_token":"cert-secret"}}],"sink":{"type":"file_sink","config":{"output_dir":"/app/data/output/wasm","format":"jsonl","prefix":"wasm_"}},"batch_size":4,"checkpoint_interval_sec":1,"backpressure_buffer":10,"retry":{"max_attempts":1,"initial_interval_ms":50,"max_interval_ms":50},"dlq":{"enable":true}}}' \
+  -d '{"spec":{"name":"wasm-replay-matrix","source":{"type":"file","config":{"path":"/app/data/input/records.jsonl","format":"json"}},"transforms":[{"type":"plugin_replay-matrix-transform","config":{"label":"certified","api_token":"cert-secret","require_deterministic":true}}],"sink":{"type":"file_sink","config":{"output_dir":"/app/data/output/wasm","format":"jsonl","prefix":"wasm_"}},"batch_size":4,"checkpoint_interval_sec":1,"backpressure_buffer":10,"retry":{"max_attempts":1,"initial_interval_ms":50,"max_interval_ms":50},"dlq":{"enable":true}}}' \
   "http://127.0.0.1:$APP_PORT/api/v2/pipelines" >/dev/null
 curl -fsS -X POST \
   "http://127.0.0.1:$APP_PORT/api/v2/pipelines/wasm-replay-matrix/start" >/dev/null
 
 echo "==> Verify real WASM zero/one/many outputs and record-level DLQ"
-wait_pipeline_stats 3 1
+wait_pipeline_stats 3 2
 grep -R 'single-1' "$DATA_DIR/output/wasm"
 grep -R 'split-1-a' "$DATA_DIR/output/wasm"
 grep -R 'split-1-b' "$DATA_DIR/output/wasm"
@@ -145,12 +148,18 @@ if grep -R 'cert-secret' "$DATA_DIR/output/wasm"; then
 fi
 dlq_json="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
 echo "$dlq_json" | grep 'fail-1'
+echo "$dlq_json" | grep 'overflow-1'
+echo "$dlq_json" | grep 'output_records limit exceeded'
+if grep -R 'overflow-1' "$DATA_DIR/output/wasm"; then
+  echo "over-limit invocation delivered partial output" >&2
+  exit 1
+fi
 echo "$dlq_json" | grep 'injected wasm transform failure'
 
 echo "==> Upgrade same plugin name and replay the failed record"
 install_plugin "1.1.0" "$BUILD_DIR/replay-matrix-v2.wasm" "$EXAMPLE_DIR/manifest-v2.json"
 replay_json="$(curl -fsS -X POST "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix/replay")"
-echo "$replay_json" | grep '"replayed":1'
+echo "$replay_json" | grep '"replayed":2'
 grep -R 'fail-1' "$DATA_DIR/output/wasm"
 grep -R '"recovered":true' "$DATA_DIR/output/wasm"
 remaining_dlq="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
@@ -167,5 +176,7 @@ grep -R '"plugin_version":"1.1.0"' "$DATA_DIR/output/wasm"
 plugin_json="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/plugins/$PLUGIN_NAME")"
 echo "$plugin_json" | grep '"version":"1.1.0"'
 echo "$plugin_json" | grep '"manifest_validated":true'
+echo "$plugin_json" | grep '"deterministic":true'
+echo "$plugin_json" | grep '"output_records":2'
 
 echo "WASM plugin E2E passed"

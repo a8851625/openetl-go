@@ -4,8 +4,15 @@
   "version": "1.1.0",
   "abi": "openetl.plugin.abi/v1",
   "min_runtime_version": "openetl-runtime/v1",
-  "entrypoints": ["transform"],
-  "capabilities": ["one_to_many", "drop", "dlq_replay", "recovery_upgrade"],
+  "entrypoints": [
+    "transform"
+  ],
+  "capabilities": [
+    "one_to_many",
+    "drop",
+    "dlq_replay",
+    "recovery_upgrade"
+  ],
   "config": [
     {
       "name": "label",
@@ -20,5 +27,17 @@
       "secret": true,
       "description": "Secret used to verify manifest/config handling; never emitted"
     }
-  ]
+  ],
+  "deterministic": true,
+  "functions": [
+    {
+      "name": "transform",
+      "deterministic": true
+    }
+  ],
+  "limits": {
+    "timeout_ms": 1000,
+    "memory_pages": 1024,
+    "output_records": 2
+  }
 }

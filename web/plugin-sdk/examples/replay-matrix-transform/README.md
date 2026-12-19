@@ -7,6 +7,7 @@ The v1 plugin supports:
 - `mode=drop`: zero outputs
 - `mode=single`: one output
 - `mode=split`: two outputs
+- `mode=overflow`: three outputs exceed the declared two-record cap; the whole call goes to DLQ
 - `mode=fail`: thrown WASM error, routed to DLQ
 
 The v2 plugin upgrades the same installed name and accepts the previous failing record so DLQ replay can be verified. Both manifests include a typed `label` and secret `api_token`; the output proves configuration is available without emitting the secret value.
@@ -27,3 +28,5 @@ podman run --rm -v "$PWD:/workspace" -w /workspace/web/plugin-sdk \
 ```
 
 The compiler image pins esbuild 0.25.6, Extism JS PDK v1.6.0, and Binaryen 130, and verifies both architecture-specific official release checksums. Full install, execution, DLQ/replay, upgrade, and restart coverage is in `hack/e2e-wasm-plugin.sh`.
+
+Both versions explicitly promise a deterministic `transform` and declare a 1000 ms timeout, 1024 memory pages per guest module, and two output records per invocation. The e2e uses `require_deterministic: true`, verifies declarations after reload, and replays both thrown-error and over-limit inputs after upgrading to v2. These are author promises and guest budgets, not a proof of arbitrary-code determinism or process RSS bounds.

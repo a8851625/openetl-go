@@ -1,8 +1,10 @@
 package pluginsystem
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"regexp"
 	"sort"
 	"strings"
@@ -32,16 +34,32 @@ type ManifestField struct {
 	Enum        []string `json:"enum,omitempty" yaml:"enum,omitempty"`
 }
 
+// ResourceLimits bounds each WASM invocation; memory is guest linear memory.
+type ResourceLimits struct {
+	TimeoutMS     *uint32 `json:"timeout_ms,omitempty"`
+	MemoryPages   *uint32 `json:"memory_pages,omitempty"`
+	OutputRecords *uint32 `json:"output_records,omitempty"`
+}
+
+// FunctionMetadata declares the contract of an exported entrypoint.
+type FunctionMetadata struct {
+	Name          string `json:"name"`
+	Deterministic *bool  `json:"deterministic,omitempty"`
+}
+
 // PluginManifest is the package-level contract for third-party plugins.
 type PluginManifest struct {
-	Name              string          `json:"name" yaml:"name"`
-	Kind              PluginKind      `json:"kind" yaml:"kind"`
-	Version           string          `json:"version" yaml:"version"`
-	ABI               string          `json:"abi" yaml:"abi"`
-	MinRuntimeVersion string          `json:"min_runtime_version,omitempty" yaml:"min_runtime_version,omitempty"`
-	Entrypoints       []string        `json:"entrypoints" yaml:"entrypoints"`
-	Capabilities      []string        `json:"capabilities,omitempty" yaml:"capabilities,omitempty"`
-	Config            []ManifestField `json:"config,omitempty" yaml:"config,omitempty"`
+	Deterministic     *bool              `json:"deterministic,omitempty"`
+	Functions         []FunctionMetadata `json:"functions,omitempty"`
+	Limits            *ResourceLimits    `json:"limits,omitempty"`
+	Name              string             `json:"name" yaml:"name"`
+	Kind              PluginKind         `json:"kind" yaml:"kind"`
+	Version           string             `json:"version" yaml:"version"`
+	ABI               string             `json:"abi" yaml:"abi"`
+	MinRuntimeVersion string             `json:"min_runtime_version,omitempty" yaml:"min_runtime_version,omitempty"`
+	Entrypoints       []string           `json:"entrypoints" yaml:"entrypoints"`
+	Capabilities      []string           `json:"capabilities,omitempty" yaml:"capabilities,omitempty"`
+	Config            []ManifestField    `json:"config,omitempty" yaml:"config,omitempty"`
 }
 
 // ValidatePluginName enforces the portable plugin name grammar used by
@@ -99,7 +117,39 @@ func ValidateManifest(m PluginManifest) error {
 	if err := validateManifestFields(m.Config); err != nil {
 		return err
 	}
-	sort.Strings(m.Capabilities)
+	seen := map[string]bool{}
+	for _, entry := range m.Entrypoints {
+		if entry == "" || seen[entry] {
+			return fmt.Errorf("invalid or duplicate entrypoint %q", entry)
+		}
+		seen[entry] = true
+	}
+	seen = map[string]bool{}
+	for _, fn := range m.Functions {
+		if seen[fn.Name] || !containsString(m.Entrypoints, fn.Name) {
+			return fmt.Errorf("duplicate or unmatched function %q", fn.Name)
+		}
+		seen[fn.Name] = true
+		if m.Deterministic != nil && fn.Deterministic != nil && *m.Deterministic != *fn.Deterministic {
+			return fmt.Errorf("conflicting determinism for function %q", fn.Name)
+		}
+	}
+	if m.Limits != nil {
+		for _, limit := range []struct {
+			name  string
+			value *uint32
+			max   uint32
+		}{
+			{"timeout_ms", m.Limits.TimeoutMS, 300000}, {"memory_pages", m.Limits.MemoryPages, 65536}, {"output_records", m.Limits.OutputRecords, 1000000},
+		} {
+			if limit.value != nil && (*limit.value == 0 || *limit.value > limit.max) {
+				return fmt.Errorf("%s must be in 1..%d", limit.name, limit.max)
+			}
+		}
+		if m.Kind != KindTransform && m.Limits.OutputRecords != nil {
+			return fmt.Errorf("output_records is only supported for transforms")
+		}
+	}
 	return nil
 }
 
@@ -143,7 +193,7 @@ func NormalizeInstallManifest(name string, kind PluginKind, version string, mani
 	}
 
 	var manifest PluginManifest
-	if err := json.Unmarshal([]byte(raw), &manifest); err != nil {
+	if err := decodeManifest([]byte(raw), &manifest); err != nil {
 		return PluginManifest{}, false, fmt.Errorf("parse plugin manifest: %w", err)
 	}
 	if manifest.Name != name {
@@ -174,7 +224,7 @@ func MarshalManifestJSON(manifest PluginManifest) (string, error) {
 // ParseManifestJSON parses a manifest previously stored by the plugin manager.
 func ParseManifestJSON(raw string) (PluginManifest, error) {
 	var manifest PluginManifest
-	if err := json.Unmarshal([]byte(raw), &manifest); err != nil {
+	if err := decodeManifest([]byte(raw), &manifest); err != nil {
 		return PluginManifest{}, fmt.Errorf("parse stored plugin manifest: %w", err)
 	}
 	if err := ValidateManifest(manifest); err != nil {
@@ -220,4 +270,78 @@ func containsString(items []string, want string) bool {
 		}
 	}
 	return false
+}
+
+// DeterministicFor reports an explicit author promise, never a host proof.
+func (m PluginManifest) DeterministicFor(name string) bool {
+	for _, fn := range m.Functions {
+		if fn.Name == name && fn.Deterministic != nil {
+			return *fn.Deterministic
+		}
+	}
+	return m.Deterministic != nil && *m.Deterministic
+}
+
+func decodeManifest(raw []byte, m *PluginManifest) error {
+	// Reject duplicate keys at every level before typed decoding.
+	d := json.NewDecoder(bytes.NewReader(raw))
+	if err := uniqueJSONValue(d); err != nil {
+		return err
+	}
+	if _, err := d.Token(); err != io.EOF {
+		return fmt.Errorf("trailing manifest JSON")
+	}
+	d = json.NewDecoder(bytes.NewReader(raw))
+	d.DisallowUnknownFields()
+	return d.Decode(m)
+}
+
+func uniqueJSONValue(d *json.Decoder) error {
+	t, err := d.Token()
+	if err != nil {
+		return err
+	}
+	delim, ok := t.(json.Delim)
+	if !ok {
+		return nil
+	}
+	if delim == '{' {
+		seen := map[string]bool{}
+		for d.More() {
+			key, err := d.Token()
+			if err != nil {
+				return err
+			}
+			k := key.(string)
+			if seen[k] {
+				return fmt.Errorf("duplicate manifest key %q", k)
+			}
+			seen[k] = true
+			// Optional declarations must use their documented types, not null.
+			if k == "deterministic" || k == "functions" || k == "limits" || k == "timeout_ms" || k == "memory_pages" || k == "output_records" {
+				var v json.RawMessage
+				if err := d.Decode(&v); err != nil {
+					return err
+				}
+				if bytes.Equal(bytes.TrimSpace(v), []byte("null")) {
+					return fmt.Errorf("%s cannot be null", k)
+				}
+				if err := uniqueJSONValue(json.NewDecoder(bytes.NewReader(v))); err != nil {
+					return err
+				}
+			} else if err := uniqueJSONValue(d); err != nil {
+				return err
+			}
+		}
+	} else if delim == '[' {
+		for d.More() {
+			if err := uniqueJSONValue(d); err != nil {
+				return err
+			}
+		}
+	} else {
+		return fmt.Errorf("unexpected JSON delimiter")
+	}
+	_, err = d.Token()
+	return err
 }
