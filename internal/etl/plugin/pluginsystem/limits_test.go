@@ -14,6 +14,9 @@ func TestManifestDeclarations(t *testing.T) {
 	}{
 		{`"deterministic":true,"functions":[{"name":"transform","deterministic":true}],"limits":{"timeout_ms":10,"memory_pages":32,"output_records":2}`, true},
 		{`"deterministic":false`, true},
+		{`"Deterministic":true`, false},
+		{`"limits":{"Timeout_MS":1}`, false},
+		{`"config":[{"name":"options","type":"map","default":{"limits":null,"Deterministic":true}}]`, true},
 		{`"deterministic":"true"`, false}, {`"deterministic":null`, false},
 		{`"deterministic":true,"deterministic":false`, false},
 		{`"limits":{"timeout_ms":0}`, false}, {`"limits":{"memory_pages":65537}`, false},

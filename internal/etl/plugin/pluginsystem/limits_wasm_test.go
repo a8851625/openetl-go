@@ -193,6 +193,18 @@ func TestRealWASMLimitsAndReload(t *testing.T) {
 			t.Fatalf("repeat %v %v", got, err)
 		}
 	}
+	for _, cfg := range []map[string]any{{"marker": "first", "private": "value"}, {"marker": "second"}, nil} {
+		if _, err := m.ExecTransformRecordsWithConfig(ctx, "fixture", normal, cfg); err != nil {
+			t.Fatal(err)
+		}
+		lp := m.plugins["fixture"]
+		lp.callMu.Lock()
+		if len(lp.extism.Config) != len(cfg) || !reflect.DeepEqual(lp.hctx.Config, cfg) && !(len(lp.hctx.Config) == 0 && len(cfg) == 0) {
+			lp.callMu.Unlock()
+			t.Fatal("call config was not replaced in both bridges")
+		}
+		lp.callMu.Unlock()
+	}
 	meta, _ := m.Get("fixture")
 	*meta.Manifest.Deterministic = false
 	if _, err := call(normal); err != nil {

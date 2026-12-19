@@ -291,6 +291,9 @@ func decodeManifest(raw []byte, m *PluginManifest) error {
 	if _, err := d.Token(); err != io.EOF {
 		return fmt.Errorf("trailing manifest JSON")
 	}
+	if err := validateDeclarationJSON(raw); err != nil {
+		return err
+	}
 	d = json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()
 	return d.Decode(m)
@@ -317,19 +320,7 @@ func uniqueJSONValue(d *json.Decoder) error {
 				return fmt.Errorf("duplicate manifest key %q", k)
 			}
 			seen[k] = true
-			// Optional declarations must use their documented types, not null.
-			if k == "deterministic" || k == "functions" || k == "limits" || k == "timeout_ms" || k == "memory_pages" || k == "output_records" {
-				var v json.RawMessage
-				if err := d.Decode(&v); err != nil {
-					return err
-				}
-				if bytes.Equal(bytes.TrimSpace(v), []byte("null")) {
-					return fmt.Errorf("%s cannot be null", k)
-				}
-				if err := uniqueJSONValue(json.NewDecoder(bytes.NewReader(v))); err != nil {
-					return err
-				}
-			} else if err := uniqueJSONValue(d); err != nil {
+			if err := uniqueJSONValue(d); err != nil {
 				return err
 			}
 		}
@@ -344,4 +335,53 @@ func uniqueJSONValue(d *json.Decoder) error {
 	}
 	_, err = d.Token()
 	return err
+}
+
+// Check declarations only in their schema positions: config defaults may
+// legitimately contain arbitrary objects and null values.
+func validateDeclarationJSON(raw []byte) error {
+	root, err := declarationObject(raw, []string{"deterministic", "functions", "limits"})
+	if err != nil {
+		return err
+	}
+	if limits, ok := root["limits"]; ok {
+		if _, err := declarationObject(limits, []string{"timeout_ms", "memory_pages", "output_records"}); err != nil {
+			return err
+		}
+	}
+	if functions, ok := root["functions"]; ok {
+		var items []json.RawMessage
+		if err := json.Unmarshal(functions, &items); err != nil {
+			return err
+		}
+		for _, item := range items {
+			if _, err := declarationObject(item, []string{"name", "deterministic"}); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func declarationObject(raw []byte, fields []string) (map[string]json.RawMessage, error) {
+	var obj map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &obj); err != nil {
+		return nil, err
+	}
+	if obj == nil {
+		return nil, fmt.Errorf("manifest declaration must be an object")
+	}
+	for key, value := range obj {
+		for _, field := range fields {
+			if strings.EqualFold(key, field) {
+				if key != field {
+					return nil, fmt.Errorf("unknown declaration field %q; use %q", key, field)
+				}
+				if bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+					return nil, fmt.Errorf("%s cannot be null", key)
+				}
+			}
+		}
+	}
+	return obj, nil
 }
