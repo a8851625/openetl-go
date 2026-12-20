@@ -21,9 +21,10 @@ func init() {
 // pluginTransform adapts a WASM plugin to the core.Transform interface.
 // It captures the YAML config and injects it into the plugin's HostFunctionContext.
 type pluginTransform struct {
-	name    string
-	manager *Manager
-	config  map[string]any
+	name     string
+	manager  *Manager
+	config   map[string]any
+	required bool
 }
 
 func (t *pluginTransform) Name() string { return t.name }
@@ -65,7 +66,7 @@ func (t *pluginTransform) ApplyBatch(ctx context.Context, recs []core.Record) ([
 }
 
 func (t *pluginTransform) applyOne(ctx context.Context, rec core.Record) ([]core.Record, error) {
-	out, err := t.manager.ExecTransformRecordsWithConfig(ctx, t.name, rec, t.config)
+	out, err := t.manager.ExecTransformRecordsWithConfig(deterministicContext(ctx, t.required), t.name, rec, t.config)
 	if err != nil {
 		return nil, err
 	}
@@ -93,4 +94,12 @@ func (m *Manager) RegisterTransforms() {
 			return &pluginTransform{name: pluginName, manager: manager, config: config}, nil
 		})
 	}
+}
+
+func (t *pluginTransform) RequireDeterministic() error {
+	if err := t.manager.requireDeterministic(t.name, "transform"); err != nil {
+		return err
+	}
+	t.required = true
+	return nil
 }

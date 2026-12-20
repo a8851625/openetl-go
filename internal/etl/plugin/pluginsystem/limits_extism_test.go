@@ -22,6 +22,10 @@ import (
 // Input lengths select infinite execution or guest memory.grow failure;
 // other inputs emit a deterministic two-record array through output_set.
 func limitsWASM(timeoutLength, memoryLength, singleLength, dropLength int) []byte {
+	return limitsWASMEntrypoint("transform", timeoutLength, memoryLength, singleLength, dropLength)
+}
+
+func limitsWASMEntrypoint(entry string, timeoutLength, memoryLength, singleLength, dropLength int) []byte {
 	u := func(n int) []byte {
 		var b []byte
 		for {
@@ -59,7 +63,7 @@ func limitsWASM(timeoutLength, memoryLength, singleLength, dropLength int) []byt
 	wasm = append(wasm, section(3, []byte{1, 4})...)
 	wasm = append(wasm, section(5, []byte{1, 0, 1})...)
 	exports := []byte{1}
-	exports = append(exports, str("transform")...)
+	exports = append(exports, str(entry)...)
 	exports = append(exports, 0, 5)
 	wasm = append(wasm, section(7, exports)...)
 	// Positive signed LEB128 constants require an extra zero when bit 6 is set.

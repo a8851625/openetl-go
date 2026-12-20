@@ -47,6 +47,16 @@ func (m *Manager) ExecSource(ctx context.Context, pluginName string, config map[
 	}
 
 	lp.callMu.Lock()
+	if lp.closed {
+		lp.callMu.Unlock()
+		return nil, fmt.Errorf("plugin %s unloaded", pluginName)
+	}
+	if deterministicRequired(ctx) {
+		if err := ValidateDeterministicAdmission(lp.meta, "read"); err != nil {
+			lp.callMu.Unlock()
+			return nil, err
+		}
+	}
 	setPluginConfigLocked(lp, config)
 	lp.callMu.Unlock()
 
@@ -65,26 +75,28 @@ func (m *Manager) ExecSource(ctx context.Context, pluginName string, config map[
 }
 
 type pluginSource struct {
-	name    string
-	manager *Manager
-	config  map[string]any
+	name     string
+	manager  *Manager
+	config   map[string]any
+	required bool
 }
 
 func (s *pluginSource) Name() string { return "plugin_" + s.name }
 
 func (s *pluginSource) Open(ctx context.Context, cp *core.Checkpoint) (core.RecordReader, error) {
-	return s.manager.ExecSource(ctx, s.name, s.config)
+	return s.manager.ExecSource(deterministicContext(ctx, s.required), s.name, s.config)
 }
 
 // pluginSourceReader implements core.RecordReader by calling the WASM `read` export.
 type pluginSourceReader struct {
-	manager    *Manager
-	pluginName string
-	lp         *loadedPlugin
-	config     map[string]any
-	records    chan core.Record
-	errors     chan error
-	done       chan struct{}
+	manager     *Manager
+	pluginName  string
+	lp          *loadedPlugin
+	config      map[string]any
+	records     chan core.Record
+	errors      chan error
+	done        chan struct{}
+	terminalErr error
 }
 
 func (r *pluginSourceReader) run(ctx context.Context) {
@@ -94,6 +106,7 @@ func (r *pluginSourceReader) run(ctx context.Context) {
 	for {
 		select {
 		case <-ctx.Done():
+			r.errors <- ctx.Err()
 			return
 		default:
 		}
@@ -129,8 +142,19 @@ func (r *pluginSourceReader) callRead(ctx context.Context) (*core.Record, error)
 
 	lp.callMu.Lock()
 	defer lp.callMu.Unlock()
+	if lp.closed {
+		return nil, fmt.Errorf("plugin %s unloaded; restart from preserved checkpoint", r.pluginName)
+	}
+	if deterministicRequired(ctx) {
+		if err := ValidateDeterministicAdmission(lp.meta, "read"); err != nil {
+			return nil, err
+		}
+	}
 	setPluginConfigLocked(lp, r.config)
-	_, output, err := lp.extism.CallWithContext(ctx, "read", nil)
+	status, output, err := lp.extism.CallWithContext(ctx, "read", nil)
+	if err == nil && status != 0 {
+		err = fmt.Errorf("guest returned status %d", status)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("wasm source read: %w", err)
 	}
@@ -148,11 +172,15 @@ func (r *pluginSourceReader) Read(ctx context.Context) (core.Record, error) {
 	select {
 	case rec, ok := <-r.records:
 		if !ok {
+			if r.terminalErr == nil {
+				r.terminalErr = <-r.errors
+			}
+			if r.terminalErr != nil {
+				return core.Record{}, r.terminalErr
+			}
 			return core.Record{}, io.EOF
 		}
 		return rec, nil
-	case err := <-r.errors:
-		return core.Record{}, err
 	case <-ctx.Done():
 		return core.Record{}, ctx.Err()
 	}
@@ -222,6 +250,14 @@ func (m *Manager) ExecSink(ctx context.Context, pluginName string, records []cor
 
 	lp.callMu.Lock()
 	defer lp.callMu.Unlock()
+	if lp.closed {
+		return fmt.Errorf("plugin %s unloaded", pluginName)
+	}
+	if deterministicRequired(ctx) {
+		if err := ValidateDeterministicAdmission(lp.meta, "write"); err != nil {
+			return err
+		}
+	}
 	setPluginConfigLocked(lp, config)
 
 	data, err := json.Marshal(records)
@@ -229,7 +265,10 @@ func (m *Manager) ExecSink(ctx context.Context, pluginName string, records []cor
 		return fmt.Errorf("marshal records for sink: %w", err)
 	}
 
-	_, _, err = lp.extism.CallWithContext(ctx, "write", data)
+	status, _, err := lp.extism.CallWithContext(ctx, "write", data)
+	if err == nil && status != 0 {
+		err = fmt.Errorf("guest returned status %d", status)
+	}
 	if err != nil {
 		return fmt.Errorf("wasm sink write: %w", err)
 	}
@@ -237,9 +276,10 @@ func (m *Manager) ExecSink(ctx context.Context, pluginName string, records []cor
 }
 
 type pluginSink struct {
-	name    string
-	manager *Manager
-	config  map[string]any
+	name     string
+	manager  *Manager
+	config   map[string]any
+	required bool
 }
 
 func (s *pluginSink) Name() string { return "plugin_" + s.name }
@@ -253,13 +293,36 @@ func (s *pluginSink) Open(ctx context.Context) error {
 		return fmt.Errorf("sink plugin %q not found", s.name)
 	}
 	lp.callMu.Lock()
+	defer lp.callMu.Unlock()
+	if lp.closed {
+		return fmt.Errorf("plugin %s unloaded; restart with current instance", s.name)
+	}
+	if s.required {
+		if err := ValidateDeterministicAdmission(lp.meta, "write"); err != nil {
+			return err
+		}
+	}
 	setPluginConfigLocked(lp, s.config)
-	lp.callMu.Unlock()
 	return nil
 }
 
 func (s *pluginSink) Write(ctx context.Context, records []core.Record) error {
-	return s.manager.ExecSink(ctx, s.name, records, s.config)
+	return s.manager.ExecSink(deterministicContext(ctx, s.required), s.name, records, s.config)
 }
 
 func (s *pluginSink) Close() error { return nil }
+
+func (s *pluginSource) RequireDeterministic() error {
+	if err := s.manager.requireDeterministic(s.name, "read"); err != nil {
+		return err
+	}
+	s.required = true
+	return nil
+}
+func (s *pluginSink) RequireDeterministic() error {
+	if err := s.manager.requireDeterministic(s.name, "write"); err != nil {
+		return err
+	}
+	s.required = true
+	return nil
+}

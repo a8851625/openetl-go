@@ -151,3 +151,17 @@ fails the run with `checkpoint_save_failed` (or the generation-fenced code) and
 stops source reading. Restore storage and restart from the existing durable
 checkpoint; no time-based unblock or checkpoint reset is used. External source
 acknowledgement remains after durable Save.
+
+### WASM admission on replay-dependent paths (CH-C8 / C8.2)
+
+WASM plugins on replay-dependent sinks and dependency recomputation require an
+explicit validated deterministic entrypoint and complete guest limits. Reset/set,
+DLQ replay and checkpoint-reset rollout check admission before their side effects.
+`allow_unsafe` and `require_deterministic: false` cannot bypass this policy. A
+protected name refuses unsafe upgrades before replacing persisted plugin data;
+compliant limit changes take effect on the new instance and may fail a whole
+invocation into DLQ. Restore a compliant plugin before restarting/replaying.
+Checkpoint advances only under the existing sink acknowledgement/durable DLQ
+contract; admission does not provide exactly-once or prove guest determinism.
+See [Plugin ABI C8.2](plugin-abi-v1.md#c82-admission-on-replay-dependent-paths--幂等路径准入)
+for protected sink modes, source-instance boundaries and certification limits.

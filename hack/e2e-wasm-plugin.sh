@@ -156,6 +156,27 @@ if grep -R 'overflow-1' "$DATA_DIR/output/wasm"; then
 fi
 echo "$dlq_json" | grep 'injected wasm transform failure'
 
+echo "==> Bind replay admission and preserve failed DLQ records"
+replay_json="$(curl -sS -X POST "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix/replay")"
+echo "$replay_json" | grep '"error"'
+remaining_dlq="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
+echo "$remaining_dlq" | grep 'fail-1'
+echo "$remaining_dlq" | grep 'overflow-1'
+
+# An unsafe same-name upgrade must fail before replacing the persisted plugin.
+sed 's/"deterministic": true/"deterministic": false/g' "$EXAMPLE_DIR/manifest-v2.json" > "$BUILD_DIR/unsafe-manifest.json"
+unsafe_code="$(curl -sS -o "$BUILD_DIR/unsafe-response.json" -w '%{http_code}' -X POST \
+  -F "wasm=@$BUILD_DIR/replay-matrix-v2.wasm" -F "name=$PLUGIN_NAME" \
+  -F "kind=transform" -F "version=1.1.0" -F "manifest=<$BUILD_DIR/unsafe-manifest.json" \
+  "http://127.0.0.1:$APP_PORT/api/v2/plugins/install")"
+case "$unsafe_code" in 2*) echo "unsafe upgrade accepted" >&2; exit 1 ;; esac
+grep 'deterministic declaration missing or false' "$BUILD_DIR/unsafe-response.json"
+plugin_json="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/plugins/$PLUGIN_NAME")"
+echo "$plugin_json" | grep '"version":"1.0.0"'
+remaining_dlq="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
+echo "$remaining_dlq" | grep 'fail-1'
+echo "$remaining_dlq" | grep 'overflow-1'
+
 echo "==> Upgrade same plugin name and replay the failed record"
 install_plugin "1.1.0" "$BUILD_DIR/replay-matrix-v2.wasm" "$EXAMPLE_DIR/manifest-v2.json"
 replay_json="$(curl -fsS -X POST "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix/replay")"

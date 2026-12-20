@@ -82,6 +82,53 @@ limits, recovery, concurrent calls/upgrade and reload with SQLite metadata.
 restart. Run it in a working container environment; these checks alone do not
 mark the full CH-C8 roadmap item delivered.
 
+### C8.2: admission on replay-dependent paths / 幂等路径准入
+
+The runtime requires validated, explicit determinism for the actual `read`,
+`transform` or `write` export, plus `timeout_ms` and `memory_pages` (and
+`output_records` for transforms). This policy is independent of `allow_unsafe`
+and `require_deterministic: false`. Legacy uploads remain loadable but cannot
+enter these protected paths.
+
+Linear and DAG runtime construction protects dependency recomputation and paths
+using ClickHouse, Doris, Elasticsearch, Redis or content-addressed S3 sinks.
+Relational MySQL/PostgreSQL/JDBC paths with keys, metadata-derived keys or
+upsert/replace modes are protected. Default relational modes are conservatively
+protected too: CDC Update events can select upsert at execution time. Additive
+`batch_mode: increment` without keys retains its existing non-idempotent boundary.
+A DAG protects all plugin nodes when any sink needs replay absorption.
+
+Start/restart admission precedes generation/run-history allocation. Explicit DLQ
+replay, checkpoint reset/set and rollout with checkpoint reset validate before
+sink opening or persistent lifecycle changes. Actual adapters bind the policy
+outside caller configuration and recheck each call under the instance lock.
+Successful admission also protects the plugin name for the manager's lifetime:
+unsafe same-name installations fail before replacing WASM files or SQL metadata.
+This conservative protection remains after a runner stops. Compliant limit
+changes are accepted, compiled into a new instance and revalidated per call;
+an output exceeding a reduced cap fails wholly through the existing DLQ path.
+Source readers pin their instance; replacing it closes the old instance at a
+serialized boundary, and subsequent reads report an error rather than EOF.
+Restore a compliant plugin and restart from the preserved checkpoint, or use
+explicit DLQ replay. Earlier acknowledged writes retain at-least-once semantics.
+
+运行构建按目标吸收重放的契约强制准入；依赖重算与 DAG 共享分支也受保护。
+缺少/false/旧未验证 manifest、实际入口不匹配、缺少或非法限额均明确拒绝，
+普通配置无法关闭要求。准入与调用绑定实际实例的同一把锁；已准入名称在该
+manager 生命周期内禁止不合规升级，拒绝发生在插件文件及 SQL 元数据替换前。
+合规限额变化重新编译、逐调用检查；超限输出整体失败并保留 DLQ 语义。
+source 固定旧实例，升级关闭旧实例后的错误不会静默变为 EOF；恢复合法插件后
+按已有 checkpoint/replay 边界恢复。声明仍是作者承诺，不是代码确定性证明。
+
+Tests are named `*_extism_test.go`: the suffix `*_wasm_test.go` selects GOARCH=wasm
+and would omit these fixtures on Linux/macOS. Real WASM tests cover source/sink entrypoint admission and protected
+upgrade refusal, stale-instance defense, reduced output caps, durable DLQ and
+restart recovery. Lifecycle tests assert rejected reset/set/rollout/start leave
+checkpoint, generation and runtime unchanged. The container fixture adds unsafe
+upgrade rejection with persisted version/DLQ checks and compliant replay recovery.
+Full container and exact-head Actions results belong to verification evidence;
+C8.2 does not mark all CH-C8 delivered or certify distributed upgrades.
+
 ## Compatibility Matrix
 
 | Runtime support | Accepted ABI | Minimum runtime | Notes |

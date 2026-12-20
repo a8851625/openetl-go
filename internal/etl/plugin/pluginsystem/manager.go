@@ -26,6 +26,7 @@ type Manager struct {
 	installMu  sync.Mutex
 	mu         sync.RWMutex
 	plugins    map[string]*loadedPlugin
+	protected  map[string]string
 }
 
 type loadedPlugin struct {
@@ -46,6 +47,7 @@ func NewManager(store storage.Storage, pluginsDir string) (*Manager, error) {
 		store:      store,
 		pluginsDir: pluginsDir,
 		plugins:    map[string]*loadedPlugin{},
+		protected:  map[string]string{},
 	}
 	m.loadFromStorage(context.Background())
 	return m, nil
@@ -84,6 +86,11 @@ func (m *Manager) InstallWithManifest(ctx context.Context, manifest PluginManife
 			probe.extism.Close(context.Background())
 		}
 	}()
+	if entry := m.protected[manifest.Name]; entry != "" {
+		if err := ValidateDeterministicAdmission(probe.meta, entry); err != nil {
+			return err
+		}
+	}
 	wasmPath := filepath.Join(m.pluginsDir, manifest.Name+".wasm")
 	if err := os.WriteFile(wasmPath, wasmBytes, 0644); err != nil {
 		return fmt.Errorf("write wasm file: %w", err)
@@ -372,6 +379,11 @@ func (m *Manager) ExecTransformRecordsWithConfig(ctx context.Context, pluginName
 			return nil, fmt.Errorf("plugin %s requires an explicit validated deterministic transform declaration", pluginName)
 		}
 	}
+	if deterministicRequired(ctx) {
+		if err := ValidateDeterministicAdmission(lp.meta, "transform"); err != nil {
+			return nil, err
+		}
+	}
 	setPluginConfigLocked(lp, config)
 	return execTransformRecordsLocked(ctx, pluginName, lp, rec)
 }
@@ -606,4 +618,28 @@ func buildLoadedPlugin(ctx context.Context, entry *storage.PluginEntry, wasmByte
 			return extism.NewPlugin(ctx, manifest, config, hostFuncs)
 		},
 	}, nil
+}
+
+func (m *Manager) requireDeterministic(name, entry string) error {
+	m.installMu.Lock()
+	defer m.installMu.Unlock()
+	m.mu.RLock()
+	lp := m.plugins[name]
+	m.mu.RUnlock()
+	if lp == nil {
+		return fmt.Errorf("plugin %s entrypoint %s not loaded; install and load a validated deterministic plugin", name, entry)
+	}
+	lp.callMu.Lock()
+	defer lp.callMu.Unlock()
+	if lp.closed {
+		return fmt.Errorf("plugin %s unloaded; retry with current instance", name)
+	}
+	if err := ValidateDeterministicAdmission(lp.meta, entry); err != nil {
+		return err
+	}
+	if m.protected == nil {
+		m.protected = map[string]string{}
+	}
+	m.protected[name] = entry
+	return nil
 }

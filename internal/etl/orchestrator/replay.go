@@ -32,6 +32,9 @@ func NewDAGReplayer(spec *PipelineSpec) (*DAGReplayer, error) {
 		return nil, fmt.Errorf("validate dag: %w", err)
 	}
 
+	if err := ValidatePluginAdmission(spec, true); err != nil {
+		return nil, err
+	}
 	replayer := &DAGReplayer{
 		spec:        spec,
 		transforms:  map[string]core.Transform{},
@@ -56,11 +59,21 @@ func NewDAGReplayer(spec *PipelineSpec) (*DAGReplayer, error) {
 			if err != nil {
 				return nil, fmt.Errorf("build transform %s (%s): %w", node.ID, node.Plugin, err)
 			}
+			if err := registry.EnforceDeterminism(t, true); err != nil {
+				core.TransformChain{t}.CloseChain()
+				_ = replayer.Close()
+				return nil, err
+			}
 			replayer.transforms[node.ID] = t
 		case KindSink:
 			sink, err := registry.BuildSink(node.Plugin, node.Config)
 			if err != nil {
 				return nil, fmt.Errorf("build sink %s (%s): %w", node.ID, node.Plugin, err)
+			}
+			if err := registry.EnforceDeterminism(sink, true); err != nil {
+				_ = sink.Close()
+				_ = replayer.Close()
+				return nil, err
 			}
 			replayer.sinks[node.ID] = sink
 		case KindFanout, KindRouter, KindTap, KindRateLimiter, KindEnricher, KindLookup:

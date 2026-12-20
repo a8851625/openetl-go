@@ -115,3 +115,15 @@ func TransformTypes() []string {
 	}
 	return names
 }
+
+// EnforceDeterminism binds an internal runtime policy independently of YAML config.
+// Built-in connectors retain their existing contracts.
+func EnforceDeterminism(component any, required bool) error {
+	if !required {
+		return nil
+	}
+	if gate, ok := component.(interface{ RequireDeterministic() error }); ok {
+		return gate.RequireDeterministic()
+	}
+	return nil
+}
