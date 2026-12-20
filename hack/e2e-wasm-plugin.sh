@@ -45,6 +45,17 @@ wait_pipeline_stats() {
   return 1
 }
 
+# Count exact business identities across all file-sink segments, including replays.
+assert_output_count() {
+  id="$1"
+  expected="$2"
+  actual="$(grep -R -h -o "\"id\":\"$id\"" "$DATA_DIR/output/wasm" | wc -l | tr -d '[:space:]')"
+  if [ "$actual" != "$expected" ]; then
+    echo "output identity $id: expected $expected, got $actual" >&2
+    exit 1
+  fi
+}
+
 run_app() {
   "$CONTAINER_CLI" run -d \
     --add-host host.docker.internal:host-gateway \
@@ -186,12 +197,35 @@ grep -R '"recovered":true' "$DATA_DIR/output/wasm"
 remaining_dlq="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
 echo "$remaining_dlq" | grep '"items":\[\]'
 
+# The first batch checkpoints through fail-1. The final overflow-only batch
+# has no surviving transform output, so the runner deliberately retains that
+# older checkpoint (pipeline.go zero-survivor recovery contract). Explicit DLQ
+# replay writes/deletes DLQ entries but does not advance the source checkpoint.
+# Pin the acknowledged output before restart so duplicate/loss checks are exact.
+for id in single-1 split-1-a split-1-b fail-1 overflow-1; do
+  assert_output_count "$id" 1
+done
+assert_output_count drop-1 0
+assert_output_count after-restart 0
+
 echo "==> Restart app and verify plugin reloads from storage"
 printf '%s\n' '{"id":"after-restart","mode":"single"}' >> "$DATA_DIR/input/records.jsonl"
 "$CONTAINER_CLI" kill "$APP_CONTAINER" >/dev/null
 "$CONTAINER_CLI" rm -f "$APP_CONTAINER" >/dev/null 2>&1 || true
 run_app
-wait_pipeline_stats 1 0
+wait_pipeline_stats 2 0
+# The uncheckpointed overflow-1 is read again with the repaired plugin, alongside
+# the new record. file_sink is append-only: exactly one extra overflow output is
+# allowed by at-least-once recovery; earlier checkpointed identities stay single.
+for id in single-1 split-1-a split-1-b fail-1 after-restart; do
+  assert_output_count "$id" 1
+done
+assert_output_count overflow-1 2
+assert_output_count drop-1 0
+output_count="$(grep -R -h -o '\"id\":' "$DATA_DIR/output/wasm" | wc -l | tr -d '[:space:]')"
+test "$output_count" = 7
+remaining_dlq="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/dlq/wasm-replay-matrix")"
+echo "$remaining_dlq" | grep '\"items\":\[\]'
 grep -R 'after-restart' "$DATA_DIR/output/wasm"
 grep -R '"plugin_version":"1.1.0"' "$DATA_DIR/output/wasm"
 plugin_json="$(curl -fsS "http://127.0.0.1:$APP_PORT/api/v2/plugins/$PLUGIN_NAME")"
