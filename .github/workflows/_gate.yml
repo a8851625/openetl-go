@@ -99,7 +99,11 @@ jobs:
       - name: Run unit tests
         run: go test -race -count=1 ./internal/etl/... ./internal/logic/...
       - name: Plugin limits and lifecycle with the real WASM runtime
-        run: go test -race -count=1 -tags=extism ./internal/etl/plugin/pluginsystem ./internal/etl/server
+        run: go test -race -count=1 -tags=extism ./internal/etl/plugin/pluginsystem ./internal/etl/server ./internal/etl/pipeline ./internal/etl/orchestrator
+      - name: Real WASM upgrade refusal and DLQ recovery end to end
+        env:
+          CONTAINER_CLI: docker
+        run: sh hack/e2e-wasm-plugin.sh
       - name: Plaintext-secret scanner escaping and failure cases
         run: python3 hack/test-plaintext-secrets.py
 

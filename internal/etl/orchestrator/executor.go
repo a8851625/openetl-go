@@ -243,6 +243,20 @@ func (e *DAGExecutor) buildRuntime() error {
 			}
 			breakers[node.ID] = pipeline.NewCircuitBreaker(pipeline.CircuitBreakerCfg{}, e.alertMgr, e.spec.Name)
 		}
+		var component any
+		switch node.Kind {
+		case KindSource:
+			component = sources[node.ID]
+		case KindTransform:
+			component = transforms[node.ID]
+		case KindSink:
+			component = sinks[node.ID]
+		}
+		if err := registry.EnforceDeterminism(component, requiresDeterministicPlugins(e.spec)); err != nil {
+			closeTransforms()
+			closeSinks()
+			return err
+		}
 	}
 
 	e.runtimeMu.Lock()

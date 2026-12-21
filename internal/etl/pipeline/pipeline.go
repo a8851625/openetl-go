@@ -374,9 +374,18 @@ func (r *Runner) buildRuntime() error {
 			transforms.CloseChain()
 			return fmt.Errorf("build transform %s: %w", tc.Type, err)
 		}
+		if err := registry.EnforceDeterminism(t, RequiresDeterministicPlugins(r.spec)); err != nil {
+			core.TransformChain{t}.CloseChain()
+			transforms.CloseChain()
+			return err
+		}
 		transforms = append(transforms, t)
 	}
 
+	if err := registry.EnforceDeterminism(source, RequiresDeterministicPlugins(r.spec)); err != nil {
+		transforms.CloseChain()
+		return err
+	}
 	sink, err := registry.BuildSink(r.spec.Sink.Type, cloneConfig(r.spec.Sink.Config))
 	if err != nil {
 		transforms.CloseChain()
@@ -389,6 +398,11 @@ func (r *Runner) buildRuntime() error {
 	}
 
 	hooks := &MetricsHooks{}
+	if err := registry.EnforceDeterminism(sink, RequiresDeterministicPlugins(r.spec)); err != nil {
+		transforms.CloseChain()
+		_ = sink.Close()
+		return err
+	}
 	r.source = source
 	r.transforms = transforms
 	r.processors = BuildProcessors(r.spec)

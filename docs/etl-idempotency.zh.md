@@ -46,3 +46,14 @@
 - 跨 Sink 原子扇出尚未实现。
 - Kafka 事务性精确一次尚未实现。
 - S3/File 确定性对象清单尚未实现。
+
+### 幂等路径的 WASM 准入（CH-C8 / C8.2）
+
+依赖吸收重放的目标及 dependency 重算路径，要求插件实际入口具有显式、
+已验证的确定性声明和完整 guest 限额。checkpoint reset/set、显式 DLQ replay
+及重置 checkpoint 的 rollout 在副作用前准入；allow_unsafe 或
+require_deterministic=false 无法绕过。已准入名称在 manager 生命周期内拒绝
+不合规升级，插件文件/元数据保留原版本。合规限额变化绑定新实例，超限调用
+整体失败并进入既有 DLQ 流程；修复后重启或显式重放。checkpoint 仍遵循
+sink ACK/持久化 DLQ 边界，不新增 exactly-once 保证，也不证明任意代码确定性。
+具体目标模式、source 实例边界与验证范围见 [Plugin ABI](plugin-abi-v1.md)。

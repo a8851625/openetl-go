@@ -20,6 +20,14 @@ import (
 // validation/construction precedes entry, and a scheduler preparation cannot
 // activate the candidate before the SQL boundary succeeds.
 func (s *Server) commitPreparedPipeline(ctx context.Context, id, name, specYAML, status string, candidate pipeline.RunnerInterface, spec *pipeline.Spec, dag *orchestrator.PipelineSpec, reset bool, rollbackVersion int) error {
+	if err := pipeline.ValidatePluginAdmission(spec, reset); err != nil {
+		return err
+	}
+	if dag != nil {
+		if err := orchestrator.ValidatePluginAdmission(dag, reset); err != nil {
+			return err
+		}
+	}
 	ctx, cancel := context.WithTimeout(ctx, apiDrainTimeout+5*time.Second)
 	defer cancel()
 	s.mu.RLock()

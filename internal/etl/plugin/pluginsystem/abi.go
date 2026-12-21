@@ -385,3 +385,31 @@ func declarationObject(raw []byte, fields []string) (map[string]json.RawMessage,
 	}
 	return obj, nil
 }
+
+// ValidateDeterministicAdmission checks the actual entrypoint and complete limits.
+// This is an author promise bound to a validated instance, not a code proof.
+func ValidateDeterministicAdmission(meta *PluginMeta, entry string) error {
+	if meta == nil {
+		return fmt.Errorf("plugin entrypoint %s refused: missing loaded metadata; reload a validated manifest", entry)
+	}
+	fail := func(reason string) error {
+		return fmt.Errorf("plugin %s entrypoint %s refused: %s; install an explicit validated deterministic manifest with timeout_ms, memory_pages and (for transforms) output_records", meta.Name, entry, reason)
+	}
+	if !meta.ManifestValidated || meta.Manifest == nil {
+		return fail("manifest is not explicitly validated")
+	}
+	m := meta.Manifest
+	if err := ValidateManifest(*m); err != nil {
+		return fail(err.Error())
+	}
+	if requiredEntrypointForKind(meta.Kind) != entry || !containsString(m.Entrypoints, entry) {
+		return fail("entrypoint does not match plugin kind")
+	}
+	if !m.DeterministicFor(entry) {
+		return fail("deterministic declaration missing or false")
+	}
+	if m.Limits == nil || m.Limits.TimeoutMS == nil || m.Limits.MemoryPages == nil || (meta.Kind == KindTransform && m.Limits.OutputRecords == nil) {
+		return fail("complete resource limits required")
+	}
+	return nil
+}

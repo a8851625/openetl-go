@@ -9,6 +9,7 @@ import (
 	"github.com/gogf/gf/v2/frame/g"
 
 	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
+	"github.com/a8851625/openetl-go/internal/etl/orchestrator"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 )
@@ -50,6 +51,9 @@ func (s *Server) startManagedPipelineLocked(ctx context.Context, id string, runn
 	}
 	if !runtimeIsQuiescent(runner) {
 		return fmt.Errorf("pipeline %s: %w", id, pipeline.ErrRunnerStopping)
+	}
+	if err := s.validateManagedPlugins(id, false); err != nil {
+		return err
 	}
 	if err := s.prepareRunHistory(ctx, id); err != nil {
 		return err
@@ -272,6 +276,9 @@ func (s *Server) resetManagedCheckpoint(ctx context.Context, id string, runner p
 	if !runtimeIsQuiescent(runner) {
 		return 0, fmt.Errorf("%w: pipeline %s observed_state=running", storage.ErrPipelineNotQuiescent, id)
 	}
+	if err := s.validateManagedPlugins(id, true); err != nil {
+		return 0, err
+	}
 	generation, err := s.lifecycleStore.ResetPipelineCheckpoint(ctx, id)
 	if err == nil {
 		s.diagnosticBinding(id).Emit(ctx, "checkpoint_reset", "success", "", 0, 0, "", "", "")
@@ -289,5 +296,18 @@ func (s *Server) setManagedCheckpoint(ctx context.Context, id string, runner pip
 	if !runtimeIsQuiescent(runner) {
 		return 0, fmt.Errorf("%w: pipeline %s observed_state=running", storage.ErrPipelineNotQuiescent, id)
 	}
+	if err := s.validateManagedPlugins(id, true); err != nil {
+		return 0, err
+	}
 	return s.lifecycleStore.SetPipelineCheckpoint(ctx, id, cp)
+}
+
+func (s *Server) validateManagedPlugins(id string, replay bool) error {
+	s.mu.RLock()
+	spec, dag := s.specs[id], s.dagSpecs[id]
+	s.mu.RUnlock()
+	if dag != nil {
+		return orchestrator.ValidatePluginAdmission(dag, replay)
+	}
+	return pipeline.ValidatePluginAdmission(spec, replay)
 }

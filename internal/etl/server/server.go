@@ -278,6 +278,9 @@ func (s *Server) SetDistributed(b bool) { s.distributed = b }
 // single continuous shard for unsharded streaming CDC) execute on workers.
 // Standalone keeps NewPipeline (inline single or parallel runners).
 func (s *Server) newRunner(spec *pipeline.Spec) (pipeline.RunnerInterface, error) {
+	if err := pipeline.ValidatePluginAdmission(spec, false); err != nil {
+		return nil, err
+	}
 	if s.distributed && spec.ResourceBudget != nil {
 		return nil, fmt.Errorf("resource_budget requires standalone resource ownership; distributed admission is not certified")
 	}
@@ -5086,6 +5089,11 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 		if err != nil {
 			return 0, fmt.Errorf("build transform %s: %w", tc.Type, err)
 		}
+		if err := registry.EnforceDeterminism(t, true); err != nil {
+			core.TransformChain{t}.CloseChain()
+			transforms.CloseChain()
+			return 0, err
+		}
 		transforms = append(transforms, t)
 	}
 	// Pipeline-level processors run before transforms at read time, so replay
@@ -5095,6 +5103,11 @@ func (s *Server) replayDLQItems(ctx context.Context, name string, items []storag
 	sink, err := registry.BuildSink(spec.Sink.Type, spec.Sink.Config)
 	if err != nil {
 		return 0, fmt.Errorf("build sink: %w", err)
+	}
+	if err := registry.EnforceDeterminism(sink, true); err != nil {
+		transforms.CloseChain()
+		_ = sink.Close()
+		return 0, err
 	}
 	if err := sink.Open(ctx); err != nil {
 		return 0, fmt.Errorf("open sink: %w", err)
