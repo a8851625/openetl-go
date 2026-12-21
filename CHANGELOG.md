@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Add beta.27 → beta.28 candidate maintenance upgrade, isolated restore and old-backup rollback drills for all three SQL backends, bound to preserved executables. Keep full runtime and publication certification pending.
+
 - Enforce validated deterministic WASM entrypoints and complete limits on replay-dependent runtime/lifecycle/DLQ paths; refuse unsafe protected-name upgrades before persistence and recheck compliant instances at each call. Preserve terminal source failures and durable DLQ recovery. Make real WASM tests executable on native architectures and add incremental container CI coverage (CH-C8 C8.2; full certification pending).
 
 - Add optional Plugin ABI v1 determinism/function declarations and per-call guest timeout, memory-page and transform output-record limits. Preserve legacy uploads; reject invalid stored declarations and enforce opt-in deterministic admission after upgrades. Add real WASM limit/recovery tests and extend the plugin DLQ/replay fixture (CH-C8 validation slice; full certification pending).

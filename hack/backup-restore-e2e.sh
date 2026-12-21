@@ -90,7 +90,28 @@ run_go test -race -count=1 -timeout=180s -v -run "^TestBackupRestoreConformance$
 echo "==> $backend: fresh executable offline backup/restore and failed restore recovery"
 export BACKUP_CLI_BINARY="$work_dir/openetl-go" BACKUP_CLI_BACKEND="$backend"
 if [ "$backend" = "postgres" ]; then export BACKUP_CLI_BACKEND=postgresql; fi
-CGO_ENABLED=0 run_go build -o "$BACKUP_CLI_BINARY" .
+if [ -n "${OPENETL_BIN:-}" ]; then
+  test -f "$OPENETL_BIN"
+  actual="$(shasum -a 256 "$OPENETL_BIN" | awk '{print $1}')"
+  test "$actual" = "${E2E_EXPECTED_BINARY_SHA256:?candidate hash is required}"
+  export BACKUP_CLI_BINARY="$OPENETL_BIN"
+else
+  if [ "${E2E_CANDIDATE_REQUIRED:-0}" = 1 ]; then echo "candidate executable is required" >&2; exit 2; fi
+  CGO_ENABLED=0 run_go build -o "$BACKUP_CLI_BINARY" .
+fi
+if [ -n "${BACKUP_OLD_BINARY:-}" ]; then
+  if [ "$backend" = mysql ]; then
+    "$CONTAINER_CLI" exec "$created_container" mysql -uroot -pbackup-drill-only -e 'CREATE DATABASE openetl_restore; CREATE DATABASE openetl_rollback;'
+    export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
+    export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
+  elif [ "$backend" = postgres ]; then
+    "$CONTAINER_CLI" exec "$created_container" createdb -U postgres openetl_restore
+    "$CONTAINER_CLI" exec "$created_container" createdb -U postgres openetl_rollback
+    export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
+    export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
+  fi
+  run_go test -count=1 -timeout=300s -v -run '^TestBeta27UpgradeMaintenanceCLI$' ./internal/cmd
+fi
 run_go test -count=1 -timeout=180s -v -run '^TestBackupMaintenanceCLI$' ./internal/cmd
 
 echo "==> $backend: existing backup/restore and retention regression"

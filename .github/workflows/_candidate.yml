@@ -90,6 +90,9 @@ jobs:
           - hack/e2e-path-mysql-cdc-mysql.sh
           - hack/e2e-clickhouse-replay-ordering.sh
           - tagged
+          - beta27-sqlite
+          - beta27-mysql
+          - beta27-postgres
     env:
       P1_CANDIDATE_DIR: /tmp/openetl-candidate
       CONTAINER_CLI: docker
@@ -119,6 +122,7 @@ jobs:
       - name: Execute mandatory case on the preserved candidate
         env:
           CASE_NAME: ${{ matrix.name }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 hack/release_candidate.py run --dir "$P1_CANDIDATE_DIR" --name "$CASE_NAME"
       - uses: actions/upload-artifact@v4
         if: always()

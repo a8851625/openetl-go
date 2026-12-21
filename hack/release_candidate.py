@@ -101,7 +101,8 @@ PATHS = (
     "ch_dedup_crash_window_multitable", "kafka_envelope_roundtrip",
     "schema_contract_enforcement",
 )
-REQUIRED = (*MATRIX, *PRIMARY, "tagged", *P1, "readiness")
+BETA_UPGRADE = tuple("beta27-" + backend for backend in ("sqlite", "mysql", "postgres"))
+REQUIRED = (*BETA_UPGRADE, *MATRIX, *PRIMARY, "tagged", *P1, "readiness")
 PLATFORMS = {("linux", "amd64"), ("linux", "arm64"), ("darwin", "amd64"),
              ("darwin", "arm64"), ("windows", "amd64")}
 FIXTURE_IMAGES = (
@@ -544,7 +545,9 @@ def run_case(base, name):
     env["E2E_EVIDENCE_ROOT"] = str(folder / "paths")
     started, result, error, code = utc(), "failed", "", None
     try:
-        if name in MATRIX + PRIMARY:
+        if name in BETA_UPGRADE:
+            args = ["bash", str(source / "hack/e2e-beta27-upgrade.sh"), name.removeprefix("beta27-")]
+        elif name in MATRIX + PRIMARY:
             args = ["bash", str(source / name)]
         elif name == "tagged":
             env.update({"E2E_DIAGNOSTICS": "1", "ETL_DIAGNOSTICS_SAMPLE_EVERY": "1"})
