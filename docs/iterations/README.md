@@ -204,3 +204,7 @@ AGENTS.md 默认一次执行请求上限 **5 rounds**。每个迭代的 `tasks.m
 | UI-E | UI-E.1：用户任务走查（`blocked_external`，等待 3–5 名目标用户） | UI-E.2：首次任务分层（依赖 E.1） | UI-E.3：事实契约 preflight ✅（2026-11-09，只读完成，结论「不足」见 [contract-preflight.md](./UI-E-task-flow-recovery/contract-preflight.md)） | UI-E.4/UI-E.5：恢复/深链/推进（依赖 E.3 提案获批） | UI-E.6：容器回归与回访 | `blocked_external` |
 | UI-F | UI-F.1：detail route identity guard（`delivered`） | UI-F.2/UI-F.3：Settings 路由/删除确认（`delivered`） | UI-F.4/UI-F.6：状态事实/i18n-a11y（`delivered`） | UI-F.5：小屏 containment（`delivered`） | UI-F.7：收口复验（`delivered`，265/265） | `delivered` |
 | UI-A | UI-A.1–A.4 完成（2026-09-12，e2e 145） | UI-B.1 完成（e2e 148） | UI-B.2 完成（e2e 153） | UI-B.3/B.4 完成（e2e 156/158） | UI-B.5 缓冲轮完成（i18n 全量，e2e 158）；迭代 `complete` | `complete` |
+
+## 本轮已授权 CH-C8 验收切片
+
+[CH-C8 spec](./CH-C8-deterministic-plugin-acceptance/spec.md) / [plan](./CH-C8-deterministic-plugin-acceptance/plan.md) / [tasks](./CH-C8-deterministic-plugin-acceptance/tasks.md)。issue-1797868644128236200 仅授权验收收口，候选待精确 head CI；不改变既有路线图优先级、maturity 或发布状态。
