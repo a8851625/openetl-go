@@ -3,6 +3,7 @@
 package pluginsystem
 
 import (
+	"bytes"
 	"context"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
@@ -10,6 +11,7 @@ import (
 	"github.com/a8851625/openetl-go/internal/etl/storage"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -42,7 +44,26 @@ func TestRealWASMProtectedUpgradeAndRecovery(t *testing.T) {
 	expectRefusal := false
 	install := func(validated bool) {
 		t.Helper()
-		err := m.InstallWithManifest(ctx, manifest, validated, wasm)
+		before, err := store.GetPlugin(ctx, manifest.Name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var beforeWASM []byte
+		if expectRefusal {
+			if before == nil {
+				t.Fatal("missing installed plugin")
+			}
+			beforeWASM, err = os.ReadFile(before.WASMPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+		attemptWASM := wasm
+		if expectRefusal {
+			// A distinct valid module makes accidental file replacement observable.
+			attemptWASM = limitsWASM(8999, 8998, 8997, 8996)
+		}
+		err = m.InstallWithManifest(ctx, manifest, validated, attemptWASM)
 		if expectRefusal {
 			if err == nil {
 				t.Fatal("unsafe upgrade published")
@@ -50,6 +71,10 @@ func TestRealWASMProtectedUpgradeAndRecovery(t *testing.T) {
 			stored, loadErr := store.GetPlugin(ctx, manifest.Name)
 			if loadErr != nil || stored == nil {
 				t.Fatalf("stored plugin: %v", loadErr)
+			}
+			afterWASM, readErr := os.ReadFile(stored.WASMPath)
+			if readErr != nil || !bytes.Equal(beforeWASM, afterWASM) || !reflect.DeepEqual(before, stored) {
+				t.Fatalf("refusal changed WASM or persisted plugin metadata: %v", readErr)
 			}
 			parsed, parseErr := ParseManifestJSON(stored.ManifestJSON)
 			if parseErr != nil || !parsed.DeterministicFor("transform") {
