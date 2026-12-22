@@ -99,3 +99,32 @@ promotion. No public tag/release is necessary to verify this technical contract.
 Actual candidate execution and promotion evidence for this P1 window is recorded
 in the iteration's GA acceptance matrix. This document is the implementation
 contract and does not claim that pending certification has passed.
+
+## beta.27 → beta.28 candidate maintenance slice (BETA-NEXT-R1)
+
+The mandatory ledger now adds `beta27-sqlite`, `beta27-mysql` and
+`beta27-postgres` without removing any connector, tagged path, browser or readiness
+case. Each uses the preserved candidate archive executable selected by the ledger.
+`hack/e2e-beta27-upgrade.sh` downloads the official default beta.27 archive for the
+native host, checks its release checksum and records its source and executable
+hashes. It fails if candidate bytes are missing or changed; it never rebuilds
+application bytes. Go only compiles the test driver.
+
+The maintenance driver writes a populated store through the released old CLI,
+exports it, opens and reopens it with the candidate, restores into a separate
+empty store, and rolls back into another empty store using the old CLI and the
+pre-upgrade backup. Comparisons retain pipeline versions/generation, checkpoint
+position/time, DLQ identity/attempt, plugin enablement/configuration/version and
+actual artifact bytes, connections/settings and the rest of the backup inventory.
+Only the export timestamp, relocated plugin paths and migration application times
+in newly created stores differ. Migration versions/descriptions still must match.
+SQL failure and corrupt artifact restore must preserve the destination; repaired
+input must subsequently restore successfully.
+
+This is an offline control-plane fidelity case, not an execution certificate for
+plugin processing, checkpoint continuation, DLQ replay, or wrong-key startup.
+Those runtime checks and full default/extism platform certification remain required
+by the release checklist. Its measured rollback duration covers maintenance
+commands only, with no concurrent writes; it is not a deployment RTO/RPO claim.
+PR snapshot success cannot authorize publication. Final non-snapshot certification
+and independent readback must use the same archives and immutable image digest.

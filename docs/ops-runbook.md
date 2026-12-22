@@ -442,3 +442,27 @@ durable checkpoint and reconcile by business key/source version. Do not clear
 that checkpoint to silence the failure. `checkpoint_generation_fenced` identifies
 an obsolete run: inspect the newer lifecycle generation before restarting; never
 retry a stale generation or bypass its fence.
+
+## beta.27 → beta.28 compatibility and rollback
+
+This candidate retains migration 41 and portable backup format 7; readers support
+formats 1–7. The beta.27 maintenance drill verifies unchanged inventory using real
+released bytes. Do not infer compatibility for future schemas, or ask an old
+runtime to read a newer schema/backup directly. Plugin ABI declarations and limits
+may refuse unsafe plugins after upgrade; certify the actual plugin and build
+variant before switching writers.
+
+Stop every writer before taking the beta.27 portable backup. Retain the exact old
+binary/image, original plugin files and encryption key separately. Restore into
+an isolated empty directory/database, start the candidate with the original key,
+and verify current/versioned specs, checkpoint positions, DLQ identity/replay,
+plugin enablement/config/version/file hashes and connections/settings. Restart and
+run the actual plugin pipeline before accepting the switch.
+
+For rollback, stop candidate writers and restore the pre-upgrade backup into a
+fresh old-version store, using the old binary, key and plugin files. Preserve source
+history since the recovery point so changes after backup can be replayed. Compare
+business keys/source versions and absorb at-least-once duplicates. Measure actual
+outage RTO and retained-source RPO; the offline test's elapsed time is insufficient.
+A failed restore must leave the original state available; repair the input/key or
+plugin before retrying, and never treat an error or partial reconciliation as success.

@@ -970,3 +970,20 @@ H1 = persisted run errors; C5 = resource budgets/backpressure; C6 = diagnostic e
 | `web/src/i18n.ts` | PR17 | H1: expose persisted run errors and remediation in the Schedules UI and translations. |
 
 </details>
+
+## BETA-NEXT-R1 candidate follow-through
+
+The proposed next version is `v0.2.12-beta.28`; no publication is claimed here.
+Run the three added `beta27-*` cases through the exact-candidate ledger in addition
+to all existing mandatory cases and seven tagged paths. Preserve the official old
+archive checksum/source, candidate hashes and command logs. The new tests cover
+offline upgrade/reopen, isolated restore, old-backup rollback, SQL failure atomicity
+and corrupt plugin artifact rejection. Real plugin continuation, DLQ replay and
+wrong-key startup/recovery, deployment RPO/RTO and final platform/build-variant
+certification must also pass before release acceptance.
+
+Require the exact PR head's Test aggregates and all jobs to complete successfully.
+Then certify the final tag without snapshot mode, promote the preserved bundle
+without rebuilding, and independently read back release archives/checksums and
+registry digest/config/executable. Release authorization remains separate; this
+slice neither creates a tag nor publishes assets.

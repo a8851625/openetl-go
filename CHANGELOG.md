@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Add beta.27 → beta.28 candidate maintenance upgrade, isolated restore and old-backup rollback drills for all three SQL backends, bound to preserved executables. Keep full runtime and publication certification pending.
+
 - Add formal CH-C8 acceptance spec/plan/tasks and compare complete persisted plugin metadata and WASM bytes on refused upgrades; exact-head/container certification remains pending.
 
 - Enforce validated deterministic WASM entrypoints and complete limits on replay-dependent runtime/lifecycle/DLQ paths; refuse unsafe protected-name upgrades before persistence and recheck compliant instances at each call. Preserve terminal source failures and durable DLQ recovery. Make real WASM tests executable on native architectures and add incremental container CI coverage (CH-C8 C8.2; full certification pending).
