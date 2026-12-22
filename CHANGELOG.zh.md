@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Debezium 发布认证用例在 broker 重启后有界重试 `409 pipeline_stopping`，等待旧代次退出并确认目标 pipeline running；其他启动错误仍失败，保留 MySQL 恢复/重放断言。
+
 - beta.27 → beta.28 候选的三 SQL backend 离线升级、隔离恢复与旧备份回滚演练已随 PR #24 合并；精确 head Test 51088352519 全部 41/41 completed+success。
 - CH-C8 验收切片已随 PR #25 合并；精确 head Test 50848339723 全部 38/38 completed+success。Plugin ABI v1 支持可选确定性/实际函数声明与 timeout、guest 内存页、输出数限额；受保护路径强制准入并在持久化前拒绝不合规升级，保留终止错误、DLQ/replay 与普通旧插件兼容边界。
 - beta.28 尚未发布。旧 PR snapshot 证书不能认证不同 source SHA 或重建产物；main/本轮及最终 non-snapshot 认证仍须独立通过。真实证据、发布前命令及未验证边界见 [发布前记录](./docs/beta28-certification.md)。不升级 maturity。

@@ -59,4 +59,4 @@ python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-sourc
 
 维持 at-least-once：sink ACK 与 checkpoint commit 间可能重复；append 不吸收重复，业务 key/version/upsert 必须承担重放吸收。DLQ replay 成功后按 ID 删除，不推进源 checkpoint。升级前备份 metadata 并保留原加密密钥；旧二进制使用可读取的旧备份回滚，不承诺读取新格式，不自动迁移/删除业务表。维护演练不替代插件运行、错误密钥恢复或部署 RPO/RTO 认证。
 
-本地 MySQL/PostgreSQL 维护演练因 Podman socket 拒绝连接未验证，本地容器跨进程 e2e 未验证；历史 CI 对应测试成功与本地限制分别记录。本节点仅修改校验与文档，不重新运行完整容器矩阵。远程/分布式 drain 未认证，UI-E blocked_external，MaxCompute deferred；不凭本轮收口改变这些状态。
+本地 MySQL/PostgreSQL 维护演练因 Podman socket 拒绝连接未验证，本地容器跨进程 e2e 未验证；历史 CI 对应测试成功与本地限制分别记录。本轮还修正 Debezium 认证脚本：broker 重启后只对 `409 pipeline_stopping` 做有界重试，使用单 pipeline GET 确认 running，其他错误或超时仍失败；保留真实 MySQL 恢复、rebalance 与 DLQ 断言。原 PR #26 head `7140ddfb2a3cef1ff2b6156349ae27462ff54e7d` 的 [Test 51101127417](https://github.com/a8851625/openetl-go/actions/runs/51101127417) 为 38 success/3 failure，不继承其认证；修复后的精确 head 必须由 verify 重跑完整 Test。远程/分布式 drain 未认证，UI-E blocked_external，MaxCompute deferred；不凭本轮收口改变这些状态。

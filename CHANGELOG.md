@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Retry only `409 pipeline_stopping` within a bounded Debezium certification recovery check after broker restart; observe the target pipeline running and retain MySQL recovery/replay assertions. Other startup errors still fail.
+
 - Merge the three SQL backend beta.27 → beta.28 offline upgrade, isolated restore and old-backup rollback drills in PR #24; exact-head Test 51088352519 completed successfully for all 41 jobs.
 - Merge the CH-C8 acceptance slice in PR #25; exact-head Test 50848339723 completed successfully for all 38 jobs. Plugin ABI v1 optional determinism/entrypoint declarations and per-call timeout, guest pages and output limits enforce protected-path admission and reject unsafe upgrades before persistence, preserving terminal errors, DLQ/replay and ordinary legacy compatibility.
 - beta.28 remains unpublished. Historical PR snapshot certificates cannot certify another source SHA or rebuilt bytes; main/current-head and final non-snapshot certification remain required. See [prepublication evidence and commands](./docs/beta28-certification.md), including unverified boundaries. No maturity upgrade.
