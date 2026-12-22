@@ -987,3 +987,9 @@ Then certify the final tag without snapshot mode, promote the preserved bundle
 without rebuilding, and independently read back release archives/checksums and
 registry digest/config/executable. Release authorization remains separate; this
 slice neither creates a tag nor publishes assets.
+
+## beta.28 prepublication reconciliation
+
+See [the exact-head evidence, identity differences and executable checks](./beta28-certification.md).
+PR #24/#25 acceptance is merged; final non-snapshot publication certification
+is outstanding. Historical snapshot bundles must not be relabeled as beta.28.

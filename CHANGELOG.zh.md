@@ -4,11 +4,9 @@
 
 ## [Unreleased]
 
-- 增加 beta.27 → beta.28 候选的三 SQL backend 离线升级、隔离恢复与旧备份回滚演练，绑定保存的真实可执行产物；完整运行与发布认证仍待验证。
-
-- CH-C8 C8.2：幂等依赖运行/生命周期/DLQ 路径强制校验确定性实际入口与完整限额；已准入名称的不合规升级在持久化前拒绝，合规新实例逐调用校验。保留 source 终止错误及持久化 DLQ 恢复语义；修正真实 WASM 测试的架构文件后缀并增量加强容器 CI，完整认证待 verify。
-
-- Plugin ABI v1 增加可选确定性/函数声明及调用超时、guest 内存页、transform 输出记录数限额；兼容旧安装，拒绝非法持久化声明，升级后继续检查显式确定性准入。增加真实 WASM 限额/恢复测试和插件 DLQ/replay fixture（CH-C8 验证切片，完整认证待验证）。
+- beta.27 → beta.28 候选的三 SQL backend 离线升级、隔离恢复与旧备份回滚演练已随 PR #24 合并；精确 head Test 51088352519 全部 41/41 completed+success。
+- CH-C8 验收切片已随 PR #25 合并；精确 head Test 50848339723 全部 38/38 completed+success。Plugin ABI v1 支持可选确定性/实际函数声明与 timeout、guest 内存页、输出数限额；受保护路径强制准入并在持久化前拒绝不合规升级，保留终止错误、DLQ/replay 与普通旧插件兼容边界。
+- beta.28 尚未发布。旧 PR snapshot 证书不能认证不同 source SHA 或重建产物；main/本轮及最终 non-snapshot 认证仍须独立通过。真实证据、发布前命令及未验证边界见 [发布前记录](./docs/beta28-certification.md)。不升级 maturity。
 
 ## [0.2.12-beta.27] - 2026-12-12
 

@@ -208,6 +208,22 @@ class CandidateGateTest(unittest.TestCase):
                     rc.verify_runtime_operations(path.parents[1], name)
             rc.save(path, original)
 
+    def test_release_identity_requires_exact_source_and_version(self):
+        self.data["version"] = "0.2.12-beta.28"
+        rc.save(self.base / "candidate.json", self.data)
+        self.report["candidate_sha256"] = rc.sha(self.base / "candidate.json")
+        rc.save(self.base / "certification.json", self.report)
+        rc.verify(self.base, expected_source="a" * 40, expected_version="0.2.12-beta.28")
+        for source in ("b" * 40, "main", "a" * 7):
+            with self.assertRaisesRegex(ValueError, "expected exact source"):
+                rc.verify(self.base, expected_source=source)
+        for version in ("0.2.12-beta.28-SNAPSHOT", "0.2.12-beta.27"):
+            with self.assertRaisesRegex(ValueError, "non-snapshot release version"):
+                rc.verify(self.base, expected_version=version)
+        (self.base / self.data["archives"][0]["path"]).write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "archive hash"):
+            rc.verify(self.base, expected_source="a" * 40, expected_version="0.2.12-beta.28")
+
     def test_changed_archive_cannot_be_promoted(self):
         rc.verify(self.base)
         (self.base / self.data["archives"][0]["path"]).write_bytes(b"changed package")

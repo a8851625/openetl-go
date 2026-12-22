@@ -1,0 +1,62 @@
+# beta.28 发布前认证记录
+
+核对日期：2026-12-22。范围为已合并验收与发布前准备；不执行 tag、Release、GHCR 或部署，不改变 ABI/maturity/存储契约。当前仍为 Unreleased。
+
+## GitHub 原文证据
+
+| 切片 | 合并与精确 head | Test 结果 |
+| --- | --- | --- |
+| 三 SQL backend 维护升级/恢复/回滚 | [PR #24](https://github.com/a8851625/openetl-go/pull/24)，merge `e25d26d9795d3741605e0fa709786d85d2eba051`，head `38f94bec09b3d2a4bc1403de541036562a0073ce` | [51088352519](https://github.com/a8851625/openetl-go/actions/runs/51088352519)，41/41 completed+success |
+| CH-C8 A1–A5 验收切片 | [PR #25](https://github.com/a8851625/openetl-go/pull/25)，merge `5b3b0bfd6d1ac059208ef370b647ca72a1db0134`，head `4477a9e80901323f6208593e044ca71055df79c6` | [50848339723](https://github.com/a8851625/openetl-go/actions/runs/50848339723)，38/38 completed+success |
+
+通过 GitHub PR API 与分页 jobs API 核对，包含 Gate / Gate Passed (aggregated)、Candidate / certified、Delivery Passed (aggregated)。#25 source gate 执行真实 WASM/container fixture；A1 准入、A2 重复/重载与配置隔离、A3 限额/恢复、A4 升级拒绝与持久化保真、A5 重启/DLQ replay 的命令与约束见 [spec](./iterations/CH-C8-deterministic-plugin-acceptance/spec.md)。这是冻结切片的工程验收，不是任意 guest 确定性证明或完整路线图 delivered 声明。
+
+合并不继承认证：#25 merge 的 [main 50933751665](https://github.com/a8851625/openetl-go/actions/runs/50933751665) completed+failure，Connector Evidence Manifest、Gate/Delivery 汇总失败。#24 merge 的 [main 51096118486](https://github.com/a8851625/openetl-go/actions/runs/51096118486) 在本次读取时 in_progress，不能写 pass。本轮本地提交还未 push，本轮 PR 精确 head 的 Test 须由 verify 执行，历史绿色不能替代它。
+
+## 同产物身份对账
+
+- 本轮 main 基线 `e25d26d9795d3741605e0fa709786d85d2eba051` 与 #24 head 的 `git diff` 为空，树相同但 source SHA 不同。BuildCommit/镜像 revision 与证书 source 绑定精确 SHA；本轮文档及校验脚本也改变冻结输入。旧证书不得继承到 main/本轮 head。
+- #24 build [job 157751449481](https://github.com/a8851625/openetl-go/actions/runs/51088352519/job/157751449481) 日志明确 `snapshot: true`，捕获 source `38f94bec09b3d2a4bc1403de541036562a0073ce`、image config `sha256:7b35afd2a6eb398dfab7d70a0b09d2e886b62b1d0999949e6ecd06c096806634`、10 archives。这不是最终 non-snapshot beta.28。
+- GitHub artifact API 返回 #24 `candidate-certified-51088352519-1` ID `17560293019`，ZIP digest `sha256:cbdf691aa12cd71c7066a984adaa75fb2f37ba949a45597731ec2de1db42e8d6`，1539402142 bytes、expired=false；#25 `candidate-certified-50848339723-1` ID `17460096108`，ZIP digest `sha256:471a198a60d04f65c1b32de08932cbcc2f99b4affb6b5419334615092ba2f2aa`，1539463783 bytes、expired=false。
+- 上述为 API 元数据与构建日志核对。本节点没有下载完整 ZIP 或独立校验其中归档、可执行文件、版本、bundle、证书 SHA256；不得把 ZIP digest 当作 bundle/image/binary 哈希。发布授权证据必须补齐下表，旧 snapshot 包只供历史审计。
+
+## 可直接执行的认证检查
+
+输入：GitHub repo、待审 PR 编号、完整 40 位预期 source、对应 Test run ID、保存候选目录。使用平台 gh shim；以下命令只读取和验证，不发布。先从 PR API 取得 head，再从 workflow 查询同 head 的 Test；不能选其他 SHA 的绿色 run。
+
+```sh
+export GH_HOST=github.com
+GH="$AGENTFLOW_WORKSPACE_GIT_BINS/gh"
+REPO=a8851625/openetl-go
+# 由 verify 填写本轮真实值，不能填写历史 #24/#25 代替本轮
+: "${PR:?}" "${RUN_ID:?}" "${EXPECTED_SOURCE:?}" "${CANDIDATE_DIR:?}"
+"$GH" api "repos/$REPO/pulls/$PR" --jq '.head.sha'
+"$GH" api "repos/$REPO/actions/runs/$RUN_ID" > run.json
+jq -e --arg sha "$EXPECTED_SOURCE" '.name=="Test" and .head_sha==$sha and .status=="completed" and .conclusion=="success"' run.json
+"$GH" api --paginate --slurp "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
+jq -e '[.[].jobs[]] | length>0 and all(.[]; .status=="completed" and .conclusion=="success") and ([.[].name] | contains(["Gate / Gate Passed (aggregated)","Candidate / certified","Delivery Passed (aggregated)"]))' jobs.json
+python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-source "$EXPECTED_SOURCE"
+# 仅对最终 non-snapshot 包执行，snapshot 包应拒绝
+python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-source "$EXPECTED_SOURCE" --expected-version 0.2.12-beta.28
+(cd "$CANDIDATE_DIR" && shasum -a 256 -c candidate-bundle.sha256)
+```
+
+所有检查退出 0 才接受，missing/failed/skipped/cancelled/pending 均拒绝。`verify` 仍执行原归档/镜像/二进制、证书/全部必需用例、7 tagged paths、时效/日志及 artifact 校验；新增参数只收紧身份，没有移除旧检查。测试已由原 `_candidate.yml` build job 执行，不需修改门禁。`verify` 不证明当前 checkout 与 source 相同；须另用 `git rev-parse HEAD` 核对精确 source，干净隔离 checkout 的冻结输入由 build/run 检查。PR API head 也必须等于 EXPECTED_SOURCE。
+
+| 授权前必备证据 | 判定与位置 |
+| --- | --- |
+| 本轮 PR/source gate 与 exact-candidate gate | run.json/jobs.json；全部 completed+success，完整 head 与 PR 一致 |
+| 最终 non-snapshot source/version/BuildCommit | candidate.json、dist/metadata.json、归档可执行 version；精确 source 与 0.2.12-beta.28 一致 |
+| 10 default/extism 平台归档与可执行 SHA256 | candidate.json 的 archives/binaries、dist/checksums.txt；逐文件与解包成员一致 |
+| 镜像身份 | candidate-image.tar 的 archive_sha256/config id/层及实际 executable SHA256 与 candidate.json 一致；engine id 不替代 config id |
+| 完整认证与 bundle | certification.json、connector-evidence.json、全部 REQUIRED 用例与 7 paths、日志哈希、candidate-bundle.sha256；未过期且完整 |
+| 兼容/升级/恢复/回滚 | beta27-sqlite/mysql/postgres 的 result/command.log、官方 beta.27 原归档 checksum/source、旧备份/原加密密钥；离线维护 fidelity，不是部署 RTO/RPO |
+| 发布授权及独立读回 | 唯一人工 accept 才可合并；实际发布须另开明确授权需求，按现有 release 流程认证最终 tag 并晋升同一保存产物。发布后记录 Release 归档与 immutable registry digest/config/executable 独立读回，不重建后沿用旧证书 |
+
+## 兼容性与保留边界
+
+普通旧插件可加载；旧/非确定/缺少真实入口与限额的插件不得进入受保护重放吸收路径。确定性是作者声明及同版本/输入/配置的已测重放契约，非任意代码证明。timeout/guest pages/output records 不等于进程 RSS 或 host 字节预算；拒绝升级保持 WASM/PluginEntry 与持久化生命周期事实。参见 [ABI](./plugin-abi-v1.md)。
+
+维持 at-least-once：sink ACK 与 checkpoint commit 间可能重复；append 不吸收重复，业务 key/version/upsert 必须承担重放吸收。DLQ replay 成功后按 ID 删除，不推进源 checkpoint。升级前备份 metadata 并保留原加密密钥；旧二进制使用可读取的旧备份回滚，不承诺读取新格式，不自动迁移/删除业务表。维护演练不替代插件运行、错误密钥恢复或部署 RPO/RTO 认证。
+
+本地 MySQL/PostgreSQL 维护演练因 Podman socket 拒绝连接未验证，本地容器跨进程 e2e 未验证；历史 CI 对应测试成功与本地限制分别记录。本节点仅修改校验与文档，不重新运行完整容器矩阵。远程/分布式 drain 未认证，UI-E blocked_external，MaxCompute deferred；不凭本轮收口改变这些状态。
