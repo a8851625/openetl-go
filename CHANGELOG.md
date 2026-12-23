@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Add persisted run-history inspection from schedule failures with shareable pipeline/run identity, explicit unknown association and links to current diagnostics, DLQ/replay and post-repair verification. Expired/mismatched runs never fall back to another run.
+
 - Retry only `409 pipeline_stopping` within a bounded Debezium certification recovery check after broker restart; observe the target pipeline running and retain MySQL recovery/replay assertions. Other startup errors still fail.
 
 - Merge the three SQL backend beta.27 → beta.28 offline upgrade, isolated restore and old-backup rollback drills in PR #24; exact-head Test 51088352519 completed successfully for all 41 jobs.
