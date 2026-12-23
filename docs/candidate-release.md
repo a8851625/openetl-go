@@ -128,3 +128,9 @@ by the release checklist. Its measured rollback duration covers maintenance
 commands only, with no concurrent writes; it is not a deployment RTO/RPO claim.
 PR snapshot success cannot authorize publication. Final non-snapshot certification
 and independent readback must use the same archives and immutable image digest.
+
+## beta.28 prepublication reconciliation
+
+See [the exact-head evidence, identity differences and executable checks](./beta28-certification.md).
+PR #24/#25 acceptance is merged; final non-snapshot publication certification
+is outstanding. Historical snapshot bundles must not be relabeled as beta.28.

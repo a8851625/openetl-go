@@ -1,6 +1,6 @@
 # CH-C8：确定性插件 ABI 验收
 
-平台工作项：issue-1797868644128236200。范围已由本轮 requirement 授权；本文不改变 ROADMAP 优先级或 maturity。状态：验收候选，完整认证待 verify。
+平台工作项：issue-1797868644128236200。范围已由本轮 requirement 授权；本文不改变 ROADMAP 优先级或 maturity。状态：已合并的验收切片，精确 PR head 权威认证通过；beta.28 发布认证待完成。证据与范围见 [发布前对账](../../beta28-certification.md)。
 
 ## 问题与可观察结果
 
@@ -28,4 +28,4 @@ timeout_ms：1–300000 毫秒，缺省 30000；memory_pages：1–65536 个 64 
 
 ## 完成定义
 
-本地真实测试用于反馈；容器跨进程测试与 PR 精确 head 的 Test workflow 全部 jobs、Gate Passed、Candidate certified、Delivery Passed 均 completed+success 才能完成权威验收。未运行或失败不可写 pass；本地候选提交不是 CH-C8 delivered。
+本地真实测试用于反馈；容器跨进程测试与 PR 精确 head 的 Test workflow 全部 jobs、Gate Passed、Candidate certified、Delivery Passed 均 completed+success 才能完成权威验收。未运行或失败不可写 pass；PR #25 的精确 head Test 50848339723 已全部 38/38 completed+success；此结论只覆盖 A1–A5 的既定切片，不宣称完整路线图条目 delivered 或 beta.28 已发布。

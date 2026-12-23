@@ -1,6 +1,9 @@
 # OpenETL-Go Roadmap
 
-> 当前交付（2026-12-12）：**C7-R1 beta.27 publication `delivered`，Round:1/5 closed**。PR #20/#21 已按依赖合并；`81ec54b` 的 [main48940809520](https://github.com/a8851625/openetl-go/actions/runs/48940809520) 与独立 [tag48942571837](https://github.com/a8851625/openetl-go/actions/runs/48942571837) 均38/38成功。[v0.2.12-beta.27 prerelease](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.27) 的17资产、25场景、7路径及两个GHCR别名已独立核对；晋升未重建。
+> 当前对账（2026-12-22）：本轮仅收口 beta.28 发布前认证与 CH-C8 状态，不领取新主项或升级 maturity。CH-C8 验收切片已随 [PR #25](https://github.com/a8851625/openetl-go/pull/25) 合并，精确 head `4477a9e80901323f6208593e044ca71055df79c6` 的 [Test 50848339723](https://github.com/a8851625/openetl-go/actions/runs/50848339723) 全部 38/38 completed+success；三 SQL backend 候选升级演练随 [PR #24](https://github.com/a8851625/openetl-go/pull/24) 合并，精确 head `38f94bec09b3d2a4bc1403de541036562a0073ce` 的 [Test 51088352519](https://github.com/a8851625/openetl-go/actions/runs/51088352519) 全部 41/41 completed+success。工程验收与发布认证分开，beta.28 尚未发布。
+> main 基线 `e25d26d9795d3741605e0fa709786d85d2eba051` 与 #24 head 树相同但 SHA 不同；旧证书不可继承。合并后 main 的失败/进行中证据、同产物清单和未验证边界见 [beta.28 发布前记录](./beta28-certification.md)。本地 MySQL/PostgreSQL Podman socket 拒连、容器跨进程 e2e 未验证；远程/分布式 drain 未认证、UI-E blocked_external、MaxCompute deferred 保留。
+
+> 历史交付（2026-12-12）：**C7-R1 beta.27 publication `delivered`，Round:1/5 closed**。PR #20/#21 已按依赖合并；`81ec54b` 的 [main48940809520](https://github.com/a8851625/openetl-go/actions/runs/48940809520) 与独立 [tag48942571837](https://github.com/a8851625/openetl-go/actions/runs/48942571837) 均38/38成功。[v0.2.12-beta.27 prerelease](https://github.com/a8851625/openetl-go/releases/tag/v0.2.12-beta.27) 的17资产、25场景、7路径及两个GHCR别名已独立核对；晋升未重建。
 > Podman清理29容器、202卷和闲置镜像，释放82.05GiB，VM可用82.79GiB；199数据卷备份完整校验通过，12普通容器/3外部构建容器/12卷/10被引用镜像保留，trim完成。完整摘要、原失败记录、备份与精确权限残留收口见 [beta.27交付记录](./release-checklist.md#v0212-beta27-publication)。无新增active主项，不领取CH-C8/UI-E或升级maturity。
 
 > 历史工程交付（2026-12-12，合并前）：CH-C7 `delivered`；Round: 5/5 closed，没有新的 active 实现主项。
@@ -2942,7 +2945,7 @@ ClickHouse 暴露的几个问题在本项目已有归属，先按既有契约收
 | **CH-C5 资源预算与背压** | 让 1–5 人团队能预估并发 pipeline 的安全容量，队列增长、内存压力和 sink 变慢时可见且可控，而不是靠 OOM 或人工猜测。 | JOIN spill、memory-aware parallelism、workload memory reservation 提示应把资源边界变成契约；RA-8 目前只负责实测基线，尚无统一的 per-pipeline in-flight/batch/并发预算和 admission/backpressure 指标。依赖 RA-8/T3.6，保持轻量，不引入通用 keyed state。 | **第二批（基线后）** |
 | **CH-C6 诊断事件流** | 让维护者在约 10 分钟内回答“哪一批、哪个 checkpoint、哪个目标确认/失败、是否可 replay”，并可把同一证据交给告警和工单。 | system tables/profile events 与 EventStream 的演进提示需要统一事件时间线；已有 pipeline metrics、DLQ 和 audit，但尚无 checkpoint/sink-ack/replay 生命周期事件及保留/采样契约。依赖 P5，需避免把业务 payload 或 secret 写入事件。 | **第二/三批** |
 | **CH-C7 drain 与原子 rollout** | 配置或 schema 变更时先排空在途批次，再原子切换 spec/target；暂停的 pipeline 不再出现“表面停止、后台仍写入”。 | `SYSTEM PAUSE VIEW` 的 drain、`CREATE OR REPLACE` 原子替换和不可用 shard 比例阈值提供了生命周期参照；RA-3 先建立 desired/observed 与 generation fencing，本候选只补 pause-drain、版本切换、回滚和阈值，不重做调度器。 | **第二批（RA-3 后）** |
-| **CH-C8 确定性插件 ABI** | 让插件在相同输入和配置下可重放、可审计，并在超时/内存/输出数量超限时可预测失败；非确定插件不会被误用于幂等路径。 | ClickHouse WASM UDF 的 `DETERMINISTIC` 与函数元数据提供了可借鉴的声明方式；Plugin ABI v1 与 WASM 认证已交付，但 manifest 尚未统一声明 deterministic、资源上限和函数元数据。依赖现有插件证据，不新增行业协议。 | **第三批** |
+| **CH-C8 确定性插件 ABI** | 让插件在相同输入和配置下可重放、可审计，并在超时/内存/输出数量超限时可预测失败；非确定插件不会被误用于幂等路径。 | ClickHouse WASM UDF 的 `DETERMINISTIC` 与函数元数据提供了可借鉴的声明方式；Plugin ABI v1 manifest 声明、限额及受保护路径验收已随 PR #25 合并；精确 head 认证见当前对账，发布认证另行完成。依赖现有插件证据，不新增行业协议。 | **第三批** |
 
 最小验收锚点（候选晋级后在对应迭代中冻结）：
 

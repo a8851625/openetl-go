@@ -126,8 +126,10 @@ upgrade refusal, stale-instance defense, reduced output caps, durable DLQ and
 restart recovery. Lifecycle tests assert rejected reset/set/rollout/start leave
 checkpoint, generation and runtime unchanged. The container fixture adds unsafe
 upgrade rejection with persisted version/DLQ checks and compliant replay recovery.
-Full container and exact-head Actions results belong to verification evidence;
-C8.2 does not mark all CH-C8 delivered or certify distributed upgrades.
+PR #25 exact-head Test 50848339723 passed all 38 jobs, including the container
+fixture executed by the source gate. See [the reconciled acceptance record](./beta28-certification.md).
+This certifies the bounded A1–A5 slice; it does not mark all CH-C8 delivered,
+certify distributed upgrades or authorize beta.28 publication.
 
 ## Compatibility Matrix
 

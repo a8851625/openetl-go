@@ -680,8 +680,13 @@ def collect(base):
     print("Candidate certification passed:", len(values), "mandatory cases; seven tagged path artifacts")
 
 
-def verify(base):
+def verify(base, *, expected_source=None, expected_version=None):
     data = candidate(base)
+    if expected_source is not None and (not re.fullmatch(r"[a-f0-9]{40}", expected_source)
+                                       or data["source"]["commit"] != expected_source):
+        raise ValueError("candidate source differs from expected exact source")
+    if expected_version is not None and data.get("version") != expected_version:
+        raise ValueError("candidate version differs from expected non-snapshot release version")
     report = json.loads((Path(base) / "certification.json").read_text())
     if report.get("format") != "openetl-candidate-certification/v1" or report.get("result") != "passed" \
             or report["source_commit"] != data["source"]["commit"] \
@@ -779,6 +784,9 @@ def main():
         if action == "build":
             s.add_argument("--snapshot", action="store_true")
             s.add_argument("--arch", choices=("amd64", "arm64"), default="amd64")
+        if action == "verify":
+            s.add_argument("--expected-source")
+            s.add_argument("--expected-version")
         if action == "run":
             s.add_argument("--name", required=True, choices=REQUIRED)
         if action == "promote":
@@ -798,7 +806,7 @@ def main():
     elif args.action == "collect":
         collect(args.dir)
     elif args.action == "verify":
-        verify(args.dir)
+        verify(args.dir, expected_source=args.expected_source, expected_version=args.expected_version)
         print("Candidate assets and mandatory results verified")
     elif args.action == "bundle":
         bundle(args.dir)
