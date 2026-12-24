@@ -6,6 +6,7 @@ cd "$ROOT"
 backend="${1:?backend is required}"
 case "$backend" in sqlite|mysql|postgres) ;; *) echo "unknown backend: $backend" >&2; exit 2 ;; esac
 . "$ROOT/hack/container-cli.sh"
+. "$ROOT/hack/sql-fixture-ready.sh"
 
 work_dir="$(mktemp -d "${TMPDIR:-/tmp}/openetl-backup-${backend}.XXXXXX")"
 created_container=""
@@ -63,7 +64,7 @@ if [ "$backend" != "sqlite" ]; then
       -p 127.0.0.1::3306 docker.io/library/mysql:8.0)"
     port="$("$CONTAINER_CLI" port "$created_container" 3306 | head -n 1 | sed 's/.*://')"
     if ! "$use_host_go"; then port=3306; fi
-    ready() { "$CONTAINER_CLI" exec "$created_container" mysql --protocol=tcp -h127.0.0.1 -uroot -pbackup-drill-only -e 'SELECT 1' >/dev/null 2>&1; }
+    ready() { "$CONTAINER_CLI" exec "$created_container" mysql --protocol=TCP -h127.0.0.1 -N -B -uroot -pbackup-drill-only openetl_backup -e 'SELECT 1'; }
     export MYSQL_DSN="root:backup-drill-only@tcp(${backup_host}:${port})/openetl_backup?parseTime=true&multiStatements=true"
     export BACKUP_TEST_MYSQL_DSN="$MYSQL_DSN" BACKUP_CLI_DSN="$MYSQL_DSN"
   else
@@ -72,15 +73,11 @@ if [ "$backend" != "sqlite" ]; then
       -p 127.0.0.1::5432 docker.io/library/postgres:16-alpine)"
     port="$("$CONTAINER_CLI" port "$created_container" 5432 | head -n 1 | sed 's/.*://')"
     if ! "$use_host_go"; then port=5432; fi
-    ready() { "$CONTAINER_CLI" exec "$created_container" pg_isready -h127.0.0.1 -U postgres -d openetl_backup >/dev/null 2>&1; }
+    ready() { "$CONTAINER_CLI" exec -e PGPASSWORD=backup-drill-only "$created_container" psql -h127.0.0.1 -U postgres -d openetl_backup -X -A -t -v ON_ERROR_STOP=1 -c 'SELECT 1'; }
     export POSTGRES_DSN="postgres://postgres:backup-drill-only@${backup_host}:${port}/openetl_backup?sslmode=disable"
     export BACKUP_TEST_POSTGRES_DSN="$POSTGRES_DSN" BACKUP_CLI_DSN="$POSTGRES_DSN"
   fi
-  for ((attempt=0; attempt<60; attempt++)); do
-    if ready; then break; fi
-    sleep 1
-  done
-  if ! ready; then echo "$backend did not become ready" >&2; exit 1; fi
+  wait_sql_fixture "$backend" "$work_dir" 60 1 ready
 fi
 
 export BACKUP_TEST_REQUIRED="$backend"

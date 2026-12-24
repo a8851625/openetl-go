@@ -5,6 +5,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 - Add persisted run-history inspection from schedule failures with shareable pipeline/run identity, explicit unknown association and links to current diagnostics, DLQ/replay and post-repair verification. Expired/mismatched runs never fall back to another run.
+- Require an authenticated TCP SQL result for maintenance fixtures and retain the final probe error; terminate the shared Redpanda fixture between processes and add fixture readiness regression to the existing unit CI job.
 
 - Retry only `409 pipeline_stopping` within a bounded Debezium certification recovery check after broker restart; observe the target pipeline running and retain MySQL recovery/replay assertions. Other startup errors still fail.
 
