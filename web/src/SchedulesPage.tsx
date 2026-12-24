@@ -17,6 +17,7 @@ import { StatusDot, ToneBadge } from '@/components/shared/status-badge';
 import { cn } from '@/lib/utils';
 import { ConfirmDialog } from '@/components/shared/confirm-dialog';
 import { ScheduleEditorDialog } from '@/components/schedule-editor-dialog';
+import { routeToHash } from '@/lib/routing';
 import { getToken } from '@/lib/api';
 
 type Pipeline = { id?: string; name: string; status: string; stats?: Record<string, number> };
@@ -459,6 +460,7 @@ export function SchedulesPage({ t, lang, pipelines }: { t: TFunc; lang: Lang; pi
                             <p className="mt-2 whitespace-pre-wrap">{run.last_error}</p>
                             {run.last_error_remediation && <p className="mt-2">{run.last_error_remediation}</p>}
                           </details> : '—'}
+                          {selected && Number.isSafeInteger(run.id) && <a className="block text-primary underline" data-testid="run-history-link" href={routeToHash({ page: 'pipeline-detail', id: selected, tab: 'runs', context: { pipelineId: selected, runId: String(run.id) } })}>{lang === 'zh' ? '定位本次运行' : 'Inspect this run'}</a>}
                         </TableCell>
                       </TableRow>
                     ))}

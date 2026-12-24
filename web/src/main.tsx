@@ -464,9 +464,10 @@ function App() {
             loading={detailLoading}
             loadError={detailLoadError}
             routeID={route.id}
+            runId={route.context?.runId}
             checkpoints={checkpoints.data?.checkpoints || []}
             tab={route.tab}
-            onTabChange={(tab) => navigate({ page: 'pipeline-detail', id: route.id, tab: tab as DetailTab, context: route.context })}
+            onTabChange={(tab) => navigate({ page: 'pipeline-detail', id: route.id, tab: tab as DetailTab, context: route.context ? { ...route.context, runId: tab === 'runs' ? route.context.runId : undefined } : undefined })}
             onBack={() => navigate({ page: 'pipelines' })}
             onAction={runAction}
             onResetCheckpoint={(ref: string, label?: string) =>

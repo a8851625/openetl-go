@@ -201,13 +201,20 @@ class Probe:
             + "const text = await error.innerText();\n" \
             + "if (!text.includes(" + json.dumps(failed["last_error"]) + ") || !text.includes(" + json.dumps(failed["last_error_remediation"]) + ")) throw new Error('historical error/remediation missing');\n" \
             + "await page.reload(); await page.waitForLoadState('networkidle'); await select.selectOption(" + json.dumps(identity) + ");\n" \
-            + "await error.waitFor(); return await error.count() === 1;\n}"
+            + "await error.waitFor();\n" \
+            + "const exact = page.locator('tr').filter({has:error}).locator('[data-testid=\"run-history-link\"]'); await exact.click();\n" \
+            + "await page.locator('[data-testid=\"persisted-run\"]').waitFor();\n" \
+            + "await page.reload(); await page.waitForLoadState('networkidle');\n" \
+            + "const run = page.locator('[data-testid=\"persisted-run\"]'); await run.waitFor();\n" \
+            + "if (await run.count() !== 1 || !(await run.innerText()).includes(" + json.dumps(failed["last_error"]) + ")) throw new Error('exact run lost after refresh');\n" \
+            + "return (await page.locator('[data-testid=\"detail-run-history\"]').innerText()).includes('association with current failures is unknown');\n}"
         filename = self.out / "run-history.js"
         filename.write_text(script)
         if self.browser("run-code", "--filename", str(filename)) != "true":
             raise RuntimeError("historical error UI did not survive refresh")
         self.record("run_history_ui_expands_error_and_remediation")
         self.record("run_history_ui_refresh_keeps_error")
+        self.record("run_history_exact_link_refresh_unknown_association")
 
     def verify(self):
         self.spec = {

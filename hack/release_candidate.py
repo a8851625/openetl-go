@@ -39,7 +39,7 @@ P1 = {
 RUN_HISTORY_CHECKS = {
     "run_history_start_failure_persisted", "run_history_success_preserves_failure",
     "run_history_restart_error_fidelity", "run_history_ui_expands_error_and_remediation",
-    "run_history_ui_refresh_keeps_error",
+    "run_history_ui_refresh_keeps_error", "run_history_exact_link_refresh_unknown_association",
 }
 DIAGNOSTIC_PATH_CHECKS = {
     "ch_dedup_crash_window": {"native_diagnostic_timeline", "http_diagnostic_timeline"},

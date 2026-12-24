@@ -31,3 +31,32 @@ SQLite/MySQL 8/PostgreSQL 由迁移 33–35 新增字段；MySQL 8 的 TEXT 默�
 默认数据交付仍为 at-least-once；新增历史写入不改变 sink ack、checkpoint 提交、
 DLQ 保存/replay 或业务键/版本去重语义。资源预算见 [配置契约](./etl-config-schema.md#pipeline-resource-budgets-ch-c5)，
 诊断事件见 [事件运行手册](./diagnostic-events.md)。
+
+## 历史入口与修复核对（P2 有界增量）
+
+调度页的“定位本次运行”打开详情 Runs 的持久化历史，分享 URL 仅携带 pipeline UUID
+与 `run_id`，不携带错误文本、业务样本或凭据。刷新后仍按同一 ID 选择最近 20 行中的
+对象；过期、不匹配或不存在的 ID 明确显示不可定位，不自动选择其他运行。
+Runs 下方实时统计仍是当前进程事实。API 历史 ID 为 JSON number；超过 JavaScript
+安全整数范围的 ID 不生成链接，也不能被近似匹配。无历史或无错误字段不证明运行成功。
+
+详情按 diagnostic 的 pipeline_id + run_history_id 展示可靠关联事件及 run/batch 身份；
+仅检查最早的 1000 个已保留事件，明确显示未检查余项及缺失边界。
+现有历史表没有 recovery/operation/connection 关联 ID，不能仅凭时间或错误文本把
+历史行与当前 DLQ、恢复事件串为同一故障。详情明确告知关联未知，并提供此 pipeline
+当前诊断、DLQ 与 Integrity 入口。修复配置/权限/schema 或恢复 sink 后重新预检，
+先 dry-run 再显式 replay；按业务键与版本核对目标。resolved 与 replay success
+不是业务核验通过，仍需吸收 at-least-once 重复。
+
+错误覆盖边界：启动前校验拒绝不一定产生运行行；已启动的 startup_failed、checkpoint、
+DLQ/resource/commit 等路径可提供结构化错误；普通 connector 错误只在上层提供结构化
+事实时有 code/remediation，旧行与无结构化错误保留为空，不根据权限/schema 等字符串
+补造分类。空表的成功需要核验摘要证明空快照；未建目标的行为依 connector 的显式
+schema/auto_create/DDL 配置，不能从无错误历史推断已创建。
+
+历史返回最近 20 行不是采样策略；持久保留由已有 `ETL_RUN_HISTORY_TTL` / `etl.retention.runHistoryTTL`
+janitor 配置决定（默认关闭自动过期）。Recovery 独立保留；diagnostic 默认 24h/10000 行、成功批次 1:10 采样，
+队列丢弃、持久化失败及过期都会使证据不完整，缺事件不证明未写入或未 replay。
+错误脱敏不是任意业务 payload 的 DLP：不要把业务样本放进错误，历史不提供 payload
+展开；DLQ 的原有授权与样本保护继续适用。三 SQL backend 和离线备份保真必须由
+真实 backend/backup 与精确 candidate head CI 验证，本增量不宣称已完成该环境认证。
