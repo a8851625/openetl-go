@@ -27,6 +27,7 @@ import { ArrowLeft, CalendarClock, Check, Copy, Play, RotateCcw, ScrollText, Squ
 import { PipelineRowMeta } from '@/lib/uptime';
 import { cn } from '@/lib/utils';
 import { PipelineIntegrityPanel } from './pipeline-integrity';
+import { RunHistoryPanel } from './run-history-panel';
 import { FirstRunStatus } from './first-run-status';
 import { PipelineLogDrawer } from './pipeline-logs';
 import { PipelineDagReadonly } from './pipeline-dag-readonly';
@@ -47,6 +48,7 @@ type Props = {
   loadError?: string;
   /** Raw route segment, exposed only in the safe missing-detail state. */
   routeID?: string;
+  runId?: string;
   checkpoints: Checkpoint[];
   tab: DetailTab;
   onTabChange: (tab: DetailTab) => void;
@@ -66,6 +68,7 @@ export function PipelineDetailPage({
   loading = false,
   loadError,
   routeID,
+  runId,
   checkpoints,
   tab,
   onTabChange,
@@ -591,6 +594,7 @@ export function PipelineDetailPage({
             </TabsContent>
 
             <TabsContent value="runs" className="mt-4">
+              <RunHistoryPanel pipelineId={pipeline.id} runId={runId} lang={lang} />
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-muted/50 text-xs text-muted-foreground">
