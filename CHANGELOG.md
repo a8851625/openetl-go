@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Require an authenticated TCP SQL result for maintenance fixtures and retain the final probe error; terminate the shared Redpanda fixture between processes and add fixture readiness regression to the existing unit CI job.
+
 - Retry only `409 pipeline_stopping` within a bounded Debezium certification recovery check after broker restart; observe the target pipeline running and retain MySQL recovery/replay assertions. Other startup errors still fail.
 
 - Merge the three SQL backend beta.27 → beta.28 offline upgrade, isolated restore and old-backup rollback drills in PR #24; exact-head Test 51088352519 completed successfully for all 41 jobs.

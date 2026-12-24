@@ -68,9 +68,17 @@ func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 			Started:          true,
 		})
 		if err != nil {
+			if c != nil {
+				_ = c.Terminate(context.Background())
+			}
 			rpErr = fmt.Errorf("start %s: %w %s", RedpandaImage, err, runtimeHint(err))
 			return
 		}
+		defer func() {
+			if rpErr != nil {
+				_ = c.Terminate(context.Background())
+			}
+		}()
 		inst := &RedpandaInstance{Container: c}
 		host, err := c.Host(ctx)
 		if err != nil {
@@ -85,11 +93,13 @@ func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 		inst.Host = host
 		inst.Port = port.Int()
 		// readiness: rpk cluster health inside the container
+		var lastProbe string
 		if err := PollUntil(ctx, 3*time.Minute, 2*time.Second, "redpanda health", func() bool {
-			out, _, err := execResult(ctx, c, []string{"rpk", "cluster", "health"})
-			return err == nil && !strings.Contains(out.stdout, "ERROR") && out.stdout != ""
+			out, code, err := execResult(ctx, c, []string{"rpk", "cluster", "health"})
+			lastProbe = fmt.Sprintf("exit %d: stdout=%q stderr=%q error=%v", code, out.stdout, out.stderr, err)
+			return redpandaHealthy(out.stdout, code, err)
 		}); err != nil {
-			rpErr = err
+			rpErr = fmt.Errorf("%w; last broker probe: %s", err, lastProbe)
 			return
 		}
 		rpInst = inst
@@ -102,4 +112,19 @@ func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 func ExecIn(ctx context.Context, c testcontainers.Container, argv []string) (string, int, error) {
 	out, code, err := execResult(ctx, c, argv)
 	return out.stdout, code, err
+}
+
+// Require the broker's explicit health acknowledgement, not a successful exec
+// with an empty or unhealthy report.
+func redpandaHealthy(output string, code int, err error) bool {
+	if err != nil || code != 0 {
+		return false
+	}
+	for _, line := range strings.Split(output, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 2 && fields[0] == "Healthy:" && fields[1] == "true" {
+			return true
+		}
+	}
+	return false
 }

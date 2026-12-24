@@ -59,6 +59,7 @@ func runtimeHint(err error) string {
 	msg := err.Error()
 	if strings.Contains(msg, "Cannot connect to the Docker daemon") ||
 		strings.Contains(msg, "docker daemon") ||
+		strings.Contains(msg, "connection refused") ||
 		strings.Contains(msg, "no such file or directory") && strings.Contains(msg, ".sock") {
 		return PodmanHint
 	}
@@ -441,6 +442,10 @@ func (c *ClickHouseInstance) Ping() bool {
 // process. Called from TestMain; with TESTCONTAINERS_RYUK_DISABLED=true the
 // harness owns cleanup (no reaper container is spawned).
 func CloseAll(ctx context.Context) {
+	if rpInst != nil && rpInst.Container != nil {
+		_ = rpInst.Container.Terminate(ctx)
+		rpInst = nil
+	}
 	if mysqlInst != nil && mysqlInst.Container != nil {
 		_ = mysqlInst.Container.Terminate(ctx)
 		mysqlInst = nil

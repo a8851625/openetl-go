@@ -96,6 +96,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+      - name: SQL fixture readiness regression
+        run: python3 hack/test_sql_fixture_ready.py
       - name: Run unit tests
         run: go test -race -count=1 ./internal/etl/... ./internal/logic/...
       - name: Plugin limits and lifecycle with the real WASM runtime
