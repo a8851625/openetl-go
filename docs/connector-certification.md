@@ -367,3 +367,38 @@ A connector should not be marked `production` until it has descriptor metadata, 
 ## Rules For Production Plugins
 
 A plugin should not be marked production-certified until it has a validated ABI v1 manifest, typed config fields, docs, failure/restart evidence, and DLQ/replay/idempotency notes appropriate for its kind. The plugin runtime and install API can be production-ready while individual plugins remain `dev-only`, `experimental`, or `beta`.
+
+## 2026-12-24 main strict binding refresh (pending merge verification)
+
+The main Test [run 51470078052](https://github.com/a8851625/openetl-go/actions/runs/51470078052) executed all 16 connector scripts on source `221efa49f3cecd0fcc8fb963efecb3f8c28fbbf5`. Its `Candidate / certified` job succeeded. The overall run failed (38/41 successful jobs): the committed historical manifest caused the Connector Evidence Manifest strict binding failure and both aggregates failed. That overall failure is retained as a failure.
+
+Use the unmodified generated manifest and seven tagged path artifacts from `candidate-certified-51470078052-1` (artifact ID `17720243923`). The local `release_candidate.py verify --expected-source` check validated the preserved archives, executable/image identities, complete mandatory cases, raw log/artifact hashes and certification report. This refresh does not rebuild or reuse older-source results.
+
+- Certified image: `sha256:553de5a49461c5b348dbe50efec51453d4cf9a48ae1e6b405813a16a95b60055`.
+- Executable SHA-256: `fd3922743ab8a9cc2423ab9404e8332b2d1ffd9ad596eecf2182deb87fa6bc50`.
+- Downloaded connector manifest SHA-256: `9781c428bc7dbebd2ae480a9d2711490c9d823190272c238cd94708e99e4b5b7`.
+- Candidate bundle SHA-256: `4bca4558e86c8945ab396bac3c062eacf4c610888812d7d1ecdf792e7554ae13`.
+- Certification window: `2026-12-24T00:16:05Z` through `2026-12-24T00:23:22Z`.
+
+| Record | Executed scripts | Finished (UTC) |
+| --- | --- | --- |
+| source/file | `hack/e2e.sh` | 2026-12-24T00:17:08Z |
+| source/http | `hack/e2e-http-source.sh` | 2026-12-24T00:18:43Z |
+| source/kafka | `hack/e2e-kafka.sh`, `hack/e2e-kafka-raw-ods.sh` | 2026-12-24T00:17:47Z |
+| source/mysql_batch | `hack/e2e.sh`, `hack/e2e-mysql-postgres.sh` | 2026-12-24T00:17:08Z |
+| source/mysql_cdc | `hack/e2e-cdc-mysql.sh`, `hack/e2e-cdc-postgres.sh` | 2026-12-24T00:19:31Z |
+| source/mysql_snapshot_cdc | `hack/e2e-snapshot-cdc.sh`, `hack/e2e-snapshot-cdc-clickhouse.sh` | 2026-12-24T00:19:07Z |
+| sink/file_sink | `hack/e2e.sh` | 2026-12-24T00:17:08Z |
+| sink/s3 | `hack/e2e-s3-minio.sh` | 2026-12-24T00:19:38Z |
+| sink/kafka | `hack/e2e-kafka.sh`, `hack/e2e-kafka-raw-ods.sh` | 2026-12-24T00:17:47Z |
+| sink/mysql | `hack/e2e-cdc-mysql.sh`, `hack/e2e-debezium-mysql.sh` | 2026-12-24T00:19:15Z |
+| sink/postgres | `hack/e2e-mysql-postgres.sh`, `hack/e2e-cdc-postgres.sh` | 2026-12-24T00:19:31Z |
+| sink/postgresql | `hack/e2e-mysql-postgres.sh`, `hack/e2e-cdc-postgres.sh` | 2026-12-24T00:19:31Z |
+| sink/clickhouse | `hack/e2e-clickhouse.sh`, `hack/e2e-snapshot-cdc-clickhouse.sh` | 2026-12-24T00:19:07Z |
+| sink/doris | `hack/e2e-doris.sh`, `hack/e2e-doris-source-order.sh` | 2026-12-24T00:21:15Z |
+| sink/clickhouse_multi_table | `hack/e2e-kafka-multitable-clickhouse.sh` | 2026-12-24T00:18:51Z |
+| source/postgres_cdc | `hack/e2e-postgres-cdc.sh` | 2026-12-24T00:18:26Z |
+
+All 16 unique scripts (including Debezium), the full Candidate matrix and seven tagged paths ran in GitHub Actions. A local attempt at `hack/e2e-http-source.sh` exited 125 because the platform Podman socket was missing; it is not recorded as passed. Existing Candidate CI already covers all scripts, so no workflow or binding allowlist changes are needed.
+
+The PR must pass Test on its exact head. After human acceptance and ordinary merge, verify the latest main push has 41/41 completed+success jobs and its strict `-commit HEAD` step passes. Neither outcome is claimed here. Protected source changes during review require another real certification; only existing evidence/documentation exemptions may follow the certified source. No release, tag, GHCR promotion, maturity change or delivery-semantics change is included.
