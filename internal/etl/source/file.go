@@ -101,9 +101,16 @@ func (c *countingReader) Read(p []byte) (int, error) {
 func (s *FileSource) openCSV(ctx context.Context, cp *core.Checkpoint) (core.RecordReader, error) {
 	f, err := os.Open(s.path)
 	if err != nil {
+		if cp != nil && os.IsNotExist(err) {
+			return nil, retentionGap("file", "checkpointed source file is missing (expired or removed input)")
+		}
 		return nil, fmt.Errorf("open file: %w", err)
 	}
 
+	if err := validateRetainedFile(f, cp); err != nil {
+		f.Close()
+		return nil, err
+	}
 	var lastRecordOffset int64
 	if cp != nil {
 		var pos filePosition
@@ -121,6 +128,9 @@ func (s *FileSource) openCSV(ctx context.Context, cp *core.Checkpoint) (core.Rec
 		hdrRec, err := csvr.Read()
 		if err != nil {
 			f.Close()
+			if cp != nil && err == io.EOF {
+				return nil, retentionGap("file", "checkpointed CSV header is no longer retained")
+			}
 			return nil, fmt.Errorf("read csv header: %w", err)
 		}
 		headers = hdrRec
@@ -129,7 +139,7 @@ func (s *FileSource) openCSV(ctx context.Context, cp *core.Checkpoint) (core.Rec
 		if _, err := csvr.Read(); err != nil {
 			f.Close()
 			if err == io.EOF {
-				break
+				return nil, retentionGap("file", fmt.Sprintf("checkpoint record cursor %d exceeds retained CSV rows %d", lastRecordOffset, skipped))
 			}
 			return nil, fmt.Errorf("skip csv record %d: %w", skipped+1, err)
 		}
@@ -155,9 +165,16 @@ func parseCSVLine(line string, delim rune) ([]string, error) {
 func (s *FileSource) openJSON(ctx context.Context, cp *core.Checkpoint) (core.RecordReader, error) {
 	f, err := os.Open(s.path)
 	if err != nil {
+		if cp != nil && os.IsNotExist(err) {
+			return nil, retentionGap("file", "checkpointed source file is missing (expired or removed input)")
+		}
 		return nil, fmt.Errorf("open file: %w", err)
 	}
 
+	if err := validateRetainedFile(f, cp); err != nil {
+		f.Close()
+		return nil, err
+	}
 	var lastRecordOffset int64
 	startByteOffset := int64(0)
 	if cp != nil {
@@ -191,7 +208,10 @@ func (s *FileSource) openJSON(ctx context.Context, cp *core.Checkpoint) (core.Re
 		for skipped := int64(0); skipped < lastRecordOffset; skipped++ {
 			if !scanner.Scan() {
 				f.Close()
-				return nil, fmt.Errorf("legacy JSON checkpoint record offset exceeds current input")
+				if err := scanner.Err(); err != nil {
+					return nil, fmt.Errorf("skip legacy JSON checkpoint: %w", err)
+				}
+				return nil, retentionGap("file", fmt.Sprintf("checkpoint record cursor %d exceeds retained JSON rows %d", lastRecordOffset, skipped))
 			}
 			reader.byteOffset += reader.lineBytes
 		}
@@ -200,6 +220,7 @@ func (s *FileSource) openJSON(ctx context.Context, cp *core.Checkpoint) (core.Re
 }
 
 type csvReader struct {
+	cursorMu  sync.RWMutex
 	f         *os.File
 	csv       *csv.Reader
 	headers   []string
@@ -208,6 +229,8 @@ type csvReader struct {
 }
 
 func (r *csvReader) Read(ctx context.Context) (core.Record, error) {
+	r.cursorMu.Lock()
+	defer r.cursorMu.Unlock()
 	row, err := r.csv.Read()
 	if err != nil {
 		if err == io.EOF {
@@ -251,31 +274,24 @@ func (r *csvReader) record(row []string) core.Record {
 		Operation: core.OpInsert,
 		Data:      data,
 		Metadata: core.Metadata{
-			Source:     core.SourceTypeFile,
-			SourceType: core.SourceTypeFile,
-			Table:      r.tableName,
-			Timestamp:  time.Now(),
-			Offset:     r.offset,
+			Source:         core.SourceTypeFile,
+			SourceType:     core.SourceTypeFile,
+			Table:          r.tableName,
+			Timestamp:      time.Now(),
+			Offset:         r.offset,
+			FileByteOffset: r.csv.InputOffset(),
 		},
 	}
 }
 
 func (r *csvReader) Snapshot(ctx context.Context) (core.Checkpoint, error) {
-	pos := filePosition{
-		Offset:  r.offset,
-		Headers: r.headers,
-	}
-	data, _ := json.Marshal(pos)
-	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
+	r.cursorMu.RLock()
+	defer r.cursorMu.RUnlock()
+	return fileCheckpoint(r.f, filePosition{Offset: r.offset, ByteOffset: r.csv.InputOffset(), Headers: r.headers})
 }
 
 func (r *csvReader) CheckpointForRecord(ctx context.Context, rec core.Record) (core.Checkpoint, error) {
-	pos := filePosition{
-		Offset:  rec.Metadata.Offset,
-		Headers: r.headers,
-	}
-	data, _ := json.Marshal(pos)
-	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
+	return fileCheckpoint(r.f, filePosition{Offset: rec.Metadata.Offset, ByteOffset: rec.Metadata.FileByteOffset, Headers: r.headers})
 }
 
 func (r *csvReader) Close() error { return r.f.Close() }
@@ -342,20 +358,31 @@ func (r *jsonReader) Snapshot(ctx context.Context) (core.Checkpoint, error) {
 	r.cursorMu.RLock()
 	defer r.cursorMu.RUnlock()
 	pos := filePosition{Offset: r.offset, ByteOffset: r.byteOffsetBase + r.byteOffset}
-	data, _ := json.Marshal(pos)
-	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
+	return fileCheckpoint(r.f, pos)
 }
 
 func (r *jsonReader) CheckpointForRecord(ctx context.Context, rec core.Record) (core.Checkpoint, error) {
 	pos := filePosition{Offset: rec.Metadata.Offset, ByteOffset: rec.Metadata.FileByteOffset}
-	data, _ := json.Marshal(pos)
-	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, nil
+	return fileCheckpoint(r.f, pos)
 }
 
 func (r *jsonReader) Close() error { return r.f.Close() }
 
 type filePosition struct {
-	Offset     int64    `json:"offset"`
-	ByteOffset int64    `json:"byte_offset,omitempty"`
-	Headers    []string `json:"headers,omitempty"`
+	Offset       int64    `json:"offset"`
+	ByteOffset   int64    `json:"byte_offset,omitempty"`
+	Headers      []string `json:"headers,omitempty"`
+	CursorSHA256 string   `json:"cursor_sha256,omitempty"`
+}
+
+func fileCheckpoint(f *os.File, pos filePosition) (core.Checkpoint, error) {
+	if pos.ByteOffset > 0 {
+		digest, err := fileCursorDigest(f, pos.ByteOffset)
+		if err != nil {
+			return core.Checkpoint{}, err
+		}
+		pos.CursorSHA256 = digest
+	}
+	data, err := json.Marshal(pos)
+	return core.Checkpoint{Source: "file", Position: data, Timestamp: time.Now()}, err
 }

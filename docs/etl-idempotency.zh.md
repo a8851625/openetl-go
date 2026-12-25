@@ -4,6 +4,11 @@
 
 ## 通用规则
 
+[源保留与重放恢复](./source-retention-replay.md) 定义保留周期、可恢复位置、缺口诊断及
+可执行恢复步骤。普通 SQL upsert 不比较业务 `version`：延迟旧 replay 可以覆盖新值或
+复活删除键。ClickHouse `source_order` 使用同一稳定位置域中的原始源顺序，其 `_version`
+不是业务版本。恢复前后必须按键、版本和内容对账。
+
 - 每个 CDC/snapshot+CDC 管道应在 `record.data` 中保留稳定的主键。
 - 批量和快照任务应写入幂等目标模式，或写入新的分区/对象前缀。
 - 非幂等 Sink 仅适用于追加型审计/事件流，其中重复是预期的，由下游消费者去重。

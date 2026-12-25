@@ -9,6 +9,7 @@ package source
 import (
 	"bytes"
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -457,6 +458,25 @@ func (s *FileSource) ValidateCheckpoint(_ context.Context, cp *core.Checkpoint) 
 	} else if present {
 		if err := validateNonNegative(byteOffset, "byte_offset", "file"); err != nil {
 			return err
+		}
+	}
+	digest, present, err := optionalString(obj, "cursor_sha256", "file")
+	if err != nil {
+		return err
+	}
+	if present {
+		if len(digest) != 64 {
+			return invalidSourceCheckpoint("file", "cursor_sha256 must be a SHA-256 hex digest")
+		}
+		if _, err := hex.DecodeString(digest); err != nil {
+			return invalidSourceCheckpoint("file", "cursor_sha256 must be a SHA-256 hex digest")
+		}
+		byteOffset, present, err := optionalInt64(obj, "byte_offset", "file")
+		if err != nil {
+			return err
+		}
+		if !present || byteOffset <= 0 {
+			return invalidSourceCheckpoint("file", "cursor_sha256 requires a positive byte_offset")
 		}
 	}
 	return nil

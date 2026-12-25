@@ -235,6 +235,84 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  source-retention-replay:
+    name: Source retention and replay (three SQL backends)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root123456
+          MYSQL_DATABASE: dzh3136_go
+        ports: [3306:3306]
+        options: >-
+          --health-cmd "mysqladmin ping -h localhost"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: openetl
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d openetl"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+      clickhouse:
+        image: clickhouse/clickhouse-server:24.3-alpine
+        env:
+          CLICKHOUSE_USER: default
+          CLICKHOUSE_PASSWORD: dzh123456
+          CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+        ports: [8123:8123, 9000:9000]
+        options: --ulimit nofile=262144:262144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Wait for ClickHouse
+        run: |
+          for i in $(seq 1 120); do
+            if curl -fsS -u default:dzh123456 http://127.0.0.1:8123/ping >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Execute retained/expired sources and real crash/replay sinks
+        shell: bash
+        env:
+          MYSQL_DSN: root:root123456@tcp(127.0.0.1:3306)/dzh3136_go?parseTime=true
+          POSTGRES_DSN: postgres://postgres:postgres@127.0.0.1:5432/openetl?sslmode=disable
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: 3306
+          MYSQL_USER: root
+          MYSQL_PASSWORD: root123456
+          MYSQL_DATABASE: dzh3136_go
+          OPENETL_RETENTION_ISOLATED_MYSQL: "1"
+          CLICKHOUSE_HOST: 127.0.0.1
+          CLICKHOUSE_USER: default
+          CLICKHOUSE_PASSWORD: dzh123456
+        run: |
+          go version
+          git rev-parse HEAD
+          go test -race -count=1 -tags=integration -timeout=12m ./internal/etl/source ./internal/etl/server -run 'Retention|ClosedSourceChannels|StreamingSource' -v | tee retention-replay.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          log = Path("retention-replay.txt").read_text()
+          assert "--- SKIP:" not in log, "retention/replay requires every backend and sink to execute"
+          PY
+      - name: Preserve retention/replay results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-retention-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: retention-replay.txt
+          if-no-files-found: error
+
   integration-test:
     name: Integration Tests
     runs-on: ubuntu-latest
@@ -436,6 +514,7 @@ jobs:
       - production-gate
       - storage-mysql
       - storage-postgres
+      - source-retention-replay
       - integration-test
       - connector-e2e
       - bench-baseline

@@ -698,6 +698,11 @@ func (r *Runner) Start(ctx context.Context) error {
 			r.runActive = false
 		}
 		if startErr != nil {
+			var actionable *core.CheckpointValidationError
+			if errors.As(startErr, &actionable) {
+				r.stats.LastErrorCode = actionable.ErrorCode()
+				r.stats.LastErrorRemediation = actionable.ErrorRemediation()
+			}
 			r.stats.LastError = fmt.Sprintf("%s: %v", stage, startErr)
 			// Checkpoint-stage failures already carry a precise machine code
 			// (e.g. checkpoint.file.invalid) plus targeted remediation from
@@ -1163,10 +1168,21 @@ func (r *Runner) handleReadError(ctx context.Context, err error, consecutiveErro
 	if ctx.Err() != nil {
 		return true
 	}
+	var actionable *core.CheckpointValidationError
+	if errors.As(err, &actionable) {
+		r.setCheckpointFailure("source history unavailable", err)
+		r.mu.Lock()
+		r.status = StatusFailed
+		r.mu.Unlock()
+		r.emitDiagnostic(ctx, "retry", "failure", actionable.ErrorCode(), 0, 1, "", "")
+		r.alertManager.Send(ctx, alert.Event{Level: alert.LevelError, Title: "Source history unavailable", Message: err.Error(), JobName: r.spec.Name})
+		return true
+	}
 	if errors.Is(err, io.EOF) {
 		r.markSourceExhausted()
 		return true
 	}
+
 	(*consecutiveErrors)++
 	r.emitDiagnostic(ctx, "retry", "failure", "source_read_failed", 0, *consecutiveErrors+1, "", "")
 	r.mu.Lock()
