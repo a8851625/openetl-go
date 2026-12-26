@@ -174,6 +174,14 @@ func (s *Server) RunPreflight(ctx context.Context, spec *pipeline.Spec) *Preflig
 	addConnectorReadiness(spec, result)
 	addOperationalGuidance(spec, result)
 	addFirstRunRecommendations(spec, result)
+	if spec != nil && len(spec.Transforms) > 0 && len(result.Tables) == 0 {
+		addPreflightGuidance(result, PreflightGuidance{Level: "warning", Category: "schema", Code: "post-transform-schema-unverified",
+			Message: "direct source metadata and DDL previews do not prove the schema produced by arbitrary transforms or dynamic routing",
+			Action:  "dry-run representative synthetic records through the configured transforms and verify the mapped target fields/types; recheck after correcting the mapping, and confirm the real write and verification separately"})
+	}
+	addPreflightGuidance(result, PreflightGuidance{Level: "info", Category: "delivery", Code: "configuration-check-snapshot",
+		Message: "configuration checks describe the current observations only; they do not prove a successful run, write or verification",
+		Action:  "after correcting configuration, check again; connectivity, permissions, schema and plugins can change before execution, where runtime safety checks still apply"})
 
 	if len(result.Issues) == 0 {
 		result.Summary = "all checks passed"
@@ -1625,7 +1633,12 @@ func (s *Server) checkMySQLCDC(ctx context.Context, spec *pipeline.Spec, result 
 	}
 
 	// Check replication grants.
-	grants := checkMySQLGrants(ctx, db, user, host)
+	grants, grantsErr := checkMySQLGrants(ctx, db)
+	if grantsErr != nil {
+		result.Issues = append(result.Issues, PreflightIssue{Level: "warning", Check: "mysql-replication-grant-unknown",
+			Message:     "effective MySQL replication grants could not be inspected; permissions remain unverified",
+			Remediation: "ask the connection owner to verify REPLICATION SLAVE and REPLICATION CLIENT for the effective account, then check again; runtime replication still requires these grants"})
+	}
 	for _, g := range grants {
 		result.Issues = append(result.Issues, PreflightIssue{
 			Level:       "error",
@@ -1653,12 +1666,24 @@ func (s *Server) checkMySQLCDC(ctx context.Context, spec *pipeline.Spec, result 
 	database := stringField(cfg, "database", "")
 	if database != "" {
 		tables := stringSliceField(cfg, "tables")
+		if len(tables) == 0 && spec.Source.Type == "mysql_snapshot_cdc" {
+			tables = []string{stringField(cfg, "table", "")}
+		}
 		for _, table := range tables {
 			table = strings.TrimSpace(table)
 			if table == "" || table == "*" {
 				continue
 			}
 			schemaName, tableName := mysqlPreflightTableTarget(database, table)
+			// Snapshot reads need SELECT, even when metadata is visible. No rows
+			// or business values are returned by this probe.
+			if spec.Source.Type == "mysql_snapshot_cdc" {
+				field := "source.config.tables"
+				if strings.TrimSpace(stringField(cfg, "table", "")) != "" && len(stringSliceField(cfg, "tables")) == 0 {
+					field = "source.config.table"
+				}
+				checkMySQLTableSelect(ctx, db, schemaName, tableName, field, result)
+			}
 			var count int
 			err := db.QueryRowContext(ctx,
 				"SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=? AND table_name=?", schemaName, tableName,
@@ -1920,6 +1945,13 @@ func checkMySQLBatchTable(ctx context.Context, db *sql.DB, cfg map[string]any, d
 			Remediation: "create the table, pick an existing table from connection context, or update source.config.database/table",
 		})
 		result.Passed = false
+		return
+	}
+	columns := stringSliceField(cfg, "columns")
+	if len(columns) > 0 {
+		columns = append(append([]string(nil), columns...), stringField(cfg, "pk_column", "id"))
+	}
+	if !checkMySQLTableSelect(ctx, db, schemaName, tableName, "source.config.table", result, columns...) {
 		return
 	}
 
@@ -4767,23 +4799,27 @@ var requiredCDCGrantees = []string{"REPLICATION SLAVE", "REPLICATION CLIENT", "S
 
 // checkMySQLGrants verifies the CDC user has the required replication grants.
 // It queries SHOW GRANTS and matches expected strings.
-func checkMySQLGrants(ctx context.Context, db *sql.DB, user, host string) []string {
-	rows, err := db.QueryContext(ctx, fmt.Sprintf("SHOW GRANTS FOR '%s'@'%%'", user))
+func checkMySQLGrants(ctx context.Context, db *sql.DB) ([]string, error) {
+	// Inspect the authenticated principal, which can differ from user@'%'.
+	rows, err := db.QueryContext(ctx, "SHOW GRANTS")
 	if err != nil {
-		// Try without host specifier
-		rows, err = db.QueryContext(ctx, "SHOW GRANTS")
-		if err != nil {
-			return nil // can't verify, skip
-		}
+		return nil, err
 	}
 	defer rows.Close()
 
 	grantTexts := []string{}
 	for rows.Next() {
 		var g string
-		if err := rows.Scan(&g); err == nil {
-			grantTexts = append(grantTexts, strings.ToUpper(g))
+		if err := rows.Scan(&g); err != nil {
+			return nil, err
 		}
+		grantTexts = append(grantTexts, strings.ToUpper(g))
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(grantTexts) == 0 {
+		return nil, fmt.Errorf("no grants returned")
 	}
 
 	var missing []string
@@ -4800,7 +4836,7 @@ func checkMySQLGrants(ctx context.Context, db *sql.DB, user, host string) []stri
 			missing = append(missing, required)
 		}
 	}
-	return missing
+	return missing, nil
 }
 
 // ── Config helpers ────────────────────────────────────────────────────

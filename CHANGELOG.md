@@ -4,6 +4,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Check SELECT privileges for explicit MySQL snapshot/batch tables, retain unknown grant inspection, and locate connection/plugin declaration failures with correction steps.
+- Clear outdated wizard checks after edits, preserve the draft while repairing connections, and explain that configuration checks do not confirm execution, writes or verification. Add real API/UI correction regressions to the existing CI gate.
+
 - Fail visibly on missing/truncated file checkpoints and expired Kafka/WAL positions; preserve asynchronous source retention errors and retryable CDC disconnects. Add real process ACK-before-checkpoint and scoped DLQ recovery fixtures across SQL metadata backends, with source-order/upsert/append reconciliation and an incremental required CI job. See [retention and recovery conditions](./docs/source-retention-replay.md); external local tests and exact-head certification remain separately recorded.
   Retention/replay fixture recovery keeps legal binlog duplicates, routes every event to its isolated target, retains the checkpoint through stale replay, and rejects durable-DLQ fallback as sink ACK evidence.
   Close Kafka consumption sessions before draining residual consume errors and releasing group/client resources; retain genuine shutdown failures across repeated Close calls. Correct isolated TTL aging and compare persisted checkpoint semantics with legal timestamps across SQL metadata stores.

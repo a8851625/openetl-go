@@ -119,6 +119,7 @@ func TestRunPreflightSnapshotCoverageReportsCompositeCursor(t *testing.T) {
 	mock, cleanup := withMySQLCDCPreflightMock(t)
 	defer cleanup()
 	expectCDCBase(mock)
+	mock.ExpectQuery("SELECT \\* FROM `shop`\\.`orders` LIMIT 0").WillReturnRows(sqlmock.NewRows([]string{"order_id", "product_id"}))
 	// table existence (orders exists)
 	mock.ExpectQuery(`SELECT COUNT\(\*\) FROM information_schema\.tables`).
 		WithArgs("shop", "orders").
@@ -158,6 +159,7 @@ func TestRunPreflightSnapshotCoverageWarnsOnNoPKTable(t *testing.T) {
 	mock, cleanup := withMySQLCDCPreflightMock(t)
 	defer cleanup()
 	expectCDCBase(mock)
+	mock.ExpectQuery("SELECT \\* FROM `shop`\\.`audit_log` LIMIT 0").WillReturnRows(sqlmock.NewRows([]string{"id"}))
 	mock.ExpectQuery(`SELECT COUNT\(\*\) FROM information_schema\.tables`).
 		WithArgs("shop", "audit_log").
 		WillReturnRows(sqlmock.NewRows([]string{"count"}).AddRow(1))
@@ -197,6 +199,7 @@ func TestRunPreflightSnapshotCoverageSingleColumnNumeric(t *testing.T) {
 	mock, cleanup := withMySQLCDCPreflightMock(t)
 	defer cleanup()
 	expectCDCBase(mock)
+	mock.ExpectQuery("SELECT \\* FROM `shop`\\.`users` LIMIT 0").WillReturnRows(sqlmock.NewRows([]string{"id"}))
 	mock.ExpectQuery(`SELECT COUNT\(\*\) FROM information_schema\.tables`).
 		WithArgs("shop", "users").
 		WillReturnRows(sqlmock.NewRows([]string{"count"}).AddRow(1))

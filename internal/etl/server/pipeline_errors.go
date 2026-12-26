@@ -119,6 +119,25 @@ func pipelineIssueFromError(code, scope, message, remediation string) PipelineIs
 	}
 }
 
+func linearConnectionIssue(err error) PipelineIssue {
+	message := err.Error()
+	field, scope := "", "pipeline"
+	switch {
+	case strings.HasPrefix(message, "source connection:"):
+		field, scope = "source.connection_ref", "source"
+	case strings.HasPrefix(message, "sink connection:"):
+		field, scope = "sink.connection_ref", "sink"
+	case strings.HasPrefix(message, "transforms["):
+		if end := strings.Index(message, "] connection:"); end > 0 {
+			field, scope = message[:end+1]+".connection_ref", "transform"
+		}
+	case strings.HasPrefix(message, "dlq sink connection:"):
+		field, scope = "dlq.sink.connection_ref", "sink"
+	}
+	return PipelineIssue{Code: "connection_resolution", Scope: scope, Field: field, Message: message,
+		Remediation: "select an existing connection of the matching kind, or correct it in Connections and reload its metadata before checking again"}
+}
+
 func preflightPipelineIssues(result *PreflightResult) []PipelineIssue {
 	if result == nil {
 		return nil

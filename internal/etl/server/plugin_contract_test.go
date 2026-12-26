@@ -53,6 +53,9 @@ func TestPluginInstallRejectsInvalidManifestBeforeWASMLoad(t *testing.T) {
 		{"unknown limit", base + `,"limits":{"cpu":1}}`, "unknown field"},
 		{"zero limit", base + `,"limits":{"timeout_ms":0}}`, "timeout_ms must be"},
 		{"duplicate declaration", base + `,"deterministic":true,"deterministic":false}`, "duplicate manifest key"},
+		{"unsupported ABI", strings.Replace(base, "openetl.plugin.abi/v1", "openetl.plugin.abi/v99", 1) + `}`, "ABI must match"},
+		{"missing entrypoint", strings.Replace(base, `["transform"]`, `["wrong"]`, 1) + `}`, "unique entrypoints"},
+		{"illegal config type", base + `,"config":[{"name":"value","type":"synthetic-sensitive-type"}]}`, "supported types"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			_, ts := newTestHTTPServer(t)
@@ -102,6 +105,15 @@ func TestPluginInstallRejectsInvalidManifestBeforeWASMLoad(t *testing.T) {
 			}
 			if errText, _ := got["error"].(string); !strings.Contains(errText, tc.want) {
 				t.Fatalf("error = %q", errText)
+			}
+			issues := pipelineContractIssues(t, got)
+			issue := pipelineContractIssue(t, issues, "invalid_plugin_manifest")
+			if issue["plugin"] != "bad-manifest" || !strings.HasPrefix(issue["field"].(string), "manifest") || issue["remediation"] == "" {
+				t.Fatalf("manifest failure lost plugin/field/correction: %#v", issue)
+			}
+			serialized, _ := json.Marshal(got)
+			if strings.Contains(string(serialized), "synthetic-sensitive-type") {
+				t.Fatal("declaration value leaked")
 			}
 
 		})
