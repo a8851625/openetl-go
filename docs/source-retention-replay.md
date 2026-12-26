@@ -19,6 +19,12 @@
 | PostgreSQL CDC | DBA 管理 replication slot/WAL 与磁盘空间；`SHOW max_slot_wal_keep_size`、`SHOW wal_keep_size`，并查询 `SELECT slot_name,restart_lsn,confirmed_flush_lsn,wal_status FROM pg_replication_slots`（版本须支持相应列）。`max_slot_wal_keep_size=-1` 不限制 slot 保留容量，仍需空间告警；`wal_keep_size` 不保证 logical slot 有效。 | 恢复的 LSN 不能早于 slot restart/confirmed 位置，缺失 slot、不可用 WAL、显式 slot invalidation 显示 `checkpoint.postgres_cdc.retention_gap`。不能为旧 checkpoint 静默新建 slot。普通网络 EOF 保持可见断线错误，不能当作有限源完成。要求原 slot、publication、数据库位置域可恢复。 |
 | 本地 CSV / JSONL | 文件管理方设置归档/删除时间与磁盘容量；用 `stat` 记录大小、保留策略和文件备份。runtime 不设置 TTL。 | 保留不可变前缀和全部未确认后缀，可追加。新 checkpoint 存绝对 byte cursor 及其前最多 4096 字节 SHA-256；CSV 保留 row cursor/headers。缺失文件、大小小于 cursor 或 cursor 附近改写显示 `checkpoint.file.retention_gap`；旧 row-only checkpoint 超出行数也失败。旧 checkpoint 没有 digest 时不能证明同长度替换；digest 也不是整文件身份/完整性证明。读期间改写/轮转及未确认后缀的外部删除不受保护，必须保留原文件。 |
 
+Kafka 资源关闭在最后 durable checkpoint/ACK 后取消并等待消费会话结束，收取残留消费错误，
+再关闭 consumer group 和其独立拥有的 client。消费错误保持可见，不能冒充资源关闭失败；
+真正的 LeaveGroup/client 关闭错误仍使 drain 失败并保留 checkpoint/DLQ，重复 Close 保留同一错误。
+`TestKafkaRetentionCloseAndReopenWire` 通过真实 Sarama/wire mock 核对错误、资源释放与重开；
+真实 broker restart 仍由 mandatory `hack/e2e-debezium-mysql.sh` 验证。
+
 错误码、`last_error` 和 `last_error_remediation` 经现有 pipeline stats/API/UI 诊断入口可见。
 线性和 DAG runtime 把 retention gap 作为失败，不能以 EOF 成功或无限重试掩盖缺口。
 已确认的更早安全范围仍可提交；缺口本身不能跨越 checkpoint 安全门。
@@ -95,7 +101,7 @@ MySQL 用 `SELECT id,version,value FROM target ORDER BY id`；ClickHouse source_
 
 从仓库根运行。先记录 `git rev-parse HEAD`、`go version`，真实外部测试还记录
 MySQL/PostgreSQL/ClickHouse 版本。所有 fixture 使用隔离合成表；**禁止把 retention
-测试连接到业务 MySQL**，它会修改全局 binlog TTL、轮转和 purge，并恢复原 TTL。
+测试连接到业务 MySQL**，它会修改全局 binlog TTL/auto-purge、轮转和 purge，并恢复原设置。
 
 ```sh
 go test -race -count=1 ./internal/etl/source ./internal/etl/pipeline \
@@ -110,11 +116,16 @@ OPENETL_RETENTION_ISOLATED_MYSQL=1 go test -race -count=1 -tags=integration -tim
 | --- | --- | --- |
 | 正常保留、追加、缺失、截断、同长度改写、恢复 | `TestFileRetentionRestartAndRecovery`：CSV/JSONL keys 1..3；`TestSourceRetentionMetadataBackends`：三 metadata store，恢复后 keys 1/2/3、versions 1/1/2 | 原 cursor 续读，失败可见且 metadata position 不变，恢复后内容一致。 |
 | 正常 binlog 保留、重启 | `TestMySQLSourceLogRetentionIntegration`：100 稳定键，未确认 inserts 2..100、id=2 v2 update、id=3 delete | 原 binlog checkpoint 可恢复未确认事件。 |
-| 真正时间过期 / 管理员强制 purge | 同测试：TTL=1 秒后等到轮转触发过期；另用 `PURGE BINARY LOGS TO`，不使用 RESET MASTER | `SHOW BINARY LOGS` 证明旧文件消失，缺口 keys 101/102 被明确记录，旧位置失败；无同域备份时不声称恢复历史。强制 purge 是容量清理的对照，不证明自动总容量策略。 |
+| 真正时间过期 / 管理员强制 purge | 同测试：先轮转关闭 checkpoint 所在日志，再核对 TTL=1 秒/auto-purge 生效，有界轮询轮转触发的实际过期；另用 `PURGE BINARY LOGS TO`，不使用 RESET MASTER | `SHOW BINARY LOGS` 证明旧文件消失，缺口 keys 101/102 被明确记录，旧位置失败；无同域备份时不声称恢复历史。强制 purge 是容量清理的对照，不证明自动总容量策略。 |
 | Kafka / WAL retained range、异步源终止 | `TestKafkaRetention*`（含 Sarama wire mock）/ `TestPostgresSlotRetentionGap` / `TestStreamingSourceRetentionAndNetworkEOFAreNotCompletion`、linear/DAG tests | 检查已知边界与错误传播；不声称实跑 Kafka TTL/WAL 容量失效。已有 connector 认证范围不变。 |
 | sink ACK 后 checkpoint Save 前崩溃及重启 | `TestRetentionReplaySQLSinksIntegration`：10 keys，三 metadata × MySQL upsert / CH HTTP / CH native / CH append | OS 子进程退出 86；独立进程重启。目标 ACK 真实存在、旧 checkpoint 保留；按键/版本/内容核对。source 为确定性 fixture，不替代 live CDC 路径认证。 |
 | v1/v2/v3、同版本重投、tombstone、延迟旧 DLQ | 同测试：id=1 update / id=2 delete，旧 v1 按 ID replay | 验收 CH source_order 保持 v3/删除、普通 MySQL upsert 的旧值覆盖与复活边界；append 物理重复且拒绝 DELETE。 |
 | DLQ 成功/失败、ACK 保存前与删除前崩溃 | `TestRetentionDLQProcessRecoveryBackends` 及 SQL sink 测试：选定 ID、同 pipeline 未选 ID、另一 pipeline ID | 三 store 持久化，子进程重开；只删选定 ID，source checkpoint 不变；持久化 ACK 后使用无效 sink 配置证明 cleanup-only。 |
+
+checkpoint 夹具写入合法时间戳，先读回数据库保存的真实基线。崩溃和 replay 前后严格核对
+JSON 位置语义、job/source/pipeline/generation 与时间戳；PostgreSQL JSONB 的空格或键顺序
+差异不表示推进，offset/身份/版本变化仍必须失败，并输出 before/after。file sink 恢复后的
+源 offset 经现有 checkpoint envelope 解包核对；“不推进”比较仍核对整个位置及 sink receipt。
 
 新增 Test gate job `source-retention-replay` 对隔离 MySQL 8.0/PostgreSQL 16/ClickHouse 24.3
 执行整个真实矩阵并拒绝 skip，纳入原聚合 gate；原 connector/candidate/metadata 测试

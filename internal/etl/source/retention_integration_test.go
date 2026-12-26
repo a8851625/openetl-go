@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -30,17 +31,26 @@ func TestMySQLSourceLogRetentionIntegration(t *testing.T) {
 	defer db.Close()
 	var version string
 	var expiry int64
-	if err := db.QueryRow("SELECT VERSION(),@@GLOBAL.binlog_expire_logs_seconds").Scan(&version, &expiry); err != nil {
+	var autoPurge bool
+	if err := db.QueryRow("SELECT VERSION(),@@GLOBAL.binlog_expire_logs_seconds,@@GLOBAL.binlog_expire_logs_auto_purge").Scan(&version, &expiry, &autoPurge); err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("MySQL %s, original binlog_expire_logs_seconds=%d", version, expiry)
+	t.Logf("MySQL %s, original binlog_expire_logs_seconds=%d, auto_purge=%t", version, expiry, autoPurge)
 	execSQL := func(query string) {
 		t.Helper()
 		if _, err := db.Exec(query); err != nil {
 			t.Fatal(err)
 		}
 	}
-	defer db.Exec(fmt.Sprintf("SET GLOBAL binlog_expire_logs_seconds=%d", expiry))
+	defer func() {
+		if _, err := db.Exec(fmt.Sprintf("SET GLOBAL binlog_expire_logs_auto_purge=%t", autoPurge)); err != nil {
+			t.Errorf("restore binlog auto-purge: %v", err)
+		}
+		if _, err := db.Exec(fmt.Sprintf("SET GLOBAL binlog_expire_logs_seconds=%d", expiry)); err != nil {
+			t.Errorf("restore binlog TTL: %v", err)
+		}
+	}()
+	execSQL("SET GLOBAL binlog_expire_logs_auto_purge=ON")
 	execSQL("SET GLOBAL binlog_expire_logs_seconds=86400")
 	table := "retention_" + strings.ReplaceAll(uuid.NewString(), "-", "")
 	execSQL("CREATE TABLE " + table + " (id BIGINT PRIMARY KEY, version BIGINT NOT NULL, value VARCHAR(100))")
@@ -66,7 +76,7 @@ func TestMySQLSourceLogRetentionIntegration(t *testing.T) {
 		}
 		config["port"] = port
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
 	var readerSequence int
 	readFrom := func(cp core.Checkpoint) core.RecordReader {
@@ -152,13 +162,55 @@ func TestMySQLSourceLogRetentionIntegration(t *testing.T) {
 				gapID = 102
 			}
 			execSQL(fmt.Sprintf("INSERT INTO %s VALUES (%d,1,'unacknowledged-%d')", table, gapID, gapID))
+			// Close the checkpointed log before aging it: rotating an active log
+			// updates its modification time, restarting MySQL's expiration age.
+			execSQL("FLUSH BINARY LOGS")
+			retainedLogs := func() []string {
+				t.Helper()
+				rows, err := db.Query("SHOW BINARY LOGS")
+				if err != nil {
+					t.Fatal(err)
+				}
+				defer rows.Close()
+				var retained []string
+				for rows.Next() {
+					var file, encrypted string
+					var size uint64
+					if err := rows.Scan(&file, &size, &encrypted); err != nil {
+						t.Fatal(err)
+					}
+					retained = append(retained, file)
+				}
+				if err := rows.Err(); err != nil {
+					t.Fatal(err)
+				}
+				return retained
+			}
 			if mode == "time-expiry" {
 				execSQL("SET GLOBAL binlog_expire_logs_seconds=1")
-				// MySQL expiration runs at rotation, not continuously.
-				time.Sleep(2100 * time.Millisecond)
-				execSQL("FLUSH BINARY LOGS")
+				var effective int64
+				var enabled bool
+				if err := db.QueryRow("SELECT @@GLOBAL.binlog_expire_logs_seconds,@@GLOBAL.binlog_expire_logs_auto_purge").Scan(&effective, &enabled); err != nil {
+					t.Fatal(err)
+				}
+				if effective != 1 || !enabled {
+					t.Fatalf("TTL fixture settings: seconds=%d auto_purge=%t", effective, enabled)
+				}
+				t.Logf("closed log=%s; effective TTL=%ds auto_purge=%t", oldPos.File, effective, enabled)
+				// Expiration runs at rotation. Poll actual logs with a bounded
+				// deadline; this branch never issues PURGE or resets lineage.
+				deadline := time.Now().Add(20 * time.Second)
+				for {
+					time.Sleep(1100 * time.Millisecond)
+					execSQL("FLUSH BINARY LOGS")
+					if !slices.Contains(retainedLogs(), oldPos.File) {
+						break
+					}
+					if time.Now().After(deadline) {
+						t.Fatalf("closed log %s did not expire with TTL=%d and auto_purge=%t; retained=%v", oldPos.File, effective, enabled, retainedLogs())
+					}
+				}
 			} else {
-				execSQL("FLUSH BINARY LOGS")
 				current := logPosition()
 				var newest mysqlCDCPosition
 				if err := json.Unmarshal(current.Position, &newest); err != nil {
@@ -166,29 +218,9 @@ func TestMySQLSourceLogRetentionIntegration(t *testing.T) {
 				}
 				execSQL("PURGE BINARY LOGS TO '" + newest.File + "'")
 			}
-			rows, err := db.Query("SHOW BINARY LOGS")
-			if err != nil {
-				t.Fatal(err)
-			}
-			var retained []string
-			for rows.Next() {
-				var file string
-				var size uint64
-				var encrypted string
-				if err := rows.Scan(&file, &size, &encrypted); err != nil {
-					t.Fatal(err)
-				}
-				if file == oldPos.File {
-					t.Fatal("fixture did not actually remove checkpointed log")
-				}
-				retained = append(retained, file)
-			}
-			if err := rows.Err(); err != nil {
-				t.Fatal(err)
-			}
-			rows.Close()
-			if len(retained) == 0 {
-				t.Fatal("missing retained range")
+			retained := retainedLogs()
+			if len(retained) == 0 || slices.Contains(retained, oldPos.File) {
+				t.Fatalf("fixture did not remove checkpointed log %s; retained=%v", oldPos.File, retained)
 			}
 			gapReader := readFrom(old)
 			_, err = gapReader.Read(ctx)

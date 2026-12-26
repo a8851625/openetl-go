@@ -169,15 +169,14 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 				}
 				baseRows := strings.Join(expected, "\n")
 				original := []byte(`{"offset":0}`)
-				if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original}); err != nil {
+				if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original, Timestamp: time.Now().UTC()}); err != nil {
 					t.Fatal(err)
 				}
 				defer store.DeleteCheckpoint(context.Background(), cfg.Job)
+				baseline := retentionLoadCheckpoint(t, store, cfg.Job)
+				retentionAssertFixtureOffset(t, baseline, 0)
 				runReplayProcess(t, cfg, "run_crash", 0, false)
-				cp, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-				if err != nil || cp == nil || string(cp.Position) != string(original) {
-					t.Fatal("crash committed source checkpoint")
-				}
+				retentionAssertCheckpointUnchanged(t, store, baseline)
 				if got := queryRows(); got != baseRows {
 					t.Fatalf("10 ACKed keys/versions/content before crash: %q", got)
 				}
@@ -238,10 +237,7 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 						t.Fatal("stale replay did not delete selected ID")
 					}
 				}
-				cpAfter, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-				if err != nil || cpAfter == nil || string(cpBefore.Position) != string(cpAfter.Position) {
-					t.Fatal("stale DLQ replay changed source checkpoint")
-				}
+				retentionAssertCheckpointUnchanged(t, store, cpBefore)
 				want := strings.Join(newExpected, "\n")
 				if mode == "mysql-upsert" {
 					want = baseRows

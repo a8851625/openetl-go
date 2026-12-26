@@ -290,9 +290,14 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 		}
 	}
 
+	// Close cancels only after the runner has reached its durability boundary.
+	consumeCtx, consumeCancel := context.WithCancel(ctx)
+	reader.consumeCancel = consumeCancel
+	reader.consumeDone = make(chan struct{})
 	handler := &kafkaHandler{reader: reader}
 
 	go func() {
+		defer close(reader.consumeDone)
 		defer close(reader.records)
 		// Reconnect loop: on transient errors, retry after backoff.
 		backoff := time.Second
@@ -304,7 +309,7 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 			default:
 			}
 
-			consumeErr := group.Consume(ctx, []string{s.topic}, handler)
+			consumeErr := group.Consume(consumeCtx, []string{s.topic}, handler)
 			if consumeErr != nil {
 				if ctx.Err() != nil || reader.isClosed() {
 					return
@@ -324,6 +329,8 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 				default:
 				}
 				select {
+				case <-consumeCtx.Done():
+					return
 				case <-time.After(backoff):
 				case <-reader.done:
 					return
@@ -588,6 +595,9 @@ type kafkaReader struct {
 	done             chan struct{}
 	closed           bool
 	closeOnce        sync.Once
+	closeErr         error
+	consumeCancel    context.CancelFunc
+	consumeDone      chan struct{}
 	mu               sync.Mutex
 	offsets          map[int32]int64
 	committedOffsets map[int32]int64
@@ -825,18 +835,54 @@ func sameConsumerSession(a, b sarama.ConsumerGroupSession) bool {
 }
 
 func (r *kafkaReader) Close() error {
-	var err error
 	r.closeOnce.Do(func() {
 		r.mu.Lock()
 		r.closed = true
 		r.mu.Unlock()
 		close(r.done)
-		err = r.group.Close()
+		if r.consumeCancel != nil {
+			r.consumeCancel()
+		}
+		if r.consumeDone != nil {
+			// Consume returns after claims, cleanup and heartbeat have stopped.
+			// LeaveGroup/client closure must not race that session teardown.
+			<-r.consumeDone
+		}
+		if r.group != nil {
+			// Sarama Close drains Errors and returns the last queued *consume*
+			// error as if resource closure failed. Collect those after Consume
+			// has stopped; preserve them on the reader's diagnostic channel.
+			groupErrors := r.group.Errors()
+		drain:
+			for {
+				select {
+				case consumeErr, ok := <-groupErrors:
+					if !ok {
+						break drain
+					}
+					if consumeErr != nil {
+						select {
+						case r.errors <- kafkaRetentionError(consumeErr):
+						default:
+						}
+					}
+				default:
+					break drain
+				}
+			}
+			if err := r.group.Close(); err != nil {
+				r.closeErr = fmt.Errorf("close kafka consumer group: %w", err)
+			}
+		}
+		// NewConsumerGroupFromClient does not own the client. Always release
+		// it, including when LeaveGroup fails, and retain the actual error.
 		if r.client != nil {
-			err = errors.Join(err, r.client.Close())
+			if err := r.client.Close(); err != nil {
+				r.closeErr = errors.Join(r.closeErr, fmt.Errorf("close kafka client: %w", err))
+			}
 		}
 	})
-	return err
+	return r.closeErr
 }
 
 type kafkaPosition struct {

@@ -1,6 +1,7 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -16,6 +17,7 @@ import (
 	"time"
 
 	"github.com/a8851625/openetl-go/internal/etl/alert"
+	"github.com/a8851625/openetl-go/internal/etl/checkpoint"
 	"github.com/a8851625/openetl-go/internal/etl/core"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 	"github.com/a8851625/openetl-go/internal/etl/registry"
@@ -397,17 +399,16 @@ func TestRetentionReplayFileProcessCrash(t *testing.T) {
 	dir := t.TempDir()
 	store := retentionTestStore(t, "sqlite", dir)
 	job := uuid.NewString()
-	if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: job, Source: replayFixtureSourceType, Position: json.RawMessage(`{"offset":0}`)}); err != nil {
+	if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: job, Source: replayFixtureSourceType, Position: json.RawMessage(`{"offset":0}`), Timestamp: time.Now().UTC()}); err != nil {
 		t.Fatal(err)
 	}
+	baseline := retentionLoadCheckpoint(t, store, job)
+	retentionAssertFixtureOffset(t, baseline, 0)
 	store.Close()
 	cfg := replayProcessConfig{Backend: "sqlite", Dir: dir, Job: job, Sink: pipeline.SinkSpec{Type: "file_sink", Config: map[string]any{"output_dir": filepath.Join(dir, "out"), "format": "jsonl"}}}
 	runReplayProcess(t, cfg, "run_crash", 0, false)
 	store = retentionTestStore(t, "sqlite", dir)
-	cp, err := store.LoadCheckpoint(context.Background(), job)
-	if err != nil || cp == nil || string(cp.Position) != `{"offset":0}` {
-		t.Fatal("crash committed source checkpoint")
-	}
+	retentionAssertCheckpointUnchanged(t, store, baseline)
 	store.Close()
 	before := retentionFileRows(t, filepath.Join(dir, "out"))
 	if len(before) != 10 {
@@ -420,10 +421,7 @@ func TestRetentionReplayFileProcessCrash(t *testing.T) {
 	}
 	store = retentionTestStore(t, "sqlite", dir)
 	defer store.Close()
-	cp, err = store.LoadCheckpoint(context.Background(), job)
-	if err != nil || cp == nil || !strings.Contains(string(cp.Position), `"offset":10`) {
-		t.Fatalf("restart checkpoint: %+v %v", cp, err)
-	}
+	retentionAssertFixtureOffset(t, retentionLoadCheckpoint(t, store, job), 10)
 	t.Log("real process crash/restart: 10 keys/version/content match; file sink content-addressed batches (supplementary, not SQL upsert or live broker certification)")
 }
 
@@ -433,14 +431,13 @@ func TestRetentionReplayRejectsDLQAsSinkACK(t *testing.T) {
 	defer store.Close()
 	cfg := replayProcessConfig{Backend: "sqlite", Dir: dir, Job: uuid.NewString(), Sink: pipeline.SinkSpec{Type: replayFailingSinkType, Config: map[string]any{}}}
 	original := json.RawMessage(`{"offset":0}`)
-	if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original}); err != nil {
+	if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original, Timestamp: time.Now().UTC()}); err != nil {
 		t.Fatal(err)
 	}
+	baseline := retentionLoadCheckpoint(t, store, cfg.Job)
+	retentionAssertFixtureOffset(t, baseline, 0)
 	runReplayProcess(t, cfg, "run_crash", 0, true)
-	cp, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-	if err != nil || cp == nil || string(cp.Position) != string(original) {
-		t.Fatal("rejected ACK crash advanced the checkpoint")
-	}
+	retentionAssertCheckpointUnchanged(t, store, baseline)
 	items, err := store.ListDeadLetters(context.Background(), storage.DLQFilter{JobName: cfg.Job, Limit: 100})
 	if err != nil || len(items) != 10 {
 		t.Fatalf("expected durable DLQ fallback for all 10 failed keys: count=%d err=%v", len(items), err)
@@ -458,11 +455,8 @@ func TestRetentionDLQProcessRecoveryBackends(t *testing.T) {
 			cfg := replayProcessConfig{Backend: backend, Dir: dir, Job: uuid.NewString(), Sink: pipeline.SinkSpec{
 				Type: "file_sink", Config: map[string]any{"output_dir": filepath.Join(dir, "out"), "format": "jsonl"}}}
 			defer store.DeleteCheckpoint(context.Background(), cfg.Job)
-			testRetentionDLQWindows(t, store, cfg)
-			cp, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-			if err != nil || cp == nil || string(cp.Position) != `{"offset":10}` {
-				t.Fatalf("DLQ helper did not preserve checkpoint for subsequent replay: %+v %v", cp, err)
-			}
+			baseline := testRetentionDLQWindows(t, store, cfg)
+			retentionAssertCheckpointUnchanged(t, store, baseline)
 		})
 	}
 }
@@ -487,27 +481,26 @@ func retentionWriteDLQ(t *testing.T, store storage.Storage, job string, rec core
 	return 0
 }
 
-func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProcessConfig) {
+func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProcessConfig) *storage.CheckpointRecord {
 	t.Helper()
 	ctx := context.Background()
 	original := json.RawMessage(`{"offset":10}`)
-	if err := store.SaveCheckpoint(ctx, &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original}); err != nil {
+	if err := store.SaveCheckpoint(ctx, &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original, Timestamp: time.Now().UTC()}); err != nil {
 		t.Fatal(err)
 	}
 	defer func() {
 		_, _ = store.DeleteDeadLettersByFilter(ctx, storage.DLQFilter{JobName: cfg.Job})
 		_, _ = store.DeleteDeadLettersByFilter(ctx, storage.DLQFilter{JobName: cfg.Job + "-other"})
 	}()
+	baseline := retentionLoadCheckpoint(t, store, cfg.Job)
+	retentionAssertFixtureOffset(t, baseline, 10)
 	// The caller owns the checkpoint through subsequent stale-version replay.
 	table, _ := cfg.Sink.Config["table"].(string)
 	otherID := retentionWriteDLQ(t, store, cfg.Job+"-other", replayBusinessRecord(table, 99, 1, 99, core.OpInsert))
 	unselected := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(table, 98, 1, 98, core.OpInsert))
 	assertPreserved := func() {
 		t.Helper()
-		cp, err := store.LoadCheckpoint(ctx, cfg.Job)
-		if err != nil || cp == nil || string(cp.Position) != string(original) {
-			t.Fatal("DLQ replay advanced source checkpoint")
-		}
+		retentionAssertCheckpointUnchanged(t, store, baseline)
 		for _, pair := range []struct {
 			job string
 			id  int64
@@ -572,4 +565,87 @@ func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProc
 	runReplayProcess(t, cfg, "replay", id, false)
 	assertPreserved()
 	t.Log("DLQ success, sink failure, crash before replay ACK and after ACK: selected-ID cleanup, unrelated IDs retained, source checkpoint unchanged")
+	return baseline
+}
+
+// Compare the database-loaded baseline, preserving JSON semantics across JSONB
+// and text storage. A formatting difference is not checkpoint advancement.
+func retentionPosition(raw json.RawMessage) (any, error) {
+	if !json.Valid(raw) {
+		return nil, errors.New("invalid checkpoint JSON")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
+	var position any
+	err := decoder.Decode(&position)
+	return position, err
+}
+
+func retentionCheckpointsEqual(before, after *storage.CheckpointRecord) bool {
+	if before == nil || after == nil {
+		return false
+	}
+	left, leftErr := retentionPosition(before.Position)
+	right, rightErr := retentionPosition(after.Position)
+	return leftErr == nil && rightErr == nil && reflect.DeepEqual(left, right) &&
+		before.JobName == after.JobName && before.Source == after.Source &&
+		before.PipelineID == after.PipelineID && before.Generation == after.Generation &&
+		before.Timestamp.Equal(after.Timestamp) && before.UpdatedAt.Equal(after.UpdatedAt)
+}
+
+func retentionLoadCheckpoint(t *testing.T, store storage.Storage, job string) *storage.CheckpointRecord {
+	t.Helper()
+	cp, err := store.LoadCheckpoint(context.Background(), job)
+	if err != nil || cp == nil {
+		t.Fatalf("load checkpoint job=%s: cp=%+v err=%v", job, cp, err)
+	}
+	return cp
+}
+
+func retentionAssertFixtureOffset(t *testing.T, cp *storage.CheckpointRecord, offset int) {
+	t.Helper()
+	sourceCP, err := checkpoint.UnwrapForSource(&core.Checkpoint{Source: cp.Source, Position: cp.Position})
+	if err != nil {
+		t.Fatalf("unwrap fixture checkpoint: %v", err)
+	}
+	position, err := retentionPosition(sourceCP.Position)
+	if err != nil || cp.Source != replayFixtureSourceType || cp.PipelineID != "" || cp.Generation != 0 ||
+		!reflect.DeepEqual(position, map[string]any{"offset": json.Number(strconv.Itoa(offset))}) {
+		t.Fatalf("fixture checkpoint offset=%d: cp=%+v err=%v", offset, cp, err)
+	}
+}
+
+func retentionAssertCheckpointUnchanged(t *testing.T, store storage.Storage, before *storage.CheckpointRecord) {
+	t.Helper()
+	after := retentionLoadCheckpoint(t, store, before.JobName)
+	if !retentionCheckpointsEqual(before, after) {
+		t.Fatalf("checkpoint changed: before=%+v position=%s after=%+v position=%s", before, before.Position, after, after.Position)
+	}
+	t.Logf("checkpoint unchanged: job=%s source=%s pipeline=%q generation=%d before=%s after=%s", before.JobName, before.Source, before.PipelineID, before.Generation, before.Position, after.Position)
+}
+
+func TestRetentionCheckpointComparison(t *testing.T) {
+	before := storage.CheckpointRecord{JobName: "fixture", Source: replayFixtureSourceType, PipelineID: "pipeline", Generation: 7,
+		Position: json.RawMessage(`{"offset":10,"partition":0}`), Timestamp: time.Now().UTC()}
+	after := before
+	after.Position = json.RawMessage(`{"partition": 0, "offset": 10}`)
+	if !retentionCheckpointsEqual(&before, &after) {
+		t.Fatal("JSONB whitespace/key order was treated as advancement")
+	}
+	for _, mutate := range []func(*storage.CheckpointRecord){
+		func(cp *storage.CheckpointRecord) { cp.Position = json.RawMessage(`{"offset":11,"partition":0}`) },
+		func(cp *storage.CheckpointRecord) { cp.Position = json.RawMessage(`{"offset":10}`) },
+		func(cp *storage.CheckpointRecord) { cp.Position = json.RawMessage(`{"offset":"10","partition":0}`) },
+		func(cp *storage.CheckpointRecord) { cp.Position = json.RawMessage(`invalid`) },
+		func(cp *storage.CheckpointRecord) { cp.Source = "another-source" },
+		func(cp *storage.CheckpointRecord) { cp.PipelineID = "another-pipeline" },
+		func(cp *storage.CheckpointRecord) { cp.Generation++ },
+		func(cp *storage.CheckpointRecord) { cp.Timestamp = cp.Timestamp.Add(time.Second) },
+	} {
+		after = before
+		mutate(&after)
+		if retentionCheckpointsEqual(&before, &after) {
+			t.Fatalf("lost checkpoint identity/position change: %+v", after)
+		}
+	}
 }

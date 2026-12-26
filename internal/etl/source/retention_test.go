@@ -8,7 +8,10 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/IBM/sarama"
 	"github.com/a8851625/openetl-go/internal/etl/core"
@@ -269,5 +272,148 @@ func TestStreamingSourceRetentionAndNetworkEOFAreNotCompletion(t *testing.T) {
 				t.Fatalf("%s network error became completion: %v", name, err)
 			}
 		}
+	}
+}
+
+// Sarama Close returns residual consumer errors as well as LeaveGroup errors.
+// Model that behavior while controlling the final session-teardown error.
+type retentionCloseGroup struct {
+	sarama.ConsumerGroup
+	errors     chan error
+	closeError error
+	closeCount int
+}
+
+func (g *retentionCloseGroup) Errors() <-chan error { return g.errors }
+func (g *retentionCloseGroup) Close() error {
+	g.closeCount++
+	close(g.errors)
+	err := g.closeError
+	for residual := range g.errors {
+		err = residual
+	}
+	return err
+}
+
+type retentionCloseClient struct {
+	sarama.Client
+	closeError error
+	closeCount int
+}
+
+func (c *retentionCloseClient) Close() error {
+	c.closeCount++
+	return c.closeError
+}
+
+func TestKafkaRetentionCloseSeparatesConsumptionAndResourceErrors(t *testing.T) {
+	for _, resourceFailure := range []bool{false, true} {
+		t.Run(fmt.Sprintf("resource-failure=%t", resourceFailure), func(t *testing.T) {
+			group := &retentionCloseGroup{errors: make(chan error, 2)}
+			client := &retentionCloseClient{}
+			leaveErr, clientErr := errors.New("LeaveGroup failed"), errors.New("client release failed")
+			if resourceFailure {
+				group.closeError, client.closeError = leaveErr, clientErr
+			}
+			consumeCtx, cancel := context.WithCancel(context.Background())
+			r := &kafkaReader{group: group, client: client, done: make(chan struct{}), errors: make(chan error, 4),
+				consumeCancel: cancel, consumeDone: make(chan struct{})}
+			go func() {
+				<-consumeCtx.Done()
+				// Error emitted while releasing the final session after stop.
+				group.errors <- &sarama.ConsumerError{Topic: "orders", Partition: 0, Err: io.EOF}
+				close(r.consumeDone)
+			}()
+			var wg sync.WaitGroup
+			for i := 0; i < 2; i++ {
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					err := r.Close()
+					if resourceFailure {
+						if !errors.Is(err, leaveErr) || !errors.Is(err, clientErr) {
+							t.Errorf("lost actual closure error: %v", err)
+						}
+					} else if err != nil {
+						t.Errorf("consumption error blocked closed runtime restart: %v", err)
+					}
+				}()
+			}
+			wg.Wait()
+			if group.closeCount != 1 || client.closeCount != 1 || !r.isClosed() {
+				t.Fatal("owned resources not closed exactly once")
+			}
+			ctx, ctxCancel := context.WithTimeout(context.Background(), time.Second)
+			defer ctxCancel()
+			_, err := r.Read(ctx)
+			if err == nil || errors.Is(err, io.EOF) || !strings.Contains(err.Error(), "EOF") {
+				t.Fatalf("lost retryable consumption diagnostic: %v", err)
+			}
+		})
+	}
+}
+
+// Exercise the shipped source and real Sarama group/client over its wire mock.
+// Live Redpanda restart remains covered by the mandatory Debezium E2E case.
+func TestKafkaRetentionCloseAndReopenWire(t *testing.T) {
+	broker := sarama.NewMockBroker(t, 0)
+	defer broker.Close()
+	expired := &sarama.FetchResponse{Version: 10}
+	expired.AddError("orders", 0, sarama.ErrOffsetOutOfRange)
+	responses := map[string]sarama.MockResponse{
+		"MetadataRequest":        sarama.NewMockMetadataResponse(t).SetBroker(broker.Addr(), broker.BrokerID()).SetLeader("orders", 0, broker.BrokerID()),
+		"OffsetRequest":          sarama.NewMockOffsetResponse(t).SetOffset("orders", 0, sarama.OffsetOldest, 0).SetOffset("orders", 0, sarama.OffsetNewest, 1),
+		"FindCoordinatorRequest": sarama.NewMockFindCoordinatorResponse(t).SetCoordinator(sarama.CoordinatorGroup, "retention-group", broker),
+		"JoinGroupRequest":       sarama.NewMockJoinGroupResponse(t).SetGroupProtocol(sarama.RangeBalanceStrategyName).SetMemberId("member"),
+		"SyncGroupRequest":       sarama.NewMockSyncGroupResponse(t).SetMemberAssignment(&sarama.ConsumerGroupMemberAssignment{Topics: map[string][]int32{"orders": {0}}}),
+		"OffsetFetchRequest":     sarama.NewMockOffsetFetchResponse(t).SetOffset("retention-group", "orders", 0, 0, "", sarama.ErrNoError),
+		"HeartbeatRequest":       sarama.NewMockHeartbeatResponse(t),
+		"LeaveGroupRequest":      sarama.NewMockLeaveGroupResponse(t),
+		"FetchRequest":           sarama.NewMockWrapper(expired),
+	}
+	broker.SetHandlerByMap(responses)
+	src, err := NewKafkaSource(map[string]any{"brokers": []any{broker.Addr()}, "topic": "orders", "group_id": "retention-group", "initial_offset": "oldest"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	opened, err := src.Open(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := opened.(*kafkaReader)
+	defer r.Close()
+	for len(r.group.Errors()) == 0 {
+		select {
+		case <-ctx.Done():
+			t.Fatal("wire fixture did not queue a consumer error")
+		case <-time.After(10 * time.Millisecond):
+		}
+	}
+	if err := r.Close(); err != nil || !r.client.Closed() {
+		t.Fatalf("wire group/client shutdown: closed=%t err=%v", r.client.Closed(), err)
+	}
+	_, err = r.Read(ctx)
+	requireRetentionGap(t, err, "kafka")
+	cp, err := r.Snapshot(ctx)
+	if err != nil || string(cp.Position) != `{"topic":"orders","offsets":{}}` {
+		t.Fatalf("closing advanced unacknowledged source offsets: %s %v", cp.Position, err)
+	}
+	responses["FetchRequest"] = sarama.NewMockSequence(
+		sarama.NewMockFetchResponse(t, 1).SetMessage("orders", 0, 0, sarama.StringEncoder(`{"id":1,"version":1}`)),
+		sarama.NewMockFetchResponse(t, 1))
+	broker.SetHandlerByMap(responses)
+	reopened, err := src.Open(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reopened.Close()
+	rec, err := reopened.Read(ctx)
+	if err != nil || rec.Data["id"] != float64(1) || rec.Data["version"] != float64(1) {
+		t.Fatalf("reopened wire source key/version: %+v %v", rec, err)
+	}
+	if err := reopened.Close(); err != nil {
+		t.Fatal(err)
 	}
 }
