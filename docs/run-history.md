@@ -42,11 +42,18 @@ Runs 下方实时统计仍是当前进程事实。API 历史 ID 为 JSON number�
 
 详情按 diagnostic 的 pipeline_id + run_history_id 展示可靠关联事件及 run/batch 身份；
 仅检查最早的 1000 个已保留事件，明确显示未检查余项及缺失边界。
-现有历史表没有 recovery/operation/connection 关联 ID，不能仅凭时间或错误文本把
-历史行与当前 DLQ、恢复事件串为同一故障。详情明确告知关联未知，并提供此 pipeline
-当前诊断、DLQ 与 Integrity 入口。修复配置/权限/schema 或恢复 sink 后重新预检，
+`GET /api/v2/pipelines/{id}/history/recovery?run_id=<decimal>` 只在该管道最近 20 行中
+查找精确历史身份，再检查最早 1000 个已保留诊断与最近 500 个恢复记录。成功持久化
+DLQ 捕获后产生的 `recovery` 诊断携带运行身份与 recovery UUID 摘要链接；API 只按
+该链接关联，并返回检查上限、未读及未匹配边界。重复 record hash、时间或错误文本
+均不用于关联。旧数据或缺失诊断明确未知，不能推定另一故障。
+分享 URL 保留 pipeline/run/recovery/row/operation 身份；恢复详情与 DLQ 的运行关联
+不成立时显示未知并禁用关联范围的写操作。恢复记录可能跨多次运行，不推断共同根因。
+修复配置/权限/schema 或恢复 sink 后重新预检，
 先 dry-run 再显式 replay；按业务键与版本核对目标。resolved 与 replay success
 不是业务核验通过，仍需吸收 at-least-once 重复。
+
+完整复现及核验边界见 [故障恢复核验](./recovery-verification.md)。
 
 错误覆盖边界：启动前校验拒绝不一定产生运行行；已启动的 startup_failed、checkpoint、
 DLQ/resource/commit 等路径可提供结构化错误；普通 connector 错误只在上层提供结构化

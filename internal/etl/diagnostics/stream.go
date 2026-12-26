@@ -68,6 +68,18 @@ type Batch struct {
 	Sample bool
 }
 type batchKey struct{}
+type bindingKey struct{}
+
+// WithBinding carries runtime-owned identity to the durable DLQ adapter. It
+// does not change the caller's deadline or the business persistence boundary.
+func WithBinding(ctx context.Context, b *Binding) context.Context {
+	return context.WithValue(ctx, bindingKey{}, b)
+}
+
+func BindingFrom(ctx context.Context) *Binding {
+	b, _ := ctx.Value(bindingKey{}).(*Binding)
+	return b
+}
 
 func WithBatch(ctx context.Context, b Batch) context.Context {
 	return context.WithValue(ctx, batchKey{}, b)

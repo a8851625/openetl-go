@@ -294,6 +294,7 @@ export function PipelineIntegrityPanel({ t, pipelineId, status, recordsWritten }
               <p className="font-medium">{t(`integrity.saved.${report.verification.state}`)} · {fmtTime(report.finished_at)}</p>
               <p className="mt-1">{t('integrity.savedScope')} {report.tables.map((table) => table.source_table).join(', ') || '—'} · {t('integrity.generation')}: {report.verification.identity.generation} · v{report.verification.identity.spec_version}</p>
               <p className="mt-1">{t('integrity.savedLimit')}</p>
+              <p className="mt-1" data-testid="integrity-freshness-reason">{t(`integrity.reason.${report.verification.reason}`)} · {fmtTime(report.verification.checked_at)}</p>
             </div>}
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <MiniStat label={t('integrity.source')} value={`${report.source.type} · ${report.source.database}`} />

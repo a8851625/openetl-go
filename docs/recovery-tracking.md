@@ -51,6 +51,17 @@ allowlist. A DLQ identity link requires its pipeline UUID. Missing or mismatched
 objects are explicit and do not select another pipeline or recovery record.
 Sensitive/unsupported parameters are removed from the URL and never echoed.
 
+Run links also preserve `run_id` and exact `operation_id` with its row and
+recovery owner. A committed capture emits a best-effort `recovery` diagnostic
+whose linked digest identifies that recovery UUID, not a recurring record hash.
+History exposes only those retained identity links; missing observations remain
+unknown. Recovery detail includes a bounded `outcomes` projection from current
+DLQ rows and retained operations, with `unrepresented_rows` and `incomplete`.
+`replayed` confirms recorded sink ACK and atomic DLQ removal; `acked` leaves
+cleanup unconfirmed, and `in_flight` does not prove current process liveness.
+Preview operations never count as delivery. Business-key/version verification
+remains separate. See [the recovery verification runbook](./recovery-verification.md).
+
 ## Failure and delivery boundaries
 
 Capture bookkeeping has a one-second transaction budget. If it fails, the

@@ -3453,7 +3453,7 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	// Actions that don't require a running pipeline
 	standaloneActions := map[string]bool{
 		"": true, "spec": true, "checkpoint": true, "checkpoint/reset": true, "checkpoint/set": true,
-		"history": true, "export": true, "dag": true, "delete": true, "schedule": true,
+		"history": true, "history/recovery": true, "export": true, "dag": true, "delete": true, "schedule": true,
 		"reconcile": true, "reconcile/latest": true, "first-run": true, "resync": true, "output/compact": true,
 	}
 	if !ok && !standaloneActions[action] {
@@ -3478,6 +3478,8 @@ func (s *Server) handlePipelineAction(w http.ResponseWriter, r *http.Request) {
 	}
 
 	switch action {
+	case "history/recovery":
+		s.handleRunRecovery(w, r, id)
 	case "first-run":
 		s.handleFirstRun(w, r, id, spec, runner)
 	case "reconcile/latest":

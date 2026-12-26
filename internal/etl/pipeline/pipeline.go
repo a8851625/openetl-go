@@ -2038,6 +2038,9 @@ func (r *Runner) handleFailedRecordAt(ctx context.Context, rec core.Record, err 
 		}
 		dlqCtx, dlqCancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer dlqCancel()
+		r.mu.RLock()
+		dlqCtx = diagnostics.WithBinding(diagnostics.CopyBatch(ctx, dlqCtx), r.diagnosticBinding)
+		r.mu.RUnlock()
 		if dlqErr := r.dlqWriter.WriteDLQ(dlqCtx, entry); dlqErr != nil {
 			r.diagnosticDLQ(ctx, rec, "failure")
 			// DLQ write failed — this is a data-loss risk unless the record is
@@ -2208,6 +2211,9 @@ func (r *Runner) flushPendingDLQ() (drained bool, persisted int) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), dlqFlushTimeout)
 	defer cancel()
+	r.mu.RLock()
+	ctx = diagnostics.WithBinding(ctx, r.diagnosticBinding)
+	r.mu.RUnlock()
 	remaining := make([]DLQEntry, 0, len(pending))
 	succeeded := 0
 	for i, entry := range pending {

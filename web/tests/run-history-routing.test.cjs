@@ -7,20 +7,27 @@ test('persisted run identity survives refresh/share without error text', () => {
   const route = { page: 'pipeline-detail', id, tab: 'runs', context: { pipelineId: id, runId: '42' } };
   assert.deepEqual(parseHash(routeToHash(route)), route);
 });
-test('run context cannot leak to current facts or select another identity', () => {
+test('invalid run and unsupported context cannot select another identity', () => {
   for (const hash of [
     `#/pipelines/${id}/runs?pipeline_id=${id}&run_id=0`,
     `#/pipelines/${id}/runs?pipeline_id=${id}&run_id=42&run_id=43`,
     `#/pipelines/${id}/runs?run_id=42`,
-    `#/pipelines/${id}/issues?pipeline_id=${id}&run_id=42`,
-    `#/dlq?pipeline_id=${id}&run_id=42`,
-    `#/pipelines/${id}/runs?pipeline_id=${id}&run_id=42&recovery_id=${id}`,
-    `#/pipelines/${id}/runs?pipeline_id=${id}&run_id=42&connection_name=warehouse`,
     `#/pipelines/${id}/runs?pipeline_id=${id}&run_id=42&password=secret`,
   ]) {
     const route = parseHash(hash);
     assert.equal(route.invalidContext, true, hash);
     assert.ok(!JSON.stringify(route).includes('secret'));
+  }
+});
+test('a run stays in context through repair, replay and verification entries', () => {
+  const context = { pipelineId: id, runId: '42', recoveryId: id, connectionName: 'warehouse' };
+  for (const page of ['issues', 'dlq', 'connections']) {
+    const route = { page, context };
+    assert.deepEqual(parseHash(routeToHash(route)), route);
+  }
+  for (const tab of ['runs', 'issues', 'logs', 'integrity']) {
+    const route = { page: 'pipeline-detail', id, tab, context };
+    assert.deepEqual(parseHash(routeToHash(route)), route);
   }
 });
 

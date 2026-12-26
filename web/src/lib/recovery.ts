@@ -1,4 +1,4 @@
-import type { DLQItem, RecoveryEvent } from './types';
+import type { DLQItem, RecoveryEvent, RecoveryOperation } from './types';
 import { validRowId, type TaskContext } from './routing';
 
 export function dlqRowId(item: Pick<DLQItem, 'id' | 'row_id'>): string | undefined {
@@ -21,3 +21,14 @@ export function contextMatchesRecovery(context: TaskContext | undefined, event: 
     && (!context?.nodeId || context.nodeId === event.node_id)
     && (!context?.connectionName || (event.connection_known && context.connectionName === event.connection_name));
 }
+
+export function contextMatchesOperation(context: TaskContext, operation: RecoveryOperation): boolean {
+  return context.operationId === operation.id && context.pipelineId === operation.pipeline_id
+    && context.recoveryId === operation.recovery_event_id
+    && context.rowId === dlqRowId({ id: operation.dlq_row_id, row_id: operation.dlq_row_key });
+}
+
+export type RecoveryOutcomes = {
+  rows: { row_id: string; record_hash: string; operation_id?: string; state: string; reason: string }[];
+  rows_limit: number; unrepresented_rows: number; incomplete: boolean; method: string; observed_at: string;
+};

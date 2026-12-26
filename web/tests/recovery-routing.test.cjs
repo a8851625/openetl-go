@@ -57,3 +57,19 @@ test('known association comes from the stored record and mismatches are visible'
   assert.equal(recovery.contextMatchesRecovery(recovery.recoveryContext(event), event), true);
   assert.equal(recovery.recoveryContext({ ...event, connection_known: false }).connectionName, undefined);
 });
+test('selected operation requires exact owner, recovery and decimal row identity', () => {
+  const operationId = 'ab60f523-4a64-49ed-817e-d931d46e3fdd';
+  const context = { pipelineId, recoveryId, operationId, rowId: '9007199254740995', runId: '42' };
+  const route = { page: 'dlq', context };
+  assert.deepEqual(routing.parseHash(routing.routeToHash(route)), route);
+  const operation = { id: operationId, pipeline_id: pipelineId, recovery_event_id: recoveryId,
+    dlq_row_id: 9007199254740996, dlq_row_key: context.rowId };
+  assert.equal(recovery.contextMatchesOperation(context, operation), true);
+  for (const field of ['id', 'pipeline_id', 'recovery_event_id', 'dlq_row_key']) {
+    assert.equal(recovery.contextMatchesOperation(context, { ...operation, [field]: 'other' }), false);
+  }
+  assert.equal(recovery.contextMatchesOperation(context, { ...operation, dlq_row_key: undefined }), false);
+  for (const broken of [{ ...context, rowId: undefined }, { ...context, recoveryId: undefined }, { ...context, operationId: 'invalid' }]) {
+    assert.equal(routing.parseHash(routing.routeToHash({ page: 'dlq', context: broken })).invalidContext, true);
+  }
+});

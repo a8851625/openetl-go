@@ -3,6 +3,7 @@
 export type TaskContext = {
   pipelineId?: string;
   recoveryId?: string;
+  operationId?: string;
   rowId?: string;
   runId?: string;
   nodeId?: string;
@@ -67,7 +68,7 @@ const DETAIL_TABS: DetailTab[] = [
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CONNECTION = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const CONTEXT_FIELDS = {
-  pipeline_id: 'pipelineId', recovery_id: 'recoveryId', row_id: 'rowId',
+  pipeline_id: 'pipelineId', recovery_id: 'recoveryId', operation_id: 'operationId', row_id: 'rowId',
   run_id: 'runId', node_id: 'nodeId', connection_name: 'connectionName', state: 'state',
 } as const;
 const RECOVERY_STATES = ['open', 'replaying', 'resolved', 'abandoned', 'unknown'];
@@ -87,12 +88,12 @@ function readTaskContext(qs: URLSearchParams): TaskContext | null {
     if (!qs.has(parameter)) continue;
     const value = qs.get(parameter) || '';
     if (qs.getAll(parameter).length !== 1) return null;
-    if ((property === 'pipelineId' || property === 'recoveryId') && !UUID.test(value)) return null;
+    if ((property === 'pipelineId' || property === 'recoveryId' || property === 'operationId') && !UUID.test(value)) return null;
     if ((property === 'rowId' || property === 'runId') && !validRowId(value)) return null;
     if (property === 'nodeId' && !validEntityKey(value)) return null;
     if (property === 'connectionName' && !CONNECTION.test(value)) return null;
     if (property === 'state' && !RECOVERY_STATES.includes(value)) return null;
-    (context as Record<string, string>)[property] = property === 'pipelineId' || property === 'recoveryId' ? value.toLowerCase() : value;
+    (context as Record<string, string>)[property] = ['pipelineId', 'recoveryId', 'operationId'].includes(property) ? value.toLowerCase() : value;
   }
   return context;
 }
@@ -128,7 +129,8 @@ export function parseHash(hash = window.location.hash): AppRoute {
   }
   const context = readTaskContext(qs);
   if (!context) return invalid;
-  if (context.runId && !(parts[0] === 'pipelines' && parts[1] && parts[2] === 'runs' && context.pipelineId && !context.recoveryId && !context.rowId && !context.nodeId && !context.connectionName && !context.state)) return invalid;
+  if (context.runId && !context.pipelineId) return invalid;
+  if (context.operationId && (!context.pipelineId || !context.recoveryId || !context.rowId)) return invalid;
   const task = Object.keys(context).length ? context : undefined;
   if (parts[0] === 'dlq' && !context.pipelineId && (context.recoveryId || context.rowId || context.nodeId || context.connectionName)) return invalid;
   if (isWizard && qs.has('step') && !/^[A-Za-z0-9_-]{1,64}$/.test(qs.get('step') || '')) return invalid;

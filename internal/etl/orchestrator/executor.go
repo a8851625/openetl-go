@@ -1330,7 +1330,7 @@ func (e *DAGExecutor) handleFailed(ctx context.Context, rec core.Record, err err
 			entry.RecoveryContext.ConnectionName = strings.TrimSpace(node.ConnectionRef)
 		}
 	}
-	if dlqErr := e.dlqWriter.WriteDLQ(ctx, entry); dlqErr != nil {
+	if dlqErr := e.dlqWriter.WriteDLQ(diagnostics.WithBinding(ctx, e.diagnosticsBinding()), entry); dlqErr != nil {
 		e.diagnosticDLQ(ctx, rec, "failure")
 		// DLQ write itself failed — this is a potential data-loss event.
 		// Do NOT increment RecordsDLQ (the record was not durably captured),

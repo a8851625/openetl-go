@@ -299,7 +299,7 @@ jobs:
         run: |
           go version
           git rev-parse HEAD
-          go test -race -count=1 -tags=integration -timeout=12m ./internal/etl/source ./internal/etl/server -run 'Retention|ClosedSourceChannels|StreamingSource' -v | tee retention-replay.txt
+          go test -race -count=1 -tags=integration -timeout=12m ./internal/etl/source ./internal/etl/server -run 'Retention|ClosedSourceChannels|StreamingSource|RecoveryVerification' -v | tee retention-replay.txt
           python3 - <<'PY'
           from pathlib import Path
           log = Path("retention-replay.txt").read_text()
@@ -311,6 +311,44 @@ jobs:
         with:
           name: source-retention-replay-${{ github.run_id }}-${{ github.run_attempt }}
           path: retention-replay.txt
+          if-no-files-found: error
+
+  recovery-verification:
+    name: Recovery verification (real API and UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned browser
+        run: npm install --global @playwright/cli@0.1.22
+      - name: Build the exact checkout with its UI
+        run: |
+          git rev-parse HEAD
+          docker build -t openetl-go:recovery-verification .
+      - name: Real outage, restart, repair, explicit replay and business-key/version comparison
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/recovery_verification_ui_e2e.py --cli docker --image openetl-go:recovery-verification --out "${{ runner.temp }}/recovery-verification"
+      - name: Retain ACK/result-failure, duplicate and scoped replay regression
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/recovery_ui_e2e.py --cli docker --image openetl-go:recovery-verification --out "${{ runner.temp }}/recovery-regression"
+      - name: Preserve real recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/recovery-verification/*.json
+            ${{ runner.temp }}/recovery-verification/*.png
+            ${{ runner.temp }}/recovery-verification/*.log
+            ${{ runner.temp }}/recovery-regression/*.json
+            ${{ runner.temp }}/recovery-regression/*.png
+            ${{ runner.temp }}/recovery-regression/*.log
           if-no-files-found: error
 
   pre-run-checks:
@@ -559,6 +597,7 @@ jobs:
       - storage-mysql
       - storage-postgres
       - source-retention-replay
+      - recovery-verification
       - integration-test
       - pre-run-checks
       - connector-e2e
