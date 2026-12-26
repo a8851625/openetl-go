@@ -166,9 +166,9 @@ class RecoveryVerificationProbe(RecoveryProbe):
         operation = next(op for op in final["operations"] if op["dlq_row_key"] == first and op["state"] == "completed")
         selected = {**row_context, "operation_id": operation["id"]}
         self.ui("shared-operation-verification-context", "#/pipelines/" + self.pipeline_id + "/integrity?" + urlencode(selected),
-                "await page.locator('[data-recovery-operation=" + operation["id"] + "]').waitFor();\n"
+                "await page.locator('[data-recovery-operation=\"" + operation["id"] + "\"]').waitFor();\n"
                 "await page.getByTestId('integrity-freshness').filter({hasText:'Recent saved verification'}).waitFor();\n"
-                "await page.reload();\nawait page.locator('[data-recovery-operation=" + operation["id"] + "]').waitFor();\n"
+                "await page.reload();\nawait page.locator('[data-recovery-operation=\"" + operation["id"] + "\"]').waitFor();\n"
                 "await page.getByRole('tab',{name:'Runs',exact:true}).click();\n"
                 "if (!page.url().includes('operation_id=" + operation["id"] + "') || !page.url().includes('run_id=" + run_id + "')) throw new Error('shared context lost');\n"
                 "await page.getByTestId('persisted-run').waitFor();")

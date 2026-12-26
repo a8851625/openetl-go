@@ -57,6 +57,8 @@ Integrity 继续对共同业务列 `id/version/value` 做内容比较，额外�
 选定范围剩余数和行移除提示，保存选定 replay 截图；HTTP 失败直接报告实际响应。
 应用重启后完成剩余 replay，直接 SQL 按业务键、版本、内容对账，并检查 Integrity 的
 full_table_digest 和实际列范围。分享/刷新同一 operation，核对摘要过期、空表与未建目标。
+分享/刷新断言的 CSS 属性值引用完整 operation UUID，使数字开头的合法 UUID 同样可定位；
+两次定位仍要求同一精确身份。
 第二个脚本保留 ACK/结果持久化失败、重启收尾不重写、未知关联、跨范围删除等回归。
 
 产物 `result.json`、`recovery-verification.json`、截图及日志记录实际结果、源码 SHA、
