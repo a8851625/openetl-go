@@ -67,13 +67,19 @@ class PreRunChecksUI(SubmissionUI):
 
         # Fetch a genuine check, then delay its response while the draft changes.
         self.ui("delay_real_validation_response", """
+page.__releaseCheck = null;
 await page.route('**/api/v2/specs/validate', async route => {
   const response = await route.fetch();
   await new Promise(resolve => { page.__releaseCheck = resolve; });
   await route.fulfill({response});
 });
 await page.getByTestId('wizard-validate').click();
-await page.waitForFunction(() => !!page.__releaseCheck);
+// The route callback and its release signal live in the Playwright host.
+const deadline = Date.now() + 15000;
+while (!page.__releaseCheck) {
+  if (Date.now() > deadline) throw new Error('real validation response not fetched');
+  await page.waitForTimeout(50);
+}
 await page.getByTestId('wizard-batch-size').fill('38');
 page.__releaseCheck();
 await page.waitForFunction(() => !document.querySelector('[data-testid="wizard-validate"]').disabled);

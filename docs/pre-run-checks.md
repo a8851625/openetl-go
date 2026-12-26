@@ -18,3 +18,5 @@
 4. `hack/submission_ui_e2e.py` 回归既有重复点击、丢失 create/start 响应和刷新；`npm test/typecheck/lint/build` 覆盖现有前端契约。
 
 权威证据由 PR 精确 head 的 GitHub Actions Test 提供。新增 `Pre-run Checks (real API and UI)` job 加入原 Gate 聚合，保留原 jobs、权限和 Candidate/Delivery 门禁。实现节点的本地结果与未验证项见工作区 `implementation.md`；未通过的真实服务/UI 用例不能宣称已认证或 delivered。
+
+延迟响应用例在 Playwright 宿主中有界等待真实 `route.fetch()` 完成，再修改草稿并释放响应；页面内仅检查按钮和旧结果的状态。等待超过 15 秒会使测试失败，不跳过后续修正或 submission receipt 断言。
