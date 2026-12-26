@@ -44,8 +44,13 @@ python3 hack/recovery_ui_e2e.py --cli docker \
 ```
 
 第一个脚本创建独立 MySQL 源/目标和三条带业务键及版本的记录；用 MySQL 命名锁
-等待 source 读取，真实停止 sink 后释放锁。核对 durable DLQ、精确历史关联、失败 replay，
+等待 source 读取，真实停止 sink 后释放锁。核对 durable DLQ、精确历史关联和失败 replay。
+源表与目标表名称不同，使用显式 `table_mapping.rules` 将 `recovery_verify_source` 映射到
+`recovery_verify_target`；MySQL sink 优先使用记录表身份，单独设置 `sink.config.table` 不会
+覆盖已有表身份。运行、replay 与核验必须指向同一目标。
 恢复 sink 并重新预检；浏览器 dry-run 后显式重放选定行，确认其他行与 checkpoint 保留。
+浏览器先核对 replay 请求的行/恢复/连接身份、HTTP 200 和已重放数，再核对界面结果、
+选定范围剩余数和行移除提示，保存选定 replay 截图；HTTP 失败直接报告实际响应。
 应用重启后完成剩余 replay，直接 SQL 按业务键、版本、内容对账，并检查 Integrity 的
 full_table_digest 和实际列范围。分享/刷新同一 operation，核对摘要过期、空表与未建目标。
 第二个脚本保留 ACK/结果持久化失败、重启收尾不重写、未知关联、跨范围删除等回归。

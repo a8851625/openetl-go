@@ -5,6 +5,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 - Link retained runs to committed recovery capture identities, preserve run/recovery/row/operation context through repair, replay and verification, and show per-record durable delivery facts separately from business verification. Invalidate saved verification when recovery operations change, including unchanged backlog counts. Add bounded SQL-backend and real API/UI recovery regressions to the existing Test gate; no execution-model, migration or maturity change.
+  Route the recovery fixture's source table explicitly to its isolated MySQL target; assert the selected replay HTTP result and identity before checking UI removal, remaining rows and checkpoint preservation.
 
 - Check SELECT privileges for explicit MySQL snapshot/batch tables, retain unknown grant inspection, and locate connection/plugin declaration failures with correction steps.
 - Clear outdated wizard checks after edits, preserve the draft while repairing connections, and explain that configuration checks do not confirm execution, writes or verification. Add real API/UI correction regressions to the existing CI gate.

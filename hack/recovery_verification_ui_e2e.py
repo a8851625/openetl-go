@@ -58,6 +58,9 @@ class RecoveryVerificationProbe(RecoveryProbe):
                 "query": "SELECT id,version,value FROM recovery_verify_source WHERE GET_LOCK('recovery_verify_read',30)=1"}},
             "sink": {"type": "mysql", "connection_ref": "verify-target", "config": {
                 "table": "recovery_verify_target", "batch_mode": "upsert", "pk_columns": ["id"], "auto_create": False}},
+            # MySQL writes to the record's table identity before sink.config.table.
+            # Keep runtime/replay routing and reconciliation on the same target.
+            "table_mapping": {"rules": {"recovery_verify_source": "recovery_verify_target"}},
             "retry": {"max_attempts": 1, "initial_interval_ms": 100, "max_interval_ms": 100},
             "schedule": {"type": "cron", "cron": "0 0 0 1 1 *"}}
         self.pipeline_id = self.api("POST", "/api/v2/pipelines", {"spec": self.spec})["id"]
@@ -104,13 +107,25 @@ class RecoveryVerificationProbe(RecoveryProbe):
         first = before[0]["row_id"]
         row_context = {**context, "row_id": first}
         self.ui("explicit-preview-and-selected-replay", "#/dlq?" + urlencode(row_context),
-                "await page.getByTestId('dlq-open-replay').waitFor();\n"
+                "try {\nawait page.getByTestId('dlq-open-replay').waitFor();\n"
                 "await page.getByTestId('dlq-open-replay').click();\n"
                 "await page.getByTestId('dlq-dry-run').click();\n"
                 "await page.getByTestId('dlq-replay-result').filter({has:page.locator('[data-testid=\"dlq-result-completed\"]')}).waitFor();\n"
                 "if ((await page.getByTestId('dlq-result-completed').innerText()) !== '1') throw new Error('preview scope changed');\n"
+                "const replayResponse = page.waitForResponse(response => {\n"
+                "  const url = new URL(response.url());\n"
+                "  return response.request().method() === 'POST' && url.pathname === '" + path.replace("/pipelines/", "/dlq/") + "/replay' && !url.searchParams.has('dry_run');\n"
+                "});\n"
                 "await page.getByTestId('dlq-confirm-replay').click();\n"
-                "await page.getByText('The selected DLQ row is no longer present',{exact:false}).waitFor();")
+                "const response = await replayResponse;\n"
+                "const requestScope = new URL(response.url()).searchParams;\n"
+                "if (requestScope.get('id') !== '" + first + "' || requestScope.get('recovery_event_id') !== '" + event["id"] + "' || requestScope.get('connection_name') !== 'verify-target') throw new Error('replay request changed selected identity');\n"
+                "const result = await response.json();\n"
+                "if (response.status() !== 200 || result.replayed !== 1) throw new Error('selected replay failed: HTTP ' + response.status() + ' ' + JSON.stringify(result));\n"
+                "await page.locator('[data-testid=\"dlq-replay-result\"][data-dry-run=\"false\"]').waitFor();\n"
+                "if ((await page.getByTestId('dlq-result-completed').innerText()) !== '1' || (await page.getByTestId('dlq-result-remaining').innerText()) !== '0') throw new Error('selected replay result not reflected');\n"
+                "await page.getByText('The selected DLQ row is no longer present',{exact:false}).waitFor();\n"
+                "} finally {\nawait page.screenshot({path:" + json.dumps(str(self.out / "selected-replay.png")) + ",fullPage:true,animations:'disabled'});\n}")
         partial = self.detail(event["id"])
         if partial["event"]["replayed_rows"] != 1 or len(self.rows()) != 2 or self.checkpoint() != checkpoint:
             raise RuntimeError("selected replay changed unrelated rows or the source checkpoint")
