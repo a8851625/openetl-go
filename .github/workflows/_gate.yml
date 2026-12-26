@@ -313,6 +313,41 @@ jobs:
           path: retention-replay.txt
           if-no-files-found: error
 
+  pre-run-checks:
+    name: Pre-run Checks (real API and UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned browser and configuration reader
+        run: |
+          npm install --global @playwright/cli@0.1.22
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - name: Build the exact checkout with its UI
+        run: docker build -t openetl-go:pre-run-checks .
+      - name: Real permission and schema correction, stale check and receipt recovery
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/pre_run_checks_ui_e2e.py --cli docker --image openetl-go:pre-run-checks --out "${{ runner.temp }}/pre-run-checks"
+      - name: Existing duplicate-click and lost-response submission contract
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/submission_ui_e2e.py --cli docker --image openetl-go:pre-run-checks --out "${{ runner.temp }}/pre-run-submission"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pre-run-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pre-run-checks/result.json
+            ${{ runner.temp }}/pre-run-checks/*.log
+            ${{ runner.temp }}/pre-run-submission/result.json
+            ${{ runner.temp }}/pre-run-submission/*.log
+          if-no-files-found: error
+
   integration-test:
     name: Integration Tests
     runs-on: ubuntu-latest
@@ -381,6 +416,15 @@ jobs:
           CLICKHOUSE_PASSWORD: dzh123456
           GOPROXY: "direct"
         run: go test -race -count=1 -tags=integration ./internal/etl/...
+      - name: Require real pre-run permission correction (no skip)
+        env:
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: 3306
+          MYSQL_USER: root
+          MYSQL_PASSWORD: root123456
+          MYSQL_DATABASE: dzh3136_go
+          OPENETL_PRE_RUN_STRICT: "1"
+        run: go test -race -count=1 -tags=integration ./internal/etl/server -run PreRunChecksReal -v
 
   # IT-1/T1.4 (RA-7): the migrated primary connector paths run as Go tests
   # with testcontainers; -e2e.strict makes any skip a hard failure.
@@ -516,6 +560,7 @@ jobs:
       - storage-postgres
       - source-retention-replay
       - integration-test
+      - pre-run-checks
       - connector-e2e
       - bench-baseline
     if: always()

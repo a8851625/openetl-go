@@ -192,12 +192,30 @@ if (!(await page.evaluate(() => Boolean(localStorage.getItem('etl_wizard_submiss
             self.compose('start','clickhouse')
             if Path(self.cli).name=='podman':
                 self.wait('restored sink real health probe',lambda:self.command([self.cli,'healthcheck','run',self.project+'-clickhouse'],check=False).returncode==0)
-        self.ui('explicit_start_choice_keeps_same_submission',"page.__fr.mode='normal';\n"
-            "await page.getByTestId('wizard-step-safety').click();\n"
-            "await page.getByTestId('wizard-validate').click();\n"
-            "await page.getByTestId('wizard-preflight-result').waitFor();\n"
-            "await page.getByTestId('wizard-step-confirm').click();\n"
-            "await page.getByTestId('wizard-create-start').click();")
+        self.wait('restored sink accepts authenticated SQL',lambda:
+            (result:=self.target('SELECT 1',check=False)).returncode==0 and result.stdout.strip()=='1')
+        self.check('restored_sink_accepts_authenticated_sql',True)
+        self.ui('explicit_start_choice_keeps_same_submission',"""
+page.__fr.mode='normal';
+await page.getByTestId('wizard-step-safety').click();
+// Wait for this check's real response, rather than an earlier visible result.
+const [response] = await Promise.all([
+  page.waitForResponse(response => response.url().endsWith('/api/v2/specs/validate') && response.request().method() === 'POST'),
+  page.getByTestId('wizard-validate').click(),
+]);
+const checked = await response.json();
+if (!response.ok() || checked.valid !== true) throw new Error('restored sink configuration check failed');
+await page.waitForFunction(() => !document.querySelector('[data-testid="wizard-validate"]').disabled);
+await page.getByTestId('wizard-preflight-result').waitFor();
+await page.getByTestId('wizard-step-confirm').click();
+const start = page.getByTestId('wizard-create-start');
+const confirmation = page.getByTestId('wizard-start-despite-warning').locator('input[type="checkbox"]');
+if (await confirmation.count()) {
+  if (!(await start.isDisabled())) throw new Error('warning confirmation gate missing');
+  await confirmation.check();
+}
+await start.click();
+""")
         task=self.resumed(name,target);observed=self.observation()
         self.check('explicit_start_after_save_only_no_new_task',task['id']==original and observed['creates']==[original] and observed['starts']==[original])
         self.browser('screenshot','--filename',str(self.out/'same-task-result.png'))

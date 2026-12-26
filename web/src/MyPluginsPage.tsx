@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/table';
 import { EmptyState, ErrorBox } from '@/components/shared/empty-state';
 import { ConfirmDialog } from '@/components/shared/confirm-dialog';
+import { ApiErrorPanel } from '@/components/shared/api-error-panel';
 import { ToneBadge } from '@/components/shared/status-badge';
 import { showToast as notifyToast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
@@ -219,6 +220,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
   const [uninstalling, setUninstalling] = useState('');
   const [actionNotice, setActionNotice] = useState('');
   const [actionError, setActionError] = useState('');
+  const [pluginError, setPluginError] = useState<unknown>(null);
   const [loadError, setLoadError] = useState('');
   // Editor state
   const [editorKind, setEditorKind] = useState<PluginKind>('transform');
@@ -313,6 +315,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
   // ── Compile ──
 
   const handleCompile = useCallback(async () => {
+    setPluginError(null);
     if (!editorName.trim() || !editorSource.trim()) {
       showToast(t('myplugin.enterNameAndSource') || 'Please enter a plugin name and source code');
       return;
@@ -337,7 +340,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
         body: formData,
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { payload: data });
       if (data.status === 'compiled_and_installed') {
         showToast(t('myplugin.compileSuccess'));
         refresh();
@@ -347,6 +350,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
         showToast(data.compile_output || t('myplugin.compiledButNotOnServer'));
       }
     } catch (e) {
+      setPluginError(e);
       showToast(`${t('myplugin.compileFailed')}: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setIsCompiling(false);
@@ -356,6 +360,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
   // ── Upload WASM ──
 
   const handleUpload = useCallback(async () => {
+    setPluginError(null);
     if (!selectedFile || !uploadName) { showToast(t('myplugin.selectFileAndName') || 'Please select a file and enter a name'); return; }
     try {
       const formData = new FormData();
@@ -370,7 +375,10 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
         headers: token ? { 'X-API-Token': token } : {},
         body: formData,
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) {
+        const data = await res.json();
+        throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { payload: data });
+      }
       showToast(`Plugin ${uploadName} installed successfully`);
       setSelectedFile(null);
       setUploadName('');
@@ -378,6 +386,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
       if (fileRef.current) fileRef.current.value = '';
       refresh();
     } catch (e) {
+      setPluginError(e);
       showToast(`Install failed: ${e instanceof Error ? e.message : String(e)}`);
     }
   }, [selectedFile, uploadName, uploadKind, uploadVersion, showToast, refresh]);
@@ -496,6 +505,7 @@ export function MyPluginsPage({ t, lang: _lang }: { t: TFunc; lang: Lang }) {
         }}
       />
       <div className="space-y-6">
+        {pluginError != null && <ApiErrorPanel error={pluginError} testId="plugin-declaration-error" onDismiss={() => setPluginError(null)} />}
         {loadError && (
           <div data-testid="plugin-load-error">
             <ErrorBox message={loadError} />

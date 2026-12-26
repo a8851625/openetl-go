@@ -27,7 +27,7 @@ import {
 } from '@/lib/api';
 import type { ToastFn } from '@/lib/toast';
 import { parseJSONObject, parseJSONText, prettyJSON } from '@/lib/format';
-import { navigate } from '@/lib/routing';
+import { navigate, routeToHash } from '@/lib/routing';
 import type {
   ConnectionContext,
   ConnectionEntry,
@@ -516,7 +516,7 @@ export function FirstTaskWizard({
   );
 
   const navigateToIssue = useCallback((issue: ApiIssue) => {
-    const field = issue.field || '';
+    const field = (issue.field || '').replace(/^transforms\[(\d+)\]/, 'transforms.$1');
     let next: WizardStepId = 'safety';
     if (field === 'name') {
       next = 'scenario';
@@ -532,13 +532,19 @@ export function FirstTaskWizard({
     } else if (field.startsWith('transforms.')) {
       next = 'transform';
       setTransformMoreOpen(true);
+    } else if (/^schema-field-|^schema-partition-field-/.test(issue.check || issue.code || '')) {
+      next = 'sink';
+      setSinkMoreOpen(true);
     }
     setStep(next);
     writeStepToHash(next);
     window.setTimeout(() => {
       if (field) {
         const canonical = field.replace(/^dag\.nodes\[([^\]]+)\]/, 'dag.nodes.$1');
-        document.querySelector<HTMLElement>(`[data-field-path="${CSS.escape(canonical)}"]`)?.focus();
+        const control = document.querySelector<HTMLElement>(`[data-field-path="${CSS.escape(canonical)}"]`)
+          || (/^(source|sink)\.connection(_ref)?$/.test(field) ? document.querySelector<HTMLElement>(`[data-testid="wizard-${next}-connection"]`) : null)
+          || (/^schema-field-|^schema-partition-field-/.test(issue.check || issue.code || '') ? document.querySelector<HTMLElement>('[data-field-path="sink.config.table"] input') : null);
+        control?.focus();
       }
     }, 0);
   }, []);
@@ -965,6 +971,17 @@ export function FirstTaskWizard({
   // the user has explicitly edited. Apply happens via the Apply button.
   const [startDespiteWarnings, setStartDespiteWarnings] = useState(false);
 
+  const currentYaml = useRef(yamlText);
+  currentYaml.current = yamlText;
+  const validationRequest = useRef(0);
+  const validating = useRef(false);
+  useEffect(() => {
+    setResult(null);
+    setError('');
+    setErrorDetails(null);
+    setStartDespiteWarnings(false);
+  }, [yamlText]);
+
   useEffect(() => {
     if (yamlDirty) return; // YAML edits are authoritative until applied/discarded
     setYamlText(YAML.stringify(buildSpec()));
@@ -1056,6 +1073,11 @@ export function FirstTaskWizard({
   }, [restored]);
 
   const validate = async (throwOnInvalid = false) => {
+    if (validating.current) return undefined;
+    validating.current = true;
+    const request = ++validationRequest.current;
+    const checkedYaml = yamlText;
+    const isCurrent = () => request === validationRequest.current && checkedYaml === currentYaml.current;
     if (!submitting.current) setBusy('validate'); clearError(); setResult(null);
     let reported = false;
     if (wizardBlocked) {
@@ -1068,6 +1090,7 @@ export function FirstTaskWizard({
         : `YAML: ${yamlParse.error}`;
       reportError(new Error(`Invalid configuration text (${detail})`), 'Validation blocked');
       if (!submitting.current) setBusy('');
+      validating.current = false;
       if (throwOnInvalid) throw new Error('invalid configuration text');
       return undefined;
     }
@@ -1078,6 +1101,10 @@ export function FirstTaskWizard({
         method: 'POST',
         body: JSON.stringify({ spec }),
       });
+      if (!isCurrent()) {
+        if (throwOnInvalid) throw new Error(t('wizard.checkChanged'));
+        return undefined;
+      }
       setResult(data);
       if (data.valid === false) {
         const details = reportError(data, 'Preflight failed');
@@ -1086,11 +1113,16 @@ export function FirstTaskWizard({
       }
       return data;
     } catch (e) {
+      if (!isCurrent()) {
+        if (throwOnInvalid) throw Object.assign(new Error(t('wizard.checkChanged')), { cause: e });
+        return undefined;
+      }
       const payload = apiErrorPayload(e);
       if (payload) setResult(payload as ValidateResult);
       if (!reported) reportError(e, 'Validation failed');
       throw e;
     } finally {
+      validating.current = false;
       if (!submitting.current) setBusy('');
     }
   };
@@ -1435,6 +1467,16 @@ export function FirstTaskWizard({
           <ToneBadge tone={ok ? 'blue' : 'rose'}>{status}</ToneBadge>
         </div>
         {intro?.error && <div className="mt-1 text-rose-700">{intro.error}</div>}
+        {ctx.connection?.name && <div className="mt-2 flex gap-3">
+          <a data-testid={`${title.toLowerCase()}-repair-connection`} href={routeToHash({ page: 'connections', context: { connectionName: ctx.connection.name } })} target="_blank" rel="noopener noreferrer" className="underline">{t('wizard.repairConnection')}</a>
+          <Button variant="link" size="sm" disabled={Boolean(busy)} data-testid={`${title.toLowerCase()}-refresh-context`} onClick={async () => {
+            setResult(null); setStartDespiteWarnings(false); clearError();
+            try {
+              const data = await api<ConnectionContext>(`/api/v2/connections/${encodeURIComponent(ctx.connection!.name!)}/context`);
+              if (title === 'Source') setSourceContext(data); else setSinkContext(data);
+            } catch (e) { reportError(e, t('wizard.checkChanged')); }
+          }}>{t('wizard.refreshContext')}</Button>
+        </div>}
         {(intro?.warnings || []).slice(0, 2).map((w, i) => (
           <div key={i} className="mt-1 text-amber-700">⚠ {w}</div>
         ))}
@@ -2671,7 +2713,9 @@ export function FirstTaskWizard({
                           ? `Validated with reachability warnings — not ready to start (${reachabilityWarnings.length})`
                           : result.preflight?.tables?.some((table) => table.status === 'unknown')
                             ? t('wizard.tablesUnverified')
-                            : 'Preflight passed'}{' '}
+                            : result.preflight?.issues?.some((issue) => issue.level === 'warning') || result.preflight?.guidance?.some((item) => item.level === 'warning')
+                              ? t('wizard.checkWarnings')
+                            : t('wizard.configurationChecked')}{' '}
                       · {result.preflight?.summary || 'validation complete'}
                       <span className="ml-2 text-[11px] font-normal opacity-75">
                         {(result.errors?.length || 0) + (result.warnings?.length || 0) + (result.preflight?.issues?.length || 0) + validationFieldIssues.length} issue(s)
@@ -2679,6 +2723,7 @@ export function FirstTaskWizard({
                     </div>
                     <Button variant="ghost" size="sm" className="h-7 px-2" onClick={() => setResult(null)}>✕</Button>
                   </div>
+                  <p data-testid="wizard-check-boundary" className="text-xs">{t('wizard.checkBoundary')}</p>
                   {(result.errors || []).map((msg, i) => (
                     <div key={`error-${i}`} className="break-words whitespace-pre-wrap text-xs text-rose-700">{msg}</div>
                   ))}

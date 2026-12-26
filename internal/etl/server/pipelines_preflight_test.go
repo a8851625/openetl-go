@@ -275,6 +275,7 @@ func TestRunPreflightChecksMySQLBatchTableAndColumns(t *testing.T) {
 	mock.ExpectQuery(`SELECT COUNT\(\*\) FROM information_schema\.tables`).
 		WithArgs("shop", "orders").
 		WillReturnRows(sqlmock.NewRows([]string{"count"}).AddRow(1))
+	mock.ExpectQuery("SELECT `amount`, `id` FROM `shop`\\.`orders` LIMIT 0").WillReturnRows(sqlmock.NewRows([]string{"amount", "id"}))
 	mock.ExpectQuery(`SELECT COUNT\(\*\) FROM information_schema\.columns`).
 		WithArgs("shop", "orders", "id").
 		WillReturnRows(sqlmock.NewRows([]string{"count"}).AddRow(1))

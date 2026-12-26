@@ -1406,10 +1406,7 @@ func (s *Server) handleSpecValidate(w http.ResponseWriter, r *http.Request) {
 	}
 	pipeline.ApplyDefaults(&spec)
 	if err := s.resolvePipelineConnections(r.Context(), &spec); err != nil {
-		writePipelineIssues(w, http.StatusBadRequest, "validation", "connection resolution failed", []PipelineIssue{{
-			Code: "connection_resolution", Scope: "pipeline", Message: err.Error(),
-			Remediation: "select an existing connection of the matching kind, or provide inline config",
-		}}, nil)
+		writePipelineIssues(w, http.StatusBadRequest, "validation", "connection resolution failed", []PipelineIssue{linearConnectionIssue(err)}, nil)
 		return
 	}
 	issues := linearPipelineIssues(&spec)
@@ -2147,10 +2144,7 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 		pipeline.ApplyDefaults(&spec)
 		id := newPipelineInstanceID()
 		if err := s.resolvePipelineConnections(r.Context(), &spec); err != nil {
-			writePipelineIssues(w, http.StatusBadRequest, "create", "connection resolution failed", []PipelineIssue{{
-				Code: "connection_resolution", Scope: "pipeline", Message: err.Error(),
-				Remediation: "select an existing connection of the matching kind, or provide inline config",
-			}}, nil)
+			writePipelineIssues(w, http.StatusBadRequest, "create", "connection resolution failed", []PipelineIssue{linearConnectionIssue(err)}, nil)
 			return
 		}
 		runtime := runtimeSpec(&spec, id)
@@ -2404,10 +2398,7 @@ func (s *Server) handlePipelines(w http.ResponseWriter, r *http.Request) {
 		}
 
 		if err := s.resolvePipelineConnections(r.Context(), &spec); err != nil {
-			writePipelineIssues(w, http.StatusBadRequest, "update", "connection resolution failed", []PipelineIssue{{
-				Code: "connection_resolution", Scope: "pipeline", Message: err.Error(),
-				Remediation: "select an existing connection of the matching kind, or provide inline config",
-			}}, nil)
+			writePipelineIssues(w, http.StatusBadRequest, "update", "connection resolution failed", []PipelineIssue{linearConnectionIssue(err)}, nil)
 			return
 		}
 		runtime := runtimeSpec(&spec, id)
@@ -4178,8 +4169,7 @@ func (s *Server) handlePluginInstall(w http.ResponseWriter, r *http.Request) {
 		[]byte(r.FormValue("manifest")),
 	)
 	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
+		writePluginManifestError(w, name, err)
 		return
 	}
 	file, header, err := r.FormFile("wasm")
@@ -4268,8 +4258,7 @@ func (s *Server) handlePluginCompile(w http.ResponseWriter, r *http.Request) {
 		[]byte(r.FormValue("manifest")),
 	)
 	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
+		writePluginManifestError(w, name, err)
 		return
 	}
 	if manifest.Kind != pluginsystem.KindTransform {

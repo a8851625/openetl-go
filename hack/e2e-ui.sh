@@ -541,7 +541,7 @@ evaljs "(() => { document.querySelector('[data-testid=\"wizard-validate\"]')?.cl
 # D2.4: repaired path is file_sink (no maxcompute) and passes in the UI.
 repaired_preflight="false"
 for _ in $(seq 1 12); do
-  repaired_preflight="$(evaljs "(() => { const panel=document.querySelector('[data-testid=wizard-preflight-result]'); const text=panel?.innerText || ''; return Boolean(panel && text.includes('Preflight passed') && !text.includes('maxcompute-preflight')); })()")"
+  repaired_preflight="$(evaljs "(() => { const panel=document.querySelector('[data-testid=wizard-preflight-result]'); const text=panel?.innerText || ''; return Boolean(panel && /Configuration checks passed|Configuration checked with warnings/.test(text) && !text.includes('maxcompute-preflight')); })()")"
   if [[ "$repaired_preflight" == "true" ]]; then break; fi
   sleep 0.5
 done
