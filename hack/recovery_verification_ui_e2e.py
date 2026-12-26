@@ -190,7 +190,7 @@ class RecoveryVerificationProbe(RecoveryProbe):
             raise RuntimeError("missing target falsely became an empty recovered table")
         self.record("real empty comparison and missing-target boundary remain distinct")
         proof = {"source_sha": subprocess.check_output(["git", "-C", str(Path(__file__).resolve().parents[1]), "rev-parse", "HEAD"], text=True).strip(),
-                 "executable_sha256": self.container("exec", self.app, "sha256sum", "/app/openetl-go").split()[0],
+                 "executable_sha256": self.container("exec", self.app, "sha256sum", "/app/main").split()[0],
                  "pipeline_id": self.pipeline_id, "run_id": run_id, "recovery_id": event["id"],
                  "checkpoint_before": checkpoint, "checkpoint_after": self.checkpoint(),
                  "source_rows": source_rows, "target_rows": target_rows,

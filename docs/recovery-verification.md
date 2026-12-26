@@ -64,6 +64,8 @@ full_table_digest 和实际列范围。分享/刷新同一 operation，核对摘
 产物 `result.json`、`recovery-verification.json`、截图及日志记录实际结果、源码 SHA、
 镜像身份、执行文件 SHA256、pipeline/run/recovery/row/operation 身份、checkpoint 前后、
 合成源目标数据与 API 核验结果。以真实命令结果为证据，不能仅凭期望镜像 tag 认证版本。
+执行文件 SHA256 直接采集 Dockerfile 实际打包和运行的 `/app/main`；采集失败时脚本失败，
+不生成最终 proof，不能把此前完成的恢复检查当作整个场景通过。
 这些工程复现不证明用户耗时目标。
 
 三 SQL metadata 的 `TestRecoveryVerificationBackends` 验证持久化捕获、重复身份、
