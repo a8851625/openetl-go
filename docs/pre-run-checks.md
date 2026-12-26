@@ -20,3 +20,5 @@
 权威证据由 PR 精确 head 的 GitHub Actions Test 提供。新增 `Pre-run Checks (real API and UI)` job 加入原 Gate 聚合，保留原 jobs、权限和 Candidate/Delivery 门禁。实现节点的本地结果与未验证项见工作区 `implementation.md`；未通过的真实服务/UI 用例不能宣称已认证或 delivered。
 
 延迟响应用例在 Playwright 宿主中有界等待真实 `route.fetch()` 完成，再修改草稿并释放响应；页面内仅检查按钮和旧结果的状态。等待超过 15 秒会使测试失败，不跳过后续修正或 submission receipt 断言。
+
+保存但不启动的故障回归在恢复 ClickHouse 后，先等待带认证的 `SELECT 1` 成功，再等待本次向导检查的真实响应及 UI 完成更新。检查失败仍使测试失败；若仍显示 warning 确认框，先验证启动按钮被禁用，再显式确认并启动。随后继续核对同 receipt/同 ID、一次 create/start、一个版本与 100 行真实写入，不强制点击或绕过运行校验。
