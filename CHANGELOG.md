@@ -9,6 +9,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Define the mapping's retained source database/table columns in the pre-created fixture target, and verify their values per business key after restarted replay alongside the existing content comparison.
   Quote the exact operation UUID in both shared-context browser selectors so digit-leading IDs remain valid across refresh.
   Collect the recovery proof's executable SHA256 from the Dockerfile's actual `/app/main`; collection failure still fails the scenario.
+  Wait for authenticated TCP SQL on the recovery fixture's final MySQL services and use that transport for subsequent setup, locking and comparison; the temporary bootstrap socket server cannot satisfy readiness. Add a bootstrap-race and failure-propagation regression to the existing recovery CI job.
 
 - Check SELECT privileges for explicit MySQL snapshot/batch tables, retain unknown grant inspection, and locate connection/plugin declaration failures with correction steps.
 - Clear outdated wizard checks after edits, preserve the draft while repairing connections, and explain that configuration checks do not confirm execution, writes or verification. Add real API/UI correction regressions to the existing CI gate.

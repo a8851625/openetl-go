@@ -327,6 +327,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Recovery fixture bootstrap readiness regression
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/test_recovery_verification_fixture.py
       - name: Install pinned browser
         run: npm install --global @playwright/cli@0.1.22
       - name: Build the exact checkout with its UI

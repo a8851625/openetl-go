@@ -14,22 +14,25 @@ from health_ui_e2e import main
 
 
 class RecoveryVerificationProbe(RecoveryProbe):
-    def source_sql(self, statement):
-        return self.container("exec", self.source_mysql, "mysql", "-uroot",
+    def fixture_sql(self, service, statement):
+        # The image's bootstrap server accepts socket SQL before shutting down.
+        # Use the final TCP listener for both readiness and subsequent fixture I/O.
+        return self.container("exec", service, "mysql", "--protocol=TCP", "-h127.0.0.1",
+                              "--port=3306", "--connect-timeout=2", "-uroot",
                               "-phealth_fixture_only", "--batch", "--skip-column-names",
                               "openetl_health", "-e", statement)
 
+    def source_sql(self, statement):
+        return self.fixture_sql(self.source_mysql, statement)
+
+    def mysql_sql(self, statement):
+        return self.fixture_sql(self.mysql, statement)
+
     def target_rows(self):
-        return self.container("exec", self.mysql, "mysql", "-uroot",
-                              "-phealth_fixture_only", "--batch", "--skip-column-names",
-                              "openetl_health", "-e",
-                              "SELECT JSON_ARRAY(id,version,value) FROM recovery_verify_target ORDER BY id;")
+        return self.mysql_sql("SELECT JSON_ARRAY(id,version,value) FROM recovery_verify_target ORDER BY id;")
 
     def target_provenance(self):
-        return self.container("exec", self.mysql, "mysql", "-uroot",
-                              "-phealth_fixture_only", "--batch", "--skip-column-names",
-                              "openetl_health", "-e",
-                              "SELECT JSON_ARRAY(id,_source_database,_source_table) FROM recovery_verify_target ORDER BY id;")
+        return self.mysql_sql("SELECT JSON_ARRAY(id,_source_database,_source_table) FROM recovery_verify_target ORDER BY id;")
 
     def checkpoint(self):
         return self.api("GET", "/api/v2/pipelines/" + self.pipeline_id + "/checkpoint")
@@ -47,7 +50,7 @@ class RecoveryVerificationProbe(RecoveryProbe):
                        "--tmpfs", "/var/lib/mysql:rw,size=1g",
                        "-e", "MYSQL_ROOT_PASSWORD=health_fixture_only", "-e", "MYSQL_ROOT_HOST=%",
                        "-e", "MYSQL_DATABASE=openetl_health", "docker.io/library/mysql:8.0")
-        self.wait("source MySQL", lambda: self.source_sql("SELECT 1;"))
+        self.wait("source MySQL TCP SQL readiness", lambda: self.source_sql("SELECT 1;") == "1")
         self.source_sql("CREATE TABLE recovery_verify_source(id BIGINT PRIMARY KEY,version BIGINT,value VARCHAR(64));"
                         "INSERT INTO recovery_verify_source VALUES(1,11,'one'),(2,22,'two'),(3,33,'three');")
         # Table mapping preserves source identity in Data; MySQL writes these
@@ -75,7 +78,8 @@ class RecoveryVerificationProbe(RecoveryProbe):
         self.pipeline_id = self.api("POST", "/api/v2/pipelines", {"spec": self.spec})["id"]
         path = "/api/v2/pipelines/" + self.pipeline_id
         # Hold reading only after real creation/preflight completed.
-        self.container("exec", "-d", self.source_mysql, "mysql", "-uroot", "-phealth_fixture_only",
+        self.container("exec", "-d", self.source_mysql, "mysql", "--protocol=TCP", "-h127.0.0.1",
+                       "--port=3306", "--connect-timeout=2", "-uroot", "-phealth_fixture_only",
                        "-e", "SELECT GET_LOCK('recovery_verify_read',0); DO SLEEP(60);")
         lock = self.wait("controlled source barrier", lambda: self.source_sql(
             "SELECT COALESCE(IS_USED_LOCK('recovery_verify_read'),0);").strip() not in ("", "0"))
@@ -108,7 +112,7 @@ class RecoveryVerificationProbe(RecoveryProbe):
             raise RuntimeError("outage replay falsely completed recovery")
         self.record("failed replay keeps all three records and reports no recovery completion")
         self.container("start", self.mysql)
-        self.wait("repaired sink SQL readiness", lambda: self.mysql_sql("SELECT 1;"))
+        self.wait("repaired sink TCP SQL readiness", lambda: self.mysql_sql("SELECT 1;") == "1")
         self.api("POST", "/api/v2/specs/validate", {"spec": self.spec})
         mismatch = self.reconcile()
         if mismatch["verdict"] == "match" or not mismatch["tables"][0]["target_rows_known"]:

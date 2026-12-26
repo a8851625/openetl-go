@@ -45,6 +45,12 @@ python3 hack/recovery_ui_e2e.py --cli docker \
 
 第一个脚本创建独立 MySQL 源/目标和三条带业务键及版本的记录；用 MySQL 命名锁
 等待 source 读取，真实停止 sink 后释放锁。核对 durable DLQ、精确历史关联和失败 replay。
+源/目标就绪与后续 SQL（包括命名锁、修复后的查询及直接对账）使用有连接超时的
+认证 TCP 连接；MySQL 镜像初始化期间的临时 socket 服务不算就绪。就绪超时、
+SQL 或认证失败继续使场景失败，不重试建表/写入，也不生成恢复成功证据。
+`python3 hack/test_recovery_verification_fixture.py` 在无容器时回归这一启动竞态及失败传播；
+它模拟 fixture 生命周期，不替代真实 MySQL、应用重启或浏览器场景。现有 Recovery
+verification job 增量执行该回归，继续执行完整 API/UI 场景与 ACK 回归。
 源表与目标表名称不同，使用显式 `table_mapping.rules` 将 `recovery_verify_source` 映射到
 `recovery_verify_target`；MySQL sink 优先使用记录表身份，单独设置 `sink.config.table` 不会
 覆盖已有表身份。运行、replay 与核验必须指向同一目标。
