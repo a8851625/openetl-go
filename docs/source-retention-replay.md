@@ -32,6 +32,13 @@
 | ClickHouse 显式 `append` / `MergeTree` | 不吸收重复；fixture 验收要求 10 条 ACK 后崩溃，重启得到 20 条物理行。 | 仅 INSERT；UPDATE/DELETE 仍被拒绝。不能用去重查询或仅 count 相同冒称目标一致。 |
 | content-addressed file sink | 同一日期前缀内的完全相同 batch 覆盖同名文件。 | 只作补充进程测试；batch 边界或日期变化可产生不同文件，不提供逐业务键版本保护。 |
 
+MySQL binlog 的 durable cursor 可能落在已确认行的事务之前，重启仍会重复该行；
+恢复对账必须包含全部未确认事件，不能为了消除重复而向前移动 checkpoint。
+进程崩溃夹具在 Save 前核对 10 条真实 sink 写入及零失败，随后在父进程查询目标
+键/版本/内容；仅到达 Save 或写入 durable DLQ 不构成 sink ACK 证据。
+所有夹具事件和 DLQ identity 使用同一隔离目标表，checkpoint 保留到旧版本 replay
+前后核对完成；失败对照使用不可达 sink，保持原记录表名和冻结身份。
+
 保留 source metadata 和冻结的 DLQ identity；缺键、非法/溢出源位置以及不兼容
 ClickHouse schema 保持原有拒绝行为。DLQ 成功只删除选定 ID，不推进源 checkpoint。
 sink 写失败保留可重试行；保存 replay `sink_acked` 前崩溃可能重复写，保存后删除

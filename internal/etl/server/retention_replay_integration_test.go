@@ -200,12 +200,12 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 				testRetentionDLQWindows(t, store, cfg)
 				s := retentionRealSink(t, cfg.Sink)
 				if mode == "ch-append" {
-					if err := s.Write(context.Background(), []core.Record{replayBusinessRecord(2, 3, 30, core.OpDelete)}); err == nil {
+					if err := s.Write(context.Background(), []core.Record{replayBusinessRecord(table, 2, 3, 30, core.OpDelete)}); err == nil {
 						t.Fatal("append accepted mutable DELETE")
 					}
 					return
 				}
-				v2 := []core.Record{replayBusinessRecord(1, 2, 20, core.OpUpdate)}
+				v2 := []core.Record{replayBusinessRecord(table, 1, 2, 20, core.OpUpdate)}
 				if err := s.Write(context.Background(), v2); err != nil {
 					t.Fatal(err)
 				}
@@ -213,7 +213,7 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 				if got := queryRows(); got != strings.Join(v2Expected, "\n") {
 					t.Fatalf("v2 update mismatch: %q", got)
 				}
-				newer := []core.Record{replayBusinessRecord(1, 3, 30, core.OpUpdate), replayBusinessRecord(2, 3, 31, core.OpDelete)}
+				newer := []core.Record{replayBusinessRecord(table, 1, 3, 30, core.OpUpdate), replayBusinessRecord(table, 2, 3, 31, core.OpDelete)}
 				if err := s.Write(context.Background(), newer); err != nil {
 					t.Fatal(err)
 				}
@@ -227,11 +227,11 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 					t.Fatalf("newer/duplicate/tombstone mismatch: %q", got)
 				}
 				cpBefore, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-				if err != nil {
-					t.Fatal(err)
+				if err != nil || cpBefore == nil {
+					t.Fatalf("missing checkpoint before stale replay: %v", err)
 				}
 				for _, id := range []int{1, 2} {
-					dlqID := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(id, 1, id-1, core.OpInsert))
+					dlqID := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(table, id, 1, id-1, core.OpInsert))
 					runReplayProcess(t, cfg, "replay", dlqID, false)
 					item, err := store.GetDeadLetterByID(context.Background(), cfg.Job, dlqID)
 					if err != nil || item != nil {
@@ -239,7 +239,7 @@ func TestRetentionReplaySQLSinksIntegration(t *testing.T) {
 					}
 				}
 				cpAfter, err := store.LoadCheckpoint(context.Background(), cfg.Job)
-				if err != nil || string(cpBefore.Position) != string(cpAfter.Position) {
+				if err != nil || cpAfter == nil || string(cpBefore.Position) != string(cpAfter.Position) {
 					t.Fatal("stale DLQ replay changed source checkpoint")
 				}
 				want := strings.Join(newExpected, "\n")

@@ -5,6 +5,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 - Fail visibly on missing/truncated file checkpoints and expired Kafka/WAL positions; preserve asynchronous source retention errors and retryable CDC disconnects. Add real process ACK-before-checkpoint and scoped DLQ recovery fixtures across SQL metadata backends, with source-order/upsert/append reconciliation and an incremental required CI job. See [retention and recovery conditions](./docs/source-retention-replay.md); external local tests and exact-head certification remain separately recorded.
+  Retention/replay fixture recovery keeps legal binlog duplicates, routes every event to its isolated target, retains the checkpoint through stale replay, and rejects durable-DLQ fallback as sink ACK evidence.
 
 - Refresh connector certification binding and seven path artifacts from the real current-main Candidate run 51470078052; retain the failed overall Test result and require exact-head PR and post-merge main strict verification. No release or maturity change.
 

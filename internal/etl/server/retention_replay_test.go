@@ -27,20 +27,38 @@ import (
 )
 
 const replayFixtureSourceType = "test_retention_replay_events"
+const replayFailingSinkType = "test_retention_replay_failing_sink"
 const replayCrashExit = 86
 
 // A deterministic source fixture isolates the sink ACK/SQL checkpoint window.
 // Kafka-shaped positions are stable across processes; this does not certify a
 // live broker/binlog source. Real file/log-source behavior is tested separately.
-type replayEventSource struct{}
-type replayEventReader struct{ index int }
+type replayEventSource struct{ table string }
+type replayEventReader struct {
+	index int
+	table string
+}
+
+// Force the shipped runner's durable-DLQ fallback without live services.
+type replayFailingSink struct{}
+
+func (replayFailingSink) Name() string               { return replayFailingSinkType }
+func (replayFailingSink) Open(context.Context) error { return nil }
+func (replayFailingSink) Close() error               { return nil }
+func (replayFailingSink) Write(context.Context, []core.Record) error {
+	return errors.New("controlled sink write failure")
+}
 
 func init() {
-	registry.RegisterSource(replayFixtureSourceType, func(map[string]any) (core.Source, error) { return replayEventSource{}, nil })
+	registry.RegisterSource(replayFixtureSourceType, func(config map[string]any) (core.Source, error) {
+		table, _ := config["table"].(string)
+		return replayEventSource{table: table}, nil
+	})
+	registry.RegisterSink(replayFailingSinkType, func(map[string]any) (core.Sink, error) { return replayFailingSink{}, nil })
 }
 func (replayEventSource) Name() string { return replayFixtureSourceType }
-func (replayEventSource) Open(_ context.Context, cp *core.Checkpoint) (core.RecordReader, error) {
-	r := &replayEventReader{}
+func (s replayEventSource) Open(_ context.Context, cp *core.Checkpoint) (core.RecordReader, error) {
+	r := &replayEventReader{table: s.table}
 	if cp != nil {
 		var pos struct {
 			Offset int `json:"offset"`
@@ -55,9 +73,9 @@ func (replayEventSource) Open(_ context.Context, cp *core.Checkpoint) (core.Reco
 	}
 	return r, nil
 }
-func replayBusinessRecord(id, version, offset int, op core.OpType) core.Record {
+func replayBusinessRecord(table string, id, version, offset int, op core.OpType) core.Record {
 	return core.Record{Operation: op, Data: map[string]any{"id": id, "version": version, "value": fmt.Sprintf("v%d-%d", version, id)},
-		Metadata: core.Metadata{SourceType: core.SourceTypeKafka, Table: "orders", Partition: 0, Offset: int64(offset),
+		Metadata: core.Metadata{SourceType: core.SourceTypeKafka, Table: table, Partition: 0, Offset: int64(offset),
 			PrimaryKeyColumns: []string{"id"}, Key: fmt.Sprintf(`{"id":%d}`, id)}}
 }
 func (r *replayEventReader) Read(context.Context) (core.Record, error) {
@@ -65,7 +83,7 @@ func (r *replayEventReader) Read(context.Context) (core.Record, error) {
 		return core.Record{}, io.EOF
 	}
 	r.index++
-	return replayBusinessRecord(r.index, 1, r.index-1, core.OpInsert), nil
+	return replayBusinessRecord(r.table, r.index, 1, r.index-1, core.OpInsert), nil
 }
 func (r *replayEventReader) ReadBatch(ctx context.Context, n int) ([]core.Record, error) {
 	var out []core.Record
@@ -235,11 +253,18 @@ func retentionFileRows(t *testing.T, dir string) map[string]string {
 	return rows
 }
 
-type crashBeforeCheckpoint struct{ core.CheckpointStore }
+type crashBeforeCheckpoint struct {
+	core.CheckpointStore
+	verifyACK func() error
+}
 
 func (s crashBeforeCheckpoint) Save(context.Context, core.Checkpoint) error {
-	// Save is reachable only after the shipped sink's successful Write. No
-	// Stop/defer runs, so this is a process crash before durable metadata Save.
+	// Save can also follow durable DLQ writes. Only a successful sink batch
+	// qualifies for this crash window; a DLQ fallback must fail the fixture.
+	if err := s.verifyACK(); err != nil {
+		return err
+	}
+	// No Stop/defer runs: the process exits before durable metadata Save.
 	fmt.Println("CONTROLLED_CRASH sink_ack=true checkpoint_commit=false")
 	os.Exit(replayCrashExit)
 	return nil
@@ -263,7 +288,12 @@ func runReplayProcess(t *testing.T, cfg replayProcessConfig, action string, id i
 	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestRetentionReplayProcessHelper$", "-test.v")
 	cmd.Env = append(os.Environ(), "OPENETL_REPLAY_PROCESS="+string(raw), "OPENETL_REPLAY_ACTION="+action, "OPENETL_REPLAY_ID="+strconv.FormatInt(id, 10), "OPENETL_REPLAY_EXPECT_ERROR="+strconv.FormatBool(expectedError))
 	out, err := cmd.CombinedOutput()
-	if strings.Contains(action, "crash") {
+	if action == "run_crash" && expectedError {
+		var exitErr *exec.ExitError
+		if !errors.As(err, &exitErr) || exitErr.ExitCode() != 1 || strings.Contains(string(out), "CONTROLLED_CRASH") || !strings.Contains(string(out), "sink ACK not proven") {
+			t.Fatalf("failed sink was accepted as an ACK crash: %v\n%s", err, out)
+		}
+	} else if strings.Contains(action, "crash") {
 		var exitErr *exec.ExitError
 		if !errors.As(err, &exitErr) || exitErr.ExitCode() != replayCrashExit || !strings.Contains(string(out), "CONTROLLED_CRASH") {
 			t.Fatalf("controlled process crash not reached: %v\n%s", err, out)
@@ -298,12 +328,21 @@ func TestRetentionReplayProcessHelper(t *testing.T) {
 		am := alert.NewManager()
 		defer am.Close()
 		var cp core.CheckpointStore = storage.NewCheckpointStoreAdapter(store)
+		var r pipeline.RunnerInterface
 		if action == "run_crash" {
-			cp = crashBeforeCheckpoint{cp}
+			cp = crashBeforeCheckpoint{CheckpointStore: cp, verifyACK: func() error {
+				stats := r.Stats()
+				if stats.RecordsWritten != 10 || stats.RecordsFailed != 0 || stats.LastError != "" {
+					return fmt.Errorf("sink ACK not proven: written=%d failed=%d error=%s", stats.RecordsWritten, stats.RecordsFailed, stats.LastError)
+				}
+				return nil
+			}}
 		}
-		spec := &pipeline.Spec{Name: cfg.Job, Source: pipeline.SourceSpec{Type: replayFixtureSourceType}, Sink: cfg.Sink, BatchSize: 10, FlushIntervalMs: 10,
+		table, _ := cfg.Sink.Config["table"].(string)
+		spec := &pipeline.Spec{Name: cfg.Job, Source: pipeline.SourceSpec{Type: replayFixtureSourceType, Config: map[string]any{"table": table}}, Sink: cfg.Sink, BatchSize: 10, FlushIntervalMs: 10,
 			Retry: &pipeline.RetrySpec{MaxAttempts: 1, InitialIntervalMs: 1, MaxIntervalMs: 1}}
-		r, err := pipeline.NewPipeline(spec, cp, storage.NewDLQCompatWriter(store), am)
+		var err error
+		r, err = pipeline.NewPipeline(spec, cp, storage.NewDLQCompatWriter(store), am)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -388,6 +427,26 @@ func TestRetentionReplayFileProcessCrash(t *testing.T) {
 	t.Log("real process crash/restart: 10 keys/version/content match; file sink content-addressed batches (supplementary, not SQL upsert or live broker certification)")
 }
 
+func TestRetentionReplayRejectsDLQAsSinkACK(t *testing.T) {
+	dir := t.TempDir()
+	store := retentionTestStore(t, "sqlite", dir)
+	defer store.Close()
+	cfg := replayProcessConfig{Backend: "sqlite", Dir: dir, Job: uuid.NewString(), Sink: pipeline.SinkSpec{Type: replayFailingSinkType, Config: map[string]any{}}}
+	original := json.RawMessage(`{"offset":0}`)
+	if err := store.SaveCheckpoint(context.Background(), &storage.CheckpointRecord{JobName: cfg.Job, Source: replayFixtureSourceType, Position: original}); err != nil {
+		t.Fatal(err)
+	}
+	runReplayProcess(t, cfg, "run_crash", 0, true)
+	cp, err := store.LoadCheckpoint(context.Background(), cfg.Job)
+	if err != nil || cp == nil || string(cp.Position) != string(original) {
+		t.Fatal("rejected ACK crash advanced the checkpoint")
+	}
+	items, err := store.ListDeadLetters(context.Background(), storage.DLQFilter{JobName: cfg.Job, Limit: 100})
+	if err != nil || len(items) != 10 {
+		t.Fatalf("expected durable DLQ fallback for all 10 failed keys: count=%d err=%v", len(items), err)
+	}
+}
+
 // Run the same persisted failure windows against every advertised SQL store.
 // Each replay helper is a new OS process, including cleanup-only retries.
 func TestRetentionDLQProcessRecoveryBackends(t *testing.T) {
@@ -398,7 +457,12 @@ func TestRetentionDLQProcessRecoveryBackends(t *testing.T) {
 			defer store.Close()
 			cfg := replayProcessConfig{Backend: backend, Dir: dir, Job: uuid.NewString(), Sink: pipeline.SinkSpec{
 				Type: "file_sink", Config: map[string]any{"output_dir": filepath.Join(dir, "out"), "format": "jsonl"}}}
+			defer store.DeleteCheckpoint(context.Background(), cfg.Job)
 			testRetentionDLQWindows(t, store, cfg)
+			cp, err := store.LoadCheckpoint(context.Background(), cfg.Job)
+			if err != nil || cp == nil || string(cp.Position) != `{"offset":10}` {
+				t.Fatalf("DLQ helper did not preserve checkpoint for subsequent replay: %+v %v", cp, err)
+			}
 		})
 	}
 }
@@ -433,10 +497,11 @@ func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProc
 	defer func() {
 		_, _ = store.DeleteDeadLettersByFilter(ctx, storage.DLQFilter{JobName: cfg.Job})
 		_, _ = store.DeleteDeadLettersByFilter(ctx, storage.DLQFilter{JobName: cfg.Job + "-other"})
-		_ = store.DeleteCheckpoint(ctx, cfg.Job)
 	}()
-	otherID := retentionWriteDLQ(t, store, cfg.Job+"-other", replayBusinessRecord(99, 1, 99, core.OpInsert))
-	unselected := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(98, 1, 98, core.OpInsert))
+	// The caller owns the checkpoint through subsequent stale-version replay.
+	table, _ := cfg.Sink.Config["table"].(string)
+	otherID := retentionWriteDLQ(t, store, cfg.Job+"-other", replayBusinessRecord(table, 99, 1, 99, core.OpInsert))
+	unselected := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(table, 98, 1, 98, core.OpInsert))
 	assertPreserved := func() {
 		t.Helper()
 		cp, err := store.LoadCheckpoint(ctx, cfg.Job)
@@ -454,7 +519,7 @@ func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProc
 		}
 	}
 	for i, action := range []string{"replay_crash_ack", "replay_crash_delete", "replay"} {
-		id := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(50+i, 1, 50+i, core.OpInsert))
+		id := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(table, 50+i, 1, 50+i, core.OpInsert))
 		if action != "replay" {
 			runReplayProcess(t, cfg, action, id, false)
 			item, err := store.GetDeadLetterByID(ctx, cfg.Job, id)
@@ -480,7 +545,7 @@ func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProc
 		}
 		assertPreserved()
 	}
-	id := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(53, 1, 53, core.OpInsert))
+	id := retentionWriteDLQ(t, store, cfg.Job, replayBusinessRecord(table, 53, 1, 53, core.OpInsert))
 	broken := cfg
 	broken.Sink.Config = make(map[string]any)
 	for key, value := range cfg.Sink.Config {
@@ -493,7 +558,10 @@ func testRetentionDLQWindows(t *testing.T, store storage.Storage, cfg replayProc
 		}
 		broken.Sink.Config["output_dir"] = path
 	} else {
-		broken.Sink.Config["table"] = "nonexistent_retention_fixture"
+		// Keep the frozen record table/identity. MySQL routes by record table,
+		// so changing only sink.table would still write to the healthy target.
+		broken.Sink.Config["host"] = "127.0.0.1"
+		broken.Sink.Config["port"] = 1
 	}
 	runReplayProcess(t, broken, "replay", id, true)
 	item, err := store.GetDeadLetterByID(ctx, cfg.Job, id)

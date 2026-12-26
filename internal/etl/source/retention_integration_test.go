@@ -109,13 +109,25 @@ func TestMySQLSourceLogRetentionIntegration(t *testing.T) {
 	execSQL("UPDATE " + table + " SET version=2,value='v2-2' WHERE id=2")
 	execSQL("DELETE FROM " + table + " WHERE id=3")
 	resumed := readFrom(acked)
-	for id := 2; id <= 100; id++ {
+	// Binlog checkpoints can precede the ACKed row's transaction. Accept
+	// that row again without skipping any of the unacknowledged range.
+	rec, err = resumed.Read(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fmt.Sprint(rec.Data["id"]) == "1" {
+		if fmt.Sprint(rec.Data["version"]) != "1" || rec.Data["value"] != "v1-1" || rec.Operation != core.OpInsert {
+			t.Fatalf("ACKed replay changed key/version/content: %+v", rec)
+		}
+		t.Log("at-least-once restart repeated the ACKed id=1/version=1; all unacknowledged events remain required")
 		rec, err = resumed.Read(ctx)
+	}
+	for id := 2; id <= 100; id++ {
 		if err != nil || fmt.Sprint(rec.Data["id"]) != strconv.Itoa(id) || fmt.Sprint(rec.Data["version"]) != "1" || rec.Data["value"] != fmt.Sprintf("v1-%d", id) || rec.Operation != core.OpInsert {
 			t.Fatalf("retained restart id=%d key/version/content: %+v %v", id, rec, err)
 		}
+		rec, err = resumed.Read(ctx)
 	}
-	rec, err = resumed.Read(ctx)
 	if err != nil || fmt.Sprint(rec.Data["id"]) != "2" || fmt.Sprint(rec.Data["version"]) != "2" || rec.Data["value"] != "v2-2" || rec.Operation != core.OpUpdate {
 		t.Fatalf("retained update key/version/content: %+v %v", rec, err)
 	}
