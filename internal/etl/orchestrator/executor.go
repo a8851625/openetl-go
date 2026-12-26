@@ -536,6 +536,11 @@ func (e *DAGExecutor) readSource(ctx context.Context, src core.Source, sourceID 
 			return
 		}
 		if err != nil {
+			var actionable *core.CheckpointValidationError
+			if errors.As(err, &actionable) {
+				e.failSourceStart(ctx, sourceID, err)
+				return
+			}
 			if isEOF(err) {
 				return
 			}

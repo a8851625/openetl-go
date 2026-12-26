@@ -5,7 +5,9 @@ import (
 	"database/sql"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"strconv"
 	"strings"
 	"sync"
@@ -136,14 +138,15 @@ func (s *PostgresCDCSource) Open(ctx context.Context, cp *core.Checkpoint) (core
 	}
 
 	reader := &pgCDCReader{
-		source:   s,
-		replConn: replConn,
-		records:  make(chan core.Record, 1024),
-		errors:   make(chan error, 64),
-		catalog:  newPGCatalog(),
-		done:     make(chan struct{}),
-		phase:    "cdc",
-		ctx:      ctx,
+		source:             s,
+		replConn:           replConn,
+		records:            make(chan core.Record, 1024),
+		errors:             make(chan error, 64),
+		catalog:            newPGCatalog(),
+		done:               make(chan struct{}),
+		phase:              "cdc",
+		ctx:                ctx,
+		restoredCheckpoint: cp != nil,
 	}
 
 	if cp != nil && len(cp.Position) > 0 && string(cp.Position) != "null" {
@@ -190,20 +193,21 @@ func (s *PostgresCDCSource) connString(replication bool) string {
 }
 
 type pgCDCReader struct {
-	source       *PostgresCDCSource
-	replConn     *pgconn.PgConn
-	records      chan core.Record
-	errors       chan error
-	mu           sync.Mutex
-	lsn          string
-	committedLsn string
-	catalog      *pgCatalog
-	done         chan struct{}
-	doneOnce     sync.Once
-	phase        string
-	snapshotDB   *sql.DB
-	ctx          context.Context
-	isClosed     bool
+	source             *PostgresCDCSource
+	replConn           *pgconn.PgConn
+	records            chan core.Record
+	errors             chan error
+	mu                 sync.Mutex
+	lsn                string
+	committedLsn       string
+	catalog            *pgCatalog
+	done               chan struct{}
+	doneOnce           sync.Once
+	phase              string
+	snapshotDB         *sql.DB
+	ctx                context.Context
+	isClosed           bool
+	restoredCheckpoint bool
 	// statusMu serializes protocol writes from the receive-loop keepalive path
 	// and the post-checkpoint external acknowledgement path. pgconn does not
 	// permit concurrent writes on a replication connection.
@@ -437,7 +441,7 @@ func (r *pgCDCReader) run(ctx context.Context) {
 			"publication_names 'etl_pub'",
 		},
 	}); err != nil {
-		r.errors <- fmt.Errorf("start replication: %w", err)
+		r.errors <- fmt.Errorf("start replication: %w", postgresRetentionError(err))
 		return
 	}
 
@@ -448,6 +452,15 @@ func (r *pgCDCReader) run(ctx context.Context) {
 		msg, err := r.replConn.ReceiveMessage(ctx)
 		if err != nil {
 			if ctx.Err() != nil || r.isClosedNow() {
+				return
+			}
+			var actionable *core.CheckpointValidationError
+			if terminal := postgresRetentionError(err); errors.As(terminal, &actionable) {
+				select {
+				case r.errors <- terminal:
+				case <-ctx.Done():
+				case <-r.done:
+				}
 				return
 			}
 			select {
@@ -497,6 +510,15 @@ func (r *pgCDCReader) run(ctx context.Context) {
 					"publication_names 'etl_pub'",
 				},
 			}); startErr != nil {
+				var actionable *core.CheckpointValidationError
+				if terminal := postgresRetentionError(startErr); errors.As(terminal, &actionable) {
+					select {
+					case r.errors <- terminal:
+					case <-ctx.Done():
+					case <-r.done:
+					}
+					return
+				}
 				select {
 				case r.errors <- fmt.Errorf("resume replication: %w", startErr):
 				default:
@@ -529,7 +551,7 @@ func (r *pgCDCReader) run(ctx context.Context) {
 		case *pgproto3.CopyDone:
 			return
 		case *pgproto3.ErrorResponse:
-			r.errors <- fmt.Errorf("postgres error: %s", m.Message)
+			r.errors <- postgresRetentionError(&pgconn.PgError{Code: m.Code, Message: m.Message})
 			return
 		}
 	}
@@ -676,22 +698,68 @@ func quotePGIdent(ident string) string {
 
 func (r *pgCDCReader) setupSlot(ctx context.Context, conn *pgconn.PgConn) error {
 	exists := false
+	var restart, confirmed string
 	result := conn.ExecParams(ctx,
-		"SELECT 1 FROM pg_replication_slots WHERE slot_name=$1",
+		"SELECT restart_lsn::text, confirmed_flush_lsn::text FROM pg_replication_slots WHERE slot_name=$1",
 		[][]byte{[]byte(r.source.slotName)}, nil, nil, nil)
 	for result.NextRow() {
 		exists = true
+		values := result.Values()
+		restart, confirmed = string(values[0]), string(values[1])
 	}
-	result.Close()
-
+	if _, err := result.Close(); err != nil {
+		return fmt.Errorf("inspect replication slot: %w", err)
+	}
+	if r.restoredCheckpoint && r.committedLsn != "" {
+		if err := validatePGSlotRetention(r.committedLsn, exists, restart, confirmed); err != nil {
+			return err
+		}
+	}
 	if exists {
 		return nil
 	}
-
 	return conn.Exec(ctx, fmt.Sprintf(
 		"SELECT pg_create_logical_replication_slot('%s', 'pgoutput')",
 		r.source.slotName,
 	)).Close()
+}
+
+func validatePGSlotRetention(checkpoint string, exists bool, restart, confirmed string) error {
+	if !exists || restart == "" {
+		return retentionGap("postgres_cdc", "checkpointed replication slot is missing or its retained WAL position is unavailable")
+	}
+	cp, err := pglogrepl.ParseLSN(checkpoint)
+	if err != nil {
+		return invalidSourceCheckpoint("postgres_cdc", "invalid retained checkpoint LSN")
+	}
+	for _, boundary := range []string{restart, confirmed} {
+		if boundary == "" {
+			continue
+		}
+		lsn, err := pglogrepl.ParseLSN(boundary)
+		if err != nil {
+			return fmt.Errorf("invalid slot LSN: %w", err)
+		}
+		if cp < lsn {
+			return retentionGap("postgres_cdc", fmt.Sprintf("checkpoint LSN %s precedes slot restart/confirmed position %s; unacknowledged history cannot be replayed", checkpoint, boundary))
+		}
+	}
+	return nil
+}
+
+// Classify only explicit server evidence of lost replication history. A
+// disconnect remains retryable; it is not evidence that WAL has expired.
+func postgresRetentionError(err error) error {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) {
+		msg := strings.ToLower(pgErr.Message)
+		if (pgErr.Code == "58P01" && strings.Contains(msg, "wal segment")) ||
+			(pgErr.Code == "55000" && strings.Contains(msg, "replication slot")) ||
+			(pgErr.Code == "42704" && strings.Contains(msg, "replication slot")) {
+			return retentionGap("postgres_cdc", "PostgreSQL cannot replay the checkpointed WAL/replication slot: "+pgErr.Message)
+		}
+	}
+	return err
 }
 
 func (r *pgCDCReader) handleWALData(ctx context.Context, data []byte, frameLSNStr string) {
@@ -1459,20 +1527,11 @@ func readNullString(data []byte, off int) (string, int) {
 }
 
 func (r *pgCDCReader) Read(ctx context.Context) (core.Record, error) {
-	select {
-	case rec, ok := <-r.records:
-		if !ok {
-			return core.Record{}, fmt.Errorf("pg cdc closed")
-		}
-		return rec, nil
-	case err, ok := <-r.errors:
-		if !ok || err == nil {
-			return core.Record{}, fmt.Errorf("pg cdc closed")
-		}
-		return core.Record{}, err
-	case <-ctx.Done():
-		return core.Record{}, ctx.Err()
+	rec, err := readSourceChannels(ctx, r.records, r.errors)
+	if errors.Is(err, io.EOF) {
+		return core.Record{}, fmt.Errorf("pg cdc stream disconnected: %v", err)
 	}
+	return rec, err
 }
 
 func (r *pgCDCReader) ReadBatch(ctx context.Context, n int) ([]core.Record, error) {

@@ -20,6 +20,13 @@ Per-record/dynamic target routing returns a structured `schema-multi-table-parti
 ## Checkpoint, DLQ, Idempotency
 Checkpoint stores binlog/GTID position after sink commit. Use upsert or versioned sinks to absorb at-least-once replay.
 
+Keep the source binlog retention window longer than downtime, repair and replay.
+The default `cdc_on_binlog_purged: fail` exposes ERROR 1236 as
+`checkpoint.mysql_cdc.retention_gap`; it does not resume from the latest position.
+Read the effective source retention settings and follow the
+[same-lineage recovery steps](../source-retention-replay.md). Plain SQL upsert
+absorbs same-key duplicates but does not reject delayed older business versions.
+
 ## Fits
 MySQL -> MySQL/PostgreSQL/ClickHouse/Doris CDC sync.
 

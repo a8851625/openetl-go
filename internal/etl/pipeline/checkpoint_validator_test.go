@@ -127,3 +127,26 @@ func TestRunnerAllowsValidLegacyCheckpointThroughValidator(t *testing.T) {
 		t.Fatalf("startup order = %v, want validate then open", src.order)
 	}
 }
+
+func TestRunnerReadRetentionGapIsTerminalAndDoesNotAdvanceCheckpoint(t *testing.T) {
+	store := newMemoryCPStore()
+	cp := core.Checkpoint{JobName: "retention-gap", Source: "file", Position: json.RawMessage(`{"offset":7}`)}
+	if err := store.Save(context.Background(), cp); err != nil {
+		t.Fatal(err)
+	}
+	am := alert.NewManager()
+	defer am.Close()
+	r := &Runner{spec: &Spec{Name: cp.JobName}, status: StatusRunning, checkpointStore: store, alertManager: am}
+	gap := core.NewCheckpointValidationError("checkpoint.file.retention_gap", "retained history missing", "restore source history")
+	consecutive := 0
+	if !r.handleReadError(context.Background(), gap, &consecutive) {
+		t.Fatal("retention gap remained retryable")
+	}
+	if r.Status() != StatusFailed || r.Stats().LastErrorCode != "checkpoint.file.retention_gap" || r.Stats().LastErrorRemediation != "restore source history" {
+		t.Fatalf("invisible terminal gap: %+v", r.Stats())
+	}
+	after, err := store.Load(context.Background(), cp.JobName)
+	if err != nil || after == nil || string(after.Position) != string(cp.Position) {
+		t.Fatal("gap changed checkpoint")
+	}
+}

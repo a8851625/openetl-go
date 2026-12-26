@@ -6,7 +6,9 @@ import (
 	"crypto/sha512"
 	"crypto/tls"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"math"
 	"reflect"
 	"sort"
 	"strings"
@@ -176,6 +178,8 @@ func (s *KafkaSource) buildSaramaConfig() (*sarama.Config, error) {
 	// group. Sarama's periodic auto-commit would advance the broker offset
 	// while records are still in flight, so it must remain disabled.
 	config.Consumer.Offsets.AutoCommit.Enable = false
+	// Expired/truncated offsets must fail visibly, never jump to Initial.
+	config.Consumer.Group.ResetInvalidOffsets = false
 	config.Version = sarama.V2_1_0_0
 
 	if s.initialOffset == "oldest" {
@@ -246,14 +250,20 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 		return nil, err
 	}
 
-	group, err := sarama.NewConsumerGroup(s.brokers, s.groupID, config)
+	client, err := sarama.NewClient(s.brokers, config)
 	if err != nil {
+		return nil, fmt.Errorf("create kafka client: %w", err)
+	}
+	group, err := sarama.NewConsumerGroupFromClient(s.groupID, client)
+	if err != nil {
+		client.Close()
 		return nil, fmt.Errorf("create consumer group (brokers %v, group %s): %w", s.brokers, s.groupID, err) // P5-15: WHERE context
 	}
 
 	reader := &kafkaReader{
 		source:           s,
 		group:            group,
+		client:           client,
 		saramaConfig:     config,
 		records:          make(chan core.Record, 1024),
 		errors:           make(chan error, 64),
@@ -269,12 +279,25 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 		var pos kafkaPosition
 		if err := json.Unmarshal(cp.Position, &pos); err == nil && len(pos.Offsets) > 0 {
 			reader.startOffsets = pos.Offsets
+			for p, off := range pos.Offsets {
+				reader.committedOffsets[p] = off
+			}
+			if err := reader.validateRetainedOffsets(pos.Offsets); err != nil {
+				group.Close()
+				client.Close()
+				return nil, err
+			}
 		}
 	}
 
+	// Close cancels only after the runner has reached its durability boundary.
+	consumeCtx, consumeCancel := context.WithCancel(ctx)
+	reader.consumeCancel = consumeCancel
+	reader.consumeDone = make(chan struct{})
 	handler := &kafkaHandler{reader: reader}
 
 	go func() {
+		defer close(reader.consumeDone)
 		defer close(reader.records)
 		// Reconnect loop: on transient errors, retry after backoff.
 		backoff := time.Second
@@ -286,16 +309,28 @@ func (s *KafkaSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Recor
 			default:
 			}
 
-			consumeErr := group.Consume(ctx, []string{s.topic}, handler)
+			consumeErr := group.Consume(consumeCtx, []string{s.topic}, handler)
 			if consumeErr != nil {
 				if ctx.Err() != nil || reader.isClosed() {
 					return
 				}
+				reported := kafkaRetentionError(consumeErr)
+				var actionable *core.CheckpointValidationError
+				if errors.As(reported, &actionable) {
+					select {
+					case reader.errors <- reported:
+					case <-reader.done:
+					case <-ctx.Done():
+					}
+					return
+				}
 				select {
-				case reader.errors <- fmt.Errorf("kafka consume: %v", consumeErr):
+				case reader.errors <- reported:
 				default:
 				}
 				select {
+				case <-consumeCtx.Done():
+					return
 				case <-time.After(backoff):
 				case <-reader.done:
 					return
@@ -330,7 +365,16 @@ func (h *kafkaHandler) Setup(sess sarama.ConsumerGroupSession) error {
 		}
 	}
 	if h.reader.startOffsets != nil {
-		for partition, off := range h.reader.startOffsets {
+		claimed := make(map[int32]int64)
+		for _, p := range sess.Claims()[h.reader.source.topic] {
+			if off, ok := h.reader.startOffsets[p]; ok {
+				claimed[p] = off
+			}
+		}
+		if err := h.reader.validateRetainedOffsets(claimed); err != nil {
+			return err
+		}
+		for partition, off := range claimed {
 			sess.ResetOffset(h.reader.source.topic, partition, off+1, "")
 			sess.MarkOffset(h.reader.source.topic, partition, off+1, "")
 		}
@@ -544,12 +588,16 @@ func (h *kafkaHandler) ConsumeClaim(session sarama.ConsumerGroupSession, claim s
 type kafkaReader struct {
 	source           *KafkaSource
 	group            sarama.ConsumerGroup
+	client           sarama.Client
 	saramaConfig     *sarama.Config
 	records          chan core.Record
 	errors           chan error
 	done             chan struct{}
 	closed           bool
 	closeOnce        sync.Once
+	closeErr         error
+	consumeCancel    context.CancelFunc
+	consumeDone      chan struct{}
 	mu               sync.Mutex
 	offsets          map[int32]int64
 	committedOffsets map[int32]int64
@@ -565,6 +613,11 @@ func (r *kafkaReader) isClosed() bool {
 }
 
 func (r *kafkaReader) Read(ctx context.Context) (core.Record, error) {
+	select {
+	case err := <-r.errors:
+		return core.Record{}, kafkaRetentionError(err)
+	default:
+	}
 	groupErrors := r.consumerGroupErrors()
 	select {
 	case rec, ok := <-r.records:
@@ -573,7 +626,7 @@ func (r *kafkaReader) Read(ctx context.Context) (core.Record, error) {
 		}
 		return rec, nil
 	case err := <-r.errors:
-		return core.Record{}, err
+		return core.Record{}, kafkaRetentionError(err)
 	case err, ok := <-groupErrors:
 		if !ok || err == nil {
 			return core.Record{}, fmt.Errorf("kafka consumer group closed")
@@ -581,7 +634,7 @@ func (r *kafkaReader) Read(ctx context.Context) (core.Record, error) {
 		// Broker disconnects are often reported as io.EOF. Do not wrap that
 		// sentinel: pipeline.handleReadError treats io.EOF as a finite source
 		// completion, while Kafka must reconnect and continue streaming.
-		return core.Record{}, fmt.Errorf("kafka consumer group: %v", err)
+		return core.Record{}, kafkaRetentionError(err)
 	case <-ctx.Done():
 		return core.Record{}, ctx.Err()
 	}
@@ -699,6 +752,15 @@ func (r *kafkaReader) AckCheckpoint(ctx context.Context, cp core.Checkpoint) err
 		offset    int64
 	}
 	r.mu.Lock()
+	// This method is invoked only after the SQL checkpoint has been saved.
+	// Rebalances must use that durable position, not the original startup CP
+	// or CheckpointForRecord's candidate/read-ahead map.
+	if r.startOffsets == nil {
+		r.startOffsets = make(map[int32]int64)
+	}
+	for p, off := range pos.Offsets {
+		r.startOffsets[p] = off
+	}
 	marks := make([]pendingMark, 0, len(pos.Offsets))
 	for partition, lastOffset := range pos.Offsets {
 		session, ok := r.sessions[partition]
@@ -773,15 +835,54 @@ func sameConsumerSession(a, b sarama.ConsumerGroupSession) bool {
 }
 
 func (r *kafkaReader) Close() error {
-	var err error
 	r.closeOnce.Do(func() {
 		r.mu.Lock()
 		r.closed = true
 		r.mu.Unlock()
 		close(r.done)
-		err = r.group.Close()
+		if r.consumeCancel != nil {
+			r.consumeCancel()
+		}
+		if r.consumeDone != nil {
+			// Consume returns after claims, cleanup and heartbeat have stopped.
+			// LeaveGroup/client closure must not race that session teardown.
+			<-r.consumeDone
+		}
+		if r.group != nil {
+			// Sarama Close drains Errors and returns the last queued *consume*
+			// error as if resource closure failed. Collect those after Consume
+			// has stopped; preserve them on the reader's diagnostic channel.
+			groupErrors := r.group.Errors()
+		drain:
+			for {
+				select {
+				case consumeErr, ok := <-groupErrors:
+					if !ok {
+						break drain
+					}
+					if consumeErr != nil {
+						select {
+						case r.errors <- kafkaRetentionError(consumeErr):
+						default:
+						}
+					}
+				default:
+					break drain
+				}
+			}
+			if err := r.group.Close(); err != nil {
+				r.closeErr = fmt.Errorf("close kafka consumer group: %w", err)
+			}
+		}
+		// NewConsumerGroupFromClient does not own the client. Always release
+		// it, including when LeaveGroup fails, and retain the actual error.
+		if r.client != nil {
+			if err := r.client.Close(); err != nil {
+				r.closeErr = errors.Join(r.closeErr, fmt.Errorf("close kafka client: %w", err))
+			}
+		}
 	})
-	return err
+	return r.closeErr
 }
 
 type kafkaPosition struct {
@@ -1125,4 +1226,46 @@ func primaryKeyColumnsFromKafkaKey(raw []byte) []string {
 	}
 	sort.Strings(columns)
 	return columns
+}
+
+func kafkaRetentionError(err error) error {
+	if errors.Is(err, sarama.ErrOffsetOutOfRange) || errors.Is(err, sarama.ErrUnknownTopicOrPartition) {
+		return retentionGap("kafka", "Kafka source position is outside the retained partition range or the topic/partition no longer exists")
+	}
+	var actionable *core.CheckpointValidationError
+	if errors.As(err, &actionable) {
+		return err
+	}
+	if err == nil {
+		return fmt.Errorf("kafka stream closed")
+	}
+	// Network EOF is a retryable connector error, never finite-source EOF.
+	return fmt.Errorf("kafka consumer group: %v", err)
+}
+
+func (r *kafkaReader) validateRetainedOffsets(offsets map[int32]int64) error {
+	if r.client == nil {
+		return nil
+	} // isolated handler tests only
+	for partition, last := range offsets {
+		oldest, err := r.client.GetOffset(r.source.topic, partition, sarama.OffsetOldest)
+		if err != nil {
+			return kafkaRetentionError(err)
+		}
+		newest, err := r.client.GetOffset(r.source.topic, partition, sarama.OffsetNewest)
+		if err != nil {
+			return kafkaRetentionError(err)
+		}
+		if err := validateKafkaRetainedRange(partition, last, oldest, newest); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func validateKafkaRetainedRange(partition int32, last, oldest, newest int64) error {
+	if last == math.MaxInt64 || last+1 < oldest || last+1 > newest {
+		return retentionGap("kafka", fmt.Sprintf("partition %d checkpoint last offset %d cannot resume in retained next-offset range [%d,%d]", partition, last, oldest, newest))
+	}
+	return nil
 }

@@ -4,6 +4,12 @@ The runtime provides at-least-once delivery. A checkpoint is committed only afte
 
 Path-level write mode, business key, evidence scripts, and RPO/RTO declarations are catalogued in [path-contract.md](./path-contract.md) (`GET /api/v2/paths/contracts`).
 
+[Source retention and replay recovery](./source-retention-replay.md) defines retained
+position ranges, actionable gaps and executable recovery checks. Ordinary SQL upsert
+does not compare a business `version` column: delayed old replay can overwrite newer
+values or revive a deleted key. ClickHouse `source_order` compares original source
+positions within one stable domain; its `_version` is not the business version.
+
 ## Common Rules
 
 - Every CDC/snapshot+CDC pipeline should preserve a stable primary key in `record.data`.

@@ -89,3 +89,43 @@ func TestDAGSourceCheckpointValidatorFailsBeforeOpenAndSurfacesStats(t *testing.
 		t.Fatal("DAG context was not cancelled after source validation failure")
 	}
 }
+
+type dagRetentionGapSource struct{ gap error }
+
+func (s dagRetentionGapSource) Name() string { return "retention-gap" }
+func (s dagRetentionGapSource) Open(context.Context, *core.Checkpoint) (core.RecordReader, error) {
+	return dagRetentionGapReader{gap: s.gap}, nil
+}
+
+type dagRetentionGapReader struct {
+	dagCheckpointEmptyReader
+	gap error
+}
+
+func (r dagRetentionGapReader) Read(context.Context) (core.Record, error) {
+	return core.Record{}, r.gap
+}
+
+func TestDAGReadRetentionGapFailsWholeRunWithoutCheckpointAdvance(t *testing.T) {
+	adapter, cleanup := newDAGCheckpointAdapter(t)
+	defer cleanup()
+	cp := core.Checkpoint{JobName: "dag-retention-src", Source: "src", Position: json.RawMessage(`{"offset":7}`)}
+	if err := adapter.Save(context.Background(), cp); err != nil {
+		t.Fatal(err)
+	}
+	am := alert.NewManager()
+	defer am.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	gap := core.NewCheckpointValidationError("checkpoint.kafka.retention_gap", "retained history missing", "restore source history")
+	exec := &DAGExecutor{spec: &PipelineSpec{Name: "dag-retention", DAG: DAG{}}, cpAdapter: adapter, alertMgr: am,
+		cancel: cancel, status: "running", readers: make(map[string]core.RecordReader)}
+	exec.readSource(ctx, dagRetentionGapSource{gap}, "src", make(chan recordMsg, 1))
+	if exec.Status() != "failed" || exec.Stats().LastErrorCode != "checkpoint.kafka.retention_gap" || ctx.Err() == nil {
+		t.Fatalf("invisible terminal gap: %+v", exec.Stats())
+	}
+	after, err := adapter.Load(context.Background(), cp.JobName)
+	if err != nil || after == nil || string(after.Position) != string(cp.Position) {
+		t.Fatal("gap changed checkpoint")
+	}
+}

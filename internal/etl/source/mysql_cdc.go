@@ -3,6 +3,7 @@ package source
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -36,6 +37,8 @@ type mysqlCDCRecordReader struct {
 	lastPos     uint32
 	lastGTID    string
 	done        chan struct{}
+	doneOnce    sync.Once
+	cancel      context.CancelFunc
 }
 
 type MySQLCDCSource struct {
@@ -254,7 +257,10 @@ func (s *MySQLCDCSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Re
 		}
 	}
 
+	ctx, cancel := context.WithCancel(ctx)
+	reader.cancel = cancel
 	go func() {
+		defer cancel()
 		defer close(reader.records)
 		defer close(reader.errors)
 
@@ -282,8 +288,10 @@ func (s *MySQLCDCSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Re
 			// The checkpointed file no longer exists; retrying the same position
 			// loops forever. Apply the configured recovery policy instead.
 			if isBinlogPurgedError(runErr) {
+				reader.mu.RLock()
 				staleFile := reader.lastPosName
 				stalePos := reader.lastPos
+				reader.mu.RUnlock()
 				g.Log().Errorf(ctx, "mysql_cdc binlog purged (ERROR 1236): checkpoint %s:%d no longer exists on server; policy=%s", staleFile, stalePos, s.binlogPurgedPolicy)
 				switch s.binlogPurgedPolicy {
 				case BinlogPurgedResumeFromCurrent:
@@ -310,7 +318,7 @@ func (s *MySQLCDCSource) Open(ctx context.Context, cp *core.Checkpoint) (core.Re
 				}
 				// fail (default) or resnapshot (unsupported on plain mysql_cdc): fatal.
 				select {
-				case reader.errors <- fmt.Errorf("%w: %v", ErrBinlogPurged, runErr):
+				case reader.errors <- fmt.Errorf("%w: %w", retentionGap("mysql_cdc", fmt.Sprintf("binlog position %s:%d is no longer retained (ERROR 1236)", staleFile, stalePos)), ErrBinlogPurged):
 				case <-ctx.Done():
 				}
 				return
@@ -361,6 +369,8 @@ func (s *MySQLCDCSource) startCanalOnce(ctx context.Context, reader *mysqlCDCRec
 		return nil, fmt.Errorf("create canal (host %s:%d, db %s, serverID %d): %w", s.host, s.port, s.database, s.serverID, err) // P5-15: WHERE context
 	}
 	c.SetEventHandler(&mysqlCDCHandler{reader: reader})
+	stopCancellation := context.AfterFunc(ctx, c.Close)
+	defer stopCancellation()
 
 	// Read the latest known position/GTID from the reader (updated by
 	// OnRotate/OnXID/OnPosSynced and checkpoints).
@@ -406,20 +416,11 @@ type mysqlCDCPosition struct {
 }
 
 func (r *mysqlCDCRecordReader) Read(ctx context.Context) (core.Record, error) {
-	select {
-	case rec, ok := <-r.records:
-		if !ok {
-			return core.Record{}, io.EOF
-		}
-		return rec, nil
-	case err, ok := <-r.errors:
-		if !ok {
-			return core.Record{}, io.EOF
-		}
-		return core.Record{}, err
-	case <-ctx.Done():
-		return core.Record{}, ctx.Err()
+	rec, err := readSourceChannels(ctx, r.records, r.errors)
+	if err != io.EOF && errors.Is(err, io.EOF) {
+		return core.Record{}, fmt.Errorf("mysql cdc stream disconnected: %v", err)
 	}
+	return rec, err
 }
 
 func (r *mysqlCDCRecordReader) ReadBatch(ctx context.Context, n int) ([]core.Record, error) {
@@ -469,11 +470,12 @@ func (r *mysqlCDCRecordReader) CheckpointForRecord(ctx context.Context, rec core
 }
 
 func (r *mysqlCDCRecordReader) Close() error {
-	select {
-	case <-r.done:
-	default:
+	r.doneOnce.Do(func() {
 		close(r.done)
-	}
+		if r.cancel != nil {
+			r.cancel()
+		}
+	})
 	return nil
 }
 

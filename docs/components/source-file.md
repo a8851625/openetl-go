@@ -14,6 +14,12 @@ Each row or JSON object becomes one record with parsed fields in `data`.
 ## Checkpoint, DLQ, Idempotency
 Checkpoint tracks file read progress. Re-running file pipelines can duplicate append sinks unless output keys or sink upserts absorb replay.
 
+Retain an immutable prefix and every unacknowledged suffix; files may be appended.
+New CSV/JSONL checkpoints include an absolute byte cursor and a bounded cursor digest.
+Missing, truncated or changed cursor content fails with `checkpoint.file.retention_gap`.
+Legacy checkpoints cannot prove same-length replacement. Retention is owned by the
+file operator; see [retention and executable recovery](../source-retention-replay.md).
+
 ## Fits
 Small file imports, local demos, file -> S3/file landing flows.
 
