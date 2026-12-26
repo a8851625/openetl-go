@@ -48,6 +48,10 @@ python3 hack/recovery_ui_e2e.py --cli docker \
 源表与目标表名称不同，使用显式 `table_mapping.rules` 将 `recovery_verify_source` 映射到
 `recovery_verify_target`；MySQL sink 优先使用记录表身份，单独设置 `sink.config.table` 不会
 覆盖已有表身份。运行、replay 与核验必须指向同一目标。
+该 fixture 保持 `auto_create=false`，预建目标表同时定义 `_source_database` 和
+`_source_table`：table mapping 将原始源身份保留到 record.Data，MySQL sink 会连同
+业务列写入。重启后逐业务键直接 SQL 核对这两个字段，并保存 `target_provenance`；
+Integrity 继续对共同业务列 `id/version/value` 做内容比较，额外目标列不替代业务核验。
 恢复 sink 并重新预检；浏览器 dry-run 后显式重放选定行，确认其他行与 checkpoint 保留。
 浏览器先核对 replay 请求的行/恢复/连接身份、HTTP 200 和已重放数，再核对界面结果、
 选定范围剩余数和行移除提示，保存选定 replay 截图；HTTP 失败直接报告实际响应。

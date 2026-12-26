@@ -25,6 +25,12 @@ class RecoveryVerificationProbe(RecoveryProbe):
                               "openetl_health", "-e",
                               "SELECT JSON_ARRAY(id,version,value) FROM recovery_verify_target ORDER BY id;")
 
+    def target_provenance(self):
+        return self.container("exec", self.mysql, "mysql", "-uroot",
+                              "-phealth_fixture_only", "--batch", "--skip-column-names",
+                              "openetl_health", "-e",
+                              "SELECT JSON_ARRAY(id,_source_database,_source_table) FROM recovery_verify_target ORDER BY id;")
+
     def checkpoint(self):
         return self.api("GET", "/api/v2/pipelines/" + self.pipeline_id + "/checkpoint")
 
@@ -44,7 +50,10 @@ class RecoveryVerificationProbe(RecoveryProbe):
         self.wait("source MySQL", lambda: self.source_sql("SELECT 1;"))
         self.source_sql("CREATE TABLE recovery_verify_source(id BIGINT PRIMARY KEY,version BIGINT,value VARCHAR(64));"
                         "INSERT INTO recovery_verify_source VALUES(1,11,'one'),(2,22,'two'),(3,33,'three');")
-        self.mysql_sql("CREATE TABLE recovery_verify_target(id BIGINT PRIMARY KEY,version BIGINT,value VARCHAR(64));")
+        # Table mapping preserves source identity in Data; MySQL writes these
+        # fields alongside business columns when auto_create is disabled.
+        self.mysql_sql("CREATE TABLE recovery_verify_target(id BIGINT PRIMARY KEY,version BIGINT,value VARCHAR(64),"
+                       "_source_database VARCHAR(64) NOT NULL,_source_table VARCHAR(64) NOT NULL);")
         for name, kind, host in (("verify-source", "source", self.source_mysql),
                                  ("verify-target", "sink", self.mysql)):
             self.api("POST", "/api/v2/connections", {"name": name, "kind": kind,
@@ -143,6 +152,9 @@ class RecoveryVerificationProbe(RecoveryProbe):
         target_rows = self.target_rows()
         if source_rows != target_rows:
             raise RuntimeError("actual target differs by business key, version or content")
+        provenance = [json.loads(row) for row in self.target_provenance().splitlines()]
+        if provenance != [[key, "openetl_health", "recovery_verify_source"] for key in (1, 2, 3)]:
+            raise RuntimeError("mapped replay did not preserve each record's source identity")
         report = self.reconcile()
         table = report["tables"][0]
         if report["verdict"] != "match" or report["verification"]["state"] != "recent" \
@@ -150,6 +162,7 @@ class RecoveryVerificationProbe(RecoveryProbe):
                 or not {"id", "version", "value"}.issubset(table["compared_columns"]):
             raise RuntimeError("business reconciliation lacked full key/version/content scope")
         self.record("restarted replay reconciles actual MySQL business keys, source versions and content")
+        self.record("mapped replay retains the source database and table for each business key")
         operation = next(op for op in final["operations"] if op["dlq_row_key"] == first and op["state"] == "completed")
         selected = {**row_context, "operation_id": operation["id"]}
         self.ui("shared-operation-verification-context", "#/pipelines/" + self.pipeline_id + "/integrity?" + urlencode(selected),
@@ -181,6 +194,7 @@ class RecoveryVerificationProbe(RecoveryProbe):
                  "pipeline_id": self.pipeline_id, "run_id": run_id, "recovery_id": event["id"],
                  "checkpoint_before": checkpoint, "checkpoint_after": self.checkpoint(),
                  "source_rows": source_rows, "target_rows": target_rows,
+                 "target_provenance": provenance,
                  "association": association, "outcomes": final["outcomes"], "verification": report,
                  "expired_reason": "expired", "empty": empty["tables"], "missing_target": missing["tables"]}
         (self.out / "recovery-verification.json").write_text(json.dumps(proof, indent=2))
