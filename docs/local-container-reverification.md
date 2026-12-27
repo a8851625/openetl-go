@@ -37,7 +37,13 @@ returning exactly `openetl_backup<TAB>1` from the intended database. This exclud
 the image's temporary socket-only initialization service, empty successful execs
 and `pg_isready`'s connection-only result. `BACKUP_READY_TIMEOUT` defaults to 180
 seconds and each probe is bounded by the remaining time (at most 10 seconds).
-Timeouts retain the last exit code, stdout and stderr; cleanup failures remain
+Timeouts report the final probe and retain the last completed probe's exit code,
+stdout and stderr when a subsequent probe times out or cannot execute. The loop
+checks its remaining budget before starting each probe. This preserves an earlier
+authentication/SQL failure even if the deadline interrupts a final exec with no
+output. Deadline regressions use a controlled clock and include a real completed
+authentication failure followed by empty/partial-output timeouts, plus a real
+bounded blocked process. Cleanup failures remain
 visible and do not replace the original failing exit code. MySQL harness SQL
 probes also receive a bounded/cancellable context and select the bootstrap DB.
 
