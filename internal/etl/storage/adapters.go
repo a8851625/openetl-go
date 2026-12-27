@@ -14,6 +14,7 @@ import (
 	"github.com/gogf/gf/v2/frame/g"
 
 	"github.com/a8851625/openetl-go/internal/etl/core"
+	"github.com/a8851625/openetl-go/internal/etl/diagnostics"
 	"github.com/a8851625/openetl-go/internal/etl/pipeline"
 )
 
@@ -156,7 +157,15 @@ func (a *DLQWriterAdapter) WriteEntry(ctx context.Context, entry pipeline.DLQEnt
 	if rec.IdentityContext.ReplayProvenance == "" {
 		rec.IdentityContext = core.NewDLQIdentityContext(entry.Record, entry.Error, entry.Record.Metadata.Database, entry.Record.Metadata.Table)
 	}
-	return a.store.WriteDeadLetter(ctx, rec)
+	if err := a.store.WriteDeadLetter(ctx, rec); err != nil {
+		return err
+	}
+	// Only the committed capture UUID establishes a run/recovery relationship.
+	// Record hashes can recur in later incidents and cannot establish this link.
+	if b := diagnostics.BindingFrom(ctx); b != nil && b.PipelineID == rec.JobName && rec.RecoveryEventID != "" && rec.RecoveryTrackingError == "" {
+		b.Emit(ctx, "recovery", "success", "", 1, 0, "", diagnostics.Link(rec.JobName, rec.RecoveryEventID), "")
+	}
+	return nil
 }
 
 // Update persists an existing DLQ record and its replay checkpoint context.

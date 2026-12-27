@@ -28,7 +28,7 @@ type Event struct {
 	CreatedAt      time.Time `json:"created_at"`
 }
 
-var Kinds = []string{"start", "end", "pause", "resume", "stop", "checkpoint", "checkpoint_reset", "sink_ack", "sink_write", "retry", "dlq", "replay"}
+var Kinds = []string{"start", "end", "pause", "resume", "stop", "checkpoint", "checkpoint_reset", "sink_ack", "sink_write", "retry", "dlq", "replay", "recovery"}
 
 func ValidateEvent(e *Event) error {
 	if e == nil {

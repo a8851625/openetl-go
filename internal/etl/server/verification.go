@@ -28,6 +28,7 @@ type verificationIdentity struct {
 	Written             int64             `json:"written"`
 	Failed              int64             `json:"failed"`
 	DLQ                 int               `json:"dlq"`
+	RecoveryRevision    string            `json:"recovery_revision,omitempty"`
 }
 
 type verificationMetadata struct {
@@ -129,7 +130,55 @@ func (s *Server) verificationContext(ctx context.Context, id string, runner pipe
 		return identity, nil, err
 	}
 	identity.DLQ = count
+	identity.RecoveryRevision, err = s.recoveryVerificationRevision(ctx, id)
+	if err != nil {
+		return identity, nil, err
+	}
 	return identity, &spec, nil
+}
+
+// A replay can fail or only persist an ACK while the backlog count stays the
+// same. Bind summaries to durable recovery facts as well as live runner stats.
+// Bounded inspection never silently certifies an uninspected range.
+func (s *Server) recoveryVerificationRevision(ctx context.Context, id string) (string, error) {
+	recovery, ok := s.recoveryStore()
+	if !ok {
+		return "", nil // optional capability for third-party storage implementations.
+	}
+	events, err := recovery.ListRecoveryEvents(ctx, storage.RecoveryFilter{PipelineID: id, Limit: recoveryInspectionLimit})
+	if err != nil {
+		return "", err
+	}
+	if len(events) == recoveryInspectionLimit {
+		return "", fmt.Errorf("verification recovery scope exceeds inspection limit")
+	}
+	var facts []any
+	total := 0
+	for _, event := range events {
+		operations, err := recovery.ListRecoveryOperations(ctx, event.ID)
+		if err != nil {
+			return "", err
+		}
+		total += len(operations)
+		if len(operations) == recoveryInspectionLimit || total > 5000 {
+			return "", fmt.Errorf("verification operation scope exceeds inspection limit")
+		}
+		facts = append(facts, []any{event.ID, event.State, event.AttemptCount, event.RecordCount, event.ReplayedRows, event.AbandonedRows, event.DLQOpenRows, event.TrackingIncomplete})
+		for _, operation := range operations {
+			facts = append(facts, []any{operation.ID, operation.Kind, operation.State, operation.StartedAt, operation.FinishedAt, operation.AcknowledgedAt})
+		}
+	}
+	unassociated, err := recovery.ListUnassociatedRecoveryOperations(ctx, id)
+	if err != nil {
+		return "", err
+	}
+	if len(unassociated) == recoveryInspectionLimit || total+len(unassociated) > 5000 {
+		return "", fmt.Errorf("verification operation scope exceeds inspection limit")
+	}
+	for _, operation := range unassociated {
+		facts = append(facts, []any{operation.ID, operation.Kind, operation.State, operation.StartedAt, operation.FinishedAt, operation.AcknowledgedAt})
+	}
+	return s.verificationRevision(facts), nil
 }
 
 func sameVerificationIdentity(a, b verificationIdentity) bool {

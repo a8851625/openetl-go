@@ -10,10 +10,11 @@ import { dlqReplayOutcome, type DLQReplayOutcome } from '@/lib/dlq-replay-result
 import { pipelineDLQBacklog, replayBlockedReason } from '@/lib/dlq';
 import { fmtTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { ApiState, DLQItem, Pipeline, TFunc } from '@/lib/types';
+import type { ApiState, DLQItem, Pipeline, RecoveryOperation, TFunc } from '@/lib/types';
+import type { RunRecoveryLinks } from '@/lib/run-history';
 import type { Lang } from '@/i18n';
 import { RecoveryRecords } from '@/components/recovery-records';
-import { dlqRowId } from '@/lib/recovery';
+import { contextMatchesOperation, dlqRowId } from '@/lib/recovery';
 import { routeToHash, type TaskContext } from '@/lib/routing';
 import {
   ChevronDown,
@@ -51,6 +52,8 @@ function SampleRow({
   onReplay,
   replayDisabled,
   replayDisabledReason,
+  deleteDisabled,
+  context,
   t,
 }: {
   item: DLQItem;
@@ -58,6 +61,8 @@ function SampleRow({
   onReplay: () => void;
   replayDisabled?: boolean;
   replayDisabledReason?: string;
+  deleteDisabled?: boolean;
+  context?: TaskContext;
   t: TFunc;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -70,7 +75,8 @@ function SampleRow({
         {rowId ? <ToneBadge tone="slate">#{rowId}</ToneBadge> : null}
         {item.recovery_event_id && item.recovery_association_known ? (
           <a className="text-xs text-primary underline" href={routeToHash({ page: 'issues', context: {
-            pipelineId: item.job_name, recoveryId: item.recovery_event_id,
+            ...(context?.recoveryId === item.recovery_event_id ? context : {}),
+            pipelineId: item.job_name, recoveryId: item.recovery_event_id, rowId,
           } })}>{t('recovery.record')}</a>
         ) : <ToneBadge tone="amber">{t('recovery.unassociatedRow')}</ToneBadge>}
         <span className="text-xs text-muted-foreground">{fmtTime(item.timestamp)}</span>
@@ -114,6 +120,7 @@ function SampleRow({
           variant="destructive"
           size="sm"
           className="text-xs"
+          disabled={deleteDisabled}
           onClick={onDelete}
           title={t('dlq.deleteRecord')}
           aria-label={t('dlq.deleteRecord')}
@@ -186,6 +193,17 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   if (context?.connectionName) queryParams.set('connection_name', context.connectionName);
   const query = queryParams.toString();
   const selectedRef = pipelineRef(selected);
+  const run = useApi<RunRecoveryLinks>(
+    `/api/v2/pipelines/${context?.pipelineId || '_missing'}/history/recovery?run_id=${context?.runId || '0'}`,
+    refreshKey + parentRefreshKey, Boolean(context?.runId),
+  );
+  const operation = useApi<{ operations: RecoveryOperation[] }>(
+    `/api/v2/recovery-events/${context?.recoveryId || '_missing'}`,
+    refreshKey + parentRefreshKey, Boolean(context?.operationId),
+  );
+  const contextVerified = (!context?.runId || Boolean(run.data && run.data.pipeline_id === context.pipelineId && run.data.run_id === context.runId
+    && context.recoveryId && run.data.events.some(event => event.id === context.recoveryId)))
+    && (!context?.operationId || Boolean(operation.data?.operations.some(item => contextMatchesOperation(context, item))));
   const resultScope = JSON.stringify([selectedRef, appliedFilter, errorClass, context?.recoveryId, context?.rowId, context?.nodeId, context?.connectionName]);
   const lastReplayResult = lastReplayRecord?.scope === resultScope ? lastReplayRecord : null;
   const dlq = useApi<{ items: DLQItem[] }>(
@@ -206,7 +224,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   );
   const isDAG = Boolean(selected?.dag);
   const missingDagNodeCount = isDAG ? dlqItems.filter((item) => !item.dag_node).length : 0;
-  const bulkReplayDisabled = !selected || missingDagNodeCount > 0 || dlqItems.length === 0;
+  const bulkReplayDisabled = !selected || !contextVerified || missingDagNodeCount > 0 || dlqItems.length === 0;
   const hasBacklog = dlqItems.length > 0;
 
   const aggregates: Aggregate[] = useMemo(() => {
@@ -263,6 +281,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   };
 
   const replayAndReport = async (url: string, label: string) => {
+    if (!contextVerified) throw new Error(t('recovery.runUnknown'));
     setLastReplayResult(null);
     try {
       const result = await api<Record<string, unknown>>(url, { method: 'POST' });
@@ -277,6 +296,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   };
 
   const deleteOne = (item: DLQItem) => onAction(t('dlq.deleteRecord'), async () => {
+    if (!contextVerified) throw new Error(t('recovery.runUnknown'));
     const id = dlqRowId(item);
     if (id) {
       await api(`/api/v2/dlq/${selectedRef}/${id}`, { method: 'DELETE' });
@@ -302,7 +322,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   // every selected row and reports what would replay vs. what is blocked. It
   // writes nothing to the sink and mutates no DLQ state.
   const runDryRun = async () => {
-    if (!selected) return;
+    if (!selected || !contextVerified) return;
     setLastReplayResult(null);
     await onAction(`${t('dlq.dryRun')}: ${selected.name}`, async () => {
       const result = await api<{
@@ -323,7 +343,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
   };
 
   const runBulkReplay = async () => {
-    if (!selected) return;
+    if (!selected || !contextVerified) return;
     await onAction(`${t('toast.replayDlq')}: ${selected.name}`, async () => {
       return replayAndReport(`/api/v2/dlq/${selectedRef}/replay${replayQuery}`, `${t('toast.replayDlq')}: ${selected.name}`);
     });
@@ -459,6 +479,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
                 size="sm"
                 disabled={bulkReplayDisabled}
                 title={missingDagNodeCount > 0 ? t('dlq.dagBulkBlocked') : t('dlq.replay')}
+                data-testid="dlq-open-replay"
                 onClick={() => {
                   setShowConfirm(true);
                   setDryRunOnly(false);
@@ -472,7 +493,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
               <Button
                 variant="destructive"
                 size="sm"
-                disabled={!selected}
+                disabled={!selected || !contextVerified}
                 onClick={() => setPendingPurge(true)}
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -482,6 +503,8 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
           </div>
         </CardHeader>
         <CardContent>
+          {!contextVerified && <ErrorBox message={t(context?.operationId ? 'recovery.operationUnknown' : 'recovery.runUnknown')} />}
+          {selected && <a className="mb-3 inline-block text-xs text-primary underline" data-testid="dlq-verify" href={routeToHash({ page: 'pipeline-detail', id: selectedRef, tab: 'integrity', context: context || { pipelineId: selectedRef } })}>{t('firstRun.verify')}</a>}
           {isDAG && (
             <div
               className={cn(
@@ -584,6 +607,8 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
                               key={dlqRowId(item) || `${g.key}-${i}`}
                               t={t}
                               item={item}
+                              context={context}
+                              deleteDisabled={!contextVerified || !dlqRowId(item)}
                               onDelete={() => deleteOne(item)}
                               onReplay={() =>
                                 onAction(
@@ -598,7 +623,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
                                   },
                                 )
                               }
-                              replayDisabled={Boolean(replayDisabledReason) || !dlqRowId(item)}
+                              replayDisabled={!contextVerified || Boolean(replayDisabledReason) || !dlqRowId(item)}
                               replayDisabledReason={replayDisabledReason}
                             />
                           );
@@ -697,6 +722,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
                     <Button
                       size="sm"
                       variant="secondary"
+                      disabled={!contextVerified}
                       onClick={runDryRun}
                       data-testid="dlq-dry-run"
                     >
@@ -741,7 +767,7 @@ export function DLQPage({ t, pipelines, selected, onSelect, onAction, context, p
         cancelLabel={t('ui.cancel')}
         destructive
         onConfirm={() => {
-          if (!selected) return;
+          if (!selected || !contextVerified) return;
           onAction(`${t('toast.deleteDlq')}: ${selected.name}`, () => {
             return api(`/api/v2/dlq/${selectedRef}${replayQuery}`, { method: 'DELETE' }).then(() =>
               setRefreshKey((n) => n + 1),

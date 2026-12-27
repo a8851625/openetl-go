@@ -60,7 +60,12 @@ func (s *Server) handleRecoveryEvents(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(map[string]any{"error": err.Error()})
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"event": event, "operations": operations})
+		outcomes, err := s.recoveryOutcomes(r.Context(), event, operations)
+		if err != nil {
+			writeSubmissionFailure(w, 503, "recovery_outcomes_unavailable", "cannot read recovery delivery outcomes")
+			return
+		}
+		json.NewEncoder(w).Encode(map[string]any{"event": event, "operations": operations, "outcomes": outcomes})
 		return
 	}
 	q := r.URL.Query()

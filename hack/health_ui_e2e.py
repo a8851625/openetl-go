@@ -207,7 +207,7 @@ class Probe:
             + "await page.reload(); await page.waitForLoadState('networkidle');\n" \
             + "const run = page.locator('[data-testid=\"persisted-run\"]'); await run.waitFor();\n" \
             + "if (await run.count() !== 1 || !(await run.innerText()).includes(" + json.dumps(failed["last_error"]) + ")) throw new Error('exact run lost after refresh');\n" \
-            + "return (await page.locator('[data-testid=\"detail-run-history\"]').innerText()).includes('association with current failures is unknown');\n}"
+            + "return (await page.locator('[data-testid=\"detail-run-history\"]').innerText()).includes('Recovery association unknown: no retained capture identity');\n}"
         filename = self.out / "run-history.js"
         filename.write_text(script)
         if self.browser("run-code", "--filename", str(filename)) != "true":

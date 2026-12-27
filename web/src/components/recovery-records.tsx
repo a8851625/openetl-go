@@ -5,7 +5,8 @@ import { ToneBadge } from '@/components/shared/status-badge';
 import { useApi } from '@/lib/api';
 import { fmtTime } from '@/lib/format';
 import { routeToHash, type TaskContext } from '@/lib/routing';
-import { contextMatchesRecovery, recoveryContext } from '@/lib/recovery';
+import { contextMatchesRecovery, contextMatchesOperation, dlqRowId, recoveryContext, type RecoveryOutcomes } from '@/lib/recovery';
+import type { RunRecoveryLinks } from '@/lib/run-history';
 import type { RecoveryEvent, RecoveryOperation, TFunc } from '@/lib/types';
 import { useState } from 'react';
 
@@ -20,16 +21,24 @@ export function RecoveryRecords({ t, context, pipelineId, refreshKey = 0 }: Prop
   const list = useApi<{ events: RecoveryEvent[]; unassociated_operations: RecoveryOperation[] }>(
     `/api/v2/recovery-events?${params}`, refreshKey + retry,
   );
-  const detail = useApi<{ event: RecoveryEvent; operations: RecoveryOperation[] }>(
+  const detail = useApi<{ event: RecoveryEvent; operations: RecoveryOperation[]; outcomes: RecoveryOutcomes }>(
     context?.recoveryId ? `/api/v2/recovery-events/${context.recoveryId}` : '/api/v2/recovery-events/_missing',
     refreshKey + retry, Boolean(context?.recoveryId),
   );
+  const run = useApi<RunRecoveryLinks>(
+    `/api/v2/pipelines/${owner || '_missing'}/history/recovery?run_id=${context?.runId || '0'}`,
+    refreshKey + retry, Boolean(owner && context?.runId),
+  );
   const event = context?.recoveryId && detail.data?.event.id === context.recoveryId ? detail.data.event : undefined;
-  const mismatch = event && !contextMatchesRecovery(context, event);
-  const error = context?.recoveryId ? detail.error : list.error;
+  const linkedRun = run.data && run.data.pipeline_id === owner && run.data.run_id === context?.runId ? run.data : undefined;
+  const mismatch = (event && !contextMatchesRecovery(context, event))
+    || (event && context?.runId && linkedRun && !linkedRun.events.some((item) => item.id === event.id));
+  const operationMismatch = context?.operationId && detail.data && !detail.data.operations.some((operation) => contextMatchesOperation(context, operation));
+  const error = (context?.runId ? run.error : undefined) || (context?.recoveryId ? detail.error : list.error);
   const events = context?.recoveryId ? event ? [event] : []
-    : (list.data?.events || []).filter((item) => (!owner || item.pipeline_id === owner) && contextMatchesRecovery(context, item) && (!context?.state || item.state === context.state));
-  const operations = context?.recoveryId && event ? detail.data?.operations || [] : [];
+    : (context?.runId ? linkedRun?.events || [] : list.data?.events || []).filter((item) => (!owner || item.pipeline_id === owner) && contextMatchesRecovery(context, item) && (!context?.state || item.state === context.state));
+  const operations = context?.recoveryId && event ? (detail.data?.operations || []).filter((operation) => !context.operationId || contextMatchesOperation(context, operation)) : [];
+  const outcomes = detail.data && detail.data.event.id === context?.recoveryId ? detail.data.outcomes : undefined;
   const unassociated = (list.data?.unassociated_operations || []).filter((operation) => !owner || operation.pipeline_id === owner);
   const stateLabel = (state: string) => t(`recovery.state.${state}`);
 
@@ -44,12 +53,14 @@ export function RecoveryRecords({ t, context, pipelineId, refreshKey = 0 }: Prop
       </CardHeader>
       <CardContent className="space-y-4">
         {mismatch ? <ErrorBox message={t('recovery.contextMismatch')} />
+          : operationMismatch ? <ErrorBox message={t('recovery.operationUnknown')} />
           : error ? <ErrorBox message={`${t('recovery.unavailable')}: ${error}`} />
+          : context?.runId && !linkedRun ? <p className="text-sm">{t('recovery.loading')}</p>
           : (context?.recoveryId ? detail.loading || detail.refreshing : list.loading || list.refreshing) && !events.length ? <p className="text-sm">{t('recovery.loading')}</p>
           : <>
             {!events.length && <EmptyState text={t('recovery.empty')} />}
             {events.map((record) => {
-              const task = recoveryContext(record);
+              const task = { ...(context?.recoveryId === record.id ? context : {}), ...recoveryContext(record), ...(context?.runId ? { runId: context.runId } : {}) };
               const tone = record.state === 'resolved' ? 'emerald' : record.state === 'unknown' ? 'slate' : 'amber';
               return (
                 <div key={record.id} className="space-y-3 border-b border-border pb-4 last:border-0 last:pb-0"
@@ -76,6 +87,8 @@ export function RecoveryRecords({ t, context, pipelineId, refreshKey = 0 }: Prop
                   <div className="flex flex-wrap gap-3 text-xs">
                     <a className="text-primary underline" href={routeToHash({ page: 'dlq', context: task })}>{t('nav.dlq')}</a>
                     <a className="text-primary underline" href={routeToHash({ page: 'pipeline-detail', id: record.pipeline_id, tab: 'issues', context: task })}>{t('nav.pipelines')}</a>
+                    <a className="text-primary underline" data-testid="recovery-verify" href={routeToHash({ page: 'pipeline-detail', id: record.pipeline_id, tab: 'integrity', context: task })}>{t('firstRun.verify')}</a>
+                    {task.runId && <a className="text-primary underline" href={routeToHash({ page: 'pipeline-detail', id: record.pipeline_id, tab: 'runs', context: task })}>{t('recovery.run')}</a>}
                     {record.connection_known && record.connection_name && (
                       <a className="text-primary underline" href={routeToHash({ page: 'connections', context: task })}>{t('nav.connections')}</a>
                     )}
@@ -83,6 +96,16 @@ export function RecoveryRecords({ t, context, pipelineId, refreshKey = 0 }: Prop
                 </div>
               );
             })}
+            {outcomes && <div className="space-y-2 text-xs" data-testid="recovery-delivery-outcomes">
+              <h3 className="font-semibold">{t('recovery.deliveryTitle')}</h3>
+              <p>{fmtTime(outcomes.observed_at)}</p>
+              <p>{t('recovery.verificationBoundary')}</p>
+              <p>{t('recovery.originalIdentityLimit')}</p>
+              {outcomes.rows.filter(row => !context?.rowId || row.row_id === context.rowId).map(row => <p key={row.row_id} data-delivery-row={row.row_id} data-delivery-state={row.state}>
+                #{row.row_id} · {t(`recovery.delivery.${row.state}`)} · {row.record_hash}
+              </p>)}
+              {outcomes.incomplete && <p>{t('recovery.incomplete')} · {t('recovery.unrepresented')}: {outcomes.unrepresented_rows} · {t('recovery.inspectionLimit')}: {outcomes.rows_limit}</p>}
+            </div>}
             {operations.length > 0 && <div className="space-y-2" data-testid="recovery-operations">
               <h3 className="text-sm font-semibold">{t('recovery.outcomes')}</h3>
               {operations.map((operation) => <div key={operation.id} className="rounded border border-border p-3 text-xs"
@@ -95,9 +118,10 @@ export function RecoveryRecords({ t, context, pipelineId, refreshKey = 0 }: Prop
                 <p className="mt-1 text-muted-foreground">{fmtTime(operation.started_at)}</p>
                 {operation.sink_acknowledged_at && <p>{t('recovery.acknowledged')}: {fmtTime(operation.sink_acknowledged_at)}</p>}
                 {operation.error && <p className="mt-1 break-words text-rose-600">{operation.error}</p>}
-                <a className="mt-1 inline-block text-primary underline" href={routeToHash({ page: 'dlq', context: {
-                  ...recoveryContext(event!), rowId: operation.dlq_row_key || String(operation.dlq_row_id),
-                } })}>{t('recovery.row')}</a>
+                {dlqRowId({ id: operation.dlq_row_id, row_id: operation.dlq_row_key }) && <a className="mt-1 inline-block text-primary underline" href={routeToHash({ page: 'dlq', context: {
+                  ...recoveryContext(event!), ...(context?.runId ? { runId: context.runId } : {}),
+                  rowId: dlqRowId({ id: operation.dlq_row_id, row_id: operation.dlq_row_key }), operationId: operation.id,
+                } })}>{t('recovery.row')}</a>}
               </div>)}
             </div>}
             {!context?.recoveryId && unassociated.length > 0 && <div className="space-y-2 text-xs" data-testid="unassociated-recovery-outcomes">
