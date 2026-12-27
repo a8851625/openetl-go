@@ -12,13 +12,20 @@ created_container=""
 created_network=""
 network_args=()
 cleanup() {
+  status=$?
+  cleanup_failed=0
   if [ -n "$created_container" ]; then
-    "$CONTAINER_CLI" rm -f "$created_container" >/dev/null
+    "$CONTAINER_CLI" rm -f "$created_container" >/dev/null || cleanup_failed=1
   fi
   if [ -n "$created_network" ]; then
-    "$CONTAINER_CLI" network rm "$created_network" >/dev/null
+    "$CONTAINER_CLI" network rm "$created_network" >/dev/null || cleanup_failed=1
   fi
-  rm -rf "$work_dir"
+  rm -rf "$work_dir" || cleanup_failed=1
+  if [ "$cleanup_failed" = 1 ]; then
+    echo "backup drill cleanup failed (original exit $status)" >&2
+    if [ "$status" = 0 ]; then status=1; fi
+  fi
+  exit "$status"
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -42,13 +49,14 @@ run_go() {
       -w /workspace -e CGO_ENABLED -e MYSQL_DSN -e POSTGRES_DSN \
       -e BACKUP_TEST_MYSQL_DSN -e BACKUP_TEST_POSTGRES_DSN -e BACKUP_TEST_REQUIRED \
       -e BACKUP_CLI_BINARY -e BACKUP_CLI_BACKEND -e BACKUP_CLI_DSN \
+      -e BACKUP_OLD_BINARY -e BACKUP_CLI_RESTORE_DSN -e BACKUP_CLI_ROLLBACK_DSN \
       "${GO_TEST_IMAGE:-etl-go-dev:latest}" go "$@"
   fi
 }
 
 # Never borrow an ambient test/production DSN. The optional backend tests below
 # can only reach the service created by this invocation.
-unset MYSQL_DSN POSTGRES_DSN BACKUP_TEST_MYSQL_DSN BACKUP_TEST_POSTGRES_DSN BACKUP_CLI_DSN
+unset MYSQL_DSN POSTGRES_DSN BACKUP_TEST_MYSQL_DSN BACKUP_TEST_POSTGRES_DSN BACKUP_CLI_DSN BACKUP_CLI_RESTORE_DSN BACKUP_CLI_ROLLBACK_DSN
 if [ "$backend" != "sqlite" ]; then
   detect_container_cli
   name="openetl-backup-${backend}-$(date +%s)-$$"
@@ -63,7 +71,7 @@ if [ "$backend" != "sqlite" ]; then
       -p 127.0.0.1::3306 docker.io/library/mysql:8.0)"
     port="$("$CONTAINER_CLI" port "$created_container" 3306 | head -n 1 | sed 's/.*://')"
     if ! "$use_host_go"; then port=3306; fi
-    ready() { "$CONTAINER_CLI" exec "$created_container" mysql --protocol=tcp -h127.0.0.1 -uroot -pbackup-drill-only -e 'SELECT 1' >/dev/null 2>&1; }
+    ready_command=("$CONTAINER_CLI" exec "$created_container" mysql --protocol=TCP -h127.0.0.1 -uroot -pbackup-drill-only -N -B -D openetl_backup -e 'SELECT DATABASE(), 1')
     export MYSQL_DSN="root:backup-drill-only@tcp(${backup_host}:${port})/openetl_backup?parseTime=true&multiStatements=true"
     export BACKUP_TEST_MYSQL_DSN="$MYSQL_DSN" BACKUP_CLI_DSN="$MYSQL_DSN"
   else
@@ -72,15 +80,15 @@ if [ "$backend" != "sqlite" ]; then
       -p 127.0.0.1::5432 docker.io/library/postgres:16-alpine)"
     port="$("$CONTAINER_CLI" port "$created_container" 5432 | head -n 1 | sed 's/.*://')"
     if ! "$use_host_go"; then port=5432; fi
-    ready() { "$CONTAINER_CLI" exec "$created_container" pg_isready -h127.0.0.1 -U postgres -d openetl_backup >/dev/null 2>&1; }
+    ready_command=("$CONTAINER_CLI" exec -e PGPASSWORD=backup-drill-only "$created_container" psql -h127.0.0.1 -U postgres -d openetl_backup -X -A -t -F $'\t' -v ON_ERROR_STOP=1 -c 'SELECT current_database(), 1')
     export POSTGRES_DSN="postgres://postgres:backup-drill-only@${backup_host}:${port}/openetl_backup?sslmode=disable"
     export BACKUP_TEST_POSTGRES_DSN="$POSTGRES_DSN" BACKUP_CLI_DSN="$POSTGRES_DSN"
   fi
-  for ((attempt=0; attempt<60; attempt++)); do
-    if ready; then break; fi
-    sleep 1
-  done
-  if ! ready; then echo "$backend did not become ready" >&2; exit 1; fi
+  # TCP excludes the image entrypoint's temporary socket-only server. An
+  # authenticated query must acknowledge the intended database, not an empty
+  # successful exec or pg_isready's connection-only result.
+  python3 "$ROOT/hack/container-readiness.py" --timeout "${BACKUP_READY_TIMEOUT:-180}" \
+    --expected $'openetl_backup\t1' -- "${ready_command[@]}"
 fi
 
 export BACKUP_TEST_REQUIRED="$backend"
@@ -101,12 +109,12 @@ else
 fi
 if [ -n "${BACKUP_OLD_BINARY:-}" ]; then
   if [ "$backend" = mysql ]; then
-    "$CONTAINER_CLI" exec "$created_container" mysql -uroot -pbackup-drill-only -e 'CREATE DATABASE openetl_restore; CREATE DATABASE openetl_rollback;'
+    "$CONTAINER_CLI" exec "$created_container" mysql --protocol=TCP -h127.0.0.1 -uroot -pbackup-drill-only -e 'CREATE DATABASE openetl_restore; CREATE DATABASE openetl_rollback;'
     export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
     export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
   elif [ "$backend" = postgres ]; then
-    "$CONTAINER_CLI" exec "$created_container" createdb -U postgres openetl_restore
-    "$CONTAINER_CLI" exec "$created_container" createdb -U postgres openetl_rollback
+    "$CONTAINER_CLI" exec -e PGPASSWORD=backup-drill-only "$created_container" createdb -h127.0.0.1 -U postgres openetl_restore
+    "$CONTAINER_CLI" exec -e PGPASSWORD=backup-drill-only "$created_container" createdb -h127.0.0.1 -U postgres openetl_rollback
     export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
     export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
   fi

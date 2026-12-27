@@ -5,6 +5,7 @@ package harness
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -35,16 +36,20 @@ const (
 
 	// PodmanHint documents the rootless podman setup for local runs
 	// (T1.3 acceptance 3); CI runners use the Docker API directly.
-	PodmanHint = "for podman rootless: export DOCKER_HOST=unix://<podman machine API socket> " +
-		"(`podman machine inspect` -> ConnectionInfo.PodmanSocket) and TESTCONTAINERS_RYUK_DISABLED=true"
+	PodmanHint = "provide a running, reachable Podman Docker API via CONTAINER_HOST or DOCKER_HOST; " +
+		"on macOS use `podman machine inspect` -> ConnectionInfo.PodmanSocket; " +
+		"a missing/refused platform socket must be supplied by the runner"
 )
 
 // PollUntil runs fn every `every` until it returns true or the timeout lapses.
 func PollUntil(ctx context.Context, timeout, every time.Duration, describe string, fn func() bool) error {
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		if fn() {
-			return nil
+			return ctx.Err()
 		}
 		select {
 		case <-ctx.Done():
@@ -89,6 +94,10 @@ var (
 // actionable.
 func MySQL(ctx context.Context) (*MySQLInstance, error) {
 	mysqlOnce.Do(func() {
+		if err := prepareContainerRuntime(ctx); err != nil {
+			mysqlErr = err
+			return
+		}
 		req := testcontainers.ContainerRequest{
 			Image: MySQLImage,
 			Env: map[string]string{
@@ -118,17 +127,20 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 			ContainerRequest: req,
 			Started:          true,
 		})
+		if c != nil {
+			mysqlInst = &MySQLInstance{Container: c, ctx: ctx}
+		}
 		if err != nil {
 			mysqlErr = fmt.Errorf("start %s: %w %s", MySQLImage, err, runtimeHint(err))
 			return
 		}
-		inst := &MySQLInstance{Container: c, ctx: ctx}
+		inst := mysqlInst
 		// Probe over TCP as sync_user: during the entrypoint's init phase a
 		// temporary server runs with skip-networking, so socket-based pings
 		// can succeed before the real server (and the MySQL-created user)
 		// exist — grants issued in that window fail with exit 1.
-		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql ready (tcp, sync_user)", func() (execOutput, int, error) {
-			return execResult(ctx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-u" + MySQLSyncUser, "-p" + MySQLSyncPassword, "-e", "SELECT 1"})
+		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql ready (tcp, sync_user)", func(probeCtx context.Context) (execOutput, int, error) {
+			return execResult(probeCtx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-u" + MySQLSyncUser, "-p" + MySQLSyncPassword, "-D", "dzh3136_go", "-e", "SELECT 1"})
 		}); err != nil {
 			mysqlErr = err
 			return
@@ -149,14 +161,17 @@ func MySQL(ctx context.Context) (*MySQLInstance, error) {
 		// work for the sync_user CDC/batch identity.
 		grantSQL := "GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO '" +
 			MySQLSyncUser + "'@'%'; FLUSH PRIVILEGES; SELECT 1;"
-		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql replication grants (tcp, root)", func() (execOutput, int, error) {
-			return execResult(ctx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-uroot", "-p" + MySQLRootPassword, "-e", grantSQL})
+		if err := waitMySQLBootstrap(ctx, 3*time.Minute, 2*time.Second, "mysql replication grants (tcp, root)", func(probeCtx context.Context) (execOutput, int, error) {
+			return execResult(probeCtx, c, []string{"mysql", "--protocol=TCP", "-h127.0.0.1", "-N", "-B", "-uroot", "-p" + MySQLRootPassword, "-e", grantSQL})
 		}); err != nil {
 			mysqlErr = fmt.Errorf("grant replication privileges: %w", err)
 			return
 		}
 		mysqlInst = inst
 	})
+	if mysqlErr != nil {
+		return nil, mysqlErr
+	}
 	return mysqlInst, mysqlErr
 }
 
@@ -169,10 +184,12 @@ type execOutput struct {
 // waitMySQLBootstrap requires the actual query result, not just an exec exit
 // status. Both probes use TCP so the entrypoint's temporary socket-only server
 // cannot admit the fixture; the grants probe also acknowledges the SQL batch.
-func waitMySQLBootstrap(ctx context.Context, timeout, every time.Duration, describe string, query func() (execOutput, int, error)) error {
+func waitMySQLBootstrap(ctx context.Context, timeout, every time.Duration, describe string, query func(context.Context) (execOutput, int, error)) error {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
 	var lastErr error
 	err := PollUntil(ctx, timeout, every, describe, func() bool {
-		out, code, err := query()
+		out, code, err := query(ctx)
 		if err == nil && code == 0 && strings.TrimSpace(out.stdout) == "1" {
 			return true
 		}
@@ -301,6 +318,10 @@ var (
 // ClickHouse starts (once per process) and returns the shared container.
 func ClickHouse(ctx context.Context) (*ClickHouseInstance, error) {
 	chOnce.Do(func() {
+		if err := prepareContainerRuntime(ctx); err != nil {
+			chErr = err
+			return
+		}
 		req := testcontainers.ContainerRequest{
 			Image: ClickHouseImage,
 			Env: map[string]string{
@@ -319,11 +340,14 @@ func ClickHouse(ctx context.Context) (*ClickHouseInstance, error) {
 			ContainerRequest: req,
 			Started:          true,
 		})
+		if c != nil {
+			chInst = &ClickHouseInstance{Container: c, ctx: ctx}
+		}
 		if err != nil {
 			chErr = fmt.Errorf("start %s: %w %s", ClickHouseImage, err, runtimeHint(err))
 			return
 		}
-		inst := &ClickHouseInstance{Container: c, ctx: ctx}
+		inst := chInst
 		host, err := c.Host(ctx)
 		if err != nil {
 			chErr = err
@@ -356,6 +380,9 @@ func ClickHouse(ctx context.Context) (*ClickHouseInstance, error) {
 		}
 		chInst = inst
 	})
+	if chErr != nil {
+		return nil, chErr
+	}
 	return chInst, chErr
 }
 
@@ -440,21 +467,41 @@ func (c *ClickHouseInstance) Ping() bool {
 // CloseAll terminates every shared dependency container started by this
 // process. Called from TestMain; with TESTCONTAINERS_RYUK_DISABLED=true the
 // harness owns cleanup (no reaper container is spawned).
-func CloseAll(ctx context.Context) {
+func CloseAll(ctx context.Context) error {
+	var errs []error
 	if mysqlInst != nil && mysqlInst.Container != nil {
-		_ = mysqlInst.Container.Terminate(ctx)
-		mysqlInst = nil
+		if err := mysqlInst.Container.Terminate(ctx); err != nil {
+			errs = append(errs, fmt.Errorf("terminate mysql fixture: %w", err))
+		} else {
+			mysqlInst = nil
+		}
 	}
 	if chInst != nil && chInst.Container != nil {
-		_ = chInst.Container.Terminate(ctx)
-		chInst = nil
+		if err := chInst.Container.Terminate(ctx); err != nil {
+			errs = append(errs, fmt.Errorf("terminate clickhouse fixture: %w", err))
+		} else {
+			chInst = nil
+		}
+	}
+	if rpInst != nil && rpInst.Container != nil {
+		if err := rpInst.Container.Terminate(ctx); err != nil {
+			errs = append(errs, fmt.Errorf("terminate redpanda fixture: %w", err))
+		} else {
+			rpInst = nil
+		}
+	}
+	if len(errs) != 0 {
+		return errors.Join(errs...)
 	}
 	dependencyDataMu.Lock()
 	defer dependencyDataMu.Unlock()
 	for _, dir := range dependencyDataDirs {
-		_ = os.RemoveAll(dir)
+		if err := os.RemoveAll(dir); err != nil {
+			errs = append(errs, fmt.Errorf("remove fixture data: %w", err))
+		}
 	}
 	dependencyDataDirs = nil
+	return errors.Join(errs...)
 }
 
 var dependencyDataMu sync.Mutex

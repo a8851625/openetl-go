@@ -21,7 +21,12 @@ import (
 // harness terminates what it started once the whole suite finishes.
 func TestMain(m *testing.M) {
 	code := m.Run()
-	harness.CloseAll(context.Background())
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	if err := harness.CloseAll(ctx); err != nil {
+		fmt.Fprintf(os.Stderr, "e2e fixture cleanup failed: %v\n", err)
+		code = 1
+	}
+	cancel()
 	os.Exit(code)
 }
 

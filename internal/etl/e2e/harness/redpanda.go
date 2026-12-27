@@ -47,6 +47,10 @@ var (
 // Redpanda starts (once per process) and returns the shared broker.
 func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 	rpOnce.Do(func() {
+		if err := prepareContainerRuntime(ctx); err != nil {
+			rpErr = err
+			return
+		}
 		// The e2e app runs as a HOST process (harness.NewServer builds and
 		// execs the binary), so the broker must be reachable at a FIXED host
 		// port and advertise exactly that address — clients get redirected
@@ -67,11 +71,14 @@ func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 			ContainerRequest: req,
 			Started:          true,
 		})
+		if c != nil {
+			rpInst = &RedpandaInstance{Container: c}
+		}
 		if err != nil {
 			rpErr = fmt.Errorf("start %s: %w %s", RedpandaImage, err, runtimeHint(err))
 			return
 		}
-		inst := &RedpandaInstance{Container: c}
+		inst := rpInst
 		host, err := c.Host(ctx)
 		if err != nil {
 			rpErr = err
@@ -85,15 +92,20 @@ func Redpanda(ctx context.Context) (*RedpandaInstance, error) {
 		inst.Host = host
 		inst.Port = port.Int()
 		// readiness: rpk cluster health inside the container
+		var lastProbe string
 		if err := PollUntil(ctx, 3*time.Minute, 2*time.Second, "redpanda health", func() bool {
-			out, _, err := execResult(ctx, c, []string{"rpk", "cluster", "health"})
-			return err == nil && !strings.Contains(out.stdout, "ERROR") && out.stdout != ""
+			out, code, err := execResult(ctx, c, []string{"rpk", "cluster", "health"})
+			lastProbe = fmt.Sprintf("exit %d: stdout=%q stderr=%q error=%v", code, out.stdout, out.stderr, err)
+			return err == nil && code == 0 && !strings.Contains(out.stdout, "ERROR") && out.stdout != ""
 		}); err != nil {
-			rpErr = err
+			rpErr = fmt.Errorf("%w; last health probe: %s", err, lastProbe)
 			return
 		}
 		rpInst = inst
 	})
+	if rpErr != nil {
+		return nil, rpErr
+	}
 	return rpInst, rpErr
 }
 

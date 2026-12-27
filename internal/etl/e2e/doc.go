@@ -12,12 +12,16 @@
 // regular `go test ./internal/etl/...` gate; only the testcontainers-backed
 // files carry the tag.
 //
-// Run locally (podman rootless example — resolve the machine API socket via
-// `podman machine inspect` -> ConnectionInfo.PodmanSocket):
+// Run locally (Podman: CONTAINER_HOST is inherited as DOCKER_HOST; on macOS
+// without an explicit endpoint, inspect the machine's API socket):
 //
-//	export DOCKER_HOST=unix:///var/folders/.../podman/podman-machine-default-api.sock
-//	export TESTCONTAINERS_RYUK_DISABLED=true
+//	export CONTAINER_CLI=podman
+//	export CONTAINER_HOST=unix:///path/to/running/podman-api.sock
 //	go test -tags=e2e -count=1 ./internal/etl/e2e/...
+//
+// The API is contacted before each new dependency. A missing/refused socket
+// fails with its underlying cause; no machine is created and no cached probe
+// admits a fixture. See docs/local-container-reverification.md.
 //
 // CI gate mode (skip is never pass):
 //

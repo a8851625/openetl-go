@@ -55,6 +55,14 @@ python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-sourc
 
 ## 兼容性与保留边界
 
+2026-12-27 的 #12 工程复验修复将 Podman `CONTAINER_HOST` 传给 Go Docker API，
+拒绝冲突地址，以真实 API 请求和目标库 TCP SQL 结果判定夹具可用，并保留探针/
+清理失败。新增回归以增量方式进入原 unit job，保留所有原门禁与认证产物身份。
+当前隔离本地运行实际发现注入的 Podman socket 不存在、没有已配置 VM；代码修复
+不能提供缺失的运行资源。操作入口与解阻条件见[本地复验说明](local-container-reverification.md)。
+本轮各次真实结果由工作区 `test-report.md` / `delivery.md` 记录；没有本轮 PR 精确
+head 的完整 Test 结果前不得宣称认证通过，历史本地/CI 结论保留如下。
+
 普通旧插件可加载；旧/非确定/缺少真实入口与限额的插件不得进入受保护重放吸收路径。确定性是作者声明及同版本/输入/配置的已测重放契约，非任意代码证明。timeout/guest pages/output records 不等于进程 RSS 或 host 字节预算；拒绝升级保持 WASM/PluginEntry 与持久化生命周期事实。参见 [ABI](./plugin-abi-v1.md)。
 
 维持 at-least-once：sink ACK 与 checkpoint commit 间可能重复；append 不吸收重复，业务 key/version/upsert 必须承担重放吸收。DLQ replay 成功后按 ID 删除，不推进源 checkpoint。升级前备份 metadata 并保留原加密密钥；旧二进制使用可读取的旧备份回滚，不承诺读取新格式，不自动迁移/删除业务表。维护演练不替代插件运行、错误密钥恢复或部署 RPO/RTO 认证。

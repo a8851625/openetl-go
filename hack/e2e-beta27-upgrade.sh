@@ -16,7 +16,10 @@ trap 'rm -rf "$work"' EXIT
 case "$(uname -s)" in Linux) os=linux ;; Darwin) os=darwin ;; *) exit 2 ;; esac
 case "$(uname -m)" in x86_64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) exit 2 ;; esac
 archive="openetl-go_0.2.12-beta.27_${os}_${arch}.tar.gz"
-GH_HOST=github.com "${GH_BIN:-gh}" release download v0.2.12-beta.27 \
+gh_bin="${GH_BIN:-${AGENTFLOW_WORKSPACE_GIT_BINS:+$AGENTFLOW_WORKSPACE_GIT_BINS/gh}}"
+gh_bin="${gh_bin:-gh}"
+echo "candidate platform: $os/$arch; executable sha256: $E2E_EXPECTED_BINARY_SHA256"
+GH_HOST=github.com "$gh_bin" release download v0.2.12-beta.27 \
   --repo a8851625/openetl-go --pattern "$archive" --pattern checksums.txt \
   --pattern candidate.json --dir "$work"
 python3 - "$work" "$archive" <<'PY'
