@@ -90,8 +90,10 @@ type Server struct {
 	APIPort  int
 	logPath  string
 
-	cmd *exec.Cmd
-	log *os.File
+	cmd     *exec.Cmd
+	log     *os.File
+	done    chan struct{}
+	waitErr error // read only after done closes
 }
 
 // NewServer allocates an isolated workspace (clean cwd, fresh data dir, fresh
@@ -111,6 +113,11 @@ func NewServer(ns string) (*Server, error) {
 		return nil, err
 	}
 	if err := os.MkdirAll(specs, 0o755); err != nil {
+		return nil, err
+	}
+	// Native and packaged candidates must use the same isolated fixture.
+	// GoFrame needs a config file before CLI overrides can be applied.
+	if err := os.WriteFile(filepath.Join(work, "config.yaml"), []byte("etl:\n  storage:\n    type: sqlite\n"), 0o600); err != nil {
 		return nil, err
 	}
 	httpPort, err := freeTCPPort()
@@ -149,6 +156,7 @@ func (s *Server) Start(ctx context.Context) error {
 	}
 	s.log = log
 	cmd := exec.Command(s.BinPath,
+		"--config", filepath.Join(s.WorkDir, "config.yaml"),
 		"--data-dir", s.DataDir,
 		"--specs-dir", s.SpecsDir,
 		"--port", strconv.Itoa(s.HTTPPort),
@@ -156,29 +164,47 @@ func (s *Server) Start(ctx context.Context) error {
 		"--audit-enabled", "false",
 	)
 	// Clean cwd: the binary must not silently read the repo's
-	// manifest/config/config.yaml — flags above are the full contract.
+	// manifest/config/config.yaml. The fixture config and flags are explicit.
 	cmd.Dir = s.WorkDir
 	cmd.Env = os.Environ()
 	cmd.Stdout = log
 	cmd.Stderr = log
 	if err := cmd.Start(); err != nil {
 		log.Close()
+		s.log = nil
 		return fmt.Errorf("start %s: %w", s.BinPath, err)
 	}
 	s.cmd = cmd
+	s.done = make(chan struct{})
+	s.waitErr = nil
+	go func() {
+		s.waitErr = cmd.Wait()
+		close(s.done)
+	}()
 	if err := s.waitHealthy(ctx, 90*time.Second); err != nil {
+		_ = s.Close()
 		return err
 	}
 	return nil
 }
 
 func (s *Server) waitHealthy(ctx context.Context, timeout time.Duration) error {
-	deadline := time.Now().Add(timeout)
-	for time.Now().Before(deadline) {
-		if s.cmd != nil && s.cmd.ProcessState != nil {
-			return fmt.Errorf("server exited early; log tail:\n%s", s.LogTail())
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	client := &http.Client{Timeout: 2 * time.Second}
+	for {
+		select {
+		case <-s.done:
+			return fmt.Errorf("server exited before becoming healthy: %v; log tail:\n%s", s.waitErr, s.LogTail())
+		case <-ctx.Done():
+			return fmt.Errorf("server not healthy: %w; log tail:\n%s", ctx.Err(), s.LogTail())
+		default:
 		}
-		resp, err := http.Get(s.APIURL("/api/v2/health")) //nolint:gosec // fixed test endpoint
+		request, err := http.NewRequestWithContext(ctx, http.MethodGet, s.APIURL("/api/v2/health"), nil)
+		if err != nil {
+			return err
+		}
+		resp, err := client.Do(request)
 		if err == nil {
 			_, _ = io.Copy(io.Discard, resp.Body)
 			_ = resp.Body.Close()
@@ -187,12 +213,13 @@ func (s *Server) waitHealthy(ctx context.Context, timeout time.Duration) error {
 			}
 		}
 		select {
+		case <-s.done:
+			return fmt.Errorf("server exited before becoming healthy: %v; log tail:\n%s", s.waitErr, s.LogTail())
 		case <-ctx.Done():
-			return ctx.Err()
+			return fmt.Errorf("server not healthy: %w; log tail:\n%s", ctx.Err(), s.LogTail())
 		case <-time.After(500 * time.Millisecond):
 		}
 	}
-	return fmt.Errorf("server not healthy after %s; log tail:\n%s", timeout, s.LogTail())
 }
 
 // LogTail returns the last 4KiB of the server log for failure diagnostics.
@@ -297,8 +324,9 @@ func (s *Server) Kill() error {
 		return nil
 	}
 	_ = s.cmd.Process.Kill()
-	_ = s.cmd.Wait()
+	<-s.done
 	s.cmd = nil
+	s.done = nil
 	if s.log != nil {
 		_ = s.log.Close()
 		s.log = nil
@@ -317,18 +345,14 @@ func (s *Server) Restart(ctx context.Context) error {
 func (s *Server) Close() error {
 	if s.cmd != nil && s.cmd.Process != nil {
 		_ = s.cmd.Process.Signal(syscall.SIGTERM)
-		done := make(chan struct{})
-		go func() {
-			_ = s.cmd.Wait()
-			close(done)
-		}()
 		select {
-		case <-done:
+		case <-s.done:
 		case <-time.After(5 * time.Second):
 			_ = s.cmd.Process.Kill()
-			<-done
+			<-s.done
 		}
 		s.cmd = nil
+		s.done = nil
 	}
 	if s.log != nil {
 		_ = s.log.Close()
