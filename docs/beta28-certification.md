@@ -58,8 +58,14 @@ python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-sourc
 2026-12-27 的 #12 工程复验修复将 Podman `CONTAINER_HOST` 传给 Go Docker API，
 拒绝冲突地址，以真实 API 请求和目标库 TCP SQL 结果判定夹具可用，并保留探针/
 清理失败。新增回归以增量方式进入原 unit job，保留所有原门禁与认证产物身份。
-当前隔离本地运行实际发现注入的 Podman socket 不存在、没有已配置 VM；代码修复
-不能提供缺失的运行资源。操作入口与解阻条件见[本地复验说明](local-container-reverification.md)。
+首次隔离本地运行实际发现注入的 Podman socket 不存在、没有已配置 VM；历史失败
+保留。平台恢复 API 后，两个客户端对齐同一引擎，本地 MySQL/PostgreSQL 完整演练
+各连续通过两次，使用相同本地候选和校验过的官方 beta.27 旧产物。跨进程夹具补充
+显式隔离配置、启动退出诊断和有界健康等待；真实启动/重启及失败/取消回归已通过。
+修复后本地 strict 跨进程 e2e 连续两次退出 0，每次 7 份路径证据、30 个通过断言、
+无实际 skip，三个独立依赖容器均成功清理。SQLite 沿用本任务此前两次完整通过的
+同字节、未受改动维护路径证据；本地复验不代替本轮 PR 精确 head 的 CI 或发布认证。
+操作入口与逐次复验边界见[本地复验说明](local-container-reverification.md)。
 本轮各次真实结果由工作区 `test-report.md` / `delivery.md` 记录；没有本轮 PR 精确
 head 的完整 Test 结果前不得宣称认证通过，历史本地/CI 结论保留如下。
 
@@ -67,4 +73,4 @@ head 的完整 Test 结果前不得宣称认证通过，历史本地/CI 结论�
 
 维持 at-least-once：sink ACK 与 checkpoint commit 间可能重复；append 不吸收重复，业务 key/version/upsert 必须承担重放吸收。DLQ replay 成功后按 ID 删除，不推进源 checkpoint。升级前备份 metadata 并保留原加密密钥；旧二进制使用可读取的旧备份回滚，不承诺读取新格式，不自动迁移/删除业务表。维护演练不替代插件运行、错误密钥恢复或部署 RPO/RTO 认证。
 
-本地 MySQL/PostgreSQL 维护演练因 Podman socket 拒绝连接未验证，本地容器跨进程 e2e 未验证；历史 CI 对应测试成功与本地限制分别记录。本轮还修正 Debezium 认证脚本：broker 重启后只对 `409 pipeline_stopping` 做有界重试，使用单 pipeline GET 确认 running，其他错误或超时仍失败；保留真实 MySQL 恢复、rebalance 与 DLQ 断言。原 PR #26 head `7140ddfb2a3cef1ff2b6156349ae27462ff54e7d` 的 [Test 51101127417](https://github.com/a8851625/openetl-go/actions/runs/51101127417) 为 38 success/3 failure，不继承其认证；修复后的精确 head 必须由 verify 重跑完整 Test。远程/分布式 drain 未认证，UI-E blocked_external，MaxCompute deferred；不凭本轮收口改变这些状态。
+历史本地 MySQL/PostgreSQL 维护演练因 Podman socket 拒绝连接未验证，历史本地容器跨进程 e2e 未验证；这些失败与历史 CI 对应测试成功分别保留，本任务的本地复验结果见上文。本轮还修正 Debezium 认证脚本：broker 重启后只对 `409 pipeline_stopping` 做有界重试，使用单 pipeline GET 确认 running，其他错误或超时仍失败；保留真实 MySQL 恢复、rebalance 与 DLQ 断言。原 PR #26 head `7140ddfb2a3cef1ff2b6156349ae27462ff54e7d` 的 [Test 51101127417](https://github.com/a8851625/openetl-go/actions/runs/51101127417) 为 38 success/3 failure，不继承其认证；修复后的精确 head 必须由 verify 重跑完整 Test。远程/分布式 drain 未认证，UI-E blocked_external，MaxCompute deferred；不凭本轮收口改变这些状态。

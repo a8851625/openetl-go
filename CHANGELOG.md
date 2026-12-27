@@ -4,7 +4,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- Align local Podman CLI/API endpoints and require authenticated target-database SQL readiness for maintenance fixtures. Preserve probe errors, bound MySQL bootstrap cancellation, and fail visibly on owned-container cleanup errors; retain existing candidate identities and CI gates. See [local reverification](./docs/local-container-reverification.md) for the missing local socket limitation.
+- Align local Podman CLI/API endpoints and require authenticated target-database SQL readiness for maintenance fixtures. Preserve probe errors, bound MySQL bootstrap cancellation, and fail visibly on owned-container cleanup errors. Give cross-process fixtures an explicit isolated config, reap early exits, and bound health waits; retain existing candidate identities and CI gates. See [local reverification](./docs/local-container-reverification.md) for historical failures and the restored API retry.
 
 - Link retained runs to committed recovery capture identities, preserve run/recovery/row/operation context through repair, replay and verification, and show per-record durable delivery facts separately from business verification. Invalidate saved verification when recovery operations change, including unchanged backlog counts. Add bounded SQL-backend and real API/UI recovery regressions to the existing Test gate; no execution-model, migration or maturity change.
   Route the recovery fixture's source table explicitly to its isolated MySQL target; assert the selected replay HTTP result and identity before checking UI removal, remaining rows and checkpoint preservation.
