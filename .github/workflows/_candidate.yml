@@ -11,6 +11,11 @@ on:
         type: boolean
         required: false
         default: true
+      version:
+        description: "Explicit non-snapshot prepublication version; empty preserves the existing tag/snapshot builder"
+        type: string
+        required: false
+        default: ""
     outputs:
       artifact:
         description: Preserved candidate and all mandatory certification results
@@ -46,15 +51,22 @@ jobs:
           "$GORELEASER" --version
       - name: Verify incomplete and mutated candidate rejection
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_release_candidate.py -v
+      - name: Install configuration reader for prepublication regression
+        working-directory: web
+        run: npm ci --no-audit --no-fund
+      - name: Verify versioned builds and fail-closed evidence staging
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_candidate_prepublication.py -v
       - name: Verify fail-closed pipeline recovery checks
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_wait_pipeline_running.py -v
       - name: Build and capture candidate once, without publishing
         env:
           SNAPSHOT_MODE: ${{ inputs.snapshot }}
+          CANDIDATE_VERSION: ${{ inputs.version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           P1_BUILD_ARGS=()
           if [ "$SNAPSHOT_MODE" = "true" ]; then P1_BUILD_ARGS+=(--snapshot); fi
+          if [ -n "$CANDIDATE_VERSION" ]; then P1_BUILD_ARGS+=(--version "$CANDIDATE_VERSION"); fi
           python3 hack/release_candidate.py build --dir "$P1_CANDIDATE_DIR" "${P1_BUILD_ARGS[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -212,10 +224,15 @@ jobs:
           path: ${{ env.P1_CANDIDATE_DIR }}/results
           merge-multiple: true
       - name: Generate post-build evidence, verify runtime binding, and close certification
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
         run: |
           python3 hack/release_candidate.py emit-evidence --dir "$P1_CANDIDATE_DIR"
           python3 hack/release_candidate.py run --dir "$P1_CANDIDATE_DIR" --name readiness
           python3 hack/release_candidate.py collect --dir "$P1_CANDIDATE_DIR"
+          VERIFY_ARGS=(--expected-source "$(git rev-parse HEAD)")
+          if [ -n "$EXPECTED_VERSION" ]; then VERIFY_ARGS+=(--expected-version "$EXPECTED_VERSION"); fi
+          python3 hack/release_candidate.py verify --dir "$P1_CANDIDATE_DIR" "${VERIFY_ARGS[@]}"
           python3 hack/release_candidate.py bundle --dir "$P1_CANDIDATE_DIR"
       - uses: actions/upload-artifact@v4
         if: always()

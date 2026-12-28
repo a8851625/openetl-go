@@ -3,7 +3,7 @@ name: Test Gate
 # Reusable test gate (IT-1/T1.1, roadmap RA-4).
 #
 # Callers:
-#   - test.yml                    (push main / pull_request -> default checkout)
+#   - test.yml                    (push main / pull_request -> exact source + candidate evidence)
 #   - release.yml                 (tag push -> gate runs synchronously on the tag commit)
 #   - release-beta-container.yml  (tag push, or workflow_dispatch passing `ref`)
 #
@@ -21,6 +21,16 @@ on:
         required: false
         type: string
         default: ""
+      certified-candidate:
+        description: "Fully certified candidate artifact from this same Test run"
+        required: false
+        type: string
+        default: ""
+      require-candidate-evidence:
+        description: "Test requires new exact-source evidence; release callers retain their existing gates"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,9 +92,45 @@ jobs:
           if-no-files-found: error
       - name: Structural evidence check
         run: bash ./hack/check-connector-evidence.sh
+      - name: Require this run's certified candidate artifact
+        if: inputs.require-candidate-evidence
+        env:
+          CERTIFIED_CANDIDATE: ${{ inputs.certified-candidate }}
+          EXPECTED_ARTIFACT: candidate-certified-${{ github.run_id }}-${{ github.run_attempt }}
+        run: test "$CERTIFIED_CANDIDATE" = "$EXPECTED_ARTIFACT"
+      - name: Download this run's fully certified candidate
+        if: inputs.require-candidate-evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.certified-candidate }}
+          path: ${{ runner.temp }}/gate-candidate
+      - name: Verify and stage exact-source non-snapshot evidence
+        if: inputs.require-candidate-evidence
+        env:
+          CANDIDATE_DIR: ${{ runner.temp }}/gate-candidate
+        run: |
+          # The real suite's new path reports were uploaded above. Restore only
+          # its output paths in this disposable checkout before checking frozen
+          # source inputs and staging the candidate's byte-for-byte reports.
+          git restore --source=HEAD -- docs/evidence
+          python3 hack/release_candidate.py stage-evidence --dir "$CANDIDATE_DIR" \
+            --expected-source "$(git rev-parse HEAD)" --expected-version 0.2.12-beta.28
+      - name: Strict exact-head candidate evidence gate
+        if: inputs.require-candidate-evidence
+        run: bash ./hack/check-connector-evidence.sh -strict -commit "$(git rev-parse HEAD)"
       - name: Strict evidence gate on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: bash ./hack/check-connector-evidence.sh -strict -commit "$(git rev-parse HEAD)"
+      - name: Preserve strict candidate evidence and checker output
+        if: always() && inputs.require-candidate-evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-candidate-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            internal/etl/server/evidence/connector-evidence.json
+            docs/evidence/*.json
+            ${{ runner.temp }}/gate-candidate/stage-strict-evidence.log
+          if-no-files-found: error
 
   unit-test:
     name: Unit Tests (-race)

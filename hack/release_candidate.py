@@ -18,6 +18,8 @@ import tempfile
 import uuid
 import zipfile
 
+from candidate_prepublication import build_assets
+
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = (
     "hack/e2e.sh", "hack/e2e-http-source.sh", "hack/e2e-mysql-postgres.sh",
@@ -323,6 +325,9 @@ def candidate(base, *, files=True):
         if config["id"] != data["image"]["id"] or config["architecture"] != data["image"]["architecture"] \
                 or config["labels"].get("org.opencontainers.image.revision") != data["source"]["commit"]:
             raise ValueError("saved image configuration/source identity mismatch")
+        if data["build"].get("snapshot") is False \
+                and config["labels"].get("org.opencontainers.image.version") != data.get("version"):
+            raise ValueError("saved non-snapshot image version mismatch")
         for binary in data["binaries"]:
             body = archive_binary(owned_path(base, binary["archive"]), binary["member"])
             if hashlib.sha256(body).hexdigest() != binary["sha256"] \
@@ -366,7 +371,9 @@ def load(base, data):
     return info
 
 
-def build(base, snapshot, arch):
+def build(base, snapshot, arch, version=None):
+    if version is not None and snapshot:
+        raise ValueError("an explicit prepublication version cannot be built as a snapshot")
     base = Path(base).resolve()
     if base.exists() and any(base.iterdir()):
         raise ValueError("candidate output must be a new empty directory; existing bytes are never rebuilt in place")
@@ -396,7 +403,10 @@ def build(base, snapshot, arch):
             "--timeout=45m", "--config", str(config)]
     if snapshot:
         args.append("--snapshot")
-    command(args, env=env, log=base / "build.log")
+    if version is None:
+        command(args, env=env, log=base / "build.log")
+    else:
+        build_assets(ROOT, base, cfg, version, revision, arch, command, cli)
     if input_hash() != frozen:
         raise ValueError("source inputs changed during candidate generation")
     metadata = json.loads((base / "dist/metadata.json").read_text())
@@ -417,6 +427,9 @@ def build(base, snapshot, arch):
         matching = next(a for a in archives if (a["variant"], a["goos"], a["goarch"]) ==
                         (binary["variant"], binary["goos"], binary["goarch"]))
         binary["archive"], binary["member"] = matching["path"], Path(binary["path"]).name
+    if version is not None:
+        (base / "dist/checksums.txt").write_text("".join(a["sha256"] + "  " + Path(a["path"]).name + "\n"
+                                                       for a in archives))
     image_record = next(a for a in artifacts if a.get("type") == "Docker Image")
     image = inspect_image(image_record["name"])
     image_binary = next(b for b in binaries if (b["variant"], b["goos"], b["goarch"]) == ("default", "linux", arch))
@@ -428,6 +441,7 @@ def build(base, snapshot, arch):
     image["archive_sha256"] = sha(base / image["archive"])
     data = {"format": "openetl-candidate/v1", "source": {"commit": revision, "dirty": False, "input_sha256": frozen},
             "version": metadata["version"], "build": {"started_at": started, "finished_at": utc(),
+            "snapshot": snapshot, "mode": "prepublication" if version is not None else "goreleaser",
             "go": command(["go", "version"], env=env).stdout.strip(),
             "goreleaser": command([tool, "--version"]).stdout.strip()},
             "image": image, "binaries": binaries, "archives": archives,
@@ -687,6 +701,8 @@ def verify(base, *, expected_source=None, expected_version=None):
         raise ValueError("candidate source differs from expected exact source")
     if expected_version is not None and data.get("version") != expected_version:
         raise ValueError("candidate version differs from expected non-snapshot release version")
+    if expected_version is not None and data["build"].get("snapshot") is not False:
+        raise ValueError("candidate build is not explicitly non-snapshot")
     report = json.loads((Path(base) / "certification.json").read_text())
     if report.get("format") != "openetl-candidate-certification/v1" or report.get("result") != "passed" \
             or report["source_commit"] != data["source"]["commit"] \
@@ -703,6 +719,46 @@ def verify(base, *, expected_source=None, expected_version=None):
     if dt.datetime.now(dt.timezone.utc) - finish > dt.timedelta(days=30):
         raise ValueError("candidate certification expired; recertify the same bytes")
     return data
+
+
+def stage_evidence(base, *, expected_source, expected_version=None):
+    """Verify the complete preserved candidate before staging its exact bytes."""
+    data = verify(base, expected_source=expected_source, expected_version=expected_version)
+    if command(["git", "rev-parse", "HEAD"]).stdout.strip() != expected_source \
+            or input_hash() != data["source"]["input_sha256"]:
+        raise ValueError("evidence target differs from the candidate's frozen exact source")
+    manifest_path = ROOT / "internal/etl/server/evidence/connector-evidence.json"
+    expected = json.loads(manifest_path.read_text())
+    manifest_file = Path(base) / "connector-evidence.json"
+    manifest = json.loads(manifest_file.read_text())
+    keys = lambda m: {(r["kind"], r["type"]): (r["scripts"], r["cases"]) for r in m["records"]}
+    if len(manifest["records"]) != 16 or keys(manifest) != keys(expected) or manifest["policy"] != expected["policy"]:
+        raise ValueError("candidate connector records or policy differ from the source contract")
+    if manifest["certified_commit"] != expected_source or manifest["certified_image"] != data["image"]["id"] \
+            or manifest["certified_binary_sha256"] != data["image"]["binary_sha256"]:
+        raise ValueError("candidate connector manifest source/image/binary mismatch")
+    for record in manifest["records"]:
+        if record["commit"] != expected_source or record["image"] != data["image"]["id"] \
+                or record["binary_sha256"] != data["image"]["binary_sha256"] or record["verified"] is not True:
+            raise ValueError("candidate connector record source/image/binary mismatch")
+    paths = case_dir(base, "tagged") / "paths"
+    if {p.name for p in paths.glob("*.json")} != {p + ".json" for p in PATHS}:
+        raise ValueError("candidate must contain exactly seven tagged paths")
+    for path_id in PATHS:
+        evidence = json.loads((paths / (path_id + ".json")).read_text())
+        if evidence["commit"] != expected_source or evidence["result"] != "passed" or not evidence["checks"] \
+                or any(c["result"] != "passed" for c in evidence["checks"]) \
+                or evidence.get("asset", {}).get("binary_sha256") != data["image"]["binary_sha256"]:
+            raise ValueError("tagged evidence is not bound to the candidate's exact source/binary")
+    command(["bash", str(ROOT / "hack/check-connector-evidence.sh"), "-strict", "-commit", expected_source,
+             "-image", data["image"]["id"], "-manifest", str(manifest_file), "-path-evidence", str(paths)],
+            log=Path(base) / "stage-strict-evidence.log")
+    # These files are generated in the disposable CI checkout only. The source
+    # certificate remains in Git and the full new evidence in the run artifact.
+    manifest_path.write_bytes(manifest_file.read_bytes())
+    for path_id in PATHS:
+        (ROOT / "docs/evidence" / (path_id + ".json")).write_bytes((paths / (path_id + ".json")).read_bytes())
+    print("Staged 16 connector records and seven exact-source candidate paths:", expected_source, data["image"]["id"])
 
 
 def bundle(base):
@@ -778,14 +834,15 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
-    for action in ("build", "load", "run", "emit-evidence", "collect", "verify", "bundle", "promote"):
+    for action in ("build", "load", "run", "emit-evidence", "collect", "verify", "stage-evidence", "bundle", "promote"):
         s = sub.add_parser(action)
         s.add_argument("--dir", required=True)
         if action == "build":
             s.add_argument("--snapshot", action="store_true")
+            s.add_argument("--version", help="compile a fresh non-snapshot prepublication beta candidate without a tag")
             s.add_argument("--arch", choices=("amd64", "arm64"), default="amd64")
-        if action == "verify":
-            s.add_argument("--expected-source")
+        if action in {"verify", "stage-evidence"}:
+            s.add_argument("--expected-source", required=action == "stage-evidence")
             s.add_argument("--expected-version")
         if action == "run":
             s.add_argument("--name", required=True, choices=REQUIRED)
@@ -796,7 +853,7 @@ def main():
             s.add_argument("--image-only", action="store_true")
     args = p.parse_args()
     if args.action == "build":
-        build(args.dir, args.snapshot, args.arch)
+        build(args.dir, args.snapshot, args.arch, args.version)
     elif args.action == "load":
         load(args.dir, candidate(args.dir))
     elif args.action == "run":
@@ -810,6 +867,8 @@ def main():
         print("Candidate assets and mandatory results verified")
     elif args.action == "bundle":
         bundle(args.dir)
+    elif args.action == "stage-evidence":
+        stage_evidence(args.dir, expected_source=args.expected_source, expected_version=args.expected_version)
     elif args.action == "promote":
         promote(args.dir, args.destination, release_tag=args.release_tag, insecure=args.insecure, image_only=args.image_only)
 

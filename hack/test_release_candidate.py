@@ -128,7 +128,8 @@ class CandidateGateTest(unittest.TestCase):
                 binaries.append({"variant": variant, "goos": goos, "goarch": arch,
                                  "archive": name, "member": member, "sha256": hashlib.sha256(body).hexdigest()})
         config = json.dumps({"architecture": "amd64", "config": {"Labels": {
-            "org.opencontainers.image.revision": "a" * 40}}, "rootfs": {"type": "layers", "diff_ids": []}}).encode()
+            "org.opencontainers.image.revision": "a" * 40, "org.opencontainers.image.version": "0.2.12-beta.28"}},
+            "rootfs": {"type": "layers", "diff_ids": []}}).encode()
         with tarfile.open(self.base / "candidate-image.tar", "w") as t:
             for filename, content in [("config.json", config),
                                       ("manifest.json", json.dumps([{"Config": "config.json", "Layers": []}]).encode())]:
@@ -138,7 +139,7 @@ class CandidateGateTest(unittest.TestCase):
         (self.base / "checksums.txt").write_text("".join(a["sha256"] + "  " + a["path"] + "\n" for a in archives))
         selected = next(b for b in binaries if (b["variant"], b["goos"], b["goarch"]) == ("default", "linux", "amd64"))
         build_end = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=5)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-        self.data = {"format": "openetl-candidate/v1", "source": {"commit": "a" * 40, "dirty": False},
+        self.data = {"format": "openetl-candidate/v1", "version": "0.2.12-beta.28", "source": {"commit": "a" * 40, "dirty": False},
                      "build": {"finished_at": build_end}, "binaries": binaries, "archives": archives,
                      "checksum_file": {"path": "checksums.txt", "sha256": rc.sha(self.base / "checksums.txt")},
                      "image": {"id": "sha256:" + hashlib.sha256(config).hexdigest(), "engine_id": "sha256:" + "b" * 64,
@@ -210,10 +211,22 @@ class CandidateGateTest(unittest.TestCase):
 
     def test_release_identity_requires_exact_source_and_version(self):
         self.data["version"] = "0.2.12-beta.28"
+        self.data["build"]["snapshot"] = False
         rc.save(self.base / "candidate.json", self.data)
         self.report["candidate_sha256"] = rc.sha(self.base / "candidate.json")
         rc.save(self.base / "certification.json", self.report)
         rc.verify(self.base, expected_source="a" * 40, expected_version="0.2.12-beta.28")
+        for snapshot in (True, None):
+            self.data["build"]["snapshot"] = snapshot
+            rc.save(self.base / "candidate.json", self.data)
+            self.report["candidate_sha256"] = rc.sha(self.base / "candidate.json")
+            rc.save(self.base / "certification.json", self.report)
+            with self.assertRaisesRegex(ValueError, "explicitly non-snapshot"):
+                rc.verify(self.base, expected_source="a" * 40, expected_version="0.2.12-beta.28")
+        self.data["build"]["snapshot"] = False
+        rc.save(self.base / "candidate.json", self.data)
+        self.report["candidate_sha256"] = rc.sha(self.base / "candidate.json")
+        rc.save(self.base / "certification.json", self.report)
         for source in ("b" * 40, "main", "a" * 7):
             with self.assertRaisesRegex(ValueError, "expected exact source"):
                 rc.verify(self.base, expected_source=source)
@@ -229,6 +242,13 @@ class CandidateGateTest(unittest.TestCase):
         (self.base / self.data["archives"][0]["path"]).write_bytes(b"changed package")
         with self.assertRaisesRegex(ValueError, "archive hash"):
             rc.verify(self.base)
+
+    def test_non_snapshot_version_cannot_relabel_saved_image(self):
+        self.data["build"]["snapshot"] = False
+        self.data["version"] = "0.2.12-beta.29"
+        rc.save(self.base / "candidate.json", self.data)
+        with self.assertRaisesRegex(ValueError, "non-snapshot image version mismatch"):
+            rc.verify(self.base, expected_source="a" * 40, expected_version="0.2.12-beta.29")
 
     def test_changed_or_inconsistent_published_checksums_are_rejected(self):
         (self.base / "checksums.txt").write_text("0" * 64 + "  unrelated.tar.gz\n")
