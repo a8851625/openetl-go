@@ -4,6 +4,41 @@ This kit turns connector and plugin maturity claims into executable checks. It c
 
 Cross-connector crash, replay, DLQ, state, and sink-commit evidence is tracked in [reliability-certification.md](./reliability-certification.md).
 
+## Current reconciliation — 2026-12-28
+
+GitHub main is `9567a9de843bc61be38ed2b4e7469d7d65d866df` (merged PR #34).
+Its [Test 52140993302](https://github.com/a8851625/openetl-go/actions/runs/52140993302)
+completed with 41 successful and three failed jobs: Connector Evidence Manifest,
+Gate Passed and Delivery Passed. Strict binding correctly rejected changes to
+`.github/workflows/_gate.yml` after certified source `221efa49f3cecd0fcc8fb963efecb3f8c28fbbf5`.
+No old certificate is inherited by the current main or a different PR source.
+
+This bounded repair keeps the checked-in certificate and seven path reports as
+historical evidence. On each Test PR/main run, Candidate builds fresh non-snapshot
+`0.2.12-beta.28` engineering bytes from the exact source, executes every mandatory
+case, and retains the 16 connector records and seven tagged paths in that run's
+`candidate-certified-<run>-<attempt>` artifact. Gate still executes its original
+tagged suite, then verifies the complete candidate, exact source, frozen inputs,
+image configuration, executable, record policy and scripts/cases before staging
+the candidate's unchanged evidence bytes in its disposable checkout. The existing
+strict checker runs on both PR and main. All binding exemptions, existing jobs,
+permissions and tag-release callers remain in force. Runtime evidence is mounted
+externally on the preserved candidate; it is not embedded by rebuilding that image.
+
+The new no-tag prepublication builder compiles fresh versioned binaries using the
+existing GoReleaser build flags, packs the UI and creates all ten default/extism
+archives and a local image. It does not run a snapshot and relabel its bytes.
+This mode performs no tag, Release, registry push or deployment, and does not
+replace the existing tagged-release validation/promotion path. Full certification
+of this repair remains pending its exact-head Test and the subsequent merge-main
+Test; local checks alone do not certify connectors or publication.
+
+PR #32/#33/#34 are merged. PR #29 was closed as superseded by #34/current main,
+without merging it. Platform work items #12/#13/#14/#16/#17 are delivered per the
+current task input (these are LoopForge items; GitHub issues are disabled).
+Beta.28 remains unpublished, UI-E `blocked_external`, remote/distributed drain
+uncertified and MaxCompute `deferred`. See [beta.28 reconciliation](./beta28-certification.md).
+
 ## Scope
 
 The current kit checks:
@@ -401,4 +436,10 @@ Use the unmodified generated manifest and seven tagged path artifacts from `cand
 
 All 16 unique scripts (including Debezium), the full Candidate matrix and seven tagged paths ran in GitHub Actions. A local attempt at `hack/e2e-http-source.sh` exited 125 because the platform Podman socket was missing; it is not recorded as passed. Existing Candidate CI already covers all scripts, so no workflow or binding allowlist changes are needed.
 
-The PR must pass Test on its exact head. After human acceptance and ordinary merge, verify the latest main push has 41/41 completed+success jobs and its strict `-commit HEAD` step passes. Neither outcome is claimed here. Protected source changes during review require another real certification; only existing evidence/documentation exemptions may follow the certified source. No release, tag, GHCR promotion, maturity change or delivery-semantics change is included.
+The historical PR required Test on its exact head. Under openetl-delivery rev20,
+verify now judges the exact-head Test itself; PASS permits deliver to perform an
+ordinary merge. The latest merge-main Test must independently complete every job
+successfully, including strict `-commit HEAD`; a failed main requires a bounded
+follow-up. Historical green runs do not satisfy that requirement. Protected source
+changes require another real certification; binding exemptions remain unchanged.
+No release, tag, GHCR promotion, maturity change or delivery-semantics change is included.

@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+- 修复当前 main strict 认证链路：Test 为每个精确 PR/main source 编译新的 non-snapshot 工程候选，完整认证后向 Gate 提供 16 条 connector records 与七条 tagged paths；保留原 strict 规则、allowlist、全部 jobs、发布配置和历史证据。最终 PR/main 权威 CI 尚待验证，不以本地通过冒充认证。
+- 当前 main `9567a9de…` 的 Test 52140993302 为 41 success / 3 failure；PR #32/#33/#34 已合并，PR #29 已 superseded/closed 且未合并。平台 #12/#13/#14/#16/#17 已交付；beta.28 仍未发布，UI-E blocked_external、remote/distributed drain 未认证、MaxCompute deferred，不升级 maturity。
+
 - 使用当前 main 的真实 Candidate run 51470078052 更新 connector 认证绑定及七条路径证据；保留原 Test 整体失败事实，仍须精确 PR head 和合并后 main strict 验证。不发布、不升级 maturity。
 
 - Debezium 发布认证用例在 broker 重启后有界重试 `409 pipeline_stopping`，等待旧代次退出并确认目标 pipeline running；其他启动错误仍失败，保留 MySQL 恢复/重放断言。

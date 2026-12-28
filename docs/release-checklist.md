@@ -990,6 +990,27 @@ slice neither creates a tag nor publishes assets.
 
 ## beta.28 prepublication reconciliation
 
+Current reconciliation (2026-12-28): main
+`9567a9de843bc61be38ed2b4e7469d7d65d866df` is PR #34's merge; PR #32/#33/#34
+are merged. Platform LoopForge items #12/#13/#14/#16/#17 are delivered per the
+task input. [Test 52140993302](https://github.com/a8851625/openetl-go/actions/runs/52140993302)
+has 41 successful / three failed jobs; strict connector binding is still failed.
+PR #29 is superseded/closed and was not merged. Its covered fixes remain in main.
+
+The bounded repair incrementally connects each Test run's complete non-snapshot
+engineering candidate to the source Gate. The exact PR/main source builds fresh
+`0.2.12-beta.28` bytes without tags, certifies all mandatory cases, and retains
+16 connector records / seven paths with raw hashes and execution identities.
+Gate re-executes its original tagged suite and verifies the full candidate before
+running the unchanged strict checker against that source's new evidence. Existing
+permissions, binding allowlist, jobs and tagged-release configuration are retained.
+The original checked-in certificate and failure history remain historical evidence.
+The final PR head and subsequent merge-main Test must each complete **all** jobs
+successfully; this is pending, and a failed main needs a bounded follow-up.
+Under openetl-delivery rev20, verify judges PASS and deliver performs the ordinary
+merge. This does not authorize publication. Beta.28 remains unpublished; UI-E is
+`blocked_external`, remote/distributed drain is uncertified, MaxCompute `deferred`.
+
 See [the exact-head evidence, identity differences and executable checks](./beta28-certification.md).
 PR #24/#25 acceptance is merged; final non-snapshot publication certification
 is outstanding. Historical snapshot bundles must not be relabeled as beta.28.

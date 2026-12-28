@@ -1,8 +1,36 @@
 # beta.28 发布前认证记录
 
-核对日期：2026-12-22。范围为已合并验收与发布前准备；不执行 tag、Release、GHCR 或部署，不改变 ABI/maturity/存储契约。当前仍为 Unreleased。
+核对日期：2026-12-28。范围为已合并验收与发布前准备；不执行 tag、Release、GHCR 或部署，不改变 ABI/maturity/存储契约。当前仍为 Unreleased。
 
-## GitHub 原文证据
+## 当前 main 与严格认证修复
+
+GitHub main `9567a9de843bc61be38ed2b4e7469d7d65d866df` 为 PR #34 merge；
+[PR #32](https://github.com/a8851625/openetl-go/pull/32)、
+[PR #33](https://github.com/a8851625/openetl-go/pull/33)、
+[PR #34](https://github.com/a8851625/openetl-go/pull/34) 已合并。
+[main Test 52140993302](https://github.com/a8851625/openetl-go/actions/runs/52140993302)
+经 jobs API 读取为 completed，41 success / 3 failure；Connector Evidence Manifest、
+Gate Passed、Delivery Passed 失败。旧证书 source `221efa49f3cecd0fcc8fb963efecb3f8c28fbbf5`
+之后 `_gate.yml` 的变更被 strict 拒绝，这是正确的失效判定。
+本次保留旧 manifest、七条旧路径证据与所有历史失败，不将旧 source 的通过移给新 source。
+
+本切片 Test 增量接通同 run 的完整候选认证与 Gate：每个 PR/main 精确 source
+生成新的 non-snapshot `0.2.12-beta.28` 工程候选、16 条 connector records 和七条
+tagged paths。无 tag 构建直接按既有配置编译/打包新的版本化字节，保留原 tagged-release
+构建与发布配置；不重标历史 snapshot、不发布。Gate 验证完整认证、版本、source、
+image config、binary、冻结输入及原 scripts/cases/policy 后，临时装入同候选的真实证据
+并执行原 strict 检查。新原始日志、时间窗、依赖和产物哈希保留在同 run artifact。
+本次最终 PR head 及普通合并后 main 的全部 Test jobs 尚待 verify/deliver 核验；
+pending/failed/skipped/cancelled 均不通过，main 若仍失败须继续有界 follow-up。
+
+[PR #29](https://github.com/a8851625/openetl-go/pull/29) 已标注 superseded 并关闭，
+读回为 CLOSED、mergedAt=null，其 SQL readiness、容器 API/启动诊断和清理行为已由
+#34/current main 覆盖。平台任务书中的 LoopForge #12/#13/#14/#16/#17 已交付；
+GitHub issues 已禁用，不能将这些编号当作 GitHub issue 状态查询结果。
+最新 GitHub prerelease 仍为 beta.27；beta.28 尚未发布。UI-E `blocked_external`、
+remote/distributed drain 未认证、MaxCompute `deferred` 均保留。
+
+## 历史 GitHub 原文证据（2026-12-22）
 
 | 切片 | 合并与精确 head | Test 结果 |
 | --- | --- | --- |
@@ -51,7 +79,7 @@ python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-sourc
 | 镜像身份 | candidate-image.tar 的 archive_sha256/config id/层及实际 executable SHA256 与 candidate.json 一致；engine id 不替代 config id |
 | 完整认证与 bundle | certification.json、connector-evidence.json、全部 REQUIRED 用例与 7 paths、日志哈希、candidate-bundle.sha256；未过期且完整 |
 | 兼容/升级/恢复/回滚 | beta27-sqlite/mysql/postgres 的 result/command.log、官方 beta.27 原归档 checksum/source、旧备份/原加密密钥；离线维护 fidelity，不是部署 RTO/RPO |
-| 发布授权及独立读回 | 唯一人工 accept 才可合并；实际发布须另开明确授权需求，按现有 release 流程认证最终 tag 并晋升同一保存产物。发布后记录 Release 归档与 immutable registry digest/config/executable 独立读回，不重建后沿用旧证书 |
+| 合并、发布授权及独立读回 | openetl-delivery rev20 由 verify 自判精确-head Test 全 jobs，PASS 后 deliver 普通合并，再核验最新 main。实际发布须另开明确授权需求，按现有 release 流程认证最终 tag 并晋升同一保存产物。发布后记录 Release 归档与 immutable registry digest/config/executable 独立读回，不重建后沿用旧证书 |
 
 ## 兼容性与保留边界
 

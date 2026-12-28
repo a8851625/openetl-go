@@ -2,7 +2,8 @@ name: Test
 
 # Thin caller (IT-1/T1.1, roadmap RA-4): the gate jobs live in _gate.yml so
 # release workflows can run the exact same set synchronously on a tag commit.
-# push/pull_request behavior is unchanged apart from the check-run grouping.
+# Each PR/main source is certified once as a non-snapshot engineering candidate;
+# the source gate consumes the evidence from that same run.
 
 on:
   push:
@@ -13,14 +14,21 @@ on:
 jobs:
   gate:
     name: Gate
+    needs: candidate
+    if: always()
     uses: ./.github/workflows/_gate.yml
+    with:
+      ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      certified-candidate: ${{ needs.candidate.outputs.artifact }}
+      require-candidate-evidence: true
     secrets: inherit
   candidate:
     name: Candidate
     uses: ./.github/workflows/_candidate.yml
     with:
       ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      snapshot: true
+      snapshot: false
+      version: 0.2.12-beta.28
     secrets: inherit
   delivery-passed:
     name: Delivery Passed (aggregated)
