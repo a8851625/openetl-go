@@ -4,8 +4,11 @@
 
 ## [Unreleased]
 
+- #11 beta.28 发布接通独立 tag 的完整 Test；发布只消费该 tag 已认证的非 snapshot 保存 bundle，并在晋升前重新核对最终 main/tag、全部 jobs、artifact、版本与 BuildCommit。独立下载比对 17 个 prerelease 资产，通过 GHCR API 读回两个版本别名、不可变 manifest/config/层和可执行文件。未创建 tag 或发布；最终 source/tag 认证和真实读回仍待执行，不升级 connector maturity。
+- 修改前 main `3ac62aabfe51e8165d6b016900a4f242e64546a6` 的 [Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922) 经分页完整 jobs API 核对为 44/44 completed+success；该结果不认证本轮或合并后的新 SHA。升级前保留 metadata 备份和原加密密钥，回滚使用旧二进制配旧备份；交付仍为 at-least-once，ACK/checkpoint 间可能重放重复。历史 Podman socket 失败、远程/分布式 drain 未认证、UI-E blocked_external 与 MaxCompute deferred 保留，见[认证记录](./docs/beta28-certification.md)。
+
 - 修复当前 main strict 认证链路：Test 为每个精确 PR/main source 编译新的 non-snapshot 工程候选，完整认证后向 Gate 提供 16 条 connector records 与七条 tagged paths；保留原 strict 规则、allowlist、全部 jobs、发布配置和历史证据。最终 PR/main 权威 CI 尚待验证，不以本地通过冒充认证。
-- 当前 main `9567a9de…` 的 Test 52140993302 为 41 success / 3 failure；PR #32/#33/#34 已合并，PR #29 已 superseded/closed 且未合并。平台 #12/#13/#14/#16/#17 已交付；beta.28 仍未发布，UI-E blocked_external、remote/distributed drain 未认证、MaxCompute deferred，不升级 maturity。
+- 历史 main `9567a9de…` 的 Test 52140993302 为 41 success / 3 failure；PR #32/#33/#34 已合并，PR #29 已 superseded/closed 且未合并。平台 #12/#13/#14/#16/#17 已交付；beta.28 仍未发布，UI-E blocked_external、remote/distributed drain 未认证、MaxCompute deferred，不升级 maturity。
 
 - 使用当前 main 的真实 Candidate run 51470078052 更新 connector 认证绑定及七条路径证据；保留原 Test 整体失败事实，仍须精确 PR head 和合并后 main strict 验证。不发布、不升级 maturity。
 

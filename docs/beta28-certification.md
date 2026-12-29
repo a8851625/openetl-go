@@ -1,8 +1,47 @@
 # beta.28 发布前认证记录
 
-核对日期：2026-12-28。范围为已合并验收与发布前准备；不执行 tag、Release、GHCR 或部署，不改变 ABI/maturity/存储契约。当前仍为 Unreleased。
+核对日期：2026-12-29。#11 已获用户 2026-12-28 的明确发布授权，仅限
+`v0.2.12-beta.28` prerelease、17 资产与两个 GHCR 版本别名；不部署、
+不更新 latest、不改变 ABI/maturity/存储契约。当前仍为 Unreleased。
 
-## 当前 main 与严格认证修复
+## #11 最终 source/tag 接线与待执行认证
+
+GitHub 当前 main 为 `3ac62aabfe51e8165d6b016900a4f242e64546a6`。
+2026-12-29 通过 run API 与当前 attempt 的分页完整 jobs API 核对
+[Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922)：
+44/44 completed+success，含 Gate / Gate Passed (aggregated)、Candidate / certified、
+Delivery Passed (aggregated)。这是本轮修改前基线的认证；本轮提交与之后的普通合并
+产生新的 SHA，不能继承该 run、旧 snapshot 或 #24/#25/#26 的证书。
+
+本切片补齐独立 tag 的完整 Test。main/PR 保留现有版本化 non-snapshot 工程构建，
+tag 使用原 GoReleaser 非 snapshot 构建；所有原 source/candidate jobs、strict、
+allowlist、预算和权限门禁保留。`release-beta28.yml` 替代本版本的重复 Release 构建，
+等待最终 main 和独立 tag 两个精确 source 的完整 Test 成功，只下载 tag Test 的
+`candidate-certified-<run>-<attempt>` artifact。失败、取消、跳过、pending、
+缺 aggregate、新 attempt、过期 artifact、source/version/BuildCommit/冻结输入
+不符，或 saved bundle 与外层证书不一致，均在发布前拒绝。
+
+发布前保存 `test-certification.json` 和两个 run 的完整 jobs 原文，并再次查询
+权威 Test/artifact、tag 解引用及最终 main。原完整认证继续验证全部 REQUIRED、
+三 SQL backend 的 beta.27 维护演练、16 connector records、七 tagged paths、
+原日志/时间窗、10 default/extism 归档与可执行、镜像 archive/config 及 bundle。
+晋升消费该 tag bundle，不重新编译或重标 snapshot；只推送
+`ghcr.io/a8851625/openetl-go:0.2.12-beta.28` 和 `:v0.2.12-beta.28`。
+
+发布后 `beta28_release.py readback` 在独立目录下载全部 17 资产，核对实际清单、
+归档/可执行/checksums/bundle/完整证书与保存产物。它直接通过 GHCR HTTPS API
+读两个别名及 immutable manifest（包括 OCI index）、config 和各层，验证压缩 blob
+哈希及解压 rootfs diff IDs，并按层覆盖/whiteout 规则核对 `/app/openetl-go`。
+不依赖容器缓存或 push 输出宣称读回通过。`readback.json` 和原下载/API/blob 证据
+保存在独立 Actions artifact；任一失败不生成通过收据。已有 beta.28 的 image-only
+重试须先重新对账原 tag Test bundle，仍不重建，并保留独立 registry 读回。
+
+本节点仅本地实现、测试与提交，未 push、创建 tag、Release 或发布 GHCR。
+最终 PR head、合并后的 main、独立 tag Test、实际发布时间/17 资产摘要、GHCR digest
+和独立读回收据均尚待下游执行；完成前不得写已发布/delivered/GA。
+下列历史失败、兼容性与未验证边界继续保留。
+
+## 历史 main 与严格认证修复（2026-12-28）
 
 GitHub main `9567a9de843bc61be38ed2b4e7469d7d65d866df` 为 PR #34 merge；
 [PR #32](https://github.com/a8851625/openetl-go/pull/32)、
@@ -79,7 +118,7 @@ python3 hack/release_candidate.py verify --dir "$CANDIDATE_DIR" --expected-sourc
 | 镜像身份 | candidate-image.tar 的 archive_sha256/config id/层及实际 executable SHA256 与 candidate.json 一致；engine id 不替代 config id |
 | 完整认证与 bundle | certification.json、connector-evidence.json、全部 REQUIRED 用例与 7 paths、日志哈希、candidate-bundle.sha256；未过期且完整 |
 | 兼容/升级/恢复/回滚 | beta27-sqlite/mysql/postgres 的 result/command.log、官方 beta.27 原归档 checksum/source、旧备份/原加密密钥；离线维护 fidelity，不是部署 RTO/RPO |
-| 合并、发布授权及独立读回 | openetl-delivery rev20 由 verify 自判精确-head Test 全 jobs，PASS 后 deliver 普通合并，再核验最新 main。实际发布须另开明确授权需求，按现有 release 流程认证最终 tag 并晋升同一保存产物。发布后记录 Release 归档与 immutable registry digest/config/executable 独立读回，不重建后沿用旧证书 |
+| 合并、发布授权及独立读回 | #11 已于 2026-12-28 明确授权。verify 自判精确-head Test 全 jobs，PASS 后 deliver 普通合并，再认证最终 main 和独立 tag。仅晋升 tag Test 的保存 bundle；发布后记录 17 资产与 immutable registry digest/config/层/executable 的独立读回，不能继承旧证书 |
 
 ## 兼容性与保留边界
 

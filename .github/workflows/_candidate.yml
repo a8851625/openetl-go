@@ -54,6 +54,8 @@ jobs:
       - name: Install configuration reader for prepublication regression
         working-directory: web
         run: npm ci --no-audit --no-fund
+      - name: Verify final Test prerequisites and independent published-byte rejection
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_beta28_release.py -v
       - name: Verify versioned builds and fail-closed evidence staging
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_candidate_prepublication.py -v
       - name: Verify fail-closed pipeline recovery checks

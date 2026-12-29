@@ -774,12 +774,30 @@ def bundle(base):
 
 def promote(base, destination, *, release_tag=None, insecure=False, image_only=False):
     data = verify(base)
+    if destination in {"ghcr.io/a8851625/openetl-go:0.2.12-beta.28", "ghcr.io/a8851625/openetl-go:v0.2.12-beta.28"} \
+            and release_tag != "v0.2.12-beta.28":
+        raise ValueError("beta.28 publication requires its independently certified release tag")
+    beta28 = release_tag == "v0.2.12-beta.28"
     if "@" in destination or ":" not in destination.rsplit("/", 1)[-1]:
         raise ValueError("promotion destination requires an explicit tag")
     if release_tag:
         tag_commit = command(["git", "rev-parse", release_tag + "^{commit}"]).stdout.strip()
         if tag_commit != data["source"]["commit"]:
             raise ValueError("release tag does not name the certified candidate source")
+    if beta28:
+        from beta28_release import ALIASES, bundle_hash, extract_bundle, require_tests, verify_saved
+        verify(base, expected_source=tag_commit, expected_version=release_tag.removeprefix("v"))
+        if destination != ALIASES[0] or insecure:
+            raise ValueError("beta.28 promotion permits only its two authorized GHCR aliases over TLS")
+        bundle_hash(base)
+        with tempfile.TemporaryDirectory(prefix="beta28-promotion-") as folder:
+            extract_bundle(Path(base) / "candidate-bundle.tar.gz", folder)
+            verify_saved(folder, data["source"]["commit"])
+            for name in ("candidate.json", "certification.json", "connector-evidence.json"):
+                if sha(Path(folder) / name) != sha(Path(base) / name):
+                    raise ValueError("promotion inputs differ from the saved certified bundle")
+        verify_saved(base, data["source"]["commit"])
+        require_tests(base, data["source"]["commit"], initial=not image_only)
     loaded = load(base, data)
     before = data["image"]["id"]
     command([cli(), "tag", loaded["id"], destination])
@@ -810,11 +828,26 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
                       data["image"]["binary_path"]]).stdout.split()[0]
     if actual != data["image"]["binary_sha256"]:
         raise ValueError("promoted executable hash mismatch")
+    registry_digests = [immutable]
+    if beta28:
+        command([cli(), "tag", loaded["id"], ALIASES[1]])
+        second_args = [cli(), "push"]
+        second_digest_path = Path(base) / "pushed-second-image.digest"
+        if podman:
+            second_args += ["--digestfile", str(second_digest_path)]
+        second = command([*second_args, ALIASES[1]])
+        second_digests = [digest(second_digest_path.read_text().strip())] if podman else \
+            re.findall(r"\bdigest:\s+(sha256:[a-f0-9]{64})\b", second.stdout + second.stderr)
+        if second_digests != [pushed_digest]:
+            raise ValueError("second beta.28 alias did not publish the same immutable digest")
+        registry_digests.append(ALIASES[1].rsplit(":", 1)[0] + "@" + pushed_digest)
     receipt = {"source_commit": data["source"]["commit"], "candidate_sha256": sha(Path(base) / "candidate.json"),
-               "image_id": before, "destination": destination, "registry_digests": [immutable],
+               "image_id": before, "destination": destination, "registry_digests": registry_digests,
                "source_engine_id": data["image"].get("engine_id"), "loaded_image_id": loaded["id"],
                "promoted_image_id": digest(info["Id"]),
                "binary_sha256": actual, "promoted_at": utc(), "result": "passed"}
+    if beta28:
+        receipt["aliases"] = {alias: pushed_digest for alias in ALIASES}
     if not receipt["registry_digests"]:
         raise ValueError("registry did not return an immutable digest")
     save(Path(base) / "promotion.json", receipt)
@@ -823,11 +856,13 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
         assets += [str(Path(base) / n) for n in ("candidate-bundle.tar.gz", "candidate-bundle.sha256",
                    "candidate.json", "certification.json", "connector-evidence.json", "promotion.json")]
         assets += [str(Path(base) / "dist/checksums.txt")]
-        args = ["gh", "release", "create", release_tag, "--verify-tag", "--title", "OpenETL-Go " + data["version"],
+        bins = os.environ.get("AGENTFLOW_WORKSPACE_GIT_BINS")
+        gh = str(Path(bins) / "gh") if bins else "gh"
+        args = [gh, "release", "create", release_tag, "--verify-tag", "--title", "OpenETL-Go " + data["version"],
                 "--generate-notes"]
         if "-" in data["version"]:
             args.append("--prerelease")
-        command([*args, *assets])
+        command([*args, *assets], env={**os.environ, "GH_HOST": "github.com"})
     print("Promoted preserved bytes:", before, receipt["registry_digests"])
 
 
