@@ -855,7 +855,7 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
         assets = [str(owned_path(base, a["path"])) for a in data["archives"]]
         assets += [str(Path(base) / n) for n in ("candidate-bundle.tar.gz", "candidate-bundle.sha256",
                    "candidate.json", "certification.json", "connector-evidence.json", "promotion.json")]
-        assets += [str(Path(base) / "dist/checksums.txt")]
+        assets += [str(owned_path(base, data["checksum_file"]["path"]))]
         bins = os.environ.get("AGENTFLOW_WORKSPACE_GIT_BINS")
         gh = str(Path(bins) / "gh") if bins else "gh"
         args = [gh, "release", "create", release_tag, "--verify-tag", "--title", "OpenETL-Go " + data["version"],

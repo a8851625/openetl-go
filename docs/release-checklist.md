@@ -34,7 +34,11 @@ Promotion consumes those saved bytes, never rebuilding or relabelling them.
 
 The Release must be non-draft/prerelease with exactly 17 assets: ten archives,
 checksums.txt, candidate-bundle.tar.gz, candidate-bundle.sha256, candidate.json,
-certification.json, connector-evidence.json and promotion.json. Only GHCR aliases
+certification.json, connector-evidence.json and promotion.json.
+The uploaded checksums.txt comes from the certified candidate.json checksum_file.path;
+publication regression checks all 17 asset arguments, existing files and SHA256
+with both the Actions gh command and an absolute platform gh shim.
+Only GHCR aliases
 `0.2.12-beta.28` and `v0.2.12-beta.28` are pushed; latest is untouched. Run
 `python3 hack/beta28_release.py readback --dir <saved-dir> --output <new-separate-dir>`
 to independently download all Release assets and read both registry aliases,

@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -304,7 +305,16 @@ class SavedBytesTest(unittest.TestCase):
 
     def test_successful_promotion_never_rebuilds_and_only_pushes_two_version_aliases(self):
         digest = "sha256:" + "c" * 64
-        commands = []
+        shim = Path(self.outer.name) / "git-bins" / "gh"
+        shim.parent.mkdir()
+        shim.write_text("#!/bin/sh\nexit 99\n")
+        shim.chmod(0o755)
+        expected_assets = {self.base / a["path"]: a["sha256"] for a in self.data["archives"]}
+        expected_assets[self.base / self.data["checksum_file"]["path"]] = self.data["checksum_file"]["sha256"]
+        for name in ("candidate-bundle.tar.gz", "candidate-bundle.sha256", "candidate.json",
+                     "certification.json", "connector-evidence.json"):
+            expected_assets[self.base / name] = rc.sha(self.base / name)
+        saved_bundle_sha = beta.bundle_hash(self.base)
         def command(args, **kwargs):
             commands.append(args)
             if args[:2] == ["git", "rev-parse"]: output = SOURCE
@@ -317,17 +327,33 @@ class SavedBytesTest(unittest.TestCase):
             else: output = ""
             return subprocess.CompletedProcess(args, 0, output, "")
         for runtime in ("docker", "podman"):
-            with patch.object(rc, "command", side_effect=command), patch.object(rc, "input_hash", return_value="f" * 64), \
-                    patch.object(beta, "require_tests"), patch.object(rc, "cli", return_value=runtime), \
-                    patch.object(rc, "load", return_value={"id": self.data["image"]["engine_id"]}), \
-                    patch.object(rc, "config_of_image", return_value={"id": self.data["image"]["id"]}):
-                rc.promote(self.base, beta.ALIASES[0], release_tag=beta.TAG)
-            self.assertEqual([c[-1] for c in commands if c[:2] == [runtime, "push"]], list(beta.ALIASES))
-        publication = next(c for c in commands if c[1:3] == ["release", "create"])
-        self.assertIn("--prerelease", publication)
-        self.assertEqual(len([v for v in publication if Path(v).is_file()]), 17)
-        self.assertFalse(any("build" in c or "goreleaser" in c for c in commands))
-        self.assertEqual(beta.bundle_hash(self.base), rc.sha(self.base / "candidate-bundle.tar.gz"))
+            for gh, bins in (("gh", ""), (str(shim), str(shim.parent))):
+                with self.subTest(runtime=runtime, gh=gh):
+                    commands = []
+                    with patch.dict(os.environ, {"AGENTFLOW_WORKSPACE_GIT_BINS": bins}), \
+                            patch.object(rc, "command", side_effect=command), patch.object(rc, "input_hash", return_value="f" * 64), \
+                            patch.object(beta, "require_tests"), patch.object(rc, "cli", return_value=runtime), \
+                            patch.object(rc, "load", return_value={"id": self.data["image"]["engine_id"]}), \
+                            patch.object(rc, "config_of_image", return_value={"id": self.data["image"]["id"]}):
+                        rc.promote(self.base, beta.ALIASES[0], release_tag=beta.TAG)
+                    self.assertEqual([c[-1] for c in commands if c[:2] == [runtime, "push"]], list(beta.ALIASES))
+                    publications = [c for c in commands if c[1:3] == ["release", "create"]]
+                    self.assertEqual(len(publications), 1)
+                    publication = publications[0]
+                    prefix = [gh, "release", "create", beta.TAG, "--verify-tag", "--title",
+                              "OpenETL-Go " + beta.VERSION, "--generate-notes", "--prerelease"]
+                    self.assertEqual(publication[:len(prefix)], prefix)
+                    # Only positional assets count; an existing gh shim must
+                    # never hide a missing checksum or another missing file.
+                    assets = [Path(value) for value in publication[len(prefix):]]
+                    expected_assets[self.base / "promotion.json"] = rc.sha(self.base / "promotion.json")
+                    self.assertEqual(len(assets), 17)
+                    self.assertCountEqual(assets, expected_assets)
+                    for path in assets:
+                        self.assertTrue(path.is_file(), str(path))
+                        self.assertEqual(rc.sha(path), expected_assets[path], str(path))
+                    self.assertFalse(any("build" in c or "goreleaser" in c for c in commands))
+                    self.assertEqual(beta.bundle_hash(self.base), saved_bundle_sha)
         with self.assertRaisesRegex(ValueError, "release tag"):
             rc.promote(self.base, beta.ALIASES[0])
 

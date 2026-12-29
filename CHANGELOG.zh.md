@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 修复 #11 晋升的 checksum 资产路径：上传 candidate.json 中已认证的 checksum_file.path；回归精确核对 17 个资产参数、文件存在与 SHA256，覆盖 Actions gh 和绝对平台 gh shim，避免把 shim 本身误计为资产。
+
 - #11 beta.28 发布接通独立 tag 的完整 Test；发布只消费该 tag 已认证的非 snapshot 保存 bundle，并在晋升前重新核对最终 main/tag、全部 jobs、artifact、版本与 BuildCommit。独立下载比对 17 个 prerelease 资产，通过 GHCR API 读回两个版本别名、不可变 manifest/config/层和可执行文件。未创建 tag 或发布；最终 source/tag 认证和真实读回仍待执行，不升级 connector maturity。
 - 修改前 main `3ac62aabfe51e8165d6b016900a4f242e64546a6` 的 [Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922) 经分页完整 jobs API 核对为 44/44 completed+success；该结果不认证本轮或合并后的新 SHA。升级前保留 metadata 备份和原加密密钥，回滚使用旧二进制配旧备份；交付仍为 at-least-once，ACK/checkpoint 间可能重放重复。历史 Podman socket 失败、远程/分布式 drain 未认证、UI-E blocked_external 与 MaxCompute deferred 保留，见[认证记录](./docs/beta28-certification.md)。
 
