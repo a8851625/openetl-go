@@ -6,6 +6,23 @@
 
 ## #11 最终 source/tag 接线与待执行认证
 
+2026-12-30 重跑读取 GitHub 原文：[PR #36](https://github.com/a8851625/openetl-go/pull/36)
+仍 open/未合并，head `d6c14c9ece2a11257926726da936cd030068f082`。
+该 head 的 [Test 52429914585](https://github.com/a8851625/openetl-go/actions/runs/52429914585)
+attempt 1 为 completed/failure，44 jobs 中 39 success、5 failure；Debezium 用例
+在 broker restart 后遇到 `runtime_close_failed`，连带 Candidate/Connector Evidence/
+Gate/Delivery 汇总失败。原 case 的 result.json/command.log 显示 checkpoint/DLQ 保留，
+但 pipeline start 的重试不能解除进程级资源关闭失败的 fence。
+本次辅助脚本识别该诊断，原用例仅在该错误下重启原应用容器一次，保留同镜像及
+checkpoint/DLQ 挂载，再继续 MySQL 恢复、rebalance、锁等待重试与 DLQ replay 的
+全部原断言。其他错误或再次关闭失败仍退出失败；不修改 runtime fence、strict 或
+任何 mandatory case。该调整验证现有进程重启恢复边界，不证明原进程资源关闭成功。
+本轮新精确 head 的完整 Test 尚待 verify；旧失败与新本地回归分别记录，未发布。
+本轮实际执行 `bash hack/e2e-debezium-mysql.sh` 在 build 阶段退出 125：注入的
+Podman socket `/private/tmp/loopforge-openetl/podman.sock` 不存在。容器场景未执行，
+不能记通过；新增 HTTP/CLI/shell 回归与语法检查已接入原 Candidate build，完整
+Debezium mandatory case 及全部认证仍保留在 Test，由新精确 head 的 CI 实际执行。
+
 GitHub 当前 main 为 `3ac62aabfe51e8165d6b016900a4f242e64546a6`。
 2026-12-29 通过 run API 与当前 attempt 的分页完整 jobs API 核对
 [Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922)：

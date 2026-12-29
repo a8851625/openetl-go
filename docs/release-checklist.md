@@ -13,6 +13,17 @@ push, create a tag/Release, publish GHCR or deploy. The current pre-change main
 44/44 completed+success, verified via run and paginated current-attempt jobs APIs.
 This run cannot certify the next PR head or final merged source.
 
+The previous PR #36 head `d6c14c9ece2a11257926726da936cd030068f082`
+failed [Test 52429914585](https://github.com/a8851625/openetl-go/actions/runs/52429914585)
+attempt 1: 39 jobs succeeded and five failed. The Debezium mandatory case reached
+`runtime_close_failed` after broker restart; its remaining assertions did not run.
+The recovery helper now returns a distinct process-restart result for that error.
+The case restarts the original application container once, retaining its image,
+checkpoint and DLQ mounts, then still requires the original recovery, rebalance,
+MySQL retry and DLQ replay assertions. Other failures and a second close failure
+remain failures. This is the existing API remediation, not a successful in-process
+resource-close claim. The new exact head must pass the full Test before delivery.
+
 After ordinary PR delivery, certify the final main and its independent tag with
 two full Test runs, including all three aggregates and every job. `test.yml`
 now triggers on the beta.28 tag; the tag retains the existing non-snapshot

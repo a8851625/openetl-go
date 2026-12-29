@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 修复 #11 Debezium 发布认证用例的恢复前置：识别 `runtime_close_failed`，仅在该错误下按现有 API 要求重启原应用容器一次，保留 checkpoint/DLQ 和同一镜像；其他错误仍失败，恢复后的 MySQL、rebalance 与 DLQ replay 断言继续执行。最终 source/tag 认证及发布仍待执行。
+
 - 修复 #11 晋升的 checksum 资产路径：上传 candidate.json 中已认证的 checksum_file.path；回归精确核对 17 个资产参数、文件存在与 SHA256，覆盖 Actions gh 和绝对平台 gh shim，避免把 shim 本身误计为资产。
 
 - #11 beta.28 发布接通独立 tag 的完整 Test；发布只消费该 tag 已认证的非 snapshot 保存 bundle，并在晋升前重新核对最终 main/tag、全部 jobs、artifact、版本与 BuildCommit。独立下载比对 17 个 prerelease 资产，通过 GHCR API 读回两个版本别名、不可变 manifest/config/层和可执行文件。未创建 tag 或发布；最终 source/tag 认证和真实读回仍待执行，不升级 connector maturity。
