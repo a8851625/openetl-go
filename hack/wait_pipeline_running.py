@@ -2,10 +2,15 @@
 
 import argparse
 import json
+import sys
 import time
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+
+class RuntimeCloseFailed(RuntimeError):
+    """A new process is required; pipeline start must keep its lifecycle fence."""
 
 
 def wait_running(base_url, pipeline, timeout=60, interval=1):
@@ -21,6 +26,9 @@ def wait_running(base_url, pipeline, timeout=60, interval=1):
             return
         if status not in ('failed', 'stopped'):
             raise RuntimeError(f'Unexpected pipeline state: {last}')
+        if last.get('stats', {}).get('last_error_code') == 'runtime_close_failed':
+            raise RuntimeCloseFailed(f'Pipeline {pipeline} requires process restart; '
+                                     f'retain checkpoint and DLQ: {last}')
         try:
             remaining = max(0.001, deadline - time.monotonic())
             with urlopen(Request(url + '/start', method='POST'),
@@ -42,4 +50,8 @@ if __name__ == '__main__':
     parser.add_argument('pipeline')
     parser.add_argument('--timeout', type=float, default=60)
     args = parser.parse_args()
-    wait_running(args.base_url, args.pipeline, args.timeout)
+    try:
+        wait_running(args.base_url, args.pipeline, args.timeout)
+    except RuntimeCloseFailed as error:
+        print(error, file=sys.stderr)
+        sys.exit(3)

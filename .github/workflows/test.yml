@@ -2,12 +2,13 @@ name: Test
 
 # Thin caller (IT-1/T1.1, roadmap RA-4): the gate jobs live in _gate.yml so
 # release workflows can run the exact same set synchronously on a tag commit.
-# Each PR/main source is certified once as a non-snapshot engineering candidate;
-# the source gate consumes the evidence from that same run.
+# Each PR/main source and the independent beta.28 tag receive a complete Test.
+# The tag's preserved, non-snapshot bundle is the sole publication input.
 
 on:
   push:
     branches: [main]
+    tags: [v0.2.12-beta.28]
   pull_request:
     branches: [main]
 
@@ -28,7 +29,7 @@ jobs:
     with:
       ref: ${{ github.event.pull_request.head.sha || github.sha }}
       snapshot: false
-      version: 0.2.12-beta.28
+      version: ${{ github.ref_type != 'tag' && '0.2.12-beta.28' || '' }}
     secrets: inherit
   delivery-passed:
     name: Delivery Passed (aggregated)

@@ -33,6 +33,25 @@ wait_http() {
   return 1
 }
 
+resume_after_broker_restart() {
+  recovery_base="$1"
+  recovery_pipeline="$2"
+  if python3 "$ROOT_DIR/hack/wait_pipeline_running.py" \
+    "$recovery_base" "$recovery_pipeline" --timeout 60; then
+    return 0
+  else
+    recovery_status=$?
+    [ "$recovery_status" -eq 3 ] || return "$recovery_status"
+  fi
+  # A failed resource close deliberately fences this process. Follow the API
+  # remediation once, retaining the same image, mounts, checkpoint and DLQ.
+  echo "==> Restart original application after runtime_close_failed"
+  "$CONTAINER_CLI" restart "$APP_CONTAINER" >/dev/null
+  wait_http "$recovery_base/api/v2/health"
+  python3 "$ROOT_DIR/hack/wait_pipeline_running.py" \
+    "$recovery_base" "$recovery_pipeline" --timeout 60
+}
+
 if [ "${E2E_SKIP_BUILD:-0}" = "1" ]; then
   echo "==> Skip image build (E2E_SKIP_BUILD=1, using $IMAGE)"
 else
@@ -187,8 +206,7 @@ done
 # while the broker is down. That boundary intentionally fails/stops the
 # pipeline; restart it after the broker is healthy so it reopens from the
 # durable checkpoint and safely replays through the idempotent MySQL sink.
-python3 hack/wait_pipeline_running.py \
-  http://127.0.0.1:8017 debezium-kafka-to-mysql --timeout 60
+resume_after_broker_restart http://127.0.0.1:8017 debezium-kafka-to-mysql
 
 cat <<'JSON' | "$CONTAINER_CLI" exec -i "$REDPANDA_CONTAINER" rpk topic produce "$TOPIC" --brokers localhost:9092 >/dev/null
 {"payload":{"op":"c","ts_ms":1710000009123,"source":{"db":"dl_vls_dev","table":"vehicle_charge"},"after":{"id":9005,"vin":"VIN-BROKER-RESTART","soc":45}}}

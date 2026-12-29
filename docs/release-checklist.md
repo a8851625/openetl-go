@@ -3,12 +3,81 @@
 Use this checklist before cutting a release candidate or production tag.
 It binds CI evidence, resource baseline, storage matrix, and residual risks.
 
+## beta.28 authorized preparation (2026-12-29)
+
+#11 has explicit user authorization for `v0.2.12-beta.28` prerelease only.
+The implement node prepares and locally commits the release path; it does not
+push, create a tag/Release, publish GHCR or deploy. The current pre-change main
+`3ac62aabfe51e8165d6b016900a4f242e64546a6` has
+[Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922),
+44/44 completed+success, verified via run and paginated current-attempt jobs APIs.
+This run cannot certify the next PR head or final merged source.
+
+The previous PR #36 head `d6c14c9ece2a11257926726da936cd030068f082`
+failed [Test 52429914585](https://github.com/a8851625/openetl-go/actions/runs/52429914585)
+attempt 1: 39 jobs succeeded and five failed. The Debezium mandatory case reached
+`runtime_close_failed` after broker restart; its remaining assertions did not run.
+The recovery helper now returns a distinct process-restart result for that error.
+The case restarts the original application container once, retaining its image,
+checkpoint and DLQ mounts, then still requires the original recovery, rebalance,
+MySQL retry and DLQ replay assertions. Other failures and a second close failure
+remain failures. This is the existing API remediation, not a successful in-process
+resource-close claim. The new exact head must pass the full Test before delivery.
+
+After ordinary PR delivery, certify the final main and its independent tag with
+two full Test runs, including all three aggregates and every job. `test.yml`
+now triggers on the beta.28 tag; the tag retains the existing non-snapshot
+GoReleaser build. `release-beta28.yml` waits for those exact-source runs and
+downloads only the tag's preserved `candidate-certified-<run>-<attempt>` bundle.
+The generic Release caller remains for other tags. No original Test job,
+strict rule, allowlist, budget, or publication permission is removed or weakened.
+The publication/retry callers add only `actions: read` to download the independent
+Test artifact; existing contents/packages write scopes are unchanged.
+
+`python3 hack/beta28_release.py prepare --dir <empty-dir> --source <40-hex-SHA>`
+checks current main/tag, current attempts and all jobs, artifact expiry, version,
+BuildCommit/frozen inputs and bundle/certificate consistency. Publication
+requeries authority before mutation and verifies all existing REQUIRED cases,
+three beta.27 SQL maintenance paths, 16 connector records, seven tagged paths,
+ten default/extism archives/executables, image archive/config and original logs.
+Snapshot, stale, failed, skipped, cancelled or mismatched evidence blocks release.
+Promotion consumes those saved bytes, never rebuilding or relabelling them.
+
+The Release must be non-draft/prerelease with exactly 17 assets: ten archives,
+checksums.txt, candidate-bundle.tar.gz, candidate-bundle.sha256, candidate.json,
+certification.json, connector-evidence.json and promotion.json.
+The uploaded checksums.txt comes from the certified candidate.json checksum_file.path;
+publication regression checks all 17 asset arguments, existing files and SHA256
+with both the Actions gh command and an absolute platform gh shim.
+Only GHCR aliases
+`0.2.12-beta.28` and `v0.2.12-beta.28` are pushed; latest is untouched. Run
+`python3 hack/beta28_release.py readback --dir <saved-dir> --output <new-separate-dir>`
+to independently download all Release assets and read both registry aliases,
+immutable manifest/index, config and layer blobs over HTTPS. Compare original
+SHA256/executables and rootfs diff IDs, including layer replacement/whiteouts.
+Container cache and push output cannot substitute for this readback. Preserve
+`readback.json`, raw API/download/blob evidence and source/tag Test receipts in
+the publication artifact. An image-only retry must first compare the original
+Release bundle against its unexpired tag Test artifact, then repeat registry
+readback without rebuilding.
+
+Final PR/main/tag runs, publication time, asset/digest hashes and actual readback
+remain unverified in this local slice. Update this file, ROADMAP, CHANGELOG and
+beta28-certification only with the subsequent real receipts; do not mark beta.28
+released/delivered/GA before certification and readback succeed. Preserve
+at-least-once ACK/checkpoint replay duplicates, metadata backup and original
+encryption keys; rollback pairs the old binary with the old backup and promises
+neither new-format readability nor deployment RPO/RTO. Historical local Podman
+socket refusal, unverified remote/distributed drain, UI-E blocked_external and
+MaxCompute deferred remain explicit. See [the record](./beta28-certification.md).
+
 ## 1. Code gates (pipeline-enforced — not manual checks)
 
 Since IT-1/T1.1 + T1.2 (roadmap RA-4) these gates run inside the reusable
 workflow `.github/workflows/_gate.yml`; its aggregated `gate-passed` job requires
 every source gate. `test.yml` also requires the exact-candidate gate in
-`delivery-passed`. `release.yml` requires both gates before publication. A beta
+`delivery-passed`. `release.yml` requires both gates before publication; beta.28
+uses the complete independent Test and its saved bundle as described above. A beta
 retry verifies an existing certified bundle and its source tag without rebuilding.
 The table below documents the source gate — it must not be checked by hand.
 
@@ -42,8 +111,8 @@ aggregation dependencies remain mandatory.
 `gate-passed` re-asserts `toJSON(needs)` with jq: **every** gate job must have
 `result == "success"`. GitHub Actions does not fail a `needs` chain when an
 upstream job is skipped, so skipped/cancelled jobs are counted as gate failures
-here (IT-1 spec 交付约束 1). Callers: `test.yml` (push/PR) and `release.yml`
-(tag push, followed by build → exact-candidate certification → promotion).
+here (IT-1 spec 交付约束 1). Callers: `test.yml` (main/PR/beta.28 tag) and `release.yml`
+(other tag pushes, followed by build → exact-candidate certification → promotion).
 `release-beta-container.yml` is a manual retry of preserved, unexpired certified
 bytes for an existing beta tag; it does not rebuild or rerun source compilation.
 

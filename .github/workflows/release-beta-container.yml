@@ -1,5 +1,5 @@
 name: Release Beta Container
-# Tag pushes are built/certified/published once by release.yml.
+# Tag pushes publish once via release.yml or the beta.28 independent Test path.
 # This retry consumes the previously certified bundle.
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
         required: true
         type: string
 permissions:
+  actions: read
   contents: read
   packages: write
 jobs:
@@ -16,6 +17,8 @@ jobs:
     name: Repromote preserved beta bytes
     runs-on: ubuntu-latest
     env:
+      GH_HOST: github.com
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       P1_CANDIDATE_DIR: /tmp/openetl-candidate
       REQUESTED_TAG: ${{ inputs.tag }}
     steps:
@@ -39,7 +42,11 @@ jobs:
           sha256sum -c candidate-bundle.sha256
           tar -xzf candidate-bundle.tar.gz
       - name: Verify certification before mutation
-        run: python3 hack/release_candidate.py verify --dir "$P1_CANDIDATE_DIR"
+        run: |
+          python3 hack/release_candidate.py verify --dir "$P1_CANDIDATE_DIR"
+          if [ "$REQUESTED_TAG" = "v0.2.12-beta.28" ]; then
+            python3 hack/beta28_release.py certify-retry --dir "$P1_CANDIDATE_DIR"
+          fi
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -49,6 +56,10 @@ jobs:
         run: |
           P1_DESTINATION="ghcr.io/${GITHUB_REPOSITORY,,}:${REQUESTED_TAG#v}"
           python3 hack/release_candidate.py promote --dir "$P1_CANDIDATE_DIR" --destination "$P1_DESTINATION" --release-tag "$REQUESTED_TAG" --image-only
+          if [ "$REQUESTED_TAG" = "v0.2.12-beta.28" ]; then
+            python3 hack/beta28_release.py readback --dir "$P1_CANDIDATE_DIR" --output "$RUNNER_TEMP/beta28-retry-readback" --image-only
+            exit 0
+          fi
           P1_IMAGE_ID="$(python3 -c 'import json,os;print(json.load(open(os.environ["P1_CANDIDATE_DIR"]+"/promotion.json"))["loaded_image_id"])')"
           docker tag "$P1_IMAGE_ID" "ghcr.io/${GITHUB_REPOSITORY,,}:$REQUESTED_TAG"
           docker push "ghcr.io/${GITHUB_REPOSITORY,,}:$REQUESTED_TAG"
@@ -57,4 +68,10 @@ jobs:
         with:
           name: beta-promotion-${{ github.run_id }}
           path: ${{ env.P1_CANDIDATE_DIR }}/promotion.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.tag == 'v0.2.12-beta.28'
+        with:
+          name: beta28-retry-readback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/beta28-retry-readback/
           if-no-files-found: error
