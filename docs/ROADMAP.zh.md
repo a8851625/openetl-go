@@ -1,6 +1,6 @@
 # OpenETL-Go Roadmap
 
-> 当前执行（2027-01-02）：用户明确授权完成收口并发布 `v0.2.12` 正式版，继续唯一 active 的 #11 发布项；目标由未发布 beta.28 调整为正式版，不改变其他主项优先级或 maturity。Round: 1/5，领取/范围/有界增量见 [正式发布记录](./stable-0.2.12-certification.md)。当前 main `ea79155` 的 Test52572425809 为 44/44 success；独立发布工作流的 job env `runner.temp` 语法错误、正式候选版本/声明和最终认证/晋升/读回待收口。旧失败保留，不能继承旧证书给新 SHA。
+> 当前执行（2027-01-03 Asia/Shanghai）：继续用户授权的唯一 #11 正式发布项，Round: 3/5 / GA-R3，目标 `v0.2.13`。PR #37 / main70bba742 的 Test 均47/47成功；独立 `v0.2.12` tag 因提交的 UI 产物过期被 GoReleaser dirty 检查拒绝，标签与失败证据保留、未发布。仅更新当前前端产物、增加一致性检查并切换到下一补丁号，不移动旧 tag、不继承旧证书、不放宽门禁或升级 maturity；[领取/验收记录](./stable-0.2.13-certification.md)。
 
 > #11 重跑（2026-12-30）：当前候选 head `d6c14c9e…` 的 [Test 52429914585](https://github.com/a8851625/openetl-go/actions/runs/52429914585) 为 39 success / 5 failure；仅修复 Debezium 用例对 `runtime_close_failed` 的进程重启恢复前置，保留同镜像、checkpoint/DLQ、全部原断言及门禁。状态继续 active，新精确 head/main/tag 认证与同产物发布读回待执行；不改变优先级、maturity 或未验证边界。详情见[发布前记录](./beta28-certification.md)。
 

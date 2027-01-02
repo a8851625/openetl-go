@@ -4,8 +4,9 @@
 
 ## [Unreleased]
 
-## [0.2.12] - 2027-01-02
+## [0.2.13] - 2027-01-03
 
+- 重新生成并提交当前前端产物；CI 在重建后检查 tracked/untracked 产物一致性，保留 GoReleaser 原始 clean 检查。
 - 旧任务的 SQL NULL 错误字段在任务查询/调度和分页备份中按“无已记录错误”读取，保留非空历史错误且不改写 SQL 原列；关闭官方 v0.2.9 MySQL 升级后的导出失败。
 
 - 正式发布目标限定 standalone 和已认证路径；默认交付仍为 checkpointed at-least-once。YAML、API、UI 使用同一份 Source → Transform → Sink spec。
@@ -13,11 +14,15 @@
 - 完整恢复契约覆盖 sink ACK/checkpoint、DLQ persistence/replay、source/sink outage 与重放吸收；本地 drain、原子 rollout、历史切换位置和私有备份材料保持一致。
 - 运行历史错误、健康度、审计、诊断事件、保留策略和资源预算进入同一生产运行面。Plugin ABI v1 保留普通旧插件兼容，并在受保护路径执行确定性声明/真实入口/限额准入。
 - 正式候选由独立 main/tag Test 完整认证；保留原全部场景并新增官方上一正式版 v0.2.9 的三 SQL backend 升级/隔离恢复/物理旧备份回滚，共 31 mandatory cases。发布仅晋升被测保存字节，独立核对十个平台归档、17 Release 资产和两个 GHCR 版本别名。
-- 修复发布工作流 job env 的非法 runner.temp 上下文；正式构建/晋升/读回严格绑定 `0.2.12`、精确 source 和正式 Release 状态，不重标 beta 产物，不推送浮动镜像 latest。
+- 修复发布工作流 job env 的非法 runner.temp 上下文；正式构建/晋升/读回严格绑定 `0.2.13`、精确 source 和正式 Release 状态，不重标 beta 产物，不推送浮动镜像 latest。
 
 发布前备份 metadata、插件文件和原密钥；回滚使用旧二进制配 PRE-upgrade 旧备份。Migration41/backup format7 的支持边界不变；旧二进制不能直接读取新数据库或新备份。官方 v0.2.9 使用物理备份回滚，beta.27 使用旧逻辑备份。维护演练不承诺部署 RPO/RTO，不自动复制或删除业务表。
 
-standalone 容器认证为 Linux/amd64；其他平台通过 default/extism 归档提供。distributed/remote drain 仍 beta/未认证，MaxCompute writer-disabled/deferred，第三方插件和 UI-E 外部用户研究边界保留。最终 main/tag、资产/GHCR 摘要和实际发布状态见[正式发布记录](./docs/stable-0.2.12-certification.md)；发布前不将待执行证据写为通过。
+standalone 容器认证为 Linux/amd64；其他平台通过 default/extism 归档提供。distributed/remote drain 仍 beta/未认证，MaxCompute writer-disabled/deferred，第三方插件和 UI-E 外部用户研究边界保留。最终 main/tag、资产/GHCR 摘要和实际发布状态见[正式发布记录](./docs/stable-0.2.13-certification.md)；发布前不将待执行证据写为通过。
+
+## [0.2.12] - 未发布
+
+- PR/main47/47成功；独立正式标签的构建因提交前端产物过期而失败。标签永久保留，未发布 Release/GHCR；后续正式收口转 v0.2.13，见[失败记录](./docs/stable-0.2.12-certification.md)。
 
 ## [0.2.12-beta.28] - 未发布（由正式版接替）
 

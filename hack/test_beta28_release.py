@@ -87,7 +87,7 @@ class WorkflowContractTest(unittest.TestCase):
         script = "const fs=require('fs'),yaml=require(process.argv[1]);" \
                  "const result={};for(const path of process.argv.slice(2))result[path]=yaml.parse(fs.readFileSync(path,'utf8'));" \
                  "process.stdout.write(JSON.stringify(result));"
-        names = ["test.yml", "release.yml", "release-beta28.yml", "release-stable.yml", "_candidate.yml", "release-beta-container.yml"]
+        names = ["test.yml", "release.yml", "release-beta28.yml", "release-stable.yml", "_candidate.yml", "release-beta-container.yml", "_gate.yml"]
         paths = [".github/workflows/" + name for name in names]
         result = subprocess.run(["node", "-e", script, str(rc.ROOT / "web/node_modules/yaml"), *paths],
                                 cwd=rc.ROOT, text=True, capture_output=True, check=True)
@@ -113,14 +113,21 @@ class WorkflowContractTest(unittest.TestCase):
         self.assertTrue(any("beta28_release.py readback" in c for c in commands))
         self.assertFalse(any("release_candidate.py build" in c for c in commands))
         stable = workflows["release-stable.yml"]
-        self.assertEqual(stable["on"]["push"]["tags"], ["v0.2.12"])
-        self.assertIn("!v0.2.12", workflows["release.yml"]["on"]["push"]["tags"])
+        self.assertEqual(stable["on"]["push"]["tags"], ["v0.2.13"])
+        self.assertIn("!v0.2.13", workflows["release.yml"]["on"]["push"]["tags"])
+        stable_version = stable["on"]["push"]["tags"][0][1:]
+        self.assertIn("'" + stable_version + "'", test["jobs"]["candidate"]["with"]["version"])
+        stage = next(step for job in workflows["_gate.yml"]["jobs"].values() for step in job.get("steps", [])
+                     if "EXPECTED_VERSION" in step.get("env", {}))
+        self.assertEqual(stage["env"]["EXPECTED_VERSION"],
+                         "${{ github.ref_name == '" + beta.CERTIFIED_TAGS[0] + "' && '" + beta.CERTIFIED_TAGS[0][1:]
+                         + "' || '" + stable_version + "' }}")
         stable_job = stable["jobs"]["release"]
         self.assertEqual(stable_job["permissions"], job["permissions"])
-        self.assertEqual(stable_job["steps"][0]["with"]["ref"], "v0.2.12")
+        self.assertEqual(stable_job["steps"][0]["with"]["ref"], "v0.2.13")
         stable_commands = [step.get("run", "") for step in stable_job["steps"]]
-        self.assertTrue(any("prepare --tag v0.2.12" in c for c in stable_commands))
-        self.assertTrue(any("readback --tag v0.2.12" in c for c in stable_commands))
+        self.assertTrue(any("prepare --tag v0.2.13" in c for c in stable_commands))
+        self.assertTrue(any("readback --tag v0.2.13" in c for c in stable_commands))
         self.assertFalse(any("release_candidate.py build" in c for c in stable_commands))
         for release_job in (job, stable_job):
             self.assertFalse(any("runner." in value for value in release_job["env"].values()))
@@ -357,7 +364,7 @@ class SavedBytesTest(unittest.TestCase):
                     if beta.PRERELEASE:
                         prefix += ["--generate-notes", "--prerelease"]
                     else:
-                        prefix += ["--notes-file", str(rc.ROOT / "docs/release-notes-0.2.12.md"), "--latest"]
+                        prefix += ["--notes-file", str(rc.ROOT / "docs/release-notes-0.2.13.md"), "--latest"]
                     self.assertEqual(publication[:len(prefix)], prefix)
                     # Only positional assets count; an existing gh shim must
                     # never hide a missing checksum or another missing file.
@@ -377,7 +384,7 @@ class SavedBytesTest(unittest.TestCase):
 class StableSavedBytesTest(SavedBytesTest):
     def setUp(self):
         original = beta.TAG
-        beta.configure_tag("v0.2.12")
+        beta.configure_tag("v0.2.13")
         self.addCleanup(beta.configure_tag, original)
         super().setUp()
 
@@ -391,7 +398,7 @@ class ReleaseProfileTest(unittest.TestCase):
             self.assertEqual(beta.VERSION, tag[1:])
             self.assertEqual(beta.PRERELEASE, "-" in tag)
             self.assertEqual(beta.ALIASES, (beta.REGISTRY + ":" + tag[1:], beta.REGISTRY + ":" + tag))
-        for tag in ("v0.2.13", "v0.2.12-rc.1", "0.2.12", "latest", "../bad"):
+        for tag in ("v0.2.12", "v0.2.14", "v0.2.12-rc.1", "0.2.13", "latest", "../bad"):
             with self.assertRaises(ValueError): beta.configure_tag(tag)
 
 

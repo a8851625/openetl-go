@@ -5,9 +5,9 @@ synchronization, cleansing, and aggregation.
 
 [中文 README](./README.zh.md)
 
-The v0.2.12 formal release supports standalone and explicitly certified paths.
+The v0.2.13 formal release supports standalone and explicitly certified paths.
 Distributed/remote drain remain beta, and connector combinations retain their
-individual maturity. See [release scope and upgrade limits](./docs/release-notes-0.2.12.md).
+individual maturity. See [release scope and upgrade limits](./docs/release-notes-0.2.13.md).
 
 OpenETL-Go runs `Source -> Transform -> Sink` pipelines from one binary, with
 YAML, API, and Web UI operating the same spec. It can stay simple for file or
@@ -177,7 +177,7 @@ image:
 docker run -d --name openetl-go -p 8000:8000 -p 8001:8001 \
   -v "$PWD/pipes:/app/pipes" \
   -e ETL_API_TOKEN="$(openssl rand -hex 16)" \
-  ghcr.io/a8851625/openetl-go:v0.2.12
+  ghcr.io/a8851625/openetl-go:v0.2.13
 # podman users: replace `docker` with `podman`
 # Production: use docker-compose.yml with required secrets + pinned OPENETL_IMAGE.
 ```
