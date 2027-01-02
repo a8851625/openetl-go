@@ -60,8 +60,12 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 		}
 		return env
 	}
-	args := func(data string) []string {
-		return []string{"--config", config, "--storage", backend, "--data-dir", data, "--plugins-dir", filepath.Join(data, "plugins")}
+	args := func(data, dsn string) []string {
+		result := []string{"--config", config, "--storage", backend, "--data-dir", data, "--plugins-dir", filepath.Join(data, "plugins")}
+		if dsn != "" {
+			result = append(result, "--storage-dsn", dsn)
+		}
+		return result
 	}
 	oldRuntime := func(data, dsn string) {
 		t.Helper()
@@ -80,7 +84,7 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 			return value
 		}
 		apiPort := port()
-		command := exec.Command(old, append(args(data), "--specs-dir", filepath.Join(data, "specs"), "--host", "127.0.0.1", "--port", port(), "--etl-api-host", "127.0.0.1", "--etl-api-port", apiPort)...)
+		command := exec.Command(old, append(args(data, dsn), "--specs-dir", filepath.Join(data, "specs"), "--host", "127.0.0.1", "--port", port(), "--etl-api-host", "127.0.0.1", "--etl-api-port", apiPort)...)
 		command.Dir, command.Env = dir, cleanEnv(dsn)
 		log, err := os.CreateTemp(dir, "old-runtime-*.log")
 		if err != nil {
@@ -153,6 +157,30 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 	if backend != "sqlite" && (dsn == "" || restoreDSN == "" || rollbackDSN == "") {
 		t.Fatal("three owned databases required")
 	}
+	if backend != "sqlite" && !strings.Contains(dsn, "/openetl_previous_stable") {
+		t.Fatal("previous stable requires its isolated owned database")
+	}
+	if err := os.MkdirAll(active, 0700); err != nil {
+		t.Fatal(err)
+	}
+	emptyDB := open(active, dsn)
+	var existing int
+	schemaQuery := "SELECT COUNT(*) FROM sqlite_master WHERE type='table'"
+	if backend == "mysql" {
+		schemaQuery = "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()"
+	}
+	if backend == "postgresql" {
+		schemaQuery = "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='public'"
+	}
+	if err := emptyDB.QueryRow(schemaQuery).Scan(&existing); err != nil {
+		t.Fatal(err)
+	}
+	if err := emptyDB.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if existing != 0 {
+		t.Fatal("previous stable initialization requires an empty database")
+	}
 	oldRuntime(active, dsn)
 	db := open(active, dsn)
 	defer db.Close()
@@ -169,6 +197,11 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 		rows.Close()
 		if err != nil {
 			t.Fatal(err)
+		}
+	}
+	for _, name := range columns["pipelines"] {
+		if name == "generation" || name == "desired_state" {
+			t.Fatal("official old runtime did not produce the expected old pipeline schema")
 		}
 	}
 	wasm := filepath.Join(active, "plugins", "parser.wasm")
@@ -289,10 +322,10 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 		}
 		var export, restore []string
 		if backend == "mysql" {
-			export = []string{"exec", container, "mysqldump", "-uroot", "-pbackup-drill-only", "--single-transaction", "openetl_backup"}
+			export = []string{"exec", container, "mysqldump", "-uroot", "-pbackup-drill-only", "--single-transaction", "openetl_previous_stable"}
 			restore = []string{"exec", "-i", container, "mysql", "-uroot", "-pbackup-drill-only", "openetl_rollback"}
 		} else {
-			export = []string{"exec", "-e", "PGPASSWORD=backup-drill-only", container, "pg_dump", "-h127.0.0.1", "-Upostgres", "openetl_backup"}
+			export = []string{"exec", "-e", "PGPASSWORD=backup-drill-only", container, "pg_dump", "-h127.0.0.1", "-Upostgres", "openetl_previous_stable"}
 			restore = []string{"exec", "-i", "-e", "PGPASSWORD=backup-drill-only", container, "psql", "-h127.0.0.1", "-Upostgres", "-v", "ON_ERROR_STOP=1", "openetl_rollback"}
 		}
 		command := exec.Command(cli, export...)
@@ -311,7 +344,7 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 	run := func(data, dsn string, more ...string) {
 		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 		defer cancel()
-		command := exec.CommandContext(ctx, candidate, append(args(data), more...)...)
+		command := exec.CommandContext(ctx, candidate, append(args(data, dsn), more...)...)
 		command.Env = cleanEnv(dsn)
 		command.Dir = dir
 		if body, err := command.CombinedOutput(); err != nil {

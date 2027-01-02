@@ -120,7 +120,16 @@ if [ -n "${BACKUP_OLD_BINARY:-}${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
     export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
   fi
   if [ -n "${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
-    export BACKUP_CONTAINER="$created_container"
+    # The conformance suite already migrated openetl_backup. Initialize the
+    # previous stable in its own EMPTY database, never that current schema.
+    if [ "$backend" = mysql ]; then
+      "$CONTAINER_CLI" exec "$created_container" mysql --protocol=TCP -h127.0.0.1 -uroot -pbackup-drill-only -e 'CREATE DATABASE openetl_previous_stable;'
+      export BACKUP_CLI_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_previous_stable}"
+    elif [ "$backend" = postgres ]; then
+      "$CONTAINER_CLI" exec -e PGPASSWORD=backup-drill-only "$created_container" createdb -h127.0.0.1 -U postgres openetl_previous_stable
+      export BACKUP_CLI_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_previous_stable}"
+    fi
+    export BACKUP_CONTAINER="$created_container" CONTAINER_CLI
     run_go test -race -count=1 -timeout=300s -v -run '^TestPreviousStableUpgradeCLI$' ./internal/cmd
   else
     run_go test -count=1 -timeout=300s -v -run '^TestBeta27UpgradeMaintenanceCLI$' ./internal/cmd

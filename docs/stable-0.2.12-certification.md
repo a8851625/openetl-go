@@ -40,3 +40,5 @@ GA-R2 在最终 main/tag 的完整 Test 成功后只晋升该 tag 保存的产�
 GA-R1 工程切片 delivered；#11 整体仍 active。进入 Round: 2/5 / GA-R2：精确 PR head、合并后 main、独立正式 tag 的完整 Test，31 cases/7 paths/16 records/三 backend/full source gates 与保存产物晋升，最后独立发布读回及证据对账。缺失/失败/skip 不通过；不移动正式 tag 或更新 image latest。
 
 GA-R2 的实际 lifecycle race 演练发现 Settings SQL updated_at 是显式 restore 的 SetSetting 时间，原 backup/API 仅保留 key/value。新增夹具明确要求该列处于实际 restore 时间窗内，其余旧字段继续比较；upgrade/物理 rollback 仍保留原时间戳，不将 checkpoint/DLQ 或历史业务字段排除。原失败日志保留，未改变 runtime、backup format、门禁或旧 mandatory cases。
+
+最终夹具审查另将 MySQL/PostgreSQL 的旧版初始化移至专属空库 openetl_previous_stable，避免前置 conformance 已迁移的 openetl_backup 被误用；物理 dump 也只从该旧版专属库取得。实际旧版已有 _schema_version，首次基于表名的断言失败保留；最终在旧 runtime 启动前检查库完全为空，初始化后检查 pipelines 不含新版 generation/desired_state 字段。SQLite 同样执行该前置，DSN 通过显式 CLI 传给旧/新二进制。原 conformance、三 beta27 cases 和全部原 source/candidate 门禁保持。
