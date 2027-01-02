@@ -6,6 +6,8 @@
 
 ## [0.2.12] - 2027-01-02
 
+- 旧任务的 SQL NULL 错误字段在任务查询/调度和分页备份中按“无已记录错误”读取，保留非空历史错误且不改写 SQL 原列；关闭官方 v0.2.9 MySQL 升级后的导出失败。
+
 - 正式发布目标限定 standalone 和已认证路径；默认交付仍为 checkpointed at-least-once。YAML、API、UI 使用同一份 Source → Transform → Sink spec。
 - 首次任务支持真实连接/库表选择、全量＋增量、多表预检与当前数据核验；提交回执、最近核验摘要和失败恢复跨刷新/重启保留。
 - 完整恢复契约覆盖 sink ACK/checkpoint、DLQ persistence/replay、source/sink outage 与重放吸收；本地 drain、原子 rollout、历史切换位置和私有备份材料保持一致。

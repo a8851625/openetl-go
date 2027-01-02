@@ -228,7 +228,7 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 		"INSERT INTO run_history (job_name,status,started_at,finished_at,records_read,records_failed) VALUES ('stable-id','failed',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,99,4)",
 		`INSERT INTO workers (id,host,port,last_heartbeat,labels) VALUES ('old-worker','127.0.0.1',1,CURRENT_TIMESTAMP,'{"zone":"fixture"}')`,
 		`INSERT INTO task_assignments (task_id,pipeline,worker_id,status,assigned_at,started_at,finished_at,required_labels) VALUES ('old-task','stable-id','old-worker','pending',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,'{"zone":"fixture"}')`,
-		"INSERT INTO plugins (name,kind,wasm_path,version,enabled) VALUES ('parser','transform'," + quote(wasm) + ",'1.0.0'," + map[bool]string{true: "false", false: "0"}[backend == "postgresql"] + ")",
+		"INSERT INTO plugins (name,kind,wasm_path,version,manifest_json,enabled) VALUES ('parser','transform'," + quote(wasm) + ",'1.0.0',''," + map[bool]string{true: "false", false: "0"}[backend == "postgresql"] + ")",
 		`INSERT INTO connections (name,kind,type,config_json,last_status,last_error,last_tested_at) VALUES ('old-source','source','file','{"path":"fixture.jsonl"}','ok','',CURRENT_TIMESTAMP)`,
 		"INSERT INTO settings (" + map[bool]string{true: "`key`", false: "key"}[backend == "mysql"] + ",value) VALUES ('fixture.setting','preserved')",
 	}

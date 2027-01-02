@@ -188,9 +188,11 @@ func scanBackupRow(table string, rows *sql.Rows) (storage.BackupRow, error) {
 		r := new(storage.TaskAssignment)
 		var worker sql.NullString
 		var labels string
+		var lastError sql.NullString
 		var generation, attempt sql.NullInt64
-		err = rows.Scan(&r.ID, &r.TaskID, &r.Pipeline, &r.ShardIndex, &r.ShardTotal, &worker, &r.Status, &r.AssignedAt, &r.StartedAt, &r.FinishedAt, &labels, &generation, &attempt, &r.LeaseExpiresAt, &r.LastError)
+		err = rows.Scan(&r.ID, &r.TaskID, &r.Pipeline, &r.ShardIndex, &r.ShardTotal, &worker, &r.Status, &r.AssignedAt, &r.StartedAt, &r.FinishedAt, &labels, &generation, &attempt, &r.LeaseExpiresAt, &lastError)
 		r.WorkerID, r.Generation, r.Attempt = worker.String, generation.Int64, int(attempt.Int64)
+		r.LastError = lastError.String
 		if err == nil && labels != "" {
 			err = decodeBackupJSON(labels, &r.RequiredLabels)
 		}

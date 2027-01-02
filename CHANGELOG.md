@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.2.12] - 2027-01-02
 
+- Read legacy SQL NULL task error fields as no recorded error in task lookup/dispatch and paged backups. Preserve real historical errors and leave the SQL value unchanged; this closes the official v0.2.9 MySQL upgrade/export failure.
+
 - Formal release scope is standalone and explicitly certified paths; YAML/API/UI share the Source → Transform → Sink spec and checkpointed at-least-once delivery.
 - Recover first-submission identity and bounded verification summaries across refresh/restart; support real connection/table selection, snapshot+CDC, multi-table preflight and current-data verification.
 - Preserve sink ACK/checkpoint and durable DLQ/replay boundaries through dependency outages and restart. Local drain, atomic rollout and encrypted historical cutover proofs remain generation-safe.

@@ -42,3 +42,11 @@ GA-R1 工程切片 delivered；#11 整体仍 active。进入 Round: 2/5 / GA-R2�
 GA-R2 的实际 lifecycle race 演练发现 Settings SQL updated_at 是显式 restore 的 SetSetting 时间，原 backup/API 仅保留 key/value。新增夹具明确要求该列处于实际 restore 时间窗内，其余旧字段继续比较；upgrade/物理 rollback 仍保留原时间戳，不将 checkpoint/DLQ 或历史业务字段排除。原失败日志保留，未改变 runtime、backup format、门禁或旧 mandatory cases。
 
 最终夹具审查另将 MySQL/PostgreSQL 的旧版初始化移至专属空库 openetl_previous_stable，避免前置 conformance 已迁移的 openetl_backup 被误用；物理 dump 也只从该旧版专属库取得。实际旧版已有 _schema_version，首次基于表名的断言失败保留；最终在旧 runtime 启动前检查库完全为空，初始化后检查 pipelines 不含新版 generation/desired_state 字段。SQLite 同样执行该前置，DSN 通过显式 CLI 传给旧/新二进制。原 conformance、三 beta27 cases 和全部原 source/candidate 门禁保持。
+
+## GA-R2.1：旧 MySQL task 的可选错误字段读兼容
+
+当前精确 head f8578ac 的 Test53313919593 中 stable09-mysql 真实失败：官方旧库升级后新增 task_assignments.last_error 为 SQL NULL，backup page 将其 Scan 到 string 导致 export 失败；原 command.log/result.json 保留。SQLite/PostgreSQL 新维护场景及其余原场景通过，不能把它们移给新 source。
+
+继续 #11 的 bounded prerequisite，允许 sqlstore 普通任务读取和 backup page 读取、一个实际 SQL NULL 回归及 release docs；不改 migration/format、任务所有权、checkpoint/DLQ、错误传播或 maturity。可选 LastError 的模型是 string/omitempty，SQL NULL 表示无已记录错误；读取映射为空字符串，原 SQL 列不被改写，非空历史错误必须保留。验收：NULL/非空任务 Get/List/dispatch/backup 的真实 DB 回归，fencing/race，原 MySQL maintenance red→green，以及最终 source/main/tag 全量认证。
+
+真实 SQL NULL 回归在修复前 Get、pipeline list、dispatch list、backup page 四项均失败；非空历史错误四项通过。采用 sql.NullString 读取后，全部四项 NULL/非空检查及原列不被改写检查、Claim/CAS/requeue race、SQLite backup conformance 和 vet 通过。新维护夹具另显式写入旧 PluginEntry 正常 writer 的空 manifest_json，避免用其 MySQL 可空默认值伪造旧 writer 数据；新增 task last_error 的真实 NULL 仍保留。MySQL 真实红→绿和新精确 source 完整认证仍待执行。

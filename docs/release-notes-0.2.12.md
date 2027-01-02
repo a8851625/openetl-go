@@ -9,6 +9,7 @@ OpenETL-Go is a lightweight, self-hosted CDC/ETL runtime built around `Source ->
 - Preserve sink acknowledgement, checkpoints and DLQ through crash/restart, dependency outages and replay. ClickHouse source-order versions and MySQL upsert absorb supported replays.
 - Drain local pipelines/shards before atomic spec/target rollout; preserve checkpoint and encrypted rollback proofs, visible resource-close failures and generation-safe health.
 - Persist run errors and bounded diagnostic events; expose production health, audit, retention, metrics and calibrated binary/image size budgets.
+- Read optional legacy SQL NULL task error fields safely during task lookup/dispatch and paged backup, preserving real errors and the underlying SQL value.
 - Enforce Plugin ABI v1 protected-path declarations and per-call limits while retaining ordinary legacy-plugin compatibility.
 - Build, certify and publish the same saved bytes. Independent main/tag Test runs cover every source gate, 31 mandatory candidate cases, seven tagged paths, 16 connector records and all ten default/extism platform archives. The publication receipt independently verifies all 17 Release assets and both GHCR version aliases.
 
