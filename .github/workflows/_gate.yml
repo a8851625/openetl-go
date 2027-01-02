@@ -108,7 +108,7 @@ jobs:
         if: inputs.require-candidate-evidence
         env:
           CANDIDATE_DIR: ${{ runner.temp }}/gate-candidate
-          EXPECTED_VERSION: ${{ github.ref_name == 'v0.2.12-beta.28' && '0.2.12-beta.28' || '0.2.12' }}
+          EXPECTED_VERSION: ${{ github.ref_name == 'v0.2.12-beta.28' && '0.2.12-beta.28' || '0.2.13' }}
         run: |
           # The real suite's new path reports were uploaded above. Restore only
           # its output paths in this disposable checkout before checking frozen

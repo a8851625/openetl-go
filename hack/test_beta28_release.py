@@ -87,7 +87,7 @@ class WorkflowContractTest(unittest.TestCase):
         script = "const fs=require('fs'),yaml=require(process.argv[1]);" \
                  "const result={};for(const path of process.argv.slice(2))result[path]=yaml.parse(fs.readFileSync(path,'utf8'));" \
                  "process.stdout.write(JSON.stringify(result));"
-        names = ["test.yml", "release.yml", "release-beta28.yml", "release-stable.yml", "_candidate.yml", "release-beta-container.yml"]
+        names = ["test.yml", "release.yml", "release-beta28.yml", "release-stable.yml", "_candidate.yml", "release-beta-container.yml", "_gate.yml"]
         paths = [".github/workflows/" + name for name in names]
         result = subprocess.run(["node", "-e", script, str(rc.ROOT / "web/node_modules/yaml"), *paths],
                                 cwd=rc.ROOT, text=True, capture_output=True, check=True)
@@ -115,6 +115,13 @@ class WorkflowContractTest(unittest.TestCase):
         stable = workflows["release-stable.yml"]
         self.assertEqual(stable["on"]["push"]["tags"], ["v0.2.13"])
         self.assertIn("!v0.2.13", workflows["release.yml"]["on"]["push"]["tags"])
+        stable_version = stable["on"]["push"]["tags"][0][1:]
+        self.assertIn("'" + stable_version + "'", test["jobs"]["candidate"]["with"]["version"])
+        stage = next(step for job in workflows["_gate.yml"]["jobs"].values() for step in job.get("steps", [])
+                     if "EXPECTED_VERSION" in step.get("env", {}))
+        self.assertEqual(stage["env"]["EXPECTED_VERSION"],
+                         "${{ github.ref_name == '" + beta.CERTIFIED_TAGS[0] + "' && '" + beta.CERTIFIED_TAGS[0][1:]
+                         + "' || '" + stable_version + "' }}")
         stable_job = stable["jobs"]["release"]
         self.assertEqual(stable_job["permissions"], job["permissions"])
         self.assertEqual(stable_job["steps"][0]["with"]["ref"], "v0.2.13")

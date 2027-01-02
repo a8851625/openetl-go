@@ -37,3 +37,14 @@ MaxCompute writer-disabled/deferred，UI-E 外部用户研究 blocked_external�
 | PR/main/tag 完整精确 source 认证 | Test current-attempt jobs、三个汇总 | pending | 最终 SHA 待提交 |
 | 31 cases/7 paths/16 records/10 archives 与三 backend 维护 | 独立 tag certified bundle | pending | 最终 tag 待执行 |
 | 实际正式发布和独立读回 | Release API、17 assets、GHCR manifest/config/layers/executable | pending | 完整认证后晋升 |
+
+## GA-R3.1：共享门禁的正式版本一致性
+
+PR #38 首个 head `b04ade130a57e26dbbd8f605f9432d99366b0289` 的
+Test53329326505 attempt1 候选认证成功（31 mandatory cases、七 paths）；新前端
+产物一致性检查通过，但 Connector Evidence Manifest 在 staging 时仍要求
+旧 `0.2.12`，正确拒绝 `0.2.13`。原日志、candidate-certified artifact18477684831
+和失败保留；不能继承其证书到下一 SHA。仅将既有共享 gate 的正式期望版本
+同步到 0.2.13，并扩展原 workflow contract regression 核对构建/门禁/发布的
+版本一致性；全部原 jobs、版本拒绝、strict 规则与预算保持。仍在 Round:3/5
+的同一有界切片内修正，最终 PR/main/tag 认证待重跑。
