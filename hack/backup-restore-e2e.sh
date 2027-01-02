@@ -121,7 +121,7 @@ if [ -n "${BACKUP_OLD_BINARY:-}${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
   fi
   if [ -n "${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
     export BACKUP_CONTAINER="$created_container"
-    run_go test -count=1 -timeout=300s -v -run '^TestPreviousStableUpgradeCLI$' ./internal/cmd
+    run_go test -race -count=1 -timeout=300s -v -run '^TestPreviousStableUpgradeCLI$' ./internal/cmd
   else
     run_go test -count=1 -timeout=300s -v -run '^TestBeta27UpgradeMaintenanceCLI$' ./internal/cmd
   fi
