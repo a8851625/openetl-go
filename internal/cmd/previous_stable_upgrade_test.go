@@ -324,10 +324,31 @@ func TestPreviousStableUpgradeCLI(t *testing.T) {
 	if after := capture(db); !reflect.DeepEqual(before, after) {
 		t.Fatalf("upgrade changed old inventory\nbefore=%v\nafter=%v", before, after)
 	}
+	restoreStarted := time.Now().UTC().Add(-time.Second)
 	run(fresh, restoreDSN, "--restore-file", backupFile)
+	restoreFinished := time.Now().UTC().Add(time.Second)
 	freshDB := open(fresh, restoreDSN)
 	defer freshDB.Close()
-	if after := capture(freshDB); !reflect.DeepEqual(before, after) {
+	afterRestore := capture(freshDB)
+	// Settings exposes a key/value map, not historical update timestamps. An
+	// explicit restore is a new SetSetting operation: require its bounded real
+	// timestamp, then compare all persisted values against the old inventory.
+	for column, name := range columns["settings"] {
+		if name != "updated_at" {
+			continue
+		}
+		if len(afterRestore["settings"]) != len(before["settings"]) {
+			t.Fatal("restored settings count mismatch")
+		}
+		for index, row := range afterRestore["settings"] {
+			stamp, ok := row[column].(time.Time)
+			if !ok || stamp.Before(restoreStarted) || stamp.After(restoreFinished) {
+				t.Fatal("restored setting timestamp is not the actual restore operation")
+			}
+			row[column] = before["settings"][index][column]
+		}
+	}
+	if after := afterRestore; !reflect.DeepEqual(before, after) {
 		t.Fatalf("isolated restore changed old inventory\nbefore=%v\nafter=%v", before, after)
 	}
 	rollbackDB := open(rollback, rollbackDSN)

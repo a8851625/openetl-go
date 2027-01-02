@@ -38,3 +38,5 @@ GA-R2 在最终 main/tag 的完整 Test 成功后只晋升该 tag 保存的产�
 本地旧 schema 夹具首轮漏填正常 DLQ writer 会生成的 record_hash，升级正确回填引发原始 SQL 比较失败；随后独立恢复发现旧 record JSON/空 label map 与 typed Storage 的编码不同。保留失败记录；夹具改为旧版实际 Record 编码并显式比较空 label-map 的语义、非空 selector 和原业务值。未修改 migration、backup 或 runtime。最终 SQLite 升级/reopen、独立恢复、旧物理备份/旧 API reopen 通过，11 表 inventory 和 PRE-upgrade dump 哈希留在本地日志。
 
 GA-R1 工程切片 delivered；#11 整体仍 active。进入 Round: 2/5 / GA-R2：精确 PR head、合并后 main、独立正式 tag 的完整 Test，31 cases/7 paths/16 records/三 backend/full source gates 与保存产物晋升，最后独立发布读回及证据对账。缺失/失败/skip 不通过；不移动正式 tag 或更新 image latest。
+
+GA-R2 的实际 lifecycle race 演练发现 Settings SQL updated_at 是显式 restore 的 SetSetting 时间，原 backup/API 仅保留 key/value。新增夹具明确要求该列处于实际 restore 时间窗内，其余旧字段继续比较；upgrade/物理 rollback 仍保留原时间戳，不将 checkpoint/DLQ 或历史业务字段排除。原失败日志保留，未改变 runtime、backup format、门禁或旧 mandatory cases。

@@ -12,6 +12,11 @@ Storage contract; nonempty selectors, business payload, IDs, timestamps and
 plugin bytes remain checked. This maintenance evidence is separate from
 business-pipeline and deployment RTO/RPO certification.
 
+The settings contract persists key/value content; an explicit isolated restore
+sets its SQL `updated_at` to the restore operation, which the drill checks against
+the actual bounded restore window. Upgrade and physical rollback preserve the
+original column; no checkpoint, DLQ or other historical timestamp is exempted.
+
 `release-stable.yml` consumes the tag Test's saved bundle. The existing helper
 accepts `--tag v0.2.12`, checks exact-source authority again before mutation,
 publishes the two fixed version aliases and frozen release notes, and requires
