@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consume an independently certified beta.28 or v0.2.12 tag bundle and read published bytes back."""
+"""Consume an independently certified beta.28 or v0.2.13 tag bundle and read published bytes back."""
 import argparse
 import base64
 import gzip
@@ -23,7 +23,7 @@ import release_candidate as rc
 REPO = "a8851625/openetl-go"
 TAG = "v0.2.12-beta.28"
 VERSION = TAG[1:]
-CERTIFIED_TAGS = (TAG, "v0.2.12")
+CERTIFIED_TAGS = (TAG, "v0.2.13")
 PRERELEASE = True
 REGISTRY = "ghcr.io/" + REPO
 ALIASES = (REGISTRY + ":" + VERSION, REGISTRY + ":" + TAG)

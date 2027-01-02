@@ -82,7 +82,7 @@ class PrepublicationTest(unittest.TestCase):
 
 
 class StablePrepublicationTest(PrepublicationTest):
-    version = "0.2.12"
+    version = "0.2.13"
 
 
 class EvidenceStagingTest(unittest.TestCase):

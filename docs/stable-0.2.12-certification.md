@@ -1,5 +1,24 @@
 # v0.2.12 正式发布收口
 
+## 最终结果：未发布，正式收口转 v0.2.13
+
+Round: 2/5，#11 / GA-R2。PR #37 的 Test53316450458 和合并后 main
+`70bba74201cbb6ebf823dc73592076e7df292f12` 的 Test53321173541 均经当前
+attempt 全量 jobs API 核对为 47/47 completed+success，包括三个汇总。
+已创建的 annotated tag `v0.2.12`（tag object
+`cbbb26de5efbe04bf90a68feabc7420c287c1bde`）永久保留，不移动、不覆盖。
+
+独立 tag Test53328548852 attempt1 的候选构建真实失败：`npm run build`
+生成的前端产物不同于提交的 `resource/public`，GoReleaser 的原始 dirty
+检查拒绝；候选用例未执行，不能将 main/PR 绿色证据继承给 tag。原
+`candidate-built-53328548852-1` artifact18476974693 和 build.log 保留。
+正式 Release/GHCR 未发布；失败后的 tag Test 和 Release53328548956
+取消以停止无效等待。下面的 active/待执行内容属于历史领取记录。
+
+继续同一 #11 的有界前置：重建并提交当前 UI 产物、增加前端产物一致性检查，
+使用新版本 `v0.2.13` 重新认证和发布，不放宽原门禁。见
+[下一正式版收口](./stable-0.2.13-certification.md)。
+
 用户于 2027-01-02 明确要求完成剩余收口并发布正式版。本次继续当前 active 的 #11 发布项，将目标由未发布的 beta.28 改为 `v0.2.12`；这是用户指定的发布目标调整，不改变其他主项优先级或 connector maturity。历史失败和 beta.28 未发布记录保留。
 
 ```text

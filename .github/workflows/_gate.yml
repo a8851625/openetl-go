@@ -176,6 +176,10 @@ jobs:
       - name: Verify frontend contracts, types, lint and packaging
         working-directory: web
         run: npm test && npm run typecheck && npm run lint && npm run build
+      - name: Require rebuilt frontend assets to match the committed source
+        run: |
+          git diff --exit-code -- resource/public
+          test -z "$(git ls-files --others --exclude-standard -- resource/public)"
 
   # P5: production checklist gate — release assets, profile smoke, health unit
   # coverage, and storage matrix with explicit SKIP (never silent green).

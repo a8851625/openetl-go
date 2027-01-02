@@ -1,12 +1,12 @@
-name: Release v0.2.12
+name: Release v0.2.13
 on:
   push:
-    tags: [v0.2.12]
+    tags: [v0.2.13]
   workflow_dispatch:
 
 jobs:
   release:
-    name: Promote certified v0.2.12 and independently read back
+    name: Promote certified v0.2.13 and independently read back
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -21,10 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.2.12
+          ref: v0.2.13
           fetch-depth: 0
       - name: Wait for full final main and independent tag Test; preserve its bundle
-        run: python3 hack/beta28_release.py prepare --tag v0.2.12 --dir "$P1_CANDIDATE_DIR" --source "$(git rev-parse HEAD)" --timeout 7200
+        run: python3 hack/beta28_release.py prepare --tag v0.2.13 --dir "$P1_CANDIDATE_DIR" --source "$(git rev-parse HEAD)" --timeout 7200
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -35,9 +35,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 hack/release_candidate.py promote --dir "$P1_CANDIDATE_DIR" \
-            --destination ghcr.io/a8851625/openetl-go:0.2.12 --release-tag v0.2.12
+            --destination ghcr.io/a8851625/openetl-go:0.2.13 --release-tag v0.2.13
       - name: Independently download all Release assets and registry blobs
-        run: python3 hack/beta28_release.py readback --tag v0.2.12 --dir "$P1_CANDIDATE_DIR" --output "$READBACK_DIR"
+        run: python3 hack/beta28_release.py readback --tag v0.2.13 --dir "$P1_CANDIDATE_DIR" --output "$READBACK_DIR"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

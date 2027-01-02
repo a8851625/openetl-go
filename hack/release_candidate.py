@@ -783,9 +783,9 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
                                                        certified.REGISTRY + ":" + str(release_tag).removeprefix("v")}:
         raise ValueError("publication requires its independently certified release tag")
     independent = release_tag in certified.CERTIFIED_TAGS
-    notes = ROOT / "docs/release-notes-0.2.12.md" if release_tag == "v0.2.12" else None
+    notes = ROOT / "docs/release-notes-0.2.13.md" if release_tag == "v0.2.13" else None
     if notes is not None and not image_only and not notes.is_file():
-        raise ValueError("frozen v0.2.12 release notes required")
+        raise ValueError("frozen v0.2.13 release notes required")
     if "@" in destination or ":" not in destination.rsplit("/", 1)[-1]:
         raise ValueError("promotion destination requires an explicit tag")
     if release_tag:
@@ -869,7 +869,7 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
         gh = str(Path(bins) / "gh") if bins else "gh"
         args = [gh, "release", "create", release_tag, "--verify-tag", "--title", "OpenETL-Go " + data["version"],
                 "--generate-notes"]
-        if independent and release_tag == "v0.2.12":
+        if independent and release_tag == "v0.2.13":
             args = args[:-1] + ["--notes-file", str(notes), "--latest"]
         if "-" in data["version"]:
             args.append("--prerelease")
