@@ -1,5 +1,7 @@
 # OpenETL-Go Roadmap
 
+> 当前执行（2027-01-02）：用户明确授权完成收口并发布 `v0.2.12` 正式版，继续唯一 active 的 #11 发布项；目标由未发布 beta.28 调整为正式版，不改变其他主项优先级或 maturity。Round: 1/5，领取/范围/有界增量见 [正式发布记录](./stable-0.2.12-certification.md)。当前 main `ea79155` 的 Test52572425809 为 44/44 success；独立发布工作流的 job env `runner.temp` 语法错误、正式候选版本/声明和最终认证/晋升/读回待收口。旧失败保留，不能继承旧证书给新 SHA。
+
 > #11 重跑（2026-12-30）：当前候选 head `d6c14c9e…` 的 [Test 52429914585](https://github.com/a8851625/openetl-go/actions/runs/52429914585) 为 39 success / 5 failure；仅修复 Debezium 用例对 `runtime_close_failed` 的进程重启恢复前置，保留同镜像、checkpoint/DLQ、全部原断言及门禁。状态继续 active，新精确 head/main/tag 认证与同产物发布读回待执行；不改变优先级、maturity 或未验证边界。详情见[发布前记录](./beta28-certification.md)。
 
 > 当前对账（2026-12-29）：仅推进用户已明确授权的 #11 beta.28 最终 source/tag 认证与同保存产物发布后独立读回，状态 active；不改变主项优先级或 connector maturity。修改前 main `3ac62aabfe51e8165d6b016900a4f242e64546a6` 的 [Test 52332110922](https://github.com/a8851625/openetl-go/actions/runs/52332110922) 经当前 attempt 分页 jobs API 核对为 44/44 completed+success；不能继承给本轮/合并后新 SHA。本片补齐独立 tag 完整 Test、消费 tag 保存 bundle、17 资产与两个 GHCR 别名的独立下载/API 读回；本节点仅本地实现和提交，最终 PR/main/tag 认证及发布收据待下游执行，beta.28 尚未发布。历史 main `9567a9de…` Test 的 41 success / 3 failure 与旧 snapshot 不覆盖；UI-E blocked_external、remote/distributed drain 未认证、MaxCompute deferred 和历史 Podman socket 失败保留。真实基线、兼容/回滚和认证状态见 [发布前记录](./beta28-certification.md)。

@@ -3,6 +3,30 @@
 Use this checklist before cutting a release candidate or production tag.
 It binds CI evidence, resource baseline, storage matrix, and residual risks.
 
+## v0.2.12 formal publication (active, 2027-01-02)
+
+The user explicitly authorized the formal release, superseding the unpublished
+beta.28 target within the existing #11 scope. See the [claim and evidence](./stable-0.2.12-certification.md).
+The final source must pass the complete main Test and its independent `v0.2.12`
+tag Test, with every job and all three aggregates successful. `release-stable.yml`
+consumes only the tag's saved certified bundle; `release.yml` excludes this tag.
+All prior source/candidate/strict/size gates remain, with three additional
+official previous-stable v0.2.9 maintenance cases (31 total). Stable readback
+requires non-draft/prerelease=false, exactly 17 assets and identical independently
+read GHCR aliases `0.2.12`/`v0.2.12`. It never rebuilds or pushes image latest.
+
+The v0.2.9 drill uses the released old executable to initialize the old schema,
+seeds and compares every old column across 11 metadata tables, upgrades/reopens
+with the candidate, restores its backup into an isolated store and reopens the
+PRE-upgrade physical copy/dump with the old executable. Plugin bytes and original
+keys must accompany the dump. Beta.27 retains its existing logical-backup drill.
+These are offline maintenance checks, not business-pipeline or deployment RTO/RPO
+certification. Final tag and published-byte receipts remain pending until real runs.
+
+Formal support is standalone and certified paths; distributed/remote drain,
+MaxCompute, third-party plugins and external UI research retain their existing
+limits. No connector maturity upgrade is part of this release.
+
 ## beta.28 authorized preparation (2026-12-29)
 
 #11 has explicit user authorization for `v0.2.12-beta.28` prerelease only.
@@ -203,7 +227,7 @@ Follow [ops-runbook.md](./ops-runbook.md):
 
 ## 9b. GA assessment
 
-Current explicit assessment: [ga-assessment-2026-09-16.md](./ga-assessment-2026-09-16.md)
+Current explicit assessment: [ga-assessment-2027-01-02.md](./ga-assessment-2027-01-02.md)
 (standalone may claim production ready; project-level and distributed remain beta
 until the release-candidate recertification loop completes). Update this link on
 each assessment.

@@ -104,7 +104,8 @@ PATHS = (
     "schema_contract_enforcement",
 )
 BETA_UPGRADE = tuple("beta27-" + backend for backend in ("sqlite", "mysql", "postgres"))
-REQUIRED = (*BETA_UPGRADE, *MATRIX, *PRIMARY, "tagged", *P1, "readiness")
+STABLE_UPGRADE = tuple("stable09-" + backend for backend in ("sqlite", "mysql", "postgres"))
+REQUIRED = (*BETA_UPGRADE, *STABLE_UPGRADE, *MATRIX, *PRIMARY, "tagged", *P1, "readiness")
 PLATFORMS = {("linux", "amd64"), ("linux", "arm64"), ("darwin", "amd64"),
              ("darwin", "arm64"), ("windows", "amd64")}
 FIXTURE_IMAGES = (
@@ -561,6 +562,8 @@ def run_case(base, name):
     try:
         if name in BETA_UPGRADE:
             args = ["bash", str(source / "hack/e2e-beta27-upgrade.sh"), name.removeprefix("beta27-")]
+        elif name in STABLE_UPGRADE:
+            args = ["bash", str(source / "hack/e2e-previous-stable-upgrade.sh"), name.removeprefix("stable09-")]
         elif name in MATRIX + PRIMARY:
             args = ["bash", str(source / name)]
         elif name == "tagged":
@@ -774,21 +777,27 @@ def bundle(base):
 
 def promote(base, destination, *, release_tag=None, insecure=False, image_only=False):
     data = verify(base)
-    if destination in {"ghcr.io/a8851625/openetl-go:0.2.12-beta.28", "ghcr.io/a8851625/openetl-go:v0.2.12-beta.28"} \
-            and release_tag != "v0.2.12-beta.28":
-        raise ValueError("beta.28 publication requires its independently certified release tag")
-    beta28 = release_tag == "v0.2.12-beta.28"
+    import beta28_release as certified
+    protected = {certified.REGISTRY + ":" + version for tag in certified.CERTIFIED_TAGS for version in (tag, tag[1:])}
+    if destination in protected and destination not in {certified.REGISTRY + ":" + str(release_tag),
+                                                       certified.REGISTRY + ":" + str(release_tag).removeprefix("v")}:
+        raise ValueError("publication requires its independently certified release tag")
+    independent = release_tag in certified.CERTIFIED_TAGS
+    notes = ROOT / "docs/release-notes-0.2.12.md" if release_tag == "v0.2.12" else None
+    if notes is not None and not image_only and not notes.is_file():
+        raise ValueError("frozen v0.2.12 release notes required")
     if "@" in destination or ":" not in destination.rsplit("/", 1)[-1]:
         raise ValueError("promotion destination requires an explicit tag")
     if release_tag:
         tag_commit = command(["git", "rev-parse", release_tag + "^{commit}"]).stdout.strip()
         if tag_commit != data["source"]["commit"]:
             raise ValueError("release tag does not name the certified candidate source")
-    if beta28:
+    if independent:
+        certified.configure_tag(release_tag)
         from beta28_release import ALIASES, bundle_hash, extract_bundle, require_tests, verify_saved
         verify(base, expected_source=tag_commit, expected_version=release_tag.removeprefix("v"))
         if destination != ALIASES[0] or insecure:
-            raise ValueError("beta.28 promotion permits only its two authorized GHCR aliases over TLS")
+            raise ValueError("certified promotion permits only its two version GHCR aliases over TLS")
         bundle_hash(base)
         with tempfile.TemporaryDirectory(prefix="beta28-promotion-") as folder:
             extract_bundle(Path(base) / "candidate-bundle.tar.gz", folder)
@@ -829,7 +838,7 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
     if actual != data["image"]["binary_sha256"]:
         raise ValueError("promoted executable hash mismatch")
     registry_digests = [immutable]
-    if beta28:
+    if independent:
         command([cli(), "tag", loaded["id"], ALIASES[1]])
         second_args = [cli(), "push"]
         second_digest_path = Path(base) / "pushed-second-image.digest"
@@ -839,14 +848,14 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
         second_digests = [digest(second_digest_path.read_text().strip())] if podman else \
             re.findall(r"\bdigest:\s+(sha256:[a-f0-9]{64})\b", second.stdout + second.stderr)
         if second_digests != [pushed_digest]:
-            raise ValueError("second beta.28 alias did not publish the same immutable digest")
+            raise ValueError("second certified alias did not publish the same immutable digest")
         registry_digests.append(ALIASES[1].rsplit(":", 1)[0] + "@" + pushed_digest)
     receipt = {"source_commit": data["source"]["commit"], "candidate_sha256": sha(Path(base) / "candidate.json"),
                "image_id": before, "destination": destination, "registry_digests": registry_digests,
                "source_engine_id": data["image"].get("engine_id"), "loaded_image_id": loaded["id"],
                "promoted_image_id": digest(info["Id"]),
                "binary_sha256": actual, "promoted_at": utc(), "result": "passed"}
-    if beta28:
+    if independent:
         receipt["aliases"] = {alias: pushed_digest for alias in ALIASES}
     if not receipt["registry_digests"]:
         raise ValueError("registry did not return an immutable digest")
@@ -860,6 +869,8 @@ def promote(base, destination, *, release_tag=None, insecure=False, image_only=F
         gh = str(Path(bins) / "gh") if bins else "gh"
         args = [gh, "release", "create", release_tag, "--verify-tag", "--title", "OpenETL-Go " + data["version"],
                 "--generate-notes"]
+        if independent and release_tag == "v0.2.12":
+            args = args[:-1] + ["--notes-file", str(notes), "--latest"]
         if "-" in data["version"]:
             args.append("--prerelease")
         command([*args, *assets], env={**os.environ, "GH_HOST": "github.com"})
@@ -874,7 +885,7 @@ def main():
         s.add_argument("--dir", required=True)
         if action == "build":
             s.add_argument("--snapshot", action="store_true")
-            s.add_argument("--version", help="compile a fresh non-snapshot prepublication beta candidate without a tag")
+            s.add_argument("--version", help="compile a fresh non-snapshot prepublication release candidate without a tag")
             s.add_argument("--arch", choices=("amd64", "arm64"), default="amd64")
         if action in {"verify", "stage-evidence"}:
             s.add_argument("--expected-source", required=action == "stage-evidence")

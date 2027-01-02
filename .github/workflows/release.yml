@@ -2,7 +2,7 @@ name: Release
 on:
   push:
     # beta.28 consumes its independent Test bundle in release-beta28.yml.
-    tags: ['v*', '!v0.2.12-beta.28']
+    tags: ['v*', '!v0.2.12-beta.28', '!v0.2.12']
 jobs:
   gate:
     uses: ./.github/workflows/_gate.yml

@@ -50,6 +50,7 @@ run_go() {
       -e BACKUP_TEST_MYSQL_DSN -e BACKUP_TEST_POSTGRES_DSN -e BACKUP_TEST_REQUIRED \
       -e BACKUP_CLI_BINARY -e BACKUP_CLI_BACKEND -e BACKUP_CLI_DSN \
       -e BACKUP_OLD_BINARY -e BACKUP_CLI_RESTORE_DSN -e BACKUP_CLI_ROLLBACK_DSN \
+      -e BACKUP_PREVIOUS_STABLE_BINARY -e BACKUP_CONTAINER -e CONTAINER_CLI \
       "${GO_TEST_IMAGE:-etl-go-dev:latest}" go "$@"
   fi
 }
@@ -107,7 +108,7 @@ else
   if [ "${E2E_CANDIDATE_REQUIRED:-0}" = 1 ]; then echo "candidate executable is required" >&2; exit 2; fi
   CGO_ENABLED=0 run_go build -o "$BACKUP_CLI_BINARY" .
 fi
-if [ -n "${BACKUP_OLD_BINARY:-}" ]; then
+if [ -n "${BACKUP_OLD_BINARY:-}${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
   if [ "$backend" = mysql ]; then
     "$CONTAINER_CLI" exec "$created_container" mysql --protocol=TCP -h127.0.0.1 -uroot -pbackup-drill-only -e 'CREATE DATABASE openetl_restore; CREATE DATABASE openetl_rollback;'
     export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
@@ -118,7 +119,12 @@ if [ -n "${BACKUP_OLD_BINARY:-}" ]; then
     export BACKUP_CLI_RESTORE_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_restore}"
     export BACKUP_CLI_ROLLBACK_DSN="${BACKUP_CLI_DSN/openetl_backup/openetl_rollback}"
   fi
-  run_go test -count=1 -timeout=300s -v -run '^TestBeta27UpgradeMaintenanceCLI$' ./internal/cmd
+  if [ -n "${BACKUP_PREVIOUS_STABLE_BINARY:-}" ]; then
+    export BACKUP_CONTAINER="$created_container"
+    run_go test -count=1 -timeout=300s -v -run '^TestPreviousStableUpgradeCLI$' ./internal/cmd
+  else
+    run_go test -count=1 -timeout=300s -v -run '^TestBeta27UpgradeMaintenanceCLI$' ./internal/cmd
+  fi
 fi
 run_go test -count=1 -timeout=180s -v -run '^TestBackupMaintenanceCLI$' ./internal/cmd
 

@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.2.12] - 2027-01-02
+
+- 正式发布目标限定 standalone 和已认证路径；默认交付仍为 checkpointed at-least-once。YAML、API、UI 使用同一份 Source → Transform → Sink spec。
+- 首次任务支持真实连接/库表选择、全量＋增量、多表预检与当前数据核验；提交回执、最近核验摘要和失败恢复跨刷新/重启保留。
+- 完整恢复契约覆盖 sink ACK/checkpoint、DLQ persistence/replay、source/sink outage 与重放吸收；本地 drain、原子 rollout、历史切换位置和私有备份材料保持一致。
+- 运行历史错误、健康度、审计、诊断事件、保留策略和资源预算进入同一生产运行面。Plugin ABI v1 保留普通旧插件兼容，并在受保护路径执行确定性声明/真实入口/限额准入。
+- 正式候选由独立 main/tag Test 完整认证；保留原全部场景并新增官方上一正式版 v0.2.9 的三 SQL backend 升级/隔离恢复/物理旧备份回滚，共 31 mandatory cases。发布仅晋升被测保存字节，独立核对十个平台归档、17 Release 资产和两个 GHCR 版本别名。
+- 修复发布工作流 job env 的非法 runner.temp 上下文；正式构建/晋升/读回严格绑定 `0.2.12`、精确 source 和正式 Release 状态，不重标 beta 产物，不推送浮动镜像 latest。
+
+发布前备份 metadata、插件文件和原密钥；回滚使用旧二进制配 PRE-upgrade 旧备份。Migration41/backup format7 的支持边界不变；旧二进制不能直接读取新数据库或新备份。官方 v0.2.9 使用物理备份回滚，beta.27 使用旧逻辑备份。维护演练不承诺部署 RPO/RTO，不自动复制或删除业务表。
+
+standalone 容器认证为 Linux/amd64；其他平台通过 default/extism 归档提供。distributed/remote drain 仍 beta/未认证，MaxCompute writer-disabled/deferred，第三方插件和 UI-E 外部用户研究边界保留。最终 main/tag、资产/GHCR 摘要和实际发布状态见[正式发布记录](./docs/stable-0.2.12-certification.md)；发布前不将待执行证据写为通过。
+
+## [0.2.12-beta.28] - 未发布（由正式版接替）
+
 - 修复 #11 Debezium 发布认证用例的恢复前置：识别 `runtime_close_failed`，仅在该错误下按现有 API 要求重启原应用容器一次，保留 checkpoint/DLQ 和同一镜像；其他错误仍失败，恢复后的 MySQL、rebalance 与 DLQ replay 断言继续执行。最终 source/tag 认证及发布仍待执行。
 
 - 修复 #11 晋升的 checksum 资产路径：上传 candidate.json 中已认证的 checksum_file.path；回归精确核对 17 个资产参数、文件存在与 SHA256，覆盖 Actions gh 和绝对平台 gh shim，避免把 shim 本身误计为资产。

@@ -1,0 +1,40 @@
+# v0.2.12 正式发布收口
+
+用户于 2027-01-02 明确要求完成剩余收口并发布正式版。本次继续当前 active 的 #11 发布项，将目标由未发布的 beta.28 改为 `v0.2.12`；这是用户指定的发布目标调整，不改变其他主项优先级或 connector maturity。历史失败和 beta.28 未发布记录保留。
+
+```text
+Round: 1/5
+Roadmap item: #11 / GA-R1
+Profile/path: standalone; existing certified connector paths; SQLite/MySQL/PostgreSQL metadata
+Objective: freeze a usable v0.2.12 build/certify/promote/readback path with conservative support and upgrade boundaries
+Scope: existing release/candidate Python helpers and tests, Actions callers, version metadata, release notes/checklist/assessment; bounded previous-stable upgrade evidence if required
+Non-goals: new connectors, distributed/remote drain certification, deployment, latest alias, runtime delivery or plugin ABI changes
+Dependencies: clean ea79155 baseline; main Test52572425809 44/44 successful; GitHub/GHCR access available
+Acceptance: 1. workflow validation; 2. stable/beta version and publication-state rejection tests; 3. unchanged mandatory source/candidate/strict/size gates; 4. explicit stable upgrade/rollback support; 5. frozen release docs
+Evidence: local regressions/actionlint and subsequent exact-head/main/tag Test; final independent asset/GHCR readback
+Result: active
+Residual/follow-up: GA-R2 exact-source certification and actual publication; no second primary roadmap item
+```
+
+基线：本地及 GitHub main `ea791553bd825c51574bba7b9f585a8dcaeb69eb`，工作区干净。最新已发布为 beta.27。当前 main 全部 44 Test jobs 成功，包括七条 tagged paths、16 connector records、三 SQL backend 维护演练与三个汇总。该证据不能认证下一 SHA 或正式版字节。
+
+GA-R1 从版本配置/API of release helpers 到保存候选、晋升和独立读回形成一个垂直切片；失败、skip、过期、版本/source/产物不一致均拒绝。允许工作流/版本/文档和必要的上一正式版升级夹具，禁止更改 runtime checkpoint、DLQ、sink ACK 或成熟度实现。升级在隔离 metadata 中演练，原密钥和旧物理/逻辑备份保留；回滚配旧二进制和旧备份，不能删除或重建业务表。
+
+GA-R2 在最终 main/tag 的完整 Test 成功后只晋升该 tag 保存的产物。验收包含全部原 mandatory cases、三 SQL backend 升级/恢复/回滚、十个平台/variant 归档、17 发布资产和两个 GHCR 版本别名；发布后从独立目录下载/API 读取并比对 digest/config/layers/executable。若任何 mandatory 失败，继续有界修复并重新认证，不移动既有 tag、不改 allowlist、不使用旧绿色 run。
+
+正式声明仅覆盖 standalone 与已认证路径；distributed/remote drain 保持 beta/未认证，MaxCompute writer-disabled/deferred，UI-E 外部研究继续 blocked_external。默认 at-least-once，业务键/源版本/upsert 吸收 ACK/checkpoint 间的重放；单点、非原子 fanout、保留源历史和备份/原密钥边界保持。
+
+## GA-R1 本地验收
+
+| 验收 | 证据 | 结果 | 残留 |
+| --- | --- | --- | --- |
+| 工作流可解析且正式 tag 独占独立路径 | actionlint1.7.12（六个相关 workflow）、shell syntax | passed | GitHub 最终 source/main/tag 尚待执行 |
+| 正式/beta 状态、source/产物篡改拒绝与同字节晋升 | test_beta28_release.py 30 tests | passed | mock transport 不是实际发布认证 |
+| 原候选门禁与正式版本十平台构建 | test_release_candidate.py 25；test_candidate_prepublication.py 7（真实小型 Go 十平台编译） | passed | 完整 app/tag candidate 交 GA-R2 |
+| 新维护夹具编译和 lifecycle 回归 | internal/cmd targeted test/race、go vet | passed | MySQL/PostgreSQL 真实运行交完整 CI |
+| 官方上一正式版 SQLite 维护演练 | 本地已校验官方 Darwin/arm64 v0.2.9，development binary；TestPreviousStableUpgradeCLI | passed | 本地开发二进制不是正式候选；最终 Linux/amd64 三 backend 仍必须认证 |
+| diff/版本/声明一致 | git diff --check；consts、frontend package/lock、README、release notes | passed | primary item 保持 active |
+
+本地旧 schema 夹具首轮漏填正常 DLQ writer 会生成的 record_hash，升级正确回填引发原始 SQL 比较失败；随后独立恢复发现旧 record JSON/空 label map 与 typed Storage 的编码不同。保留失败记录；夹具改为旧版实际 Record 编码并显式比较空 label-map 的语义、非空 selector 和原业务值。未修改 migration、backup 或 runtime。最终 SQLite 升级/reopen、独立恢复、旧物理备份/旧 API reopen 通过，11 表 inventory 和 PRE-upgrade dump 哈希留在本地日志。
+
+GA-R1 工程切片 delivered；#11 整体仍 active。进入 Round: 2/5 / GA-R2：精确 PR head、合并后 main、独立正式 tag 的完整 Test，31 cases/7 paths/16 records/三 backend/full source gates 与保存产物晋升，最后独立发布读回及证据对账。缺失/失败/skip 不通过；不移动正式 tag 或更新 image latest。

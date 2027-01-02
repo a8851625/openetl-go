@@ -1,8 +1,28 @@
 # Candidate build, certification and promotion
 
-The release path is build → certify → promote. GoReleaser 1.26.2 runs once with
-`release --skip=publish` (and `--snapshot` for PRs), preserving default/extism
-binaries and all ten platform archives. It does not support a publish-only
+## v0.2.12 formal release
+
+The final main and independent `v0.2.12` tag each run the complete Test. All
+31 mandatory cases include the original 28 plus `stable09-sqlite/mysql/postgres`.
+Those new cases use official v0.2.9 bytes, verify the old archive checksum,
+initialize the old schema, compare old-column content across 11 metadata tables,
+upgrade/reopen, restore independently and reopen a PRE-upgrade physical copy/dump
+with the old binary. Empty versus nil label maps and JSON encoding follow the
+Storage contract; nonempty selectors, business payload, IDs, timestamps and
+plugin bytes remain checked. This maintenance evidence is separate from
+business-pipeline and deployment RTO/RPO certification.
+
+`release-stable.yml` consumes the tag Test's saved bundle. The existing helper
+accepts `--tag v0.2.12`, checks exact-source authority again before mutation,
+publishes the two fixed version aliases and frozen release notes, and requires
+prerelease=false plus all 17 asset and GHCR-byte readbacks. No image latest,
+rebuild, historical relabel or weakened gate is permitted. See
+[the release record](./stable-0.2.12-certification.md).
+
+The release path is build → certify → promote. Tag builds use GoReleaser 1.26.2
+with `release --skip=publish`, preserving default/extism binaries and all ten
+platform archives. PR/main Test compiles explicit non-snapshot v0.2.12 bytes from
+the same frozen configuration without a tag. GoReleaser does not support a publish-only
 `--skip-build` release; the publishing job therefore loads the saved image and
 uploads the saved archives directly.
 

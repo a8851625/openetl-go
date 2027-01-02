@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""beta.28: consume the independent tag Test bundle and read published bytes back."""
+"""Consume an independently certified beta.28 or v0.2.12 tag bundle and read published bytes back."""
 import argparse
 import base64
 import gzip
@@ -23,11 +23,23 @@ import release_candidate as rc
 REPO = "a8851625/openetl-go"
 TAG = "v0.2.12-beta.28"
 VERSION = TAG[1:]
+CERTIFIED_TAGS = (TAG, "v0.2.12")
+PRERELEASE = True
 REGISTRY = "ghcr.io/" + REPO
 ALIASES = (REGISTRY + ":" + VERSION, REGISTRY + ":" + TAG)
 AGGREGATES = {"Gate / Gate Passed (aggregated)", "Candidate / certified", "Delivery Passed (aggregated)"}
 ACCEPT = ", ".join(("application/vnd.oci.image.index.v1+json", "application/vnd.oci.image.manifest.v1+json",
                     "application/vnd.docker.distribution.manifest.list.v2+json", "application/vnd.docker.distribution.manifest.v2+json"))
+
+
+def configure_tag(tag):
+    """Select only an explicitly wired release; arbitrary future tags stay rejected."""
+    if tag not in CERTIFIED_TAGS:
+        raise ValueError("unsupported independently certified release tag")
+    global TAG, VERSION, ALIASES, PRERELEASE
+    TAG, VERSION = tag, tag[1:]
+    ALIASES = (REGISTRY + ":" + VERSION, REGISTRY + ":" + TAG)
+    PRERELEASE = "-" in VERSION
 
 
 def gh():
@@ -248,8 +260,8 @@ def verify_download(base, download, release, remote_assets):
     """Compare independently downloaded Release bytes with the preserved input."""
     base, download = Path(base), Path(download)
     data = rc.candidate(base)
-    if release.get("tag_name") != TAG or release.get("draft") is not False or release.get("prerelease") is not True:
-        raise ValueError("published beta.28 prerelease required")
+    if release.get("tag_name") != TAG or release.get("draft") is not False or release.get("prerelease") is not PRERELEASE:
+        raise ValueError("published release tag/draft/prerelease state differs from certified version")
     expected = release_assets(base, data)
     if len(remote_assets) != 17 or {a["name"] for a in remote_assets} != set(expected) \
             or {p.name for p in download.iterdir()} != set(expected):
@@ -462,7 +474,10 @@ def main():
     readback_parser.add_argument("--dir", required=True)
     readback_parser.add_argument("--output", required=True)
     readback_parser.add_argument("--image-only", action="store_true")
+    for command_parser in (prepare_parser, retry_parser, readback_parser):
+        command_parser.add_argument("--tag", choices=CERTIFIED_TAGS, default=CERTIFIED_TAGS[0])
     args = parser.parse_args()
+    configure_tag(args.tag)
     if args.action == "prepare":
         prepare(args.dir, args.source, args.timeout)
     elif args.action == "certify-retry":
@@ -475,5 +490,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print("beta.28 publication/readback blocked:", error, file=sys.stderr)
+        print("certified publication/readback blocked:", error, file=sys.stderr)
         sys.exit(1)

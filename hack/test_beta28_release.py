@@ -87,14 +87,14 @@ class WorkflowContractTest(unittest.TestCase):
         script = "const fs=require('fs'),yaml=require(process.argv[1]);" \
                  "const result={};for(const path of process.argv.slice(2))result[path]=yaml.parse(fs.readFileSync(path,'utf8'));" \
                  "process.stdout.write(JSON.stringify(result));"
-        names = ["test.yml", "release.yml", "release-beta28.yml", "_candidate.yml", "release-beta-container.yml"]
+        names = ["test.yml", "release.yml", "release-beta28.yml", "release-stable.yml", "_candidate.yml", "release-beta-container.yml"]
         paths = [".github/workflows/" + name for name in names]
         result = subprocess.run(["node", "-e", script, str(rc.ROOT / "web/node_modules/yaml"), *paths],
                                 cwd=rc.ROOT, text=True, capture_output=True, check=True)
         workflows = {name: json.loads(result.stdout)[path] for name, path in zip(names, paths)}
         test = workflows["test.yml"]
         self.assertEqual(test["on"]["push"]["branches"], ["main"])
-        self.assertEqual(test["on"]["push"]["tags"], [beta.TAG])
+        self.assertEqual(test["on"]["push"]["tags"], list(beta.CERTIFIED_TAGS))
         self.assertEqual(test["on"]["pull_request"]["branches"], ["main"])
         self.assertEqual(set(test["jobs"]), {"gate", "candidate", "delivery-passed"})
         self.assertEqual(test["jobs"]["gate"]["needs"], "candidate")
@@ -112,6 +112,18 @@ class WorkflowContractTest(unittest.TestCase):
         self.assertTrue(any("beta28_release.py prepare" in c for c in commands))
         self.assertTrue(any("beta28_release.py readback" in c for c in commands))
         self.assertFalse(any("release_candidate.py build" in c for c in commands))
+        stable = workflows["release-stable.yml"]
+        self.assertEqual(stable["on"]["push"]["tags"], ["v0.2.12"])
+        self.assertIn("!v0.2.12", workflows["release.yml"]["on"]["push"]["tags"])
+        stable_job = stable["jobs"]["release"]
+        self.assertEqual(stable_job["permissions"], job["permissions"])
+        self.assertEqual(stable_job["steps"][0]["with"]["ref"], "v0.2.12")
+        stable_commands = [step.get("run", "") for step in stable_job["steps"]]
+        self.assertTrue(any("prepare --tag v0.2.12" in c for c in stable_commands))
+        self.assertTrue(any("readback --tag v0.2.12" in c for c in stable_commands))
+        self.assertFalse(any("release_candidate.py build" in c for c in stable_commands))
+        for release_job in (job, stable_job):
+            self.assertFalse(any("runner." in value for value in release_job["env"].values()))
         cases = workflows["_candidate.yml"]["jobs"]["cases"]["strategy"]["matrix"]["name"]
         p1 = workflows["_candidate.yml"]["jobs"]["p1-ui"]["strategy"]["matrix"]["name"]
         self.assertEqual(set(cases + p1 + ["readiness"]), set(rc.REQUIRED))
@@ -122,9 +134,10 @@ class SavedBytesTest(unittest.TestCase):
         # Reuse the complete candidate negative-test fixture, then write actual
         # version/source bytes into every executable and rebind its test reports.
         self.fixture = fixtures.CandidateGateTest("test_release_identity_requires_exact_source_and_version")
+        self.fixture.version = beta.VERSION
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
-        self.base, self.data, self.report = self.fixture.base, self.fixture.data, self.fixture.report
+        self.base, self.data, self.report = self.fixture.base.resolve(), self.fixture.data, self.fixture.report
         self.data["build"]["snapshot"] = False
         self.data["source"]["input_sha256"] = "f" * 64
         self.data["image"]["binary_path"] = "/app/openetl-go"
@@ -185,7 +198,7 @@ class SavedBytesTest(unittest.TestCase):
         for name, path in beta.release_assets(self.base, self.data).items():
             shutil.copyfile(path, self.download / name)
             self.assets.append({"name": name, "size": path.stat().st_size, "digest": "sha256:" + rc.sha(path)})
-        self.release = {"tag_name": beta.TAG, "draft": False, "prerelease": True}
+        self.release = {"tag_name": beta.TAG, "draft": False, "prerelease": beta.PRERELEASE}
 
     def verify(self):
         # The real strict checker belongs to CI; all package, bundle, case,
@@ -199,7 +212,7 @@ class SavedBytesTest(unittest.TestCase):
         self.assertEqual(result["candidate-bundle.tar.gz"], rc.sha(self.base / "candidate-bundle.tar.gz"))
 
     def test_bad_inventory_release_state_and_downloaded_bytes_are_rejected(self):
-        for key, value in (("draft", True), ("prerelease", False), ("tag_name", "v0.2.12-beta.27")):
+        for key, value in (("draft", True), ("prerelease", not beta.PRERELEASE), ("tag_name", "v0.2.12-beta.27")):
             original = self.release[key]; self.release[key] = value
             with self.assertRaises(ValueError): self.verify()
             self.release[key] = original
@@ -340,8 +353,11 @@ class SavedBytesTest(unittest.TestCase):
                     publications = [c for c in commands if c[1:3] == ["release", "create"]]
                     self.assertEqual(len(publications), 1)
                     publication = publications[0]
-                    prefix = [gh, "release", "create", beta.TAG, "--verify-tag", "--title",
-                              "OpenETL-Go " + beta.VERSION, "--generate-notes", "--prerelease"]
+                    prefix = [gh, "release", "create", beta.TAG, "--verify-tag", "--title", "OpenETL-Go " + beta.VERSION]
+                    if beta.PRERELEASE:
+                        prefix += ["--generate-notes", "--prerelease"]
+                    else:
+                        prefix += ["--notes-file", str(rc.ROOT / "docs/release-notes-0.2.12.md"), "--latest"]
                     self.assertEqual(publication[:len(prefix)], prefix)
                     # Only positional assets count; an existing gh shim must
                     # never hide a missing checksum or another missing file.
@@ -356,6 +372,27 @@ class SavedBytesTest(unittest.TestCase):
                     self.assertEqual(beta.bundle_hash(self.base), saved_bundle_sha)
         with self.assertRaisesRegex(ValueError, "release tag"):
             rc.promote(self.base, beta.ALIASES[0])
+
+
+class StableSavedBytesTest(SavedBytesTest):
+    def setUp(self):
+        original = beta.TAG
+        beta.configure_tag("v0.2.12")
+        self.addCleanup(beta.configure_tag, original)
+        super().setUp()
+
+
+class ReleaseProfileTest(unittest.TestCase):
+    def test_only_wired_beta_and_stable_tags_are_allowed(self):
+        original = beta.TAG
+        self.addCleanup(beta.configure_tag, original)
+        for tag in beta.CERTIFIED_TAGS:
+            beta.configure_tag(tag)
+            self.assertEqual(beta.VERSION, tag[1:])
+            self.assertEqual(beta.PRERELEASE, "-" in tag)
+            self.assertEqual(beta.ALIASES, (beta.REGISTRY + ":" + tag[1:], beta.REGISTRY + ":" + tag))
+        for tag in ("v0.2.13", "v0.2.12-rc.1", "0.2.12", "latest", "../bad"):
+            with self.assertRaises(ValueError): beta.configure_tag(tag)
 
 
 class FixtureResponse(io.BytesIO):

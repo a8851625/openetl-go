@@ -14,6 +14,7 @@ import release_candidate as rc
 
 
 class PrepublicationTest(unittest.TestCase):
+    version = "0.2.12-beta.28"
     def test_real_versioned_bytes_in_all_ten_archives_without_tags(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -46,10 +47,10 @@ class PrepublicationTest(unittest.TestCase):
                     selected = base / "dist/default_linux_amd64/openetl-go"
                     self.assertEqual((context / "openetl-go").read_bytes(), selected.read_bytes())
                     self.assertIn("--label=org.opencontainers.image.revision=" + "a" * 40, args)
-                    self.assertIn("--label=org.opencontainers.image.version=0.2.12-beta.28", args)
+                    self.assertIn("--label=org.opencontainers.image.version=" + self.version, args)
                     return
                 return compile_command(args, **kwargs)
-            pre.build_assets(root, base, cfg, "0.2.12-beta.28", "a" * 40, "amd64", command, lambda: "docker-fixture")
+            pre.build_assets(root, base, cfg, self.version, "a" * 40, "amd64", command, lambda: "docker-fixture")
             records = json.loads((base / "dist/artifacts.json").read_text())
             archives = [r for r in records if r["type"] == "Archive"]
             self.assertEqual(len(archives), 10)
@@ -61,23 +62,27 @@ class PrepublicationTest(unittest.TestCase):
                 binary = next(r for r in records if r["type"] == "Binary" and r["name"] == member
                               and r["goos"] == record["goos"] and r["goarch"] == record["goarch"])
                 self.assertEqual(body, Path(binary["path"]).read_bytes())
-                self.assertIn(b"0.2.12-beta.28", body)
+                self.assertIn(self.version.encode(), body)
                 self.assertIn(b"a" * 40, body)
-                self.assertNotIn(b"0.2.12-beta.28-SNAPSHOT", body)
+                self.assertNotIn((self.version + "-SNAPSHOT").encode(), body)
             local_os = {"Darwin": "darwin", "Linux": "linux"}[platform.system()]
             local_arch = "arm64" if platform.machine() in {"arm64", "aarch64"} else "amd64"
             local = base / f"dist/default_{local_os}_{local_arch}/openetl-go"
             actual = subprocess.run([str(local)], text=True, capture_output=True, check=True).stdout.strip()
-            self.assertEqual(actual, "0.2.12-beta.28 " + "a" * 40)
+            self.assertEqual(actual, self.version + " " + "a" * 40)
             self.assertEqual(len(docker_calls), 1)
             self.assertFalse((root / ".git").exists())
 
     def test_snapshot_or_invalid_version_is_rejected_before_build(self):
         with self.assertRaisesRegex(ValueError, "cannot be built as a snapshot"):
             rc.build("unused", True, "amd64", "0.2.12-beta.28")
-        for version in ("0.2.12-beta.28-SNAPSHOT", "v0.2.12-beta.28", "0.2.12", "../bad"):
+        for version in ("0.2.12-beta.28-SNAPSHOT", "v0.2.12-beta.28", "0.2.12-rc.1", "../bad"):
             with self.assertRaisesRegex(ValueError, "explicit non-snapshot"):
                 pre.build_assets(None, None, {}, version, "a" * 40, "amd64", None, None)
+
+
+class StablePrepublicationTest(PrepublicationTest):
+    version = "0.2.12"
 
 
 class EvidenceStagingTest(unittest.TestCase):

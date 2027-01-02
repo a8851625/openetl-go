@@ -1,0 +1,52 @@
+name: Release v0.2.12
+on:
+  push:
+    tags: [v0.2.12]
+  workflow_dispatch:
+
+jobs:
+  release:
+    name: Promote certified v0.2.12 and independently read back
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+    env:
+      GH_HOST: github.com
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      P1_CANDIDATE_DIR: /tmp/stable-candidate
+      READBACK_DIR: /tmp/stable-readback
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.2.12
+          fetch-depth: 0
+      - name: Wait for full final main and independent tag Test; preserve its bundle
+        run: python3 hack/beta28_release.py prepare --tag v0.2.12 --dir "$P1_CANDIDATE_DIR" --source "$(git rev-parse HEAD)" --timeout 7200
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Promote the same certified bytes and two version aliases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 hack/release_candidate.py promote --dir "$P1_CANDIDATE_DIR" \
+            --destination ghcr.io/a8851625/openetl-go:0.2.12 --release-tag v0.2.12
+      - name: Independently download all Release assets and registry blobs
+        run: python3 hack/beta28_release.py readback --tag v0.2.12 --dir "$P1_CANDIDATE_DIR" --output "$READBACK_DIR"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stable-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.P1_CANDIDATE_DIR }}/test-certification.json
+            ${{ env.P1_CANDIDATE_DIR }}/test-evidence/
+            ${{ env.P1_CANDIDATE_DIR }}/promotion.json
+            ${{ env.READBACK_DIR }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
