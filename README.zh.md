@@ -4,6 +4,9 @@
 
 [English README](./README.md)
 
+v0.2.12 正式版支持 standalone 与明确认证的路径。distributed/remote drain
+仍为 beta；其他连接器组合保持各自成熟度。见[发布范围与升级边界](./docs/release-notes-0.2.12.md)。
+
 OpenETL-Go 运行 `Source -> Transform -> Sink` 管道，用 YAML、API 和 Web UI 操作同一份 spec。简单场景可以是一条文件或数据库同步任务；复杂场景可以升级为 DAG 编排、并行分片和 master-worker 分布式执行，用多源、多分支、lookup/join、tumbling window 和多 sink 表达完整链路。
 
 项目不再把宽表汇聚做成单独功能线。明细宽表、实时聚合表都通过普通 pipeline 或 DAG spec 组合 source、transform、state 和 sink 来实现。
@@ -135,7 +138,7 @@ Kafka/MySQL CDC 事实流
 docker run -d --name openetl-go -p 8000:8000 -p 8001:8001 \
   -v "$PWD/pipes:/app/pipes" \
   -e ETL_API_TOKEN="$(openssl rand -hex 16)" \
-  ghcr.io/a8851625/openetl-go:v0.2.12-beta.27
+  ghcr.io/a8851625/openetl-go:v0.2.12
 # podman 用户: 把 docker 换成 podman
 # 生产部署请用 docker-compose.yml（必填 secret + 固定 OPENETL_IMAGE）。
 ```

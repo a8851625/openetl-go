@@ -2078,7 +2078,8 @@ func scanTasks(rows *sql.Rows) ([]*storage.TaskAssignment, error) {
 		t := &storage.TaskAssignment{}
 		var workerID sql.NullString
 		var assignedAt, startedAt, finishedAt, leaseAt sql.NullTime
-		var labelsStr, lastError string
+		var labelsStr string
+		var lastError sql.NullString
 		var generation sql.NullInt64
 		var attempt sql.NullInt64
 		if err := rows.Scan(
@@ -2091,7 +2092,7 @@ func scanTasks(rows *sql.Rows) ([]*storage.TaskAssignment, error) {
 		t.WorkerID = workerID.String
 		t.Generation = generation.Int64
 		t.Attempt = int(attempt.Int64)
-		t.LastError = lastError
+		t.LastError = lastError.String
 		if assignedAt.Valid {
 			t.AssignedAt = &assignedAt.Time
 		}

@@ -22,8 +22,8 @@ def render(value, fields):
 
 
 def build_assets(root, base, cfg, version, revision, arch, command, cli):
-    if not re.fullmatch(r"\d+\.\d+\.\d+-beta\.\d+", version):
-        raise ValueError("prepublication version must be an explicit non-snapshot beta version")
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-beta\.\d+)?", version):
+        raise ValueError("prepublication version must be an explicit non-snapshot release version")
     if {b["id"] for b in cfg["builds"]} != {"default", "extism"}:
         raise ValueError("unsupported prepublication build variants")
     env = {**os.environ, "SKIP_UI": "1", "GOTOOLCHAIN": "go1.24.13"}

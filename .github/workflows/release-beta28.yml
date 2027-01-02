@@ -17,8 +17,8 @@ jobs:
     env:
       GH_HOST: github.com
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      P1_CANDIDATE_DIR: ${{ runner.temp }}/beta28-candidate
-      READBACK_DIR: ${{ runner.temp }}/beta28-readback
+      P1_CANDIDATE_DIR: /tmp/beta28-candidate
+      READBACK_DIR: /tmp/beta28-readback
     steps:
       - uses: actions/checkout@v4
         with:

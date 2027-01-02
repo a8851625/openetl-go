@@ -109,6 +109,7 @@ def header(goos, arch):
 
 
 class CandidateGateTest(unittest.TestCase):
+    version = "0.2.12-beta.28"
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -128,7 +129,7 @@ class CandidateGateTest(unittest.TestCase):
                 binaries.append({"variant": variant, "goos": goos, "goarch": arch,
                                  "archive": name, "member": member, "sha256": hashlib.sha256(body).hexdigest()})
         config = json.dumps({"architecture": "amd64", "config": {"Labels": {
-            "org.opencontainers.image.revision": "a" * 40, "org.opencontainers.image.version": "0.2.12-beta.28"}},
+            "org.opencontainers.image.revision": "a" * 40, "org.opencontainers.image.version": self.version}},
             "rootfs": {"type": "layers", "diff_ids": []}}).encode()
         with tarfile.open(self.base / "candidate-image.tar", "w") as t:
             for filename, content in [("config.json", config),
@@ -139,7 +140,7 @@ class CandidateGateTest(unittest.TestCase):
         (self.base / "checksums.txt").write_text("".join(a["sha256"] + "  " + a["path"] + "\n" for a in archives))
         selected = next(b for b in binaries if (b["variant"], b["goos"], b["goarch"]) == ("default", "linux", "amd64"))
         build_end = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=5)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-        self.data = {"format": "openetl-candidate/v1", "version": "0.2.12-beta.28", "source": {"commit": "a" * 40, "dirty": False},
+        self.data = {"format": "openetl-candidate/v1", "version": self.version, "source": {"commit": "a" * 40, "dirty": False},
                      "build": {"finished_at": build_end}, "binaries": binaries, "archives": archives,
                      "checksum_file": {"path": "checksums.txt", "sha256": rc.sha(self.base / "checksums.txt")},
                      "image": {"id": "sha256:" + hashlib.sha256(config).hexdigest(), "engine_id": "sha256:" + "b" * 64,

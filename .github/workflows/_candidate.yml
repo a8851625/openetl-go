@@ -111,6 +111,9 @@ jobs:
           - beta27-sqlite
           - beta27-mysql
           - beta27-postgres
+          - stable09-sqlite
+          - stable09-mysql
+          - stable09-postgres
     env:
       P1_CANDIDATE_DIR: /tmp/openetl-candidate
       CONTAINER_CLI: docker

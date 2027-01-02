@@ -4,6 +4,23 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.12] - 2027-01-02
+
+- Read legacy SQL NULL task error fields as no recorded error in task lookup/dispatch and paged backups. Preserve real historical errors and leave the SQL value unchanged; this closes the official v0.2.9 MySQL upgrade/export failure.
+
+- Formal release scope is standalone and explicitly certified paths; YAML/API/UI share the Source → Transform → Sink spec and checkpointed at-least-once delivery.
+- Recover first-submission identity and bounded verification summaries across refresh/restart; support real connection/table selection, snapshot+CDC, multi-table preflight and current-data verification.
+- Preserve sink ACK/checkpoint and durable DLQ/replay boundaries through dependency outages and restart. Local drain, atomic rollout and encrypted historical cutover proofs remain generation-safe.
+- Unify persistent run errors, health, audit, diagnostics, retention and calibrated resource budgets. Plugin ABI v1 preserves ordinary legacy compatibility while enforcing protected-path admission and per-call limits.
+- Certify final main and an independent formal tag, retaining all existing cases and adding official v0.2.9 upgrade/isolated restore/physical old-backup rollback on all three SQL backends: 31 mandatory cases, seven paths, 16 connector records and ten platform archives. Promote saved bytes and independently verify all 17 Release assets and two GHCR version aliases.
+- Fix invalid runner.temp context in publication job env. Stable build/promotion/readback requires exact 0.2.12/source/Release state; beta bytes cannot be relabelled and no floating image latest alias is pushed.
+
+Back up metadata/plugin files and retain the original encryption key before upgrade. Rollback pairs the old binary with its PRE-upgrade backup: physical v0.2.9 copy/dump or beta.27 logical backup. Migration41/backup format7 limits remain; old binaries cannot read the newly migrated database or new-format backup. Maintenance fidelity does not certify deployment RTO/RPO or copy/delete business tables.
+
+Container certification is Linux/amd64; default/extism archives provide the other platforms. Distributed/remote drain remain beta/unverified, MaxCompute remains writer-disabled/deferred, and third-party plugin/external UI research boundaries remain. Actual final source/tag, assets, GHCR identities and publication status are recorded in [the formal release record](./docs/stable-0.2.12-certification.md); pending evidence is not a pass.
+
+## [0.2.12-beta.28] - Unpublished (superseded by the formal release)
+
 - Align local Podman CLI/API endpoints and require authenticated target-database SQL readiness for maintenance fixtures. Preserve completed SQL probe errors alongside a later timeout, bound MySQL bootstrap cancellation, and fail visibly on owned-container cleanup errors. Give cross-process fixtures an explicit isolated config, reap early exits, and bound health waits; retain existing candidate identities and CI gates. See [local reverification](./docs/local-container-reverification.md) for historical failures and the restored API retry.
 
 - Link retained runs to committed recovery capture identities, preserve run/recovery/row/operation context through repair, replay and verification, and show per-record durable delivery facts separately from business verification. Invalidate saved verification when recovery operations change, including unchanged backlog counts. Add bounded SQL-backend and real API/UI recovery regressions to the existing Test gate; no execution-model, migration or maturity change.
